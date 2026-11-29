@@ -5,17 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BC Hydro Distribution Engineering Check & Review Form">
+  <meta name="author" content="Kan Tang">
   <title>Distribution Engineering Check Form</title>
   <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23046a38'/><path d='M8 17l5.5 5.5L24 11' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com/" crossorigin="anonymous">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="anonymous">
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap"
         rel="stylesheet">
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
   <!-- Quill CSS loaded on demand (lazy) -->
   <style>
     /* ============================================================
@@ -33,41 +37,41 @@
       --surface-base: rgb(250, 250, 250);
       --surface-inverse: #231f20;
       --color-success: #046a38;
-      --color-warning: #9adbe8;
+      --color-warning: #0074a4;
       --color-medium: #004F6C;
       --color-error: #fa4616;
       --color-info: rgb(113, 113, 122);
       --color-link: #0074a4;
 
-      --header-bg: color-mix(in srgb, var(--color-secondary) 80%, var(--color-tertiary));
-      --valid: color-mix(in srgb, var(--color-warning) 15%, white);
+      --header-bg: #ececec;
+      --valid: #f0fafc;
       --surface: #ffffff;
-      --border: color-mix(in srgb, var(--color-info) 50%, var(--surface-base));
+      --border: #b6b6ba;
       --border-hard: var(--color-tertiary);
       --border-soft: rgb(180, 180, 180);
-      --text: color-mix(in srgb, var(--color-primary) 80%, var(--surface-base));
-      --text-muted: color-mix(in srgb, var(--color-primary) 60%, var(--surface-base));
+      --text: #5a5a5a;
+      --text-muted: #747474;
       --muted-bg: var(--color-tertiary);
       --muted-border: var(--color-info);
       --accent: var(--color-primary);
-      --warn: color-mix(in srgb, var(--color-link) 80%, var(--surface-inverse));
-      --warn-bg: color-mix(in srgb, var(--color-warning) 25%, var(--surface-base));
+      --warn: var(--color-warning);
+      --warn-bg: #e2f2f5;
       --warn-border: var(--color-warning);
-      --error: color-mix(in srgb, var(--color-error) 50%, var(--surface-inverse));
-      --error-bg: color-mix(in srgb, var(--color-error) 10%, var(--surface-base));
+      --error: var(--color-error);
+      --error-bg: #fae8e3;
       --error-border: var(--color-error);
       --success: var(--color-success);
       --low: var(--color-success);
-      --low-bg: color-mix(in srgb, var(--color-success) 14%, var(--surface-base));
+      --low-bg: #c7e0d4;
       --low-border: var(--color-success);
       --high: var(--color-error);
-      --high-bg: color-mix(in srgb, var(--color-error) 14%, var(--surface-base));
-      --high-border: var(--color-error);
+      --high-bg: var(--error-bg);
+      --high-border: var(--error-border);
       --medium: var(--color-medium);
-      --medium-bg: color-mix(in srgb, var(--color-medium) 20%, var(--surface-base));
+      --medium-bg: #ddf1f8;
       --medium-border: var(--color-medium);
       --danger: var(--color-error);
-      --danger-bg: color-mix(in srgb, var(--color-error) 10%, var(--surface-base));
+      --danger-bg: var(--error-bg);
       --bg: var(--color-secondary);
 
       --space-2: 2px;
@@ -110,11 +114,15 @@
        2. Reset & Base
        -------------------------------- */
     *,
+    html,
+    footer,
     *::before,
     *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     button,
@@ -144,6 +152,22 @@
       max-width: 1024px;
       margin: 0 auto;
       text-wrap-style: pretty;
+      overflow-x: hidden;
+
+    }
+
+    footer {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: var(--font-size-xs);
+      line-height: var(--line-height-base);
+      color: var(--text-muted);
+      min-height: 20vh;
+      padding: var(--space-24) 0 var(--space-32);
+      max-width: 1024px;
+      margin: 0 auto;
+      text-wrap-style: pretty;
+      overflow-x: hidden;
     }
 
     strong {
@@ -214,7 +238,7 @@
       direction: ltr;
       -webkit-font-smoothing: antialiased;
       pointer-events: none;
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20;
     }
 
     /* --------------------------------
@@ -379,7 +403,8 @@
       border: 1px solid var(--border);
     }
 
-    .progress-track::-moz-progress-value {
+    .progress-track::-moz-progress-bar {
+      border: 0;
       background: var(--accent);
       transition: width 0.3s ease;
     }
@@ -403,7 +428,7 @@
     }
 
     #card-re {
-      animation: flying-card-in 0.3s ease forwards;
+      animation: flying-card-in 0.15s ease forwards;
       display: block;
     }
 
@@ -413,7 +438,7 @@
 
     #card-re.card.hidden.is-closing {
       display: block;
-      animation: flying-card-out 0.3s ease forwards;
+      animation: flying-card-out 0.15s ease forwards;
       pointer-events: none;
     }
 
@@ -446,6 +471,10 @@
       transition: all 0.3s ease;
     }
 
+    a:-webkit-any-link {
+      color: var(--color-link);
+    }
+
     @keyframes flying-card-in {
       from {
         opacity: 0;
@@ -475,12 +504,11 @@
     }
 
     a.help-link:hover .material-symbols-sharp {
-      transform: scale(1.01);
-      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 200, 'opsz' 40;
+      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 200, 'opsz' 40;
     }
 
     a.help-link:active .material-symbols-sharp {
-      transform: scale(0.98);
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
     }
 
 
@@ -653,7 +681,7 @@
       padding: var(--space-4) 0;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 580px) {
       .meta-grid {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -677,7 +705,8 @@
       padding: var(--gap-xs) var(--space-8) var(--gap-xs) var(--gap-md);
       border: 1px solid var(--border-soft);
       font-family: var(--font-sans);
-      font-size: var(--font-size-base);
+      font-size: var(--font-size-sm);
+      letter-spacing: 0.03em;
       font-weight: 400;
       color: var(--text);
       background: var(--surface);
@@ -786,11 +815,16 @@
     .select-wrapper:focus-within .material-symbols-sharp,
     .btn:hover .material-symbols-sharp,
     div.close:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
     }
 
     div.close:hover .material-symbols-sharp {
-      transform: scale(1.01);
+      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
+      color: var(--color-error);
+    }
+
+    div.close:active .material-symbols-sharp {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
       color: var(--color-error);
     }
 
@@ -818,7 +852,7 @@
       color: var(--text-muted);
     }
 
-    .select-wrapper:has(select:disabled) .material-symbols-sharp {
+    .select-wrapper select:disabled+.material-symbols-sharp {
       opacity: 0.5;
     }
 
@@ -827,13 +861,13 @@
       border-bottom: 1px solid var(--color-error);
     }
 
-    input.field-input:valid+.required-field-underline,
-    input.field-input:focus+.required-field-underline,
-    .select-wrapper:has(select:valid)+.required-field-underline,
-    .select-wrapper:has(select:disabled)+.required-field-underline,
-    .select-wrapper:has(select:focus)+.required-field-underline,
-    .role-selector:has(input[type='radio']:checked)+.required-field-underline,
-    .risk-row:has(.risk-btn.active)+.required-field-underline,
+    .field-input:valid+.required-field-underline,
+    .field-input:focus+.required-field-underline,
+    .select-wrapper:has(:valid)+.required-field-underline,
+    .select-wrapper:has(:disabled)+.required-field-underline,
+    .select-wrapper:has(:focus)+.required-field-underline,
+    .role-selector:has(:checked)+.required-field-underline,
+    .risk-row:has(.active)+.required-field-underline,
     input:not(:required)+.required-field-underline,
     .card.hidden .required-field-underline,
     .sec-body:not(.open) .required-field-underline {
@@ -853,9 +887,7 @@
       box-sizing: border-box;
     }
 
-    .role-selector input[type='radio'] {
-      display: none;
-    }
+
 
     .role-selector label {
       font-size: var(--font-size-sm);
@@ -1050,6 +1082,8 @@
       font-size: var(--font-size-sm);
       align-self: center;
       color: var(--color-primary);
+      line-height: var(--line-height-base);
+      letter-spacing: 0.03em;
     }
 
     .check-comments .check-text {
@@ -1089,8 +1123,25 @@
       flex-shrink: 0;
     }
 
-    .pill-group input[type='radio'] {
-      display: none;
+    .pill-group,
+    .role-selector {
+      position: relative;
+    }
+
+    .pill-group input[type='radio'],
+    .role-selector input[type='radio'] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .pill-group input[type='radio']:focus-visible+label,
+    .role-selector input[type='radio']:focus-visible+label {
+      outline: 2px solid var(--color-medium);
+      outline-offset: -2px;
     }
 
     .pill-group label {
@@ -1099,7 +1150,7 @@
       font-family: var(--font-mono);
       cursor: pointer;
       color: var(--text-muted);
-      transition: background-color 0.1.5s ease, color 0.15s ease, border 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border 0.15s ease;
       letter-spacing: 0.03em;
       text-align: center;
       background: var(--bg);
@@ -1264,8 +1315,11 @@
     }
 
     .notice-close:hover .material-symbols-sharp {
-      transform: scale(1.01);
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
+    }
+
+    .notice-close:active .material-symbols-sharp {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
     }
 
     /* --------------------------------
@@ -1549,7 +1603,7 @@
     .sig-draw-surface.has-signature .image-thumbnail-remove:hover .material-symbols-sharp,
     .sig-upload-area.has-signature .image-thumbnail-remove:hover .material-symbols-sharp,
     .sig-inline-preview:hover .image-thumbnail-remove:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
     }
 
     .sig-draw-surface.has-signature:hover .image-thumbnail-remove,
@@ -1559,14 +1613,21 @@
       opacity: 1;
     }
 
+    .sig-draw-surface:not(.has-signature) .image-thumbnail-remove {
+      display: none;
+    }
+
     /* Signature Modal */
     .sig-modal {
-      position: fixed;
       inset: 0;
       z-index: 10000;
       display: none;
       align-items: center;
       justify-content: center;
+      position: absolute;
+      position-try-fallbacks: flip-block, flip-inline;
+      position-area: block-start;
+      bottom: 100px;
     }
 
     .sig-modal.open {
@@ -1575,7 +1636,7 @@
     }
 
     .sig-modal-backdrop {
-      position: absolute;
+      position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
     }
@@ -1671,7 +1732,7 @@
       border: 1px solid var(--border-hard);
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
-      font-family: inherit;
+      font-family: var(--font-sans);
       line-height: 1.6;
       resize: none;
       overflow: hidden;
@@ -1718,7 +1779,7 @@
     .comments-area .ql-container {
       border: 1px solid var(--border-soft);
       border-radius: 0;
-      font-family: inherit;
+      font-family: var(--font-sans);
       font-size: var(--font-size-sm);
       min-height: 150px;
       height: auto;
@@ -1729,7 +1790,7 @@
     .comments-area .ql-editor {
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
-      font-family: inherit;
+      font-family: var(--font-sans);
       line-height: 1.6;
       min-height: 0;
       height: auto;
@@ -1893,8 +1954,20 @@
       gap: var(--space-4);
     }
 
+    .btn:hover {
+      transform: scale(1.01) !important;
+    }
+
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.98) !important;
+    }
+
+    .btn:hover .material-symbols-sharp {
+      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
+    }
+
+    .btn:active .material-symbols-sharp {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
     }
 
     .btn-sig-tab {
@@ -2050,8 +2123,19 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to form</a>
   <article id="readerSummary" class="sr-only" aria-label="Form summary (text version)"></article>
   <div id="app"></div>
+  <footer>
+    <p>Please report issues to
+      <a href="mailto:kan.tang@bchydro.com" class="contact">Kan Tang</a>
+    </p>
+    <p>Revision: <span id="formRevision"></span> | Updated: <span id="updated"></span></p>
+
+    <script>
+      document.getElementById('updated').innerText = new Intl.DateTimeFormat("en-CA").format(new Date(document.lastModified));
+    </script>
+  </footer>
   <script type="module">
     /**
      * @file BC Hydro Distribution Engineering "Check & Review Form".
@@ -2073,6 +2157,7 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
+    const REVISION = '1.0';
     const PDF_FONT_SIZES = Object.freeze({
       xs: 9,
       sm: 10,
@@ -2093,7 +2178,7 @@
       SC_ITEMS: [
         'Meets client/user objectives and requirements?',
         'Meets construction/operation requirements?',
-        'Uses Relevant field observations and data?',
+        'Uses relevant field observations and data?',
         'Uses appropriate text and grammar?',
         'Meets BCH format and template standards?',
         'Includes standard BCH waivers/disclaimers?',
@@ -2344,6 +2429,14 @@
       if (el) el.textContent = text;
     };
 
+    /** Sets a label's text but keeps child nodes such as the sr-only "(required)" span. */
+    const setLabelText = (el, text) => {
+      if (!el) return;
+      const node = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE);
+      if (node) node.nodeValue = text + ' ';
+      else el.prepend(text + ' ');
+    };
+
     /**
      * Loads one script or stylesheet and resolves after it loads and passes the optional readiness check.
      * Rejects on load error, timeout, or when `isReady` returns false (for example, if a captive portal
@@ -2473,7 +2566,7 @@
       'template',
       'noscript',
     ]);
-    const FALLBACK_ATTRS = { a: ['href'], img: ['src', 'alt'] };
+    const FALLBACK_ATTRS = { a: ['href'], img: ['src', 'alt'], li: ['data-list'] };
     const ANSWER_LABELS = Object.freeze({ yes: 'Yes', no: 'No', na: 'N/A' });
 
     /**
@@ -2509,7 +2602,7 @@
       if (typeof DOMPurify !== 'undefined') {
         return DOMPurify.sanitize(html, {
           ALLOWED_TAGS: [...ALLOWED_TAGS],
-          ALLOWED_ATTR: ['href', 'src', 'alt', 'class'],
+          ALLOWED_ATTR: ['href', 'src', 'alt', 'class', 'data-list'],
           ALLOW_DATA_ATTR: false,
         });
       }
@@ -2628,7 +2721,7 @@
 
       /**
        * Creates a Material Symbols icon span.
-       * @param {string} name Ligature name, for example "delete_history".
+       * @param {string} name Ligature name, for example "clear_all".
        * @returns {HTMLSpanElement}
        */
       static icon (name) {
@@ -2708,7 +2801,7 @@
         return el(
           'button',
           { class: 'btn btn-clear', type: 'button', id, 'data-testid': testid },
-          icon('delete_history'),
+          icon('clear_all'),
           btnText('Clear')
         );
       }
@@ -2724,7 +2817,7 @@
       card ({ id, cls, prefix, hidden }, ...kids) {
         return HtmlBuilder.el(
           'div',
-          { class: ['card', cls, hidden && 'hidden'].filter(Boolean).join(' '), id, 'data-prefix': prefix, role: 'tablist' },
+          { class: ['card', cls, hidden && 'hidden'].filter(Boolean).join(' '), id, 'data-prefix': prefix },
           ...kids
         );
       }
@@ -2755,8 +2848,7 @@
             id,
             'aria-controls': controls,
             'aria-expanded': String(!!open),
-            role: 'tab',
-            'aria-describedby': tooltip ? 'prTooltip' : undefined,
+            role: 'button', tabindex: '0', 'aria-describedby': tooltip ? 'prTooltip' : undefined,
           },
           el(
             'div',
@@ -2840,7 +2932,7 @@
               ),
               options.map(o => el('option', { text: o }))
             ),
-            el('span', { class: 'material-symbols-sharp', text: 'expand_circle_down' })
+            el('span', { class: 'material-symbols-sharp', text: locked ? 'do_not_disturb_on' : 'expand_circle_down' })
           )
         );
       }
@@ -3157,7 +3249,7 @@
                 'data-testid': tid + '-sig-choose',
                 disabled: lockControl,
               },
-              icon('image'),
+              icon('upload_file'),
               btnText('Choose Signature Image')
             ),
             el(
@@ -3191,7 +3283,7 @@
               'div',
               { class: 'signature-pad-tabs', role: 'tablist', 'aria-label': 'Signature method' },
               tab('draw', 'signature', 'Draw signature', false),
-              tab('upload', 'upload', 'Upload signature image', true)
+              tab('upload', 'image', 'Upload signature image', true)
             ),
             drawPane,
             uploadPane
@@ -3202,8 +3294,8 @@
             el(
               'ul',
               null,
-              el('li', null, el('bold', null, 'Electronic Signature: '), 'Before clicking the "COMPLETE (PDF)" button, upload an image of your signature, or draw your signature here - switch using the tab buttons on the left side of the signature box. '),
-              el('li', null, el('bold', null, 'Digital Signature: '), 'If no electronic signature is provided, once the PDF is generated, a signable field is added automatically for you to sign.'),
+              el('li', null, HtmlBuilder.bold('Electronic Signature: '), 'Before clicking the "COMPLETE (PDF)" button, upload an image of your signature, or draw your signature here - switch using the tab buttons on the left side of the signature box. '),
+              el('li', null, HtmlBuilder.bold('Digital Signature: '), 'If no electronic signature is provided, once the PDF is generated, a signable field is added automatically for you to sign.'),
               el('li', null, 'Both methods comply to EGBC requirements.')
             )
           ),
@@ -3229,7 +3321,7 @@
       buildHeader () {
         const { el } = HtmlBuilder;
         return el(
-          'div',
+          'header',
           { class: 'header' },
           el(
             'div',
@@ -3245,7 +3337,7 @@
             { class: 'header-group' },
             el('div', { class: 'header-title', text: 'Distribution Engineering' }),
             el('div', { class: 'header-sub', text: 'Check & Review Form' }),
-            el('div', { class: 'form-revision', text: 'Rev.0' })
+            el('div', { class: 'form-revision', text: 'Rev ' + REVISION })
           )
         );
       }
@@ -3690,7 +3782,7 @@
                 labelId: 'fT1Sig',
                 label: 'DE TL Signature',
                 uploadAria: 'Upload Team Lead signature image',
-                lockTab: true,
+                lockTab: false,
                 lockControl: false,
               })
             )
@@ -3764,7 +3856,7 @@
               el(
                 'button',
                 { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
-                icon('delete_history'),
+                icon('clear_all'),
                 btnText('Clear')
               ),
               el('button', { class: 'btn btn-primary', type: 'button', 'data-action': 'save-sig-modal' }, icon('save'), btnText('Save'))
@@ -3788,7 +3880,7 @@
             el(
               'button',
               { class: 'btn btn-clear', type: 'button', id: 'resetFormBtn', 'data-testid': 'reset-form' },
-              icon(' settings_backup_restore'),
+              icon('restore_page'),
               btnText('Reset Form')
             ),
             el('button', { type: 'submit', style: 'display: none;', text: 'hidden' })
@@ -3812,6 +3904,32 @@
         );
       }
 
+      initializeAnalytics () {
+        // Create the first script element (external gtag.js)
+        const script1 = document.createElement('script');
+        script1.async = true;
+        script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-MYQM69XE6F';
+
+        // Create the second script element (inline configuration)
+        const script2 = document.createElement('script');
+        script2.textContent = `window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', 'G-MYQM69XE6F');
+        `;
+
+        // Insert scripts into head using modern DOM manipulation
+        const head = document.head || document.getElementsByTagName('head')[0];
+        [script1, script2].forEach(script => head.appendChild(script));
+      }
+
+      updateRevision () {
+        const revisionElement = document.getElementById('formRevision');
+        if (revisionElement) {
+          revisionElement.textContent = REVISION;
+        }
+      }
+
       /* ---------- assemble ---------- */
 
       /**
@@ -3821,11 +3939,11 @@
       build () {
         const { el } = HtmlBuilder;
         return el(
-          'form',
+          'div',
           { class: 'shell', id: 'check_form' },
           this.buildHeader(),
           el(
-            'main',
+            'form',
             { id: 'main' },
             this.buildProgress(),
             // Reader-mode summary: plain-text mirror of the form, kept in sync by script
@@ -3841,7 +3959,9 @@
             this.buildFinalCard(),
             this.buildGlobalNotice(),
             this.buildSigModal(),
-            this.buildActions()
+            this.buildActions(),
+            this.initializeAnalytics(),
+            this.updateRevision(),
           )
         );
       }
@@ -4017,7 +4137,11 @@
        */
       async #handleUpload (e, prefix) {
         const file = e.target.files?.[0];
-        if (!file || !this.#validateFile(file)) return;
+        if (!file) return;
+        if (!this.#validateFile(file)) {
+          e.target.value = '';
+          return;
+        }
         try {
           this.setSignature(prefix, await readBlobAsDataUrl(file), 'upload');
         } catch {
@@ -4260,6 +4384,7 @@
       open (prefix) {
         if (!this.#modal || !this.#canvas) return;
         this.#activePrefix = prefix;
+        this.#modal.style.positionAnchor = `--${prefix}-sig-container`;
         this.#returnFocus = document.activeElement;
         if (this.#title) this.#title.textContent = 'Draw signature';
         this.#modal.classList.add('open');
@@ -4280,7 +4405,11 @@
         if (!this.#modal || !this.#canvas) return;
         const prefix = this.#activePrefix;
         if (save && prefix) {
-          this.setSignature(prefix, this.#canvas.toDataURL());
+          const { width, height } = this.#canvas;
+          const px = this.#canvas.getContext('2d').getImageData(0, 0, width, height).data;
+          let blank = true;
+          for (let i = 3; i < px.length; i += 4) if (px[i]) { blank = false; break; }
+          this.setSignature(prefix, blank ? '' : this.#canvas.toDataURL());
         }
         this.#modal.classList.remove('open');
         this.#activePrefix = null;
@@ -5221,7 +5350,7 @@
       #boundFocusin;
       #boundPointerdown;
       #boundSubmit;
-      #boundBlur;
+
       #progressTimer = null;
       #noticeCache = new WeakMap();
       #peerRequired = null;
@@ -5252,7 +5381,7 @@
           exportPdfBtn: () => this.exportPdf(),
           dismissNoticeBtn: () => this.hideToast(),
         };
-        this.#boundBlur = e => this.#handleBlur(e);
+
         this.#boundClick = e => this.#handleClick(e);
         this.#boundChange = e => this.#handleChange(e);
         this.#boundInput = e => this.#handleInput(e);
@@ -5550,9 +5679,10 @@
           const textSpan = document.createElement('span');
           textSpan.className = 'check-text';
           textSpan.innerHTML = text;
+          textSpan.id = `${name}_text`;
           const pillGroup = HtmlBuilder.el(
             'div',
-            { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}` },
+            { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
             HtmlBuilder.answerPills(name, { binary: isBinary })
           );
           const noticeStack = document.createElement('div');
@@ -5583,10 +5713,7 @@
        * @param {FocusEvent} e Blur event.
        * @returns {void}
        */
-      #handleBlur (e) {
-        const target = e.target;
-        this.#onFieldMaybeValid(target);
-      }
+
       /**
        * Single click handler for the whole page (event delegation).
        * Order: reference controls, signature tabs, open pad, clear preview, modal actions, section toggle,
@@ -5714,7 +5841,9 @@
           this.#onRadioChange(target);
           return;
         }
-        if (target.id === 'minCheckLevel') this.syncSectionVisibility();
+        if (target.id === 'minCheckLevel') {
+          this.syncSectionVisibility();
+        }
         this.#comments.handleFieldEvent(target);
       }
 
@@ -6120,13 +6249,13 @@
        */
       applyStaticLabels () {
         const e = this.elements;
-        setText(e.scNameLabel, 'Professional of Record');
+        setLabelText(e.scNameLabel, 'Professional of Record');
         setText(e.engineerResponseLabel, 'POR Response');
-        setText(e.scSigLabel, 'Signature (POR)');
+        setLabelText(e.scSigLabel, 'Signature (POR)');
         setText(e.checkerLabel, 'Checker');
         if (e.checkerInput) e.checkerInput.placeholder = 'Checker name...';
-        setText(e.chNameLabel, 'Name (Checker)');
-        setText(e.chSigLabel, 'Signature (Checker)');
+        setLabelText(e.chNameLabel, 'Name (Checker)');
+        setLabelText(e.chSigLabel, 'Signature (Checker)');
         setText(e.checkerCommentsLabel, 'Checker Comments & Corrections');
       }
 
@@ -6221,9 +6350,10 @@
           if (s.badge) s.badge.textContent = `${cnt} / ${s.count}`;
           if (!s.num) continue;
           const done = cnt === s.count;
+          const wasDone = s.num.classList.contains('complete');
           s.num.classList.toggle('complete', done);
-          if (done) s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
-          else s.num.textContent = s.label;
+          if (done && !wasDone) s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
+          else if (!done && (wasDone || s.num.textContent !== s.label)) s.num.textContent = s.label;
         }
 
         this.elements.progressStrip.classList.toggle('complete', state.complete);
@@ -6275,9 +6405,8 @@
           const label = el.parentElement.querySelector('.field-label')
             ?? el.closest('div[class$="-cell"]')?.querySelector('.field-label');
           if (!label) continue;
-          const previous = label.style.color;
-          label.style.color = '#d32f2f';
-          setTimeout(() => { label.style.color = previous; }, DURATION);
+          label.style.color = 'var(--color-error)';
+          setTimeout(() => label.style.removeProperty('color'), DURATION);
         }
       }
 
@@ -6349,11 +6478,12 @@
         if (!sec) return;
         this.clearFormControls(sec);
         this.restoreDefaults(sec);
+        this.#sig.refreshPreviews();
 
         if (sectionId === 's3') this.#sig.setEnabled('ch', false);
         if (sectionId === 's4') this.#sig.setEnabled('pr', false);
         if (sectionId === 's5') this.#sig.setEnabled('ir', false);
-        if (sectionId === 's6') this.#sig.setEnabled('fT1', false);
+
 
         this.#refreshState({ resetSc11: sec.contains(this.elements.scRoleEng) });
         this.showToast('Section cleared', 'info');
@@ -6381,7 +6511,10 @@
         root.querySelectorAll('textarea').forEach(t => {
           t.value = '';
         });
-        root.querySelectorAll('.risk-btn').forEach(b => b.classList.remove('active'));
+        root.querySelectorAll('.risk-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         root.querySelectorAll('.sig-draw-surface, .sig-upload-area').forEach(el => el.classList.remove('has-signature'));
         this.#comments.clearContent(root);
         this.#comments.clearGalleries(root);
@@ -6446,6 +6579,8 @@
         if (!confirm('Reset entire form? All data will be lost.')) return;
         this.clearFormControls(document);
         this.restoreDefaults();
+        ['ch', 'pr', 'ir'].forEach(p => this.#sig.setEnabled(p, false));
+        this.#sig.refreshPreviews();
         this.#refreshState({ resetSc11: true });
         this.showToast('Form reset', 'info');
       }
@@ -6479,7 +6614,7 @@
           const { PDFDocument, PDFName, PDFString } = window.PDFLib;
 
           // Keep the original document metadata when adding signature fields.
-          const doc = await PDFDocument.load(pdfBytes, { updateMetadata: true });
+          const doc = await PDFDocument.load(pdfBytes, { updateMetadata: false });
           const ctx = doc.context;
           const pages = doc.getPages();
           const widgetRefs = [];
@@ -6564,16 +6699,21 @@
           const finalBytes = await this.#addSignatureFields(pdfBytes);
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), `${title}_Check_Form_${ts}.pdf`);
           this.showToast('PDF saved successfully', 'success');
+          window.gtag?.('event', 'export_pdf', {
+            title: title,
+            timestamp: ts
+          });
         } catch (error) {
           console.error('PDF export failed:', error);
           const message =
-            error instanceof Error && (error.message.includes('screenshot') || error.message.includes('PDF signature fields'))
+            error instanceof Error && /screenshot|image|PDF signature fields/.test(error.message)
               ? error.message
               : 'Could not create the PDF. Please try again.';
           this.showToast(message, 'error');
         } finally {
           button.disabled = false;
           if (buttonText) buttonText.textContent = originalText;
+
         }
       }
 
@@ -6636,6 +6776,16 @@
       }
 
       /**
+       * Returns the section visibility used for PDF data and document generation.
+       * @returns {Object<string, boolean>} Visibility by section prefix.
+       */
+      #pdfSectionVisibility () {
+        return Object.fromEntries(
+          SECTION_DEFS.map(({ prefix, cardId }) => [prefix, this.#isPdfCardVisible(cardId)])
+        );
+      }
+
+      /**
        * Converts a comment box into pdfmake content: text runs with bold / italic / underline /
        * links, ordered and bullet lists, and embedded images.
        * @param {string} id Hidden field id of the comment box.
@@ -6663,8 +6813,7 @@
           }
           return {
             image: await this.#imageForPdf(src, `${id} screenshot ${imageIndex}`, {
-              maxWidth: 2000,
-              maxHeight: 2000,
+              maxWidth: 2000, maxHeight: 2000, type: 'image/jpeg',
             }),
             fit: [...PDF_COMMENT_IMAGE_FIT],
             margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]],
@@ -6888,17 +7037,21 @@
       }
 
       /**
+       * Collects current PDF data without validating the form or downloading a PDF.
+       * @returns {Promise<Object>} Data object grouped by section.
+       */
+      collectPdfData () {
+        this.#comments.syncAllHidden();
+        return this.#collectPdfData(this.#pdfSectionVisibility());
+      }
+
+      /**
        * Builds the pdfmake document definition: A4 page, styles, applicable content sections,
        * and a `pageBreakBefore` callback that records signature-field positions.
        * @returns {Promise<Object>} pdfmake document definition.
        */
       async #buildPdfDefinition () {
-        const visible = Object.fromEntries(
-          SECTION_DEFS.map(({ prefix, cardId }) => [
-            prefix,
-            this.#isPdfCardVisible(cardId),
-          ])
-        );
+        const visible = this.#pdfSectionVisibility();
 
         const [data, logo] = await Promise.all([this.#collectPdfData(visible), this.#logoDataUrl()]);
         this.#sigFields = [];
@@ -6956,8 +7109,7 @@
            */
           pageBreakBefore: (node, nodeContainer) => {
             const id = String(node.id ?? '');
-            const followingNodesOnPage = nodeContainer.getFollowingNodesOnPage();
-            const nodesOnNextPage = nodeContainer.getNodesOnNextPage();
+
 
             if (id.startsWith('sigfield:') && node.startPosition) {
               const name = id.slice('sigfield:'.length);
@@ -7044,7 +7196,7 @@
        * @returns {Object} pdfmake table node.
        */
       #buildSignatureBlock (name, date, signatureUrl, title, prefix) {
-        const roles = { sc: 'Professional of Record', ds: 'Direct Supervisor', pr: 'Peer Reviewer', ir: 'Independent Reviewer', fT1: 'Tier 1 Reviewer' };
+
         return this.#signatureTable(
           [
             { text: `${title} Name`, style: 'label' },
@@ -7158,7 +7310,7 @@
             },
           ],
           margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
-          unbreakable: true,
+          unbreakable: ![...comments, ...response].some(b => b.image) && comments.length + response.length <= 10,
         };
       }
 
@@ -7392,12 +7544,10 @@
       // ---------- Save snapshot ----------
 
       /**
-       * Saves a standalone HTML snapshot. Live control values are copied into the cloned markup
-       * (textarea contents or value, checked, and selected attributes), and a JSON state block is
-       * appended. An in-progress reference-card exit is saved in its closed state.
-       * @returns {void}
+       * Builds the snapshot markup and its form state from the current controls.
+       * @returns {{clone: Element, formState: Object}} Snapshot markup and state.
        */
-      saveSnapshot () {
+      #buildSnapshot () {
         this.#comments.syncAllHidden();
         const clone = document.documentElement.cloneNode(true);
         const formState = {};
@@ -7477,6 +7627,25 @@
         metaScript.dataset.snapshotFormState = '';
         metaScript.textContent = JSON.stringify(formState).replace(/</g, '\\u003c');
         clone.appendChild(metaScript);
+        return { clone, formState };
+      }
+
+      /**
+       * Returns the current snapshot form state without downloading a file.
+       * Comment editors are synchronized before their values are collected.
+       * @returns {Object} Snapshot form state.
+       */
+      getSnapshotState () {
+        return this.#buildSnapshot().formState;
+      }
+
+      /**
+       * Saves a standalone HTML snapshot with the current controls and JSON state.
+       * An in-progress reference-card exit is saved in its closed state.
+       * @returns {void}
+       */
+      saveSnapshot () {
+        const { clone } = this.#buildSnapshot();
         const blob = new Blob([`<!DOCTYPE html>\n${clone.outerHTML}`], { type: 'text/html;charset=utf-8' });
         const safe = safeFileBase(this.elements.workTitle.value, { underscores: true });
         const ts = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, never contains "/"
@@ -7488,6 +7657,7 @@
         }
         downloadBlob(blob, filename);
         this.showToast('Snapshot saved', 'success');
+        window.gtag?.('event', 'save_snapshot');
       }
 
       // ---------- Cleanup ----------
@@ -7587,13 +7757,10 @@
         host.replaceChildren(frag);
       }
 
-      let timer = null;
-      const schedule = () => {
-        clearTimeout(timer);
-        timer = setTimeout(render, 250);
-      };
+
 
       function init () {
+        render();
         window.addEventListener('pageshow', render);
         document.addEventListener('visibilitychange', render);
       }
@@ -7626,7 +7793,7 @@
     if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot);
     else boot();
 
-    // Console examples: CheckFormAPI.getState(), CheckFormAPI.getReadinessState(), CheckFormAPI.instance
+    // Console examples: CheckFormAPI.getState(), CheckFormAPI.getSnapshotState(), CheckFormAPI.collectPdfData()
     window.CheckForm = CheckForm;
     window.CheckFormAPI = Object.freeze({
       get instance () {
@@ -7636,6 +7803,8 @@
       getState: () => Object.fromEntries(
         Object.entries(window.CheckFormAPI.instance.formState).map(([section, answers]) => [section, { ...answers }])
       ),
+      getSnapshotState: () => window.CheckFormAPI.instance.getSnapshotState(),
+      collectPdfData: () => window.CheckFormAPI.instance.collectPdfData(),
       getReadinessState: () => window.CheckFormAPI.instance.getReadinessState(),
       allRequiredFieldsValid: () => window.CheckFormAPI.instance.allRequiredFieldsValid(),
       computeVisibilityState: () => window.CheckFormAPI.instance.computeVisibilityState(),
