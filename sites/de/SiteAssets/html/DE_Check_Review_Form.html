@@ -167,7 +167,7 @@
       max-width: 1024px;
       margin: 0 auto;
       text-wrap-style: pretty;
-      overflow-x: hidden;
+      letter-spacing: 0.01em;
     }
 
     strong {
@@ -1256,9 +1256,8 @@
     .notice {
       display: flex;
       gap: var(--gap-md);
-      padding: var(--space-inset-y) var(--space-inset-x);
+      padding: var(--space-8) var(--space-16);
       font-size: var(--font-size-sm);
-      margin: var(--space-inset-y) var(--space-inset-x);
       align-items: center;
     }
 
@@ -1475,6 +1474,13 @@
     .sig-tooltip ul {
       padding-left: 1em;
       margin: 0;
+    }
+
+    .tooltip-text {
+      display: inline-flex;
+      gap: var(--gap-md);
+      font-size: var(--font-size-sm);
+      align-items: center;
     }
 
     @media (max-width: 580px) {
@@ -2774,15 +2780,6 @@
       }
 
       /**
-       * Creates the peer-review section tooltip.
-       * @param {string} text Tooltip text.
-       * @returns {HTMLDivElement}
-       */
-      static tooltip (text) {
-        return HtmlBuilder.el('div', { class: 'sec-tooltip', id: 'prTooltip', popover: 'auto' }, HtmlBuilder.el('span', { class: 'tooltip-text', text }));
-      }
-
-      /**
        * Creates the screen-reader-only "(required)" hint.
        * @returns {HTMLSpanElement}
        */
@@ -3687,7 +3684,25 @@
               })
             )
           ),
-          tooltip('Click here to expand for additional peer review by another qualified professional engineer')
+          el('div', { class: 'sec-tooltip', id: 'prTooltip', popover: 'auto' },
+            el('span',
+              { class: 'tooltip-text' },
+              icon('info'),
+              el(
+                'span',
+                null,
+                bold('Note:'),
+                ' This section applies when the POR requests an ',
+                bold('additional'),
+                ' peer review by another professional engineer, ',
+                bold('at any risk level'),
+                '. ',
+                bold('NOT'),
+                ' for the Type 1 High Risk Work Independent Review.'
+
+              )
+            )
+          )
         );
       }
 
