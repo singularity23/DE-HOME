@@ -24,7 +24,7 @@ const getLaidOutPages = async definition => {
   return (await document.pdfDocumentPromise)._pdfMakePages;
 };
 
-test('generated PDF opens without PDF/A restrictions and retains signature fields', async () => {
+test('generated PDF is PDF/A-3b and retains signature fields', async () => {
   configurePdfMake();
   const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8');
   const marker = '      async #buildPdfDefinition () {';
@@ -55,16 +55,17 @@ test('generated PDF opens without PDF/A restrictions and retains signature field
     assert.deepEqual(errors, []);
     const form = dom.window.__checkFormInstance;
     const definition = await form.buildPdfForTest();
-    assert.equal(definition.subset, undefined);
+    // PDF/A-3b is required, matching DE_Check_Review_Form.html.
+    assert.equal(definition.subset, 'PDF/A-3b');
     const bytes = await pdfMake.createPdf(definition).getBuffer();
     const finalBytes = await form.addSignatureFieldsForTest(bytes);
     const pdf = await PDFLib.PDFDocument.load(finalBytes);
     assert.equal(pdf.isEncrypted, false);
     const metadata = pdf.catalog.lookup(PDFLib.PDFName.of('Metadata'));
-    if (metadata) {
-      const xml = new TextDecoder().decode(PDFLib.decodePDFRawStream(metadata).decode());
-      assert.doesNotMatch(xml, /pdfaid:(part|conformance)/i);
-    }
+    assert.ok(metadata, 'PDF/A requires XMP metadata');
+    const xml = new TextDecoder().decode(PDFLib.decodePDFRawStream(metadata).decode());
+    assert.match(xml, /pdfaid:part>3</i);
+    assert.match(xml, /pdfaid:conformance>B</i);
     const fields = pdf.catalog.lookup(PDFLib.PDFName.of('AcroForm')).lookup(PDFLib.PDFName.of('Fields'));
     const signatureNames = Array.from({ length: fields.size() }, (_, index) => {
       const field = fields.lookup(index);
