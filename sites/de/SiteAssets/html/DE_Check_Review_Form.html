@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap"
         rel="stylesheet">
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
 
   <!-- Quill CSS loaded on demand (lazy) -->
   <style>
@@ -156,6 +156,12 @@
 
     }
 
+    /* The form is rendered into #app by script. Reserve a screen of height until
+       then so the footer does not paint at the top and get pushed down (CLS). */
+    #app:empty {
+      min-height: 100vh;
+    }
+
     footer {
       font-family: var(--font-sans);
       font-weight: 400;
@@ -233,6 +239,12 @@
       letter-spacing: normal;
       text-transform: none;
       display: inline-block;
+      /* Reserve a square box so the ligature text shown before the icon font
+         loads (e.g. "expand_more") cannot widen the layout (CLS). */
+      width: 1em;
+      height: 1em;
+      overflow: hidden;
+      flex-shrink: 0;
       white-space: nowrap;
       word-wrap: normal;
       direction: ltr;
