@@ -2865,8 +2865,8 @@
        * @param {...Node} kids Body children.
        * @returns {HTMLDivElement}
        */
-      secBody (id, open, ...kids) {
-        return HtmlBuilder.el('div', { class: open ? 'sec-body open' : 'sec-body', id }, ...kids);
+      secBody (id, prefix, open, ...kids) {
+        return HtmlBuilder.el('div', { class: open ? 'sec-body open' : 'sec-body', id, 'data-prefix': prefix }, ...kids);
       }
 
       /* ---------- work info cells ---------- */
@@ -3231,6 +3231,7 @@
             el('input', {
               type: 'file',
               id: p + 'SigUpload',
+              name: p + 'sig',
               accept: 'image/*',
               hidden: true,
               'aria-label': uploadAria,
@@ -3380,6 +3381,7 @@
           }),
           this.secBody(
             'sec-info-body',
+            'sec-info',
             true,
             el(
               'div',
@@ -3496,7 +3498,7 @@
             title: 'Reference',
             close: true,
           }),
-          this.secBody('sec-re-body', true, el('div', { id: 're-rows', 'data-section': 're' }, reference(referenceText_1), reference(referenceText_2)))
+          this.secBody('sec-re-body', 'sec-re', true, el('div', { id: 're-rows', 'data-section': 're' }, reference(referenceText_1), reference(referenceText_2)))
         );
       }
 
@@ -3519,7 +3521,7 @@
             clearId: 'clearSec2Btn',
             testid: 'clear-sec2',
           }),
-          this.secBody('s2', false, HtmlBuilder.el('div', { id: 'ds-rows', 'data-section': 'ds' }))
+          this.secBody('s2', 'ds', false, HtmlBuilder.el('div', { id: 'ds-rows', 'data-section': 'ds' }))
         );
       }
 
@@ -3543,6 +3545,7 @@
           }),
           this.secBody(
             's1',
+            'sc',
             true,
             HtmlBuilder.el('div', { id: 'sc-rows', 'data-section': 'sc' }),
             this.buildDirectSupervisionCard(),
@@ -3583,6 +3586,7 @@
           }),
           this.secBody(
             's3',
+            'ch',
             false,
             el('div', { id: 'ch-rows', 'data-section': 'ch' }),
             el(
@@ -3642,6 +3646,7 @@
           }),
           this.secBody(
             's4',
+            'pr',
             false,
             el(
               'div',
@@ -3728,6 +3733,7 @@
           }),
           this.secBody(
             's5',
+            'ir',
             false,
             el('div', { id: 'ir-rows', 'data-section': 'ir' }),
             this.commentsGrid(
@@ -3788,6 +3794,7 @@
           }),
           this.secBody(
             's6',
+            'fT1',
             false,
             this.sigGrid(
               this.dateNameCell({ p: 'fT1', tid: 'fT1', nameLabel: 'Assigned Type 1 Reviewer', namePlaceholder: 'Full name' }),
@@ -6490,15 +6497,14 @@
        */
       clearSection (sectionId) {
         const sec = getById(sectionId);
-        if (!sec) return;
         this.clearFormControls(sec);
         this.restoreDefaults(sec);
         this.#sig.refreshPreviews();
 
+        if (sectionId === 's1') this.elements.scRoleEng.checked = true;
         if (sectionId === 's3') this.#sig.setEnabled('ch', false);
         if (sectionId === 's4') this.#sig.setEnabled('pr', false);
         if (sectionId === 's5') this.#sig.setEnabled('ir', false);
-
 
         this.#refreshState({ resetSc11: sec.contains(this.elements.scRoleEng) });
         this.showToast('Section cleared', 'info');
@@ -6510,14 +6516,14 @@
        * @returns {void}
        */
       clearFormControls (root) {
-        root.querySelectorAll('input[type="radio"]').forEach(r => {
+        const secRadios = root.querySelectorAll('input[type="radio"]');
+        secRadios.forEach(r => {
           r.checked = false;
         });
         root
           .querySelectorAll(
-            'input[type="text"], input[type="number"], input[type="date"], input[type="hidden"],   input[type = "file"]'
-          )
-          .forEach(i => {
+            'input[type="text"], input[type="number"], input[type="date"], input[type="hidden"], input[type ="file"]'
+          ).forEach(i => {
             i.value = '';
           });
         root.querySelectorAll('select').forEach(s => {
