@@ -2,8 +2,11 @@
 
 **Source:** [`sites/de/SiteAssets/html/DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) (form revision `1.0`, see `REVISION`)
 
+**Source:** [`sites/de/SiteAssets/html/DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) (form revision `1.0`, see `REVISION`)
+
 ## 1. Overview
 
+**CheckForm** is the BC Hydro Distribution Engineering (DE) **Check & Review Form**: a single, self-contained HTML page that records the EGBC-compliant check and review of a piece of DE work. The page builds its own markup, works out which sections apply from the risk level, role, and answers, validates the result, and exports a signed PDF.
 **CheckForm** is the BC Hydro Distribution Engineering (DE) **Check & Review Form**: a single, self-contained HTML page that records the EGBC-compliant check and review of a piece of DE work. The page builds its own markup, works out which sections apply from the risk level, role, and answers, validates the result, and exports a signed PDF.
 
 **Why it exists:**
@@ -95,10 +98,13 @@ Section 1 Questions:
 
 
 ## Appendix: Form Workflow
+## Appendix: Form Workflow
 
 ```
 Start
   ↓
+[Work Information: title, revision, role, risk level, deliverable]
+  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
 [Work Information: title, revision, role, risk level, deliverable]
   │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
   ↓
@@ -106,21 +112,37 @@ Start
   │   1.8 / 1.10 must match the risk level (errors block the PDF)
   │   1.9 = Yes with Low risk → error
   │   EIT with 1.11 = Yes → error
+[1. Self-Check: 11 questions + POR name/date/signature]
+  │   1.8 / 1.10 must match the risk level (errors block the PDF)
+  │   1.9 = Yes with Low risk → error
+  │   EIT with 1.11 = Yes → error
   ↓
+[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
 [EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
   ↓
 [Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
+[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
   ↓
+[Any risk set?] ── yes → [4. Peer Review offered (optional)]
+  │                        └─ any "No" in Check → Peer Review required and opened
 [Any risk set?] ── yes → [4. Peer Review offered (optional)]
   │                        └─ any "No" in Check → Peer Review required and opened
   ↓
 [1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
   │                                    "addressed?", sign & seal in the PDF]
+[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
+  │                                    "addressed?", sign & seal in the PDF]
   ↓
+[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
 [Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
   ↓
 [Save Progress → HTML snapshot]  (any time)
+[Save Progress → HTML snapshot]  (any time)
   ↓
+[Complete (PDF)] requires:
+  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
+  ├─ not ready → red labels + error toast
+  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
 [Complete (PDF)] requires:
   100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
   ├─ not ready → red labels + error toast
