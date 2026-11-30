@@ -1,1225 +1,703 @@
 # CheckForm Documentation
 
+**Source:** [`sites/de/SiteAssets/html/DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) (form revision `1.0`, see `REVISION`)
+
 ## 1. Overview
 
-**CheckForm** is a comprehensive, role-based digital form system for BC Hydro Distribution Engineering (DE) check and review workflows. It manages a multi-stage engineering approval process where work moves through self-check → direct supervision → independent check → peer review stages, with dynamic visibility rules based on risk level, role, and prior responses.
+**CheckForm** is the BC Hydro Distribution Engineering (DE) **Check & Review Form**: a single, self-contained HTML page that records the EGBC-compliant check and review of a piece of DE work. The page builds its own markup, works out which sections apply from the risk level, role, and answers, validates the result, and exports a signed PDF.
 
 **Why it exists:**
-- Enforces consistent engineering governance and risk assessment across DE projects
-- Automates workflow transitions (e.g., "High-Risk" work triggers mandatory independent review)
-- Provides digital signatures, audit trail via snapshots, and PDF export for compliance
-- Accommodates both Professional Engineers (PE) and Engineers-in-Training (EIT) with different requirements
-- Replaces paper forms with responsive, validated digital form for SharePoint
+- Enforces consistent engineering governance and risk assessment across DE work
+- Derives the required review path (Self-Check → Check → Peer Review → Independent Structural Review → Team Lead sign-off) from the risk level and Self-Check answers
+- Accommodates both Professional Engineers and Engineers-in-Training (EIT), who need Direct Supervision
+- Produces a PDF/A-3b record with embedded electronic signatures or empty digital-signature fields
+- Lets users save progress as a standalone HTML snapshot and reopen it later
 
 **Key capabilities:**
-- 4-section multi-stage workflow (Self-Check → Direct Supervision → Check → Peer Review)
-- Dynamic section visibility based on risk, role, and question responses
-- Role-based labeling and requirement changes (EIT vs PE)
-- Signature capture (draw or upload)
-- Rich text comments with inline image paste support (via Quill)
-- Form state snapshot export (HTML + JSON)
-- Print-to-PDF with validation enforcement
-- Progress bar auto-calculation
-- Consistency validation (e.g., enforcing SC questions 8/10 match selected risk level)
+- Work Information card plus six numbered sections (Self-Check, Direct Supervision, Check, Peer Review, Independent Structural Review, Team Lead Tier 1 appointment)
+- Section visibility driven by risk level, role, question 1.9 / 1.11, and "No" answers in the Check
+- Inline risk-consistency notices on questions 1.8–1.11 that block PDF export while they show errors
+- Signatures by upload (default tab) or by drawing in a modal pen pad; Check / Peer / Independent signatures stay locked until "comments addressed" is Yes or N/A
+- Six rich-text comment boxes (Quill, loaded lazily, with a contenteditable fallback) that accept pasted screenshots
+- Progress bar and per-section "answered / total" badges
+- PDF export with pdfmake + pdf-lib (PDF/A-3b, tagged, A4) that adds clickable signature fields for unsigned blocks
+- HTML snapshot ("Save Progress") with the form state embedded as JSON
+- A console API (`window.CheckFormAPI`) for inspecting state and for tests
 
 ---
 
 ## 2. Quick Start
 
-### 3 steps to use CheckForm:
+### Using the form
 
-**Step 1: Initialize the form**
+1. Open `DE_Check_Review_Form.html` (on HydroShare or from disk).
+2. **Work Information:** enter the work title and revision, pick **Your Role** (Engineer / Engineer-in-Training), pick a **Risk Level** (Low / Medium / High), and choose the deliverable. *Minimum Check / Review Level* is filled in from the risk level and cannot be edited.
+3. **Section 1 – Self-Check:** answer the 11 questions. Fix any red notices under 1.8–1.11. Sign as Professional of Record.
+4. Complete each section that appears (see [Section visibility](#syncsectionvisibility--computevisibilitystate--applyvisibilitystate)):
+   - **2 – Direct Supervision** (EIT, or 1.11 = No)
+   - **3 – Check** (Medium or High risk)
+   - **4 – Peer Review** (always offered once a risk level is set; required when the Check has a "No")
+   - **5 – Independent Structural Review** (1.9 = Yes and risk is not Low)
+   - **6 – Team Lead: Tier 1 Reviewer Appointment & Signature** (High risk)
+5. Click **Save Progress** at any time to download an HTML snapshot; reopen it later to continue.
+6. When the progress bar reaches 100 % and no errors remain, click **Complete (PDF)**.
+
+### Boot sequence
+
 ```javascript
-// Form auto-initializes on DOMContentLoaded via:
-window.addEventListener('DOMContentLoaded', () => new CheckForm());
-// The form will:
-// - Cache all required DOM elements
-// - Build radio button rows for each section (SC, DS, CH, PR)
-// - Attach event listeners
-// - Initialize signature pads and Quill editors
+// End of the <script type="module"> block
+function boot () {
+  if (!getById('check_form')) new HtmlBuilder().mount();   // a snapshot already has the markup
+  // restore comment editor HTML from hidden inputs (snapshot case)
+  window.__checkFormInstance = new CheckForm();             // builds rows, binds events, refreshes state
+  setTimeout(() => readerSummary.init(), 0);
+}
+if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot);
+else boot();
 ```
 
-**Step 2: User fills form sections based on workflow**
-```
-1. Select role (Engineer or EIT)
-2. Complete Self-Check section (SC): 11 questions
-3. If SC-11 is "No" (not self-checking): Direct Supervision (DS) section appears
-4. Select risk level (Low/Medium/High): Check section visibility auto-updates
-5. Fill Check (CH) section if triggered by risk/role
-6. Fill Peer Review (PR) section if Check questions unanswered
-```
+### Console access
 
-**Step 3: Export or print**
 ```javascript
-// Save snapshot with form state + signatures
-saveSnapshot()  // Downloads HTML + JSON with all data + images
-
-// Print to PDF (validates all required fields first)
-printFormAsPdf(event)  // Checks 100% progress, shows toast if incomplete
+CheckFormAPI.getState();            // { sc: {1: 'yes', ...}, ds: {}, ch: {}, pr: {}, ir: {} }
+CheckFormAPI.getReadinessState();   // { pct, complete, fieldsValid, signaturesUnlocked, riskConsistent, canSubmit, canExportPdf, ... }
+CheckFormAPI.computeVisibilityState();
+await CheckFormAPI.collectPdfData();
+CheckFormAPI.setRiskLevel('high');
 ```
 
 ---
 
-## 3. API Reference
+## 3. Architecture
 
-### Constructor & Lifecycle
+The page is one HTML file: a large `<style>` block, a minimal `<body>` (an `#app` host and a footer), and one `<script type="module">` organised into numbered parts:
+
+| # | Part | Responsibility |
+|---|------|----------------|
+| 1 | Configuration | `CONFIG` (question text, risk rules, comment fields, limits), `SECTION_DEFS`, CDN URLs, PDF geometry constants |
+| 2 | DOM + asset helpers | `getById`, `query`, `queryAll`, `loadAsset`, `loadCdnAsset`, `safeFileBase`, `downloadBlob` |
+| 3 | Sanitization | `sanitizeHtml` (DOMPurify, or an allowlist walker), `isSafeUrl`, `escapeHtml` |
+| 4 | `HtmlBuilder` | Builds the whole form with DOM calls (no HTML strings) |
+| 5 | `Toast` | Global notice banner (`#globalNotice`) |
+| 6 | `SignatureManager` | Upload / draw tabs, file validation, draw modal and pen model, previews, locking |
+| 7 | `CommentEditorManager` | Lazy Quill, fallback editors, pasted images, editor sizing |
+| 8 | `CheckForm` | Orchestration: rows, events, visibility, notices, progress, validation, PDF export, snapshots |
+| 9 | `readerSummary` | Plain-text mirror of the form for browser reader modes |
+| 10 | Boot | `boot()` and `window.CheckFormAPI` |
+
+`CheckForm` owns one `SignatureManager`, one `CommentEditorManager`, and one `Toast` (private fields `#sig`, `#comments`, `#toast`).
+
+### Sections and element IDs
+
+| Section | Prefix | Card | Header / body | Rows | Questions | Notes |
+|---------|--------|------|---------------|------|-----------|-------|
+| Work Information | `info` | `#card-info` | `#sec-info-head` / `#sec-info-body` | — | — | Always shown |
+| Reference | `re` | `#card-re` | `#sec-re-head` / `#sec-re-body` | — | — | Opened by the `?` help links next to *Your Role* and *Risk Level* |
+| 1. Self-Check | `sc` | `#card-sc` | `#sec1-head` / `#s1` | `#sc-rows` | 11 | Always shown |
+| 2. Direct Supervision | `ds` | `#card-ds` | `#sec2-head` / `#s2` | `#ds-rows` | 5 | Nested inside Section 1's body |
+| 3. Check | `ch` | `#card-ch` | `#sec3-head` / `#s3` | `#ch-rows` | 10 | |
+| 4. Peer Review | `pr` | `#card-pr` | `#sec4-head` / `#s4` | `#pr-rows` | 9 | |
+| 5. Independent Structural Review | `ir` | `#card-ir` | `#sec5-head` / `#s5` | `#ir-rows` | 7 | Signature is a "sign & seal after PDF" placeholder |
+| 6. Team Lead: Tier 1 Reviewer Appointment & Signature | `fT1` | `#card-final` | `#sec6-head` / `#s6` | — | — | Assigned Type 1 Reviewer + TL signature |
+
+Naming conventions used throughout:
+- Question radios: name `<prefix><n>`, id `<prefix><n>_<yes|no|na>` (e.g. `sc8_yes`); question text id `<prefix><n>_text`; notice area `<prefix><n>_notice_stack`.
+- "Comments addressed" radios: name `<prefix>_c` (`ch_c`, `pr_c`, `ir_c`).
+- Signature blocks: `<prefix>-date`, `<prefix>-name`, `<prefix>SigContainer`, `<prefix>SigUpload`, hidden `<prefix>_sig_data`.
+- Comment boxes: hidden input `<id>`, editor `<id>-editor`, gallery `<id>-gallery`, label `for_<id>`.
+
+---
+
+## 4. API Reference
+
+### `CheckForm` — lifecycle
 
 #### `constructor()`
-**Purpose:** Initializes the CheckForm instance, caches DOM elements, and sets up event handlers.
+Caches elements (`#cacheElements`), builds `sectionConfig`, creates the `SignatureManager`, `CommentEditorManager`, and `Toast`, registers the button actions, and calls `init()`. Created by `boot()`; the instance is `window.__checkFormInstance` / `CheckFormAPI.instance`.
 
-**Returns:** `CheckForm` instance
+Registered button actions (`#clickActions`, keyed by button id):
 
-**Example:**
-```javascript
-const form = new CheckForm();  // Auto-called on DOMContentLoaded
-```
+| Button | Action |
+|--------|--------|
+| `clearWorkInfoBtn` | `clearSection('sec-info-body')` |
+| `clearSec1Btn` … `clearSec6Btn` | `clearSection('s1')` … `clearSection('s6')` |
+| `resetFormBtn` | `resetForm()` |
+| `saveSnapshotBtn` | `saveSnapshot()` ("Save Progress") |
+| `exportPdfBtn` | `exportPdf()` ("Complete (PDF)") |
+| `dismissNoticeBtn` | `hideToast()` |
+
+#### `init()`
+Builds the question rows unless the page already has them (a saved snapshot), decides whether the page is **restored**, applies static labels, attaches listeners, initialises signatures, re-renders signature previews, and runs a full state refresh.
+
+A page counts as restored (`isRestored = true`) when it already contains rows **and** it was opened from `file:`, has a checked radio, or has a work title. On a restored page, question 1.11 is not reset to match the role.
+
+#### `#refreshState({ resetSc11 })` *(private)*
+The single "recompute everything" pass: role labels → `formState` from the DOM → risk notices → section visibility → CSS state classes → progress → comment editor heights. Used by `init()`, `updateRoleLabels()`, `clearSection()`, and `resetForm()`.
+
+#### `attachEventListeners()` / `destroy()`
+Adds (or removes) delegated `click`, `change`, `input`, `keydown`, `focusin`, and `pointerdown` listeners on `document`, plus a `submit` listener on `#check_form`. `destroy()` also clears the progress timer and tears down Quill listeners.
 
 ---
 
-### Section Building & Rendering
+### `CheckForm` — rows
 
 #### `buildAllRows()`
-**Purpose:** Generates all question rows (radio button groups) for sections SC, DS, CH, PR.
+Calls `buildRows()` for each `SECTION_DEFS` entry that has `items` (sc, ds, ch, pr, ir), then `cacheRowRadios()`.
 
-**Parameters:** None
+#### `buildRows(container, prefix, items, binarySet = new Set())`
+Builds one section's rows. Each row is `.check-row` containing the number (`"1.8"`), the text, a `.pill-group` radiogroup with Yes / No / N/A, and a hidden `.row-notice-stack`.
 
-**Returns:** void
+- Question text is written with `innerHTML` (it comes from trusted `CONFIG`).
+- Questions in `binarySet` get `pill-group--yes-no`; their N/A radio is rendered **disabled and blank** so columns stay aligned.
 
-**Details:** 
-- Called during init if form is not restored from previous session
-- Uses `buildRows()` internally for each section
-- Binary questions (yes/no only, no N/A) in SC and CH use `pill-group--yes-no` class
-
-**Example:**
-```javascript
-// Called automatically in init()
-// Creates 11 SC rows, 5 DS rows, 10 CH rows, 9 PR rows
-// Each row: [checkbox] [question text] [Yes] [No] [N/A]
-```
-
-#### `buildRows(container, prefix, items, binarySet)`
-**Purpose:** Build radio button rows for a single section.
-
-**Parameters:**
-- `container` *(HTMLElement)*: DOM container for rows (e.g., `#sc-rows`)
-- `prefix` *(string)*: Section ID prefix (`'sc'`, `'ds'`, `'ch'`, `'pr'`)
-- `items` *(Array\<string>)*: Question text array (may contain safe HTML links)
-- `binarySet` *(Set\<number>)* [optional]: Question numbers that should be yes/no only
-
-**Returns:** void
-
-**Example:**
-```javascript
-buildRows(
-  document.getElementById('sc-rows'),
-  'sc',
-  CheckForm.SC_ITEMS,
-  CheckForm.BINARY_QUESTIONS.sc  // Set([8, 9, 10, 11])
-);
-// Generates 11 rows: sc1, sc2, ..., sc11
-```
+#### `cacheRowRadios()`
+Caches `sc11_no`, `sc11_yes`, and `sc9_yes` (they exist only after rows are built).
 
 ---
 
-### Signature Management
+### `CheckForm` — events
 
-#### `initSignaturePads()`
-**Purpose:** Initialize modal canvas and signature pad state.
+All interaction goes through delegated handlers.
 
-**Parameters:** None
+- **`#handleClick(e)`** — in order: reference card open/close (animated, respects `prefers-reduced-motion`), signature tabs, "Open signature pad", clear inline signature, signature modal actions (`data-action="close-sig-modal" | "save-sig-modal" | "clear-sig-modal"`), section header toggle (ignores clicks on interactive children), risk buttons, then registered button ids.
+- **`#handleChange(e)`** — schedules a progress update; radios go to `#onRadioChange`; a change to `#minCheckLevel` re-runs `syncSectionVisibility()`.
+- **`#handleInput(e)`** — mirrors linked name fields (see below), then schedules a progress update.
+- **`#handleKeydown(e)`** — Escape closes the signature modal; Enter/Space on the reference close control or a section header activates it.
+- **`focusin` / `pointerdown`** — entering a comment box triggers lazy editor initialisation.
+- **`submit`** — prevented; calls `handleSubmitAttempt()`.
 
-**Returns:** void
+#### `#onRadioChange(radio)` *(private)*
+Updates `formState`. Then:
+- `sc11` or `sc_role` → `updateRoleLabels(name === 'sc_role')` (full refresh; changing the role resets 1.11).
+- `ch_c` / `pr_c` / `ir_c` → re-applies the signature lock for that section and updates progress.
+- anything else → `showRiskConsistencyNotices()` and `syncSectionVisibility()`.
 
-**Details:**
-- Sets up `signatureModal` and `signatureModalCanvas` references
-- Initializes `activeSignaturePrefix` to track which signature is being edited
-- Calls `setupModalCanvasDrawing()` to enable freehand drawing
+#### Linked name fields
+`LINKED_NAME_IDS = engineer, sc-name, direct-supervisor, checker, ch-name`.
 
-**Example:**
-```javascript
-// Called in init()
-// Enables drawing on modal canvas with lazy brush, speed-based line width
-```
+| Condition | Fields kept equal |
+|-----------|-------------------|
+| Direct Supervision does **not** apply | Work Info *Engineer* (`#engineer`) ↔ Section 1 name (`#sc-name`) |
+| Direct Supervision applies (EIT or 1.11 = No) | Work Info *Direct Supervisor* (`#direct-supervisor`) ↔ Section 1 name (`#sc-name`) |
+| Always | Work Info *Checker* (`#checker`) ↔ Section 3 name (`#ch-name`) |
 
-#### `openSignatureModal(prefix)`
-**Purpose:** Open modal for drawing/editing a signature.
-
-**Parameters:**
-- `prefix` *(string)*: Signature owner ID (`'sc'`, `'ch'`, `'pr'`, `'fT1'`)
-
-**Returns:** void
-
-**Details:**
-- Shows modal overlay
-- Loads existing signature data (if any) into canvas
-- Resizes canvas to viewport
-- Sets focus for keyboard escape
-
-**Example:**
-```javascript
-// User clicks "Draw Signature" button under SC section
-openSignatureModal('sc');
-// Modal opens, user draws with pen/touch
-// Canvas uses responsive drawing with lazy brush algorithm
-```
-
-#### `closeSignatureModal(save)`
-**Purpose:** Close signature modal, optionally saving drawn signature.
-
-**Parameters:**
-- `save` *(boolean)*: If `true`, persist canvas to `${prefix}_sig_data` input
-
-**Returns:** void
-
-**Details:**
-- If `save=true`: Export canvas as data URL to hidden input, update preview
-- If `save=false`: Discard changes
-- Closes modal overlay
-
-**Example:**
-```javascript
-// User clicks "Save" button in modal
-closeSignatureModal(true);
-// Signature saved to #sc_sig_data hidden input
-// Preview image updates, modal closes
-
-// User clicks "Cancel"
-closeSignatureModal(false);
-// Changes discarded, modal closes
-```
-
-#### `setSignaturePreview(prefix, dataUrl)`
-**Purpose:** Update signature preview image from data URL.
-
-**Parameters:**
-- `prefix` *(string)*: Signature owner ID
-- `dataUrl` *(string)*: PNG data URL from canvas or file upload
-
-**Returns:** void
-
-**Details:**
-- Updates `.sig-inline-preview img[src]`
-- Toggles `.has-signature` class to show/hide preview
-- Switches tab to "draw" tab to display preview
-
-**Example:**
-```javascript
-const canvas = document.getElementById('scSigCanvas');
-const dataUrl = canvas.toDataURL();
-setSignaturePreview('sc', dataUrl);
-// Preview appears in SC section, user can click "Edit" to redraw
-```
-
-#### `clearModalSignature()`
-**Purpose:** Erase all drawn content from modal canvas.
-
-**Parameters:** None
-
-**Returns:** void
-
-**Example:**
-```javascript
-// User clicks "Clear" button in signature modal
-clearModalSignature();
-// Canvas wiped clean, user can redraw
-```
-
-#### `setupModalCanvasDrawing(canvas)`
-**Purpose:** Configure canvas with responsive drawing engine (lazy brush, speed-sensitive line width).
-
-**Parameters:**
-- `canvas` *(HTMLCanvasElement)*: Modal canvas element
-
-**Returns:** void
-
-**Details:**
-- Registers pointer events (down, move, up, cancel, double-click)
-- Implements exponential smoothing for brush position and line width
-- Line width responds to drawing speed (slower = thicker)
-- Double-click clears canvas
-- RAF loop @ 60Hz target for smooth strokes
-
-**Example:**
-```javascript
-// Called in initSignaturePads()
-// Enables natural, responsive drawing with lag compensation
-```
-
-#### `handleSignatureUpload(e, prefix)`
-**Purpose:** Process uploaded signature image file.
-
-**Parameters:**
-- `e` *(Event)*: File input change event
-- `prefix` *(string)*: Signature owner ID
-
-**Returns:** void
-
-**Details:**
-- Reads file as data URL
-- Stores in `${prefix}_sig_data` hidden input
-- Updates preview via `setSignaturePreview()`
-
-**Example:**
-```javascript
-// User clicks "Upload" button and selects image
-handleSignatureUpload(event, 'sc');
-// Image loaded as data URL and displayed as SC signature
-```
+Sync happens only on user `input` events and writes `.value` directly, so it cannot loop.
 
 ---
 
-### Role & Visibility Management
+### `CheckForm` — role
 
-#### `updateRoleLabels(resetSc11)`
-**Purpose:** Update all labels and placeholders to reflect selected role (Engineer vs EIT), affecting required fields and section titles.
+#### `isEitRole()` → `boolean`
+`true` when `sc_role` is `"Engineer-in-Training"`.
 
-**Parameters:**
-- `resetSc11` *(boolean)* [optional, default `true`]: If true, reset SC question 11 based on role
+#### `updateRoleLabels(resetSc11 = true)`
+Runs `#refreshState({ resetSc11 })`. With `resetSc11`, question 1.11 is preset: **No** for an EIT, unanswered for an Engineer. The Work Info engineer label becomes *Engineer* or *Engineer-in-Training* (placeholder *Engineer name...* / *EIT name...*).
 
-**Returns:** void
-
-**Details:**
-- **EIT mode**: Labels change to "Engineer-in-Training", SC-11 forced to "No", Direct Supervision section always shown, professional of record must approve
-- **PE mode**: Labels remain "Engineer", SC-11 defaults to unchecked, Direct Supervision only shown if SC-11 = No
-- Updates labels: Engineer field, SC name field, Checker field, response labels
-- Calls `syncDirectSupervision()` and `syncSectionVisibility()` internally
-
-**Example:**
-```javascript
-// User selects "Engineer-in-Training" radio button
-updateRoleLabels(true);
-// All "Engineer" labels → "Engineer-in-Training"
-// SC-11 checkbox forced to "No"
-// Direct Supervision (DS) section auto-shows
-// Professional of Record (POR) replaces "Checker"
-```
-
-#### `syncSectionVisibility()`
-**Purpose:** Show/hide sections (DS, CH, PR, Comments, Final) based on risk level, role, and question responses.
-
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- **DS (Direct Supervision)**: Shown if SC-11 = "No" or role is EIT
-- **CH (Check)**: Shown if risk="Check"/"Peer Review"/"Type 1 Review" OR SC-11="No" OR EIT role
-- **PR (Peer Review)**: Shown if Check section has "No" answer OR risk="Type 1 Review" OR risk="High"
-- **Comments**: Shown if any of DS/CH/PR visible
-- **Final**: Shown if PR visible and answered
-
-**Example:**
-```javascript
-// User selects risk="High"
-setRiskLevel('high');
-syncSectionVisibility();
-// Check section → visible (required for high-risk)
-// Peer Review section → visible (independent review required)
-// Comments section → visible (for feedback)
-```
-
-#### `syncDirectSupervision()`
-**Purpose:** Show/hide Direct Supervision section based on SC-11 response.
-
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- If SC-11 = "No": DS section hidden, section closes
-- If SC-11 ≠ "No": DS section shown, section auto-opens
-
-**Example:**
-```javascript
-// SC-11 answer changes
-syncDirectSupervision();
-// If "Yes": DS section hides
-// If "No": DS section shows + auto-opens for input
-```
-
-#### `syncCheckWarning()`
-**Purpose:** Show notice if Check section has any "No" answers (requires peer review).
-
-**Parameters:** None
-
-**Returns:** void
-
-**Example:**
-```javascript
-// User selects "No" for any CH question
-syncCheckWarning();
-// Notice appears: "One or more 'No' answers require peer review"
-```
-
-#### `syncCheckerNames()`
-**Purpose:** Auto-sync checker/professional-of-record name between Work Info and Check section.
-
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- If user types name in Work Info field and Check section is visible → pre-fill Check name field
-- If user types name in Check name field → pre-fill Work Info field
-- Bidirectional sync (prevents infinite loops via `this.syncingNames` flag)
-
-**Example:**
-```javascript
-// User types "Jane Doe" in "Checker" field
-// handleGlobalInput() triggers syncCheckerNames()
-// Check section's "Name (Checker)" field auto-fills with "Jane Doe"
-```
+#### `applyStaticLabels()`
+Run once at start-up. Sets the labels that do not depend on role: Section 1 name → *Professional of Record*, Section 1 signature → *Signature (POR)*, Section 3 response → *POR Response*, checker labels and placeholder.
 
 ---
 
-### Risk & Consistency Validation
+### `CheckForm` — risk and notices
 
 #### `setRiskLevel(level)`
-**Purpose:** Set active risk level and cascade visibility/validation updates.
+`level` is `'low' | 'medium' | 'high'`. Marks the matching risk button active (`aria-pressed`), sets `#minCheckLevel` from `CONFIG.RISK_TO_CHECK_LEVEL` and dispatches `change` on it (which re-runs section visibility), refreshes risk notices, and schedules a progress update.
 
-**Parameters:**
-- `level` *(string)*: `'low'` | `'medium'` | `'high'`
+| Risk | Minimum Check / Review Level |
+|------|------------------------------|
+| Low | Self-Check |
+| Medium | Check |
+| High | Type 1 Independent Review Required |
 
-**Returns:** void
+#### `getActiveRiskLevel()` → `'low' | 'medium' | 'high' | null`
 
-**Details:**
-- Highlights risk button with `.active` class
-- Sets `minCheckLevel` input value (maps to required reviewer type)
-- Triggers `showRiskConsistencyNotices()` to validate SC-8/10 consistency
-- Updates progress bar
+#### `static evaluateRiskNotices({ answers, level, isEit })` → `{ noticesByQuestion, hasErrors }`
+Pure function (no DOM access). `answers` is `formState.sc`. Returns notices for questions 8–11:
 
-**Example:**
-```javascript
-// User clicks "High" risk button
-setRiskLevel('high');
-// Risk button highlighted
-// minCheckLevel → "Type 1 Independent Review Required"
-// SC section notices: red errors if SC-8/10 don't match high-risk pattern
-```
+| Question | Condition | Notice |
+|----------|-----------|--------|
+| 1.8 | Answer ≠ `RISK_MAP[level].sc8` (N/A ignored) | **error** — "Correction required: Not consistent with Risk Level … Expected …" |
+| 1.9 | Yes | warn — POR must complete Section 3 – Check and Section 5 – Independent Structural Review |
+| 1.9 | Yes and risk = Low | **error** — non-standard application cannot be Low risk |
+| 1.10 | Answer ≠ `RISK_MAP[level].sc10` | **error** — as for 1.8 |
+| 1.10 | Yes | warn — complete the *High Risk Work Independent Review Record* (linked) |
+| 1.11 | Yes and role = EIT | **error** — EIT requires direct supervision, expected "No" |
+| 1.11 | No | warn — POR / Direct Supervisor must complete Section 2 – Direct Supervision |
+
+`hasErrors` is `true` when any notice is an error.
 
 #### `showRiskConsistencyNotices()`
-**Purpose:** Validate SC questions 8, 9, 10, 11 against risk level and role, showing corrective notices.
+Calls `evaluateRiskNotices` with the current state, stores `hasErrors` in the private `#inconsistent` flag (which blocks PDF export), and renders each list with `renderNoticeStack('sc', n, notices)`.
 
-**Parameters:** None
+#### `renderNoticeStack(prefix, n, blocks)`
+Writes `.notice.row-notice.<type>` blocks into `#<prefix><n>_notice_stack` and hides the stack when empty. Skips the DOM write when the HTML has not changed (`#noticeCache`).
 
-**Returns:** void
+---
 
-**Details:**
-- **SC-8**: Must match risk level (low→yes, medium→no, high→no)
-- **SC-9**: If "Yes" → warning to complete structural review form; error if risk=low
-- **SC-10**: Must match risk level; if "Yes" → warning about Type 1 reviewer appointment
-- **SC-11**: If role=EIT and "Yes" → error (EIT requires supervision); if "No" → warning that POR must complete DS/CH sections
-- Uses `RISK_MAP` static config
+### `CheckForm` — section visibility
 
-**Example:**
+#### `syncSectionVisibility()` / `computeVisibilityState()` / `applyVisibilityState(state)`
+`computeVisibilityState()` is read-only and returns:
+
+| Flag | Rule |
+|------|------|
+| `showDs` | 1.11 = No **or** role is EIT |
+| `showCheck` | minimum level is *Check* **or** risk is High (i.e. Medium or High risk) |
+| `showPeer` | any "No" in the Check **or** any risk level is set **or** minimum level is *Peer Review* / *Type 1 Independent Review Required* |
+| `openS4` | any "No" in the Check **or** minimum level is *Peer Review* — Peer Review becomes **required** |
+| `openS5` | 1.9 = Yes **and** risk is not Low — shows Section 5 |
+| `showChNotice` | any "No" in the Check — shows "A 'No' answer requires your Team Lead to complete a Peer Review" |
+| `finalShown` | risk is High — shows Section 6 |
+
+`applyVisibilityState(state)` shows/hides each card, opens a card the first time it appears, and toggles `required`/`disabled` on that card's `-date` / `-name` inputs. It also enables and requires the Work Info *Direct Supervisor* field with `showDs` and the *Checker* field with `showCheck`. When Peer Review becomes required it is forced open.
+
+`syncSectionVisibility()` = compute + apply + `syncCssStateClasses()` + scheduled progress update.
+
+#### `isSectionActive(card)` → `boolean`
+Whether a section counts for progress, validation, signature locking, and the PDF. A card inside `.hidden`/`[hidden]` is inactive. **Peer Review is special:** it is active only when required (`openS4`) or when the user has expanded it, so a visible-but-collapsed optional Peer Review does not block completion.
+
+#### `setSectionVisibility(card, head, body, visible, openOnShow = true)` / `setSectionOpen(head, body, open)` / `toggleSection(head)`
+Show/hide a card (changing its open state only on a visibility change), set `open` + `aria-expanded`, or toggle a section from its header (focusing the first control on expand).
+
+#### `setRequired(card, required)` / `setDirectSuperRequired(required)` / `setCheckerRequired(required)`
+Toggle `required` and `disabled` together on the given inputs.
+
+---
+
+### `CheckForm` — progress and validation
+
+#### `getReadinessState()` → object
+Read-only. Combines every readiness rule:
+
 ```javascript
-// Risk = Low, but SC-8 = "No"
-showRiskConsistencyNotices();
-// SC-8 notice: Red error "Correction required: Expected 'Yes'"
-// SC-10 notice: Red error "Correction required: Expected 'No'"
-```
-
-#### `getActiveRiskLevel()`
-**Purpose:** Get currently selected risk level.
-
-**Parameters:** None
-
-**Returns:** `string | null` — `'low'` | `'medium'` | `'high'` | `null`
-
-**Example:**
-```javascript
-const level = getActiveRiskLevel();
-if (level === 'high') {
-  // Enforce peer review
+{
+  pct,                 // 0–100
+  sections,            // [{ s: sectionConfig entry, cnt: answered count }]
+  complete,            // pct === 100
+  fieldsValid,         // allRequiredFieldsValid()
+  signaturesUnlocked,  // every active ch / pr / ir section has "comments addressed" = Yes or N/A
+  riskConsistent,      // no error notices on 1.8–1.11
+  canSubmit,           // complete && fieldsValid
+  canExportPdf,        // complete && fieldsValid && signaturesUnlocked && riskConsistent
 }
 ```
 
----
+`pct` counts the questions of every **active** section plus every applicable `.required-field-underline` (not hidden, control not disabled, card active), and the answered/satisfied share of those.
 
-### Rich Text Comments (Quill Integration)
+#### `updateProgress()` → readiness state
+Updates the badges (`"n / total"`), swaps a section number for a check mark when all its questions are answered, sets `#progressBar` / `#progressPct`, toggles `.complete` on the progress strip, and toggles `.complete` on the PDF button when `canExportPdf`.
 
-#### `initQuillEditors()`
-**Purpose:** Initialize Quill rich text editors for comment fields.
+#### `scheduleUpdateProgress()`
+Debounces `updateProgress()` by 50 ms.
 
-**Parameters:** None
+#### `allRequiredFieldsValid()` → `boolean`
+`true` when every `.required-field-underline` is satisfied. Satisfaction is decided in JavaScript (`#isUnderlineHidden`), **not** from computed styles. The underline's `previousElementSibling` is the control:
+- hidden card, inactive card, missing or disabled control → satisfied
+- `.role-selector` → a role radio is checked
+- `.risk-row` → a risk button is active
+- `.select-wrapper` → the inner `<select>` is valid
+- `input` / `select` / `textarea` → `validity.valid`
 
-**Returns:** void
+#### `highlightInvalidFields()`
+Colours the labels of unsatisfied required fields red for 5 s.
 
-**Details:**
-- Creates Quill editor for: `checkerComments`, `engineerResponse`, `reviewerComments`, `engineerResponse_2`
-- Toolbar: bold, italic, underline, ordered list, headers, links, clean
-- Syncs Quill content to hidden inputs on text-change
+#### `handleSubmitAttempt()` / `pdfValidation()` → `boolean`
+Show the "Not all required (Red Underlines) fields are filled / Not all check questions are answered or answered correctly." toast and screen-reader message when `canSubmit` / `canExportPdf` is false. `pdfValidation()` also highlights invalid fields.
 
-**Example:**
-```javascript
-// Called in init()
-// User can paste images into comments field (clipboard events)
-```
-
-#### `restoreQuillEditors()`
-**Purpose:** Load previous content from hidden inputs into Quill editors.
-
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- Called on init() if form was previously saved
-- Restores HTML from hidden input to `.ql-editor` container
-
-**Example:**
-```javascript
-// Page reloaded after previous edit session
-restoreQuillEditors();
-// Comments content restored from #checkerComments hidden input
-```
-
-#### `syncAllQuillEditors()`
-**Purpose:** Flush all Quill editor content to hidden inputs (before saving/export).
-
-**Parameters:** None
-
-**Returns:** void
-
-**Example:**
-```javascript
-// Before saveSnapshot()
-syncAllQuillEditors();
-// All Quill `.ql-editor` HTML → hidden input values
-```
+#### `showValidationMessage(msg)`
+Writes `msg` to the `#validationMessages` live region.
 
 ---
 
-### Progress & Validation
-
-#### `updateProgress()`
-**Purpose:** Calculate and display form completion percentage based on answered questions.
-
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- Counts radio buttons checked in visible sections
-- Updates progress bar and completion badges for each section
-- Hides PR section from count until at least one PR question answered
-- Marks section complete (✓ checkmark) when all questions answered
-
-**Example:**
-```javascript
-// User selects SC-1 = "Yes"
-updateProgress();
-// Progress: 1/11 in SC section
-// Section 1 badge: "1 / 11"
-// Overall progress: 8.3%
-```
-
-#### `allRequiredFieldsValid()`
-**Purpose:** Validate all required fields have been filled (red underline check).
-
-**Parameters:** None
-
-**Returns:** `boolean` — `true` if all required fields valid, `false` if any missing
-
-**Details:**
-- Iterates through all `.required-field-underline` elements
-- Checks if border-bottom-width = 0 (validation success)
-- Highlights invalid field labels in red (#d32f2f)
-- Scrolls to first invalid field and focuses it
-- Returns false if validation fails (prevents form export/print)
-
-**Example:**
-```javascript
-if (!allRequiredFieldsValid()) {
-  console.log('Form has missing required fields');
-  // First invalid field focused and scrolled into view
-}
-```
-
----
-
-### Form State Management
+### `CheckForm` — clearing and reset
 
 #### `clearSection(sectionId)`
-**Purpose:** Reset all inputs in a section to empty state.
+`sectionId` is `'sec-info-body'` or `'s1'` … `'s6'`. Clears radios, text/number/date/hidden/file inputs, selects, risk buttons, signature previews, comment editors, and galleries inside that body; restores defaults (revision `0`, role Engineer) if those fields are inside it; re-locks the ch / pr / ir signature for `s3` / `s4` / `s5`; runs a full refresh; shows "Section cleared".
 
-**Parameters:**
-- `sectionId` *(string)*: Section ID (e.g., `'s1'`, `'s2'`, `'s3'`, etc.)
-
-**Returns:** void
-
-**Details:**
-- Clears radio buttons (unchecks all)
-- Clears text/number/date inputs
-- Clears selects (reset to index 0)
-- Clears textareas and Quill editors
-- Removes signature data and canvases
-- Triggers related sync methods (e.g., if clearing S1, updates progress + risk notices)
-- Shows toast confirmation
-
-**Example:**
-```javascript
-// User clicks "Clear Self-Check" button
-clearSection('s1');
-// All SC questions unchecked
-// Risk buttons cleared
-// SC signature cleared
-// Progress bar updates
-// Toast: "Section cleared"
-```
+Clearing `s1` also clears the nested Direct Supervision rows, because Section 2 lives inside Section 1's body.
 
 #### `resetForm()`
-**Purpose:** Clear entire form with confirmation dialog.
+After `confirm('Reset entire form? All data will be lost.')`, clears the whole document, restores defaults, locks the ch / pr / ir signatures, re-renders previews, refreshes with `resetSc11: true`, and shows "Form reset".
 
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- Confirms with user before clearing
-- Clears all inputs across all sections
-- Resets role to "Engineer"
-- Clears all signatures
-- Removes all canvases
-- Calls `updateRoleLabels()`, `syncAllSectionVisibility()`, etc.
-
-**Example:**
-```javascript
-// User clicks "Reset Entire Form"
-resetForm();
-// Confirmation: "Reset entire form? All data will be lost."
-// If confirmed: clears everything, returns to blank state
-```
+#### `clearFormControls(root)` / `restoreDefaults(root = document)`
+The building blocks used by the two methods above.
 
 ---
 
-### Form Export & Print
+### `CheckForm` — PDF export
+
+#### `async exportPdf()`
+1. `pdfValidation()` — stops if `canExportPdf` is false.
+2. Disables the button and shows "Preparing PDF…".
+3. Syncs comment editors, loads pdfmake and its Roboto fonts (HydroShare copy first, then jsDelivr).
+4. Builds the document definition (`#buildPdfDefinition`) and renders it with `pdfMake.createPdf(...).getBuffer()`.
+5. `#addSignatureFields` loads pdf-lib and adds an empty, clickable signature widget (`FT: 'Sig'`, AcroForm `SigFlags: 1`) for every unsigned signature block.
+6. Downloads `<Work Title>_Check_Form_<YYYY-MM-DD>.pdf`, shows "PDF saved successfully", and sends a GA `export_pdf` event.
+
+Errors show a toast; image and signature-field errors show their own message.
+
+**Document settings:** PDF 1.7, `subset: 'PDF/A-3b'`, `tagged: true`, A4 (`595.28 × 841.89 pt`), margins `[40, 25, 40, 30]`, Roboto font, all permissions granted.
+
+**Content:** header (BC Hydro logo fetched from bchydro.com, text fallback after 4 s), then only the **active** sections in order — Work Info, Self-Check (with Direct Supervision nested when it applies), Check, Peer Review, Independent Structural Review, Tier 1. Work Info omits *Direct Supervisor* / *Checker* when those cells are disabled.
+
+**Signature blocks:** a three-column table (name 150 pt, date 150 pt, signature `*`). An electronic signature is embedded as an image (scaled to ≤ 480 px wide). Without one:
+- sc / ch / pr / ir → an empty digital-signature field named `<prefix>_digital_signature` covering the whole cell. The Independent Review cell is twice as tall to fit a signature **and seal**.
+- fT1 → the text "Not signed" (no field).
+
+**Comments:** Quill/fallback HTML is converted to pdfmake runs (bold, italics, underline, safe links, ordered/bullet lists with Quill indents). Pasted screenshots must be `data:image/…` URLs; they are re-encoded as JPEG (≤ 2000 px) and fitted to the page width.
+
+#### `collectPdfData()` → `Promise<Object>`
+Returns the data object used for the PDF (`workInfo`, `selfCheck`, `directSupervision`, `check`, `peerReview`, `independentReview`, `tier1Reviewer`) without validating or downloading. Useful for tests.
+
+---
+
+### `CheckForm` — snapshots
 
 #### `saveSnapshot()`
-**Purpose:** Export form state as downloadable HTML file + JSON with all data, signatures, comments.
+Clones `document.documentElement`, copies every live control's state into attributes of the clone (`value`, `checked`, `selected`, textarea text), writes the progress value, empties comment editor DOM whose HTML is in the hidden input, and appends a `<script type="application/json" data-snapshot-form-state>` block with the same state (`<` escaped as `<`). Downloads `<Work_Title>_Check_Form_<YYYY-MM-DD>.html`; when the page itself was opened from `file:`, the user is prompted for the filename first. Sends a GA `save_snapshot` event.
 
-**Parameters:** None
+Opening the snapshot re-runs `boot()`: the markup already exists, so `HtmlBuilder` is skipped, comment HTML is restored from the hidden inputs, and `CheckForm` treats the page as restored.
 
-**Returns:** void
+#### `getSnapshotState()` → `Object`
+The JSON state a snapshot would contain, without downloading.
 
-**Details:**
-- Syncs all Quill editors to hidden inputs
-- Clones DOM and syncs all form values to clone
-- Generates timestamped HTML filename based on work title
-- Downloads as `${workTitle}_snapshot_${date}.html`
-- Also saves parallel JSON file
-- Shows success toast
+---
 
-**Example:**
+### `CheckForm` — utilities
+
+| Method | Returns / does |
+|--------|----------------|
+| `getRadioValue(name)` | Checked value of a radio group, or `null` |
+| `rowHasAnswer(rowsEl, value)` | Whether any row in a section has the given answer |
+| `isSc11No()` / `isSc9Yes()` | Shortcuts used by the visibility rules |
+| `syncLinkedFields(source, ...targets)` | Copies a value into linked inputs and clears their red label colour |
+| `syncCssStateClasses()` | Sets `.has-role-selector`, `.is-disabled` (meta cells), `.has-fallback-editor` so CSS does not need `:has()` |
+| `showToast(msg, type = 'info')` / `hideToast()` | Global notice; `type` is `info`, `success`, `error`, or `warn` |
+| `formState` | `{ sc, ds, ch, pr, ir }` → `{ [questionNumber]: 'yes' | 'no' | 'na' }` cache of answers |
+
+---
+
+### `SignatureManager`
+
+Signature prefixes: `CONFIG.SIG_PREFIXES = ['sc', 'ch', 'pr', 'ir', 'fT1']` (`ir` has no electronic signature widget — only a "S&S after converting to PDF" placeholder).
+
+| Method | Purpose |
+|--------|---------|
+| `init()` | Sets up the canvas pen, upload controls (click, change, drag-and-drop), and tooltips |
+| `setTab(tabBtn)` | Activates the draw or upload tab (the **upload** tab is the default) |
+| `setSignature(prefix, dataUrl, tab)` | Stores a data URL in `#<prefix>_sig_data` and updates the preview |
+| `setPreview(prefix, dataUrl, tab = 'draw')` | Shows/clears the inline preview (`.has-signature`) and hides an open tooltip |
+| `clearInline(prefix)` | Removes the signature and resets the file input |
+| `refreshPreviews()` | Re-renders all previews from the hidden inputs (snapshot load, clear, reset) |
+| `isEnabledByComments(prefix)` | For ch / pr / ir: `<prefix>_c` is Yes or N/A. Others: always `true` |
+| `setEnabled(prefix, enabled)` | Locks/unlocks the widget (`.is-locked`, `aria-disabled`, disables buttons and empties file inputs) |
+| `updateGating(prefix)` | Applies the lock and colours the "Are all comments and corrections addressed?" text red while locked |
+| `allOpenEnabled()` | `false` if any active ch / pr / ir section is still locked |
+| `open(prefix)` / `close(save)` / `isOpen()` | Draw modal. `open` loads the saved signature onto the canvas and traps focus; `close(true)` saves (a blank canvas saves as no signature); focus returns to the opener |
+| `clearCanvas()` | Erases the modal canvas (also on double-click) |
+
+**Uploads:** PNG, JPEG, GIF, or WEBP up to 5 MiB (`CONFIG.SIGNATURE_FILE_TYPES`, `CONFIG.SIGNATURE_MAX_SIZE`); other files show an error toast.
+
+**Pen model** (per animation frame, frame-rate independent):
+1. Lazy brush — the brush stays still until the pointer is more than 6 px away (hides jitter).
+2. Exponential position smoothing at 26 Hz with 2 % friction: `alpha = 1 − e^(−hz·dt)`.
+3. Width from speed — 12 px when still down to 4 px at ≥ 1100 px/s, smoothed at 26 Hz.
+4. Quadratic curves through segment midpoints, so strokes have no corners.
+
+The canvas bitmap is sized at `CSS size × devicePixelRatio` each time the modal opens.
+
+**Tooltips:** each signature container and the Peer Review header use popovers shown after 150 ms on hover/focus and hidden after 100 ms (hoverable, WCAG 1.4.13). Signature tooltips are suppressed once a signature exists.
+
+---
+
+### `CommentEditorManager`
+
+Six comment boxes (`CONFIG.COMMENT_FIELDS`), initialised in pairs (`CONFIG.COMMENT_PAIRS`):
+
+| Section | Reviewer comments | Engineer / POR response |
+|---------|-------------------|-------------------------|
+| 3. Check | `checkerComments` | `engineerResponse` |
+| 4. Peer Review | `reviewerComments` | `engineerResponse_2` |
+| 5. Independent Review | `ind_reviewerComments` | `ind_engineerResponse_2` |
+
+| Method | Purpose |
+|--------|---------|
+| `ensureInitialized(target, focusAfterInit)` | On first focus/pointerdown in a box, loads DOMPurify (optional), Quill 2.0.3 JS and CSS once, then initialises that pair. If Quill fails, shows a warning toast and uses fallback editors |
+| `setHtml(fieldId, html)` | Replaces a box's content (sanitised) |
+| `syncHidden(fieldId)` / `syncAllHidden()` | Copies editor HTML into the hidden input(s) |
+| `isEditorEmpty(editorOrHtml)` / `htmlToPlainText(html)` | Emptiness tests (images count as content) |
+| `syncHeights()` / `scheduleSyncHeights()` / `autosize(el)` | Each editor grows to fit its content, minimum 150 px; batched per animation frame |
+| `showImageModal(dataUrl)` | Full-size preview of a pasted image (fallback editor) |
+| `clearContent(root)` / `clearGalleries(root)` / `destroy()` | Cleanup |
+
+Quill toolbar: bold, italic, underline, ordered list, link, clean. In fallback mode, a contenteditable `div.comments-inline-editor` accepts pasted images (inserted at the caret as data URLs) and shows a "Ctrl+V to paste screenshots" hint.
+
+---
+
+### `HtmlBuilder`
+
+Builds the form markup with `HtmlBuilder.el(tag, attrs, ...kids)` (attribute rules: `false`/`null` skip, `true` → empty attribute, `class` → `className`, `text` → `textContent`).
+
+- `new HtmlBuilder(host = '#app').mount()` builds `div#check_form.shell` (header + `form#main`) and appends it to the host (or `document.body`).
+- One builder per card: `buildInfoCard`, `buildReferenceCard`, `buildSelfCheckCard` (includes `buildDirectSupervisionCard`), `buildCheckCard`, `buildPeerReviewCard`, `buildIndependentReviewCard`, `buildFinalCard`; plus `buildHeader`, `buildProgress`, `buildGlobalNotice`, `buildSigModal`, `buildActions`.
+- Shared pieces: `secHead`, `secBody`, `textCell`, `selectCell`, `roleCell`, `riskCell`, `commentsGrid`, `addressedRow`, `dateNameCell`, `sigCell`, `sigGrid`, `answerPills`, `underline`, `clearBtn`.
+- `build()` also injects Google Analytics (`initializeAnalytics`, tag `G-MYQM69XE6F`) and writes the revision into the footer (`updateRevision`).
+
+---
+
+### `Toast`
+
+`show(msg, type = 'info', duration = 5000)` writes `msg` into `#globalNoticeText` with **`innerHTML`** and hides it after `duration`; a newer message replaces the current one. `hide()` hides it immediately.
+
+---
+
+### Module-level helpers
+
+| Helper | Purpose |
+|--------|---------|
+| `loadAsset(src, kind, timeoutMs, isReady)` | Loads one script/stylesheet; rejects on error, timeout, or a failed `isReady` check (e.g. a captive portal returning HTML) |
+| `loadCdnAsset(key, kind = 'script', timeoutMs = 10000, isReady)` | Tries the HydroShare copy (`CDN_ALT`, relative when already on `https://hydroshare.bchydro.bc.ca`) first, then jsDelivr (`CDN`) |
+| `sanitizeHtml(html)` | DOMPurify with an allowlist (`p br strong em u ol ul li a img span div`; attrs `href src alt class data-list`), or a `<template>`-based allowlist walker when DOMPurify is missing |
+| `isSafeUrl(value)` | Allows relative URLs, `#`, `http(s)`, `mailto`, `tel`, `file`, and PNG/JPEG/GIF/WEBP data URLs; strips control characters before checking the scheme |
+| `escapeHtml(text)` / `answerLabel(value)` | Escaping; `'yes' → 'Yes'`, `'no' → 'No'`, `'na' → 'N/A'` |
+| `safeFileBase(title, { fallback = 'DE', underscores })` | Filename-safe title, max 80 chars |
+| `downloadBlob(blob, filename)` | Downloads through a temporary anchor |
+| `readBlobAsDataUrl(blob)` | FileReader wrapper |
+
+---
+
+### `window.CheckFormAPI`
+
+Frozen object exposed for the console and tests:
+
+| Member | Description |
+|--------|-------------|
+| `instance` | The `CheckForm` instance (throws before boot) |
+| `getState()` | Copy of `formState` |
+| `getSnapshotState()` | Snapshot JSON state |
+| `collectPdfData()` | PDF data object (Promise) |
+| `getReadinessState()` / `updateProgress()` | Readiness rules |
+| `allRequiredFieldsValid()` | Required-field check |
+| `computeVisibilityState()` | Visibility flags |
+| `getRadioValue(name)` / `getActiveRiskLevel()` / `setRiskLevel(level)` | Shortcuts |
+| `evaluateRiskNotices(input)` | The static, pure notice rules |
+| `answerLabel`, `sanitizeHtml`, `CONFIG` | Helpers and configuration |
+
+`window.CheckForm` is the class itself.
+
+---
+
+### Static configuration (`CONFIG`)
+
+| Key | Value |
+|-----|-------|
+| `SC_ITEMS` | 11 Self-Check questions. 1.8 "Low-Risk", 1.9 "non-standard structural design", 1.10 "High-Risk", 1.11 "qualified Professional Registrant … to self-check" |
+| `DS_ITEMS` | 5 Direct Supervision statements |
+| `CH_ITEMS` | 10 Check questions (3.1 is the checker's own qualification) |
+| `PR_ITEMS` | 9 Peer Review questions |
+| `IR_ITEMS` | 7 Independent Structural Review items |
+| `RISK_MAP` | `{ low: { sc8: 'yes', sc10: 'no' }, medium: { sc8: 'no', sc10: 'no' }, high: { sc8: 'no', sc10: 'yes' } }` |
+| `BINARY_QUESTIONS` | `{ sc: Set([8, 9, 10, 11]), ch: Set([1]) }` — Yes/No only |
+| `RISK_TO_CHECK_LEVEL` | `{ low: 'Self-Check', medium: 'Check', high: 'Type 1 Independent Review Required' }` |
+| `COMMENT_FIELDS` / `COMMENT_PAIRS` | The six comment boxes and how they pair |
+| `SIG_PREFIXES` | `['sc', 'ch', 'pr', 'ir', 'fT1']` |
+| `EMPTY_EDITOR_HTML` | `'<p><br></p>'` |
+| `COMMENT_EDITOR_MIN_HEIGHT` | `150` (px) |
+| `SIGNATURE_FILE_TYPES` / `SIGNATURE_MAX_SIZE` | PNG, JPEG, GIF, WEBP / 5 MiB |
+
+Other constants: `SECTION_DEFS` (prefix, number, card id per section), `REVISION`, `CDN` / `CDN_ALT`, `PDF_PAGE_SIZE`, `PDF_PAGE_MARGINS`, `SIG_CELL_HEIGHT` (40 pt), `SIG_TABLE_FIXED_COLUMN_WIDTHS` (`[150, 150]`), `LINKED_NAME_IDS`, `ROW_NAME_RE` (`/^(sc|ds|ch|pr|ir)(\d+)$/`).
+
+Deliverable options: Memo, Standard Form, Settings Sheet, Preliminary Design, Detailed Design, Final Design, In Construction, Report.
+
+---
+
+## 5. Common Patterns
+
+### Pattern 1: Risk level drives both visibility and validation
+
 ```javascript
-// User clicks "Save Snapshot"
-saveSnapshot();
-// Downloads: DE_CheckForm_snapshot_5-1-2026.html
-// Re-opening file in browser restores form state
+CheckFormAPI.setRiskLevel('high');
+// minCheckLevel → "Type 1 Independent Review Required" (change event dispatched)
+// computeVisibilityState(): showCheck, showPeer, finalShown = true
+// → Section 3 Check and Section 6 Tier 1 appear and open; Peer Review appears (optional)
+// showRiskConsistencyNotices(): 1.8 must be "No", 1.10 must be "Yes"
+
+CheckFormAPI.evaluateRiskNotices({ answers: { 8: 'yes', 10: 'no' }, level: 'high', isEit: false });
+// → { noticesByQuestion: { 8: [error], 9: [], 10: [error], 11: [] }, hasErrors: true }
+// → PDF export is blocked until both answers are corrected
 ```
 
-#### `saveJasonFile()`
-**Purpose:** Export form data as JSON object.
+### Pattern 2: Role and Direct Supervision
 
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- Collects all form field data via FormData API
-- Serializes to JSON string
-- Downloads as `DE_CheckForm.json`
-
-**Example:**
 ```javascript
-// Called from saveSnapshot()
-saveJasonFile();
-// Downloads: DE_CheckForm.json containing all field values
+// User selects "Engineer-in-Training"
+// #onRadioChange → updateRoleLabels(true) → #refreshState({ resetSc11: true })
+// - 1.11 is preset to "No" (an EIT answering "Yes" gets an error notice)
+// - Section 2 Direct Supervision appears; Work Info "Direct Supervisor" becomes enabled + required
+// - Section 1 name now mirrors the Direct Supervisor field instead of the Engineer field
 ```
 
-#### `printFormAsPdf(e)`
-**Purpose:** Validate form and trigger print dialog for PDF export.
+### Pattern 3: Optional vs required Peer Review
 
-**Parameters:**
-- `e` *(Event)*: Click event from print button
-
-**Returns:** void
-
-**Details:**
-- Prevents default button behavior
-- Validates all required fields via `allRequiredFieldsValid()`
-- Checks progress bar = 100%
-- If valid: `window.print()` opens browser print dialog
-- If invalid: Shows error toast with guidance
-
-**Example:**
 ```javascript
-// User clicks "Save as PDF"
-printFormAsPdf(event);
-// Validation check: all required fields filled?
-// Validation check: 100% progress?
-// If yes: print dialog opens
-// If no: Toast error: "Fill all required fields and complete to 100%"
+// Any risk level → Section 4 is visible but collapsed and NOT counted (isSectionActive === false)
+// User expands it voluntarily → it becomes active and its fields count toward 100 %
+// Any "No" in Section 3 → openS4: Section 4 is forced open and required,
+//                         and #chNotice tells the user a Team Lead Peer Review is needed
+```
+
+### Pattern 4: Signature locking in review sections
+
+```javascript
+// Section 3/4/5 signatures start locked.
+// "Are all comments and corrections addressed?" (ch_c / pr_c / ir_c) = Yes or N/A
+//   → SignatureManager.updateGating(prefix) unlocks the widget
+// While an active section is locked, getReadinessState().signaturesUnlocked === false
+//   → canExportPdf === false
+```
+
+### Pattern 5: Electronic vs digital signatures in the PDF
+
+```javascript
+// Electronic: the user uploads or draws → #<prefix>_sig_data holds a PNG data URL → embedded as an image
+// Digital: no image → #signatureField() leaves a 'sigfield:<prefix>_digital_signature' marker;
+//   pdfmake's pageBreakBefore callback records its page and position;
+//   #addSignatureFields() uses pdf-lib to place a clickable /Sig widget over the cell.
+//   y is flipped from top-based (pdfmake) to bottom-based (PDF): y = pageHeight − top − height
 ```
 
 ---
 
-### Event Handling
+## 6. Gotchas
 
-#### `attachEventListeners()`
-**Purpose:** Register global click, change, input, and keydown handlers.
+### 1. Setting radios from code does not update state
 
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- Delegates all clicks, changes, input, keydown events
-- Uses cached bound handlers to prevent memory leaks
-- Sets up MutationObserver to detect radio changes and update progress
-
-**Example:**
-```javascript
-// Called in init()
-// All user interactions routed through handleGlobal* methods
-```
-
-#### `handleGlobalClick(e)`
-**Purpose:** Centralized click handler routing to specific actions.
-
-**Parameters:**
-- `e` *(MouseEvent)*: Click event
-
-**Returns:** void
-
-**Details:**
-- Routes to: signature tab clicks, draw/upload button clicks, modal actions, section toggles, risk buttons, clear buttons, reset buttons, etc.
-
-**Example:**
-```javascript
-// User clicks "Draw Signature" button
-handleGlobalClick(event);
-// Delegates to openSignatureModal('sc')
-```
-
-#### `handleGlobalChange(e)`
-**Purpose:** Handle radio, select, textarea changes.
-
-**Parameters:**
-- `e` *(Event)*: Change event
-
-**Returns:** void
-
-**Details:**
-- Radio changes: Update progress, sync visibility, update role labels if needed, show risk notices
-- Input/select changes: Validate on-the-fly, remove red error styling if valid
-- Risk button clicks: Update section visibility
-- minCheckLevel change: Sync direct supervision, section visibility
-
-**Example:**
-```javascript
-// User selects SC-1 = "Yes"
-handleGlobalChange(event);
-// updateProgress() called
-// showRiskConsistencyNotices() called
-// syncSectionVisibility() called
-```
-
-#### `handleGlobalInput(e)`
-**Purpose:** Handle text input for name syncing and textarea auto-resize.
-
-**Parameters:**
-- `e` *(InputEvent)*: Input event
-
-**Returns:** void
-
-**Details:**
-- Syncs engineer ↔ sc_name fields bidirectionally
-- Syncs checker ↔ ch_name fields bidirectionally (if Check visible)
-- Auto-resizes textareas as user types
-- Syncs Quill editor heights
-
-**Example:**
-```javascript
-// User types "John Smith" in "Engineer" field
-handleGlobalInput(event);
-// SC section "Engineer" name field auto-fills with "John Smith"
-```
-
-#### `handleGlobalKeydown(e)`
-**Purpose:** Handle keyboard shortcuts.
-
-**Parameters:**
-- `e` *(KeyboardEvent)*: Keydown event
-
-**Returns:** void
-
-**Details:**
-- Escape key: Close signature modal
-- Enter/Space on section header: Toggle section expand/collapse
-- Enter in Quill editor: Sync comment heights
-
-**Example:**
-```javascript
-// User presses Escape while signature modal open
-handleGlobalKeydown(event);
-// closeSignatureModal(false) called, modal closes
-```
-
----
-
-### Utilities
-
-#### `getRadioValue(name)`
-**Purpose:** Get value of checked radio button by name.
-
-**Parameters:**
-- `name` *(string)*: Radio button group name (e.g., `'sc_role'`)
-
-**Returns:** `string | null` — Radio value or null if none checked
-
-**Example:**
-```javascript
-const role = getRadioValue('sc_role');  // "Engineer" or "Engineer-in-Training"
-const isEit = role === 'Engineer-in-Training';
-```
-
-#### `toggleSection(head)`
-**Purpose:** Toggle section expand/collapse.
-
-**Parameters:**
-- `head` *(HTMLElement)*: Section header element
-
-**Returns:** void
-
-**Example:**
-```javascript
-// User clicks section header
-toggleSection(headerElement);
-// Section toggles open/closed
-// Updates aria-expanded attribute
-```
-
-#### `autosizeTextarea(el)`
-**Purpose:** Auto-resize textarea to fit content height.
-
-**Parameters:**
-- `el` *(HTMLTextAreaElement)*: Textarea element
-
-**Returns:** void
-
-**Example:**
-```javascript
-// User types in comments textarea
-autosizeTextarea(commentsField);
-// Textarea height expands to show all text (no scrollbar)
-```
-
-#### `syncCommentsHeights()`
-**Purpose:** Synchronize heights of paired comment fields (checker + engineer response, reviewer + engineer response 2).
-
-**Parameters:** None
-
-**Returns:** void
-
-**Details:**
-- Forces paired fields to match max height for visual balance
-- Ignores hidden fields
-- Called on Quill paste, input, keydown
-
-**Example:**
-```javascript
-// User pastes image into checkerComments
-syncCommentsHeights();
-// engineerResponse textarea auto-resizes to match checkerComments height
-```
-
-#### `toast(msg, type)`
-**Purpose:** Show temporary toast notification.
-
-**Parameters:**
-- `msg` *(string)*: Message HTML
-- `type` *(string)* [optional]: `'info'` | `'success'` | `'error'` | `'warn'`
-
-**Returns:** void
-
-**Details:**
-- Displays toast in global notice area
-- Auto-hides after 5 seconds
-- Multiple toasts: later one replaces earlier
-
-**Example:**
-```javascript
-toast('Form saved', 'success');
-// Green success toast appears, disappears after 5 seconds
-```
-
-#### `hideGlobalNotice()`
-**Purpose:** Hide the global toast notification immediately.
-
-**Parameters:** None
-
-**Returns:** void
-
----
-
-### Static Configuration
-
-#### `CheckForm.SC_ITEMS` (Array\<string>)
-Self-Check questions (11 items). Questions 8-11 are binary (yes/no only).
-
-#### `CheckForm.DS_ITEMS` (Array\<string>)
-Direct Supervision questions (5 items). All have yes/no/N/A options.
-
-#### `CheckForm.CH_ITEMS` (Array\<string>)
-Check questions (10 items). Question 1 is binary (yes/no only).
-
-#### `CheckForm.PR_ITEMS` (Array\<string>)
-Peer Review questions (9 items). All have yes/no/N/A options.
-
-#### `CheckForm.RISK_MAP` (Object)
-Maps risk level → expected SC-8/SC-10 values for consistency validation.
-```javascript
-{
-  low: { sc8: 'yes', sc10: 'no' },
-  medium: { sc8: 'no', sc10: 'no' },
-  high: { sc8: 'no', sc10: 'yes' }
-}
-```
-
-#### `CheckForm.BINARY_QUESTIONS` (Object)
-Marks which questions should be yes/no only (no N/A option).
-```javascript
-{
-  sc: new Set([8, 9, 10, 11]),
-  ch: new Set([1])
-}
-```
-
----
-
-## 4. Common Patterns
-
-### Pattern 1: Conditional Section Visibility Based on Role
-
-**Use case:** Show Professional of Record field instead of Checker when role is EIT.
+`formState`, notices, visibility, and progress are updated only by the delegated `change` handler or a full refresh.
 
 ```javascript
-// Triggered when user selects role:
-updateRoleLabels(true);  // resetSc11 = true
-
-// Inside method:
-const isEit = getRadioValue('sc_role') === 'Engineer-in-Training';
-if (isEit) {
-  elements.scNameLabel.textContent = 'Engineer-in-Training';
-  elements.wiLabel.textContent = 'Professional of Record';
-  elements.wiInput.placeholder = 'POR name...';
-} else {
-  elements.scNameLabel.textContent = 'Engineer';
-  elements.wiLabel.textContent = 'Checker';
-  elements.wiInput.placeholder = 'Checker name...';
-}
-```
-
-**Key insight:** Labels and section visibility change dynamically based on role, enforcing governance rules (EIT must have PE supervision).
-
----
-
-### Pattern 2: Risk-Driven Validation with Automatic Section Cascading
-
-**Use case:** High-risk work automatically triggers peer review section, with consistency checks on SC-8/10.
-
-```javascript
-// User clicks "High" risk button:
-setRiskLevel('high');
-// Behind the scenes:
-// 1. Risk button highlighted
-// 2. minCheckLevel → "Type 1 Independent Review Required"
-// 3. showRiskConsistencyNotices() validates SC-8/10 match high-risk pattern:
-//    - SC-8 must be "No" (high-risk is NOT "low risk")
-//    - SC-10 must be "Yes" (high-risk IS defined as "high-risk")
-// 4. syncSectionVisibility() cascades:
-//    - Check section → visible (required for high-risk)
-//    - Peer Review section → visible (Type 1 review required)
-//    - Comments section → visible (for feedback loop)
-
-// If SC-8 is answered incorrectly:
-renderNoticeStack('sc', 8, [{
-  message: `<b>Correction required:</b> Not consistent with Risk Level 
-            (<b>HIGH</b>). Expected <b>"No"</b>.`,
-  type: 'error'
-}]);
-// User sees red error inline with SC-8 question
-```
-
-**Key insight:** Risk level drives both visibility rules AND validation rules, enforcing consistent engineering governance.
-
----
-
-### Pattern 3: Signature Capture with Lazy Brush Algorithm
-
-**Use case:** Users draw or upload signatures with responsive, smooth rendering.
-
-```javascript
-// User clicks "Draw Signature" button:
-openSignatureModal('sc');
-// Modal opens with canvas configured via setupModalCanvasDrawing()
-
-// setupModalCanvasDrawing() implements:
-// - Lazy brush: pointer trails behind brush by ~7px
-// - Exponential smoothing: brush position smooths over ~38ms
-// - Speed-sensitive width: slow strokes = thick (12px), fast strokes = thin (5px)
-// - 60Hz RAF loop for frame rate stability
-// - Quadratic curve rendering for smooth paths
-
-// When user finishes drawing:
-closeSignatureModal(true);
-// Canvas exported to data URL:
-const dataUrl = signatureModalCanvas.toDataURL();
-// Stored in hidden input: #sc_sig_data
-// Preview image updates with setSignaturePreview('sc', dataUrl)
-
-// Alternatively, user clicks "Upload":
-handleSignatureUpload(event, 'sc');
-// File read as data URL, same result
-```
-
-**Key insight:** Drawing algorithm balances responsiveness with smoothness via lazy brush + exponential smoothing, preventing jittery pen strokes.
-
----
-
-## 5. Gotchas
-
-### 1. **Don't manually set radio button `value` attributes**
-
-❌ **Danger:**
-```javascript
-// WRONG: clearSection() will break if you do this
-document.getElementById('sc1_yes').value = 'approved';  // DON'T DO THIS
-// clearSection('s1') later will clear .checked but value='approved' corrupts state
-```
-
-✅ **Safe:**
-```javascript
-// Radio values are semantic: 'yes', 'no', 'na'
-// clearSection() explicitly skips radio value clearing
-sec.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
-// Values preserved, only checked state cleared
-```
-
-### 2. **Quill editors require explicit sync before export**
-
-❌ **Danger:**
-```javascript
-// If you export without syncing Quill:
-saveSnapshot();
-// Hidden inputs may have old comment text, Quill `.ql-editor` HTML lost
-```
-
-✅ **Safe:**
-```javascript
-// Always sync before export:
-saveSnapshot() {
-  this.syncAllQuillEditors();  // <-- Critical!
-  // Now hidden inputs have current Quill HTML
-}
-```
-
-### 3. **Modal canvas requires explicit resize on viewport change**
-
-❌ **Danger:**
-```javascript
-// If user resizes browser while modal open:
-// Canvas CSS size changes but internal resolution doesn't
-// Drawing appears distorted/clipped
-```
-
-✅ **Safe:**
-```javascript
-// resizeModalCanvas() called on openSignatureModal():
-resizeModalCanvas() {
-  const cssW = canvas.offsetWidth;  // Get CSS width
-  const cssH = canvas.offsetHeight;
-  canvas.width = cssW;  // Set internal resolution
-  canvas.height = cssH;
-}
-```
-
-### 4. **Section visibility not automatically triggered by question changes**
-
-❌ **Danger:**
-```javascript
-// User changes SC-11 answer, but you don't call sync:
+// ❌ formState and visibility stay stale
 document.getElementById('sc11_no').checked = true;
-// DS section doesn't auto-show (still hidden from previous state)
+
+// ✅ fire the event the form listens for
+const r = document.getElementById('sc11_no');
+r.checked = true;
+r.dispatchEvent(new Event('change', { bubbles: true }));
+
+// ✅ or, after bulk changes, refresh once
+CheckFormAPI.instance.updateRoleLabels(false);   // full #refreshState without resetting 1.11
 ```
 
-✅ **Safe:**
-```javascript
-// Always trigger cascading updates:
-document.getElementById('sc11_no').checked = true;
-this.syncDirectSupervision();  // Shows DS section
-this.syncSectionVisibility();  // Cascades to PR/Comments
-this.updateProgress();
-```
+### 2. Required-field validation depends on markup order, not CSS
 
-### 5. **Signature preview clears if data URL expires or canvas is cleared**
+A required control must be **immediately followed** by its `.required-field-underline` (`HtmlBuilder.underline()`), because `#isUnderlineHidden` reads `underline.previousElementSibling`. The list of underlines is cached at start-up (`elements.allRequiredFields`), so underlines added later are ignored.
 
-❌ **Danger:**
-```javascript
-// If user clears modal signature mid-edit:
-clearModalSignature();
-// But doesn't save (closeSignatureModal(false))
-// Then closes modal
-// Old preview still shows stale image
-```
+### 3. Visible ≠ required for Peer Review
 
-✅ **Safe:**
-```javascript
-// Previews only persist after closeSignatureModal(true) save
-// Unsaved edits discarded when modal closes without save
-closeSignatureModal(false);  // Discard changes
-// Preview remains unchanged (old state preserved)
-```
+Use `isSectionActive(card)`, not `!card.classList.contains('hidden')`, to decide whether a section counts. A collapsed, optional Peer Review is visible but inactive.
 
-### 6. **Required field validation depends on CSS border-bottom-width**
+### 4. Comment editors are lazy
 
-❌ **Danger:**
-```javascript
-// If CSS is broken or border-bottom not set:
-const isValid = parseFloat(getComputedStyle(el).borderBottomWidth) === 0;
-// May incorrectly report all fields as invalid
-```
+Quill is not loaded until a user focuses a comment box. Until then, the editors are plain placeholders and their content lives in the hidden inputs. Call `syncAllHidden()` (already done by `exportPdf`, `collectPdfData`, and `getSnapshotState`) before reading the hidden inputs.
 
-✅ **Safe:**
-```javascript
-// Required fields MUST have CSS rule:
-.required-field-underline {
-  border-bottom: 2px solid var(--color-tertiary);  // Default: invalid (red)
-}
-// Valid fields have border-bottom-width: 0
-input:valid + .required-field-underline {
-  border-bottom-width: 0;  // Valid (no underline)
-}
-```
+### 5. Screenshots must be embedded
 
-### 7. **Name syncing can infinite-loop if not debounced**
+The PDF accepts only `data:image/png|jpeg|gif|webp` images in comments. A linked image (an `http` URL) makes export fail with "The … screenshot N is not an embedded image".
 
-❌ **Danger:**
-```javascript
-// Without the syncingNames flag:
-// User types "John" in #engineer
-// handleGlobalInput() sets #sc_name = "John"
-// That triggers input event
-// Which sets #engineer = "John"
-// Which triggers input event...
-```
+### 6. `innerHTML` sinks are trusted-only
 
-✅ **Safe:**
-```javascript
-// syncCheckerNames() uses flag:
-syncCheckerNames () {
-  if (this.syncingNames) return;  // <-- Guard
-  this.syncingNames = true;
-  // ... sync logic
-  this.syncingNames = false;
-}
-```
+`Toast.show()` / `showToast()`, `renderNoticeStack()`, and `buildRows()` (question text) write HTML directly. Pass only trusted strings; user content must go through `sanitizeHtml()` / `escapeHtml()`.
 
-### 8. **Progress calculation must account for hidden sections**
+### 7. Radio names are parsed
 
-❌ **Danger:**
-```javascript
-// If you count all rows equally:
-total = SC_ITEMS.length + DS_ITEMS.length + CH_ITEMS.length + PR_ITEMS.length;
-// Progress = 100% even if only SC filled (DS/CH/PR hidden and empty)
-```
+`ROW_NAME_RE = /^(sc|ds|ch|pr|ir)(\d+)$/` maps radio names to `formState`. Renaming a prefix or adding a section requires updating `SECTION_DEFS`, `ROW_NAME_RE`, and the `formState` shape (`{ sc, ds, ch, pr, ir }`, set in two places: the `formState` field and `#hydrateFormStateFromDom`).
 
-✅ **Safe:**
-```javascript
-// updateProgress() only counts visible sections:
-let total = 0, answered = 0;
-this.sectionConfig.forEach(s => {
-  const hidden = s.cardId && document.getElementById(s.cardId)?.classList.contains('hidden');
-  if (hidden) return;  // <-- Skip hidden sections
-  total += s.count;
-  answered += counts.get(s.rowsId) ?? 0;
-});
-const pct = total ? Math.round((answered / total) * 100) : 0;
-```
+### 8. Signature field geometry is coupled to the table layout
+
+The PDF widget width is computed from `SIG_TABLE_FIXED_COLUMN_WIDTHS`, `SIG_CELL_HORIZONTAL_PADDING`, and the 0.5 pt borders; the height from `#signatureCellHeight()`. Change the signature table and these constants together, or the clickable field will not line up with the cell.
+
+### 9. Snapshots opened from disk are "restored"
+
+Any snapshot opened via `file:` counts as restored even if empty, so 1.11 is not preset from the role on load. Snapshots carry the full page (including the script), so a snapshot keeps the code version it was saved with.
+
+### 10. Icons are a fixed subset
+
+The Material Symbols stylesheet in `<head>` requests only the icons the form uses (`icon_names=percent,info_i,clear_all,…`). A new `HtmlBuilder.icon('name')` renders as plain text until its name is added to that URL.
+
+### 11. Minimum Check / Review Level is locked
+
+`#minCheckLevel` is a disabled `<select>` set only by `setRiskLevel()`. The *Peer Review* option exists in the rules but cannot be chosen through the UI.
 
 ---
 
-## 6. Related Modules & Integration Points
+## 7. Related Modules & Integration Points
 
-### SharePoint Integration
-- **Parent:** [head.html](sites/de/head.html), [body.html](sites/de/body.html) — Master pages load CheckForm.html
-- **Asset path:** `/sites/de/SiteAssets/html/CheckForm.html`
-- **URL format:** Respects SharePoint relative paths (`?download=1` suffixes handled by master pages)
+### Hosting (SharePoint / HydroShare)
+- **Page:** `/sites/de/SiteAssets/html/DE_Check_Review_Form.html`
+- Older variants in the same folder (`CheckReviewForm.html`, `DE_Check_Review_Form_prefixed.html`) are separate files; this document covers `DE_Check_Review_Form.html` only.
+- Reference links point to the DE Doc Hub on SharePoint (*DE Check and Review Practice*, *DE Global Risk Assessment*, *Risk Assessment – Project Based Work*) and HydroShare (*High Risk Work Independent Review Record*).
 
-### Signature Utilities
-- **Independent modules:** Drawing algorithm, file upload handler, canvas resize logic can be extracted as standalone Signature Pad class
-- **Integration:** Currently embedded in CheckForm; could be refactored to separate `SignaturePad` class for reuse
+### External libraries (lazy-loaded; HydroShare copy first, then jsDelivr)
 
-### Print Styling
-- **CSS:**  `@media print` rules in `<style>` block handle page breaks, signature rendering, hiding action buttons
-- **Integration:** `printFormAsPdf()` triggers browser print dialog; CSS handles layout
+| Library | Version | Loaded when |
+|---------|---------|-------------|
+| Quill (JS + snow CSS) | 2.0.3 | First focus in a comment box |
+| DOMPurify | 3.2.4 | With Quill (optional — fallback sanitizer otherwise) |
+| pdfmake + `vfs_fonts.js` | 0.3.14 | First PDF export |
+| pdf-lib | 1.17.1 | PDF export with at least one unsigned signature block |
 
-### Rich Text Editor (Quill)
-- **External library:** `quill@2.0.3` from CDN
-- **Integration:** `initQuillEditors()` configures toolbar (bold, italic, lists, links, headers)
-- **Data flow:** Quill HTML → hidden input → form export
+Same-origin copies live in `/sites/de/SiteAssets/js/` and `/sites/de/SiteAssets/css/quill.snow.css`. Fonts (Google Fonts) and Material Symbols are loaded in `<head>`.
 
-### Form Data Export
-- **JSON export:** FormData API + JSON.stringify → `DE_CheckForm.json`
-- **HTML snapshot:** DOM clone + element sync → timestamped HTML file
-- **PDF export:** Browser `window.print()` + CSS print styles
+### Analytics
+Google Analytics `G-MYQM69XE6F` is injected at build; events `export_pdf` (title, date) and `save_snapshot`.
 
-### Accessibility Features
-- **ARIA labels:** `aria-controls`, `aria-expanded`, `aria-selected`, `aria-live`
-- **Skip links:** `.skip-link` for keyboard navigation
-- **Keyboard support:** Enter/Space to toggle sections, Escape to close modals
-- **Color contrast:** Design system CSS variables ensure WCAG AA compliance
+### Accessibility
+- Section headers are `role="button"` with `aria-expanded` / `aria-controls`; Enter/Space toggle them.
+- Answer groups are `role="radiogroup"` labelled by the question text; signature tabs use `tablist` / `tab` / `tabpanel`.
+- Signature modal: `role="dialog"`, `aria-modal`, focus trap, Escape to close, focus returned to the opener.
+- Live regions: `#globalNotice` (`status`), `#validationMessages` (assertive alert), row notice stacks (`polite`).
+- `.sr-only` "(required)" hints on required labels; tooltips are hoverable and dismissable.
+- `readerSummary` renders a text mirror into `#readerSummary` for browser reader modes. The `<article id="readerSummary">` host is currently commented out in `HtmlBuilder.build()`, so `render()` is a no-op until it is restored.
 
-### Validation & Error Handling
-- **Form validation:** `.required-field-underline` CSS borders indicate valid/invalid state
-- **Custom notices:** `renderNoticeStack()` displays risk consistency errors inline
-- **User feedback:** Toast system with 5-second auto-dismiss
+### Tests
+`npm test` runs `node --test "sites/de/SiteAssets/js/*.test.js"`. Tests that load this page:
+- `CheckForm.Optimized261108.pdf.test.js`
+- `CheckForm.Optimized261108.sections.test.js`
+- `CheckForm.reference-card.test.js`
+- `DE_Check_Review_Form.tooltip.test.js`
 
 ---
 
-## Appendix: Form Workflow Diagram
+## Appendix: Form Workflow
 
 ```
 Start
   ↓
-[Select Role: Engineer or EIT?]
+[Work Information: title, revision, role, risk level, deliverable]
+  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
   ↓
-[Fill Self-Check (SC): 11 questions + risk level]
+[1. Self-Check: 11 questions + POR name/date/signature]
+  │   1.8 / 1.10 must match the risk level (errors block the PDF)
+  │   1.9 = Yes with Low risk → error
+  │   EIT with 1.11 = Yes → error
   ↓
-[SC-11 = "No"?] ──→ NO → [Skip Direct Supervision]
-  ↓ YES
-[Fill Direct Supervision (DS): 5 questions]
+[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
   ↓
-[Risk Level determines Check requirement]
-  ├─ Low Risk → [Skip Check section]
-  ├─ Medium Risk → [Fill Check (CH): 10 questions]
-  └─ High Risk → [Fill Check (CH): 10 questions]
+[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
   ↓
-[Any "No" answers in CH or High Risk?]
-  ├─ NO → [Skip Peer Review]
-  └─ YES → [Fill Peer Review (PR): 9 questions]
+[Any risk set?] ── yes → [4. Peer Review offered (optional)]
+  │                        └─ any "No" in Check → Peer Review required and opened
   ↓
-[Fill Comments section (if any of DS/CH/PR visible)]
+[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
+  │                                    "addressed?", sign & seal in the PDF]
   ↓
-[Fill Final section (if PR visible and answered)]
+[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
   ↓
-[100% progress?]
-  ├─ NO → [Show progress bar, guide user]
-  └─ YES → [Enable PDF export]
+[Save Progress → HTML snapshot]  (any time)
   ↓
-[Save Snapshot or Export PDF]
+[Complete (PDF)] requires:
+  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
+  ├─ not ready → red labels + error toast
+  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
   ↓
 End
 ```
-
