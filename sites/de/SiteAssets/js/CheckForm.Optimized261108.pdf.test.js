@@ -24,7 +24,7 @@ const getLaidOutPages = async definition => {
   return (await document.pdfDocumentPromise)._pdfMakePages;
 };
 
-test('generated PDF opens without PDF/A restrictions and retains signature fields', async () => {
+test('generated PDF is PDF/A-3b and retains signature fields', async () => {
   configurePdfMake();
   const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8');
   const marker = '      async #buildPdfDefinition () {';
@@ -55,16 +55,17 @@ test('generated PDF opens without PDF/A restrictions and retains signature field
     assert.deepEqual(errors, []);
     const form = dom.window.__checkFormInstance;
     const definition = await form.buildPdfForTest();
-    assert.equal(definition.subset, undefined);
+    // PDF/A-3b is required, matching DE_Check_Review_Form.html.
+    assert.equal(definition.subset, 'PDF/A-3b');
     const bytes = await pdfMake.createPdf(definition).getBuffer();
     const finalBytes = await form.addSignatureFieldsForTest(bytes);
     const pdf = await PDFLib.PDFDocument.load(finalBytes);
     assert.equal(pdf.isEncrypted, false);
     const metadata = pdf.catalog.lookup(PDFLib.PDFName.of('Metadata'));
-    if (metadata) {
-      const xml = new TextDecoder().decode(PDFLib.decodePDFRawStream(metadata).decode());
-      assert.doesNotMatch(xml, /pdfaid:(part|conformance)/i);
-    }
+    assert.ok(metadata, 'PDF/A requires XMP metadata');
+    const xml = new TextDecoder().decode(PDFLib.decodePDFRawStream(metadata).decode());
+    assert.match(xml, /pdfaid:part>3</i);
+    assert.match(xml, /pdfaid:conformance>B</i);
     const fields = pdf.catalog.lookup(PDFLib.PDFName.of('AcroForm')).lookup(PDFLib.PDFName.of('Fields'));
     const signatureNames = Array.from({ length: fields.size() }, (_, index) => {
       const field = fields.lookup(index);
@@ -107,11 +108,14 @@ test('checklist section titles move with the checklist when there is not room fo
     const form = dom.window.__checkFormInstance;
     const pagesForText = (pages, text) => pages.flatMap((page, index) =>
       page.items.some(item => item.item?.inlines?.map(inline => inline.text).join('').includes(text)) ? [index + 1] : []);
-    for (const [buildSection, title] of [
-      ['checkSectionForTest', '3. Check'],
-      ['independentReviewForTest', '5. Independent Structural Review'],
+    for (const [buildSection, title, prefix] of [
+      ['checkSectionForTest', '3. Check', 'ch'],
+      ['independentReviewForTest', '5. Independent Structural Review', 'ir'],
     ]) {
+      // The title is drawn by #buildListTable from sectionTitle/prefix, grouped with the checklist.
       const section = form[buildSection]({
+        sectionTitle: title,
+        prefix,
         checklist: [{ question: 'First checklist item', answer: 'Yes' }],
         comments: '',
         response: '',
@@ -223,7 +227,8 @@ test('signature images retain their proportions and are centered in PDF cells', 
           assert.ok(Math.abs(image._width / image._height - ratio) < 1e-6, `${prefix}: ${JSON.stringify(image)}`);
           assert.ok(image._width <= 120 && image._height <= heightLimit, prefix);
           const items = pages.flatMap(page => page.items);
-          const alignment = items.find(item => item.type === 'beginVerticalAlignment' && item.item.cell === image)?.item;
+          // Unbreakable tables are laid out on a copy, so match the cell by its image data, not identity.
+          const alignment = items.find(item => item.type === 'beginVerticalAlignment' && item.item.cell?.image === image.image)?.item;
           assert.equal(alignment?.verticalAlignment, 'middle', prefix);
           const borders = items
             .filter(item => item.type === 'vector' && item.item.type === 'line' &&

@@ -1,0 +1,6 @@
+# Dependencies needed to run the Python tests in sites/de/SiteAssets/python
+# Install: pip install -r requirements-dev.txt
+pytest>=9.1
+PyPDF2>=3.0
+reportlab>=5.0
+cryptography>=50.0

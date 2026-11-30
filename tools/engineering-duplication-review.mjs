@@ -128,7 +128,7 @@ function lineWindowKey (lines, start, windowSize) {
   const slice = lines.slice(start, start + windowSize);
   if (slice.length < windowSize) return null;
   const norm = slice.map((l) => normalizeWhitespace(l)).join("\n");
-  const compact = norm.replace(/[^\w{}();,=\[\].+\-*/%|&<>!'`?:@#]/g, "");
+  const compact = norm.replace(/[^\w{}();,=[\].+\-*/%|&<>!'`?:@#]/g, "");
   if (compact.length < 24) return null;
   return norm;
 }

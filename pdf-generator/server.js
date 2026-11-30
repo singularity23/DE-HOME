@@ -20,7 +20,8 @@ app.use(express.static(path.join(__dirname, '../sites/de/SiteAssets')));
  */
 app.post('/api/generate-signature-pdf', (req, res) => {
   try {
-    const { workTitle, revision, engineer, checker } = req.body;
+    // TODO: req.body (workTitle, revision, engineer, checker) is never passed to
+    // generatePDF.js, so every generated PDF ignores the submitted form data.
 
     // Run the PDF generator
     const scriptPath = path.join(__dirname, 'generatePDF.js');
