@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const { JSDOM } = require('jsdom');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
 
 async function openForm(reducedMotion = false) {
   const dom = new JSDOM(html, {
