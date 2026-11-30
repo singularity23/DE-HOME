@@ -656,7 +656,7 @@ Google Analytics `G-MYQM69XE6F` is injected at build; events `export_pdf` (title
 - Signature modal: `role="dialog"`, `aria-modal`, focus trap, Escape to close, focus returned to the opener.
 - Live regions: `#globalNotice` (`status`), `#validationMessages` (assertive alert), row notice stacks (`polite`).
 - `.sr-only` "(required)" hints on required labels; tooltips are hoverable and dismissable.
-- `readerSummary` renders a text mirror into `#readerSummary` for browser reader modes. The `<article id="readerSummary">` host is currently commented out in `HtmlBuilder.build()`, so `render()` is a no-op until it is restored.
+- `readerSummary` renders a text mirror into `#readerSummary` for browser reader modes, on start-up and again on `pageshow` / `visibilitychange`. The `<article id="readerSummary" class="sr-only">` host is written directly in the page's `<body>` (not built by `HtmlBuilder`, where the equivalent line is commented out to avoid a duplicate).
 
 ### Tests
 `npm test` runs `node --test "sites/de/SiteAssets/js/*.test.js"`. Tests that load this page:
