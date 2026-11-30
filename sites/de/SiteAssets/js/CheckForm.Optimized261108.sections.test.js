@@ -772,8 +772,9 @@ test('PDF comment screenshots in the copy use the available width and fit on a p
     assert.equal(tall.image, portrait);
     assert.ok(wide.fit[0] > 500);
     assert.ok(wide.fit[1] > 700);
+    // Screenshots are re-encoded as JPEG (on white) to keep PDFs small.
     assert.ok(dom.window.imageOptions.every(options =>
-      options.maxWidth === 2000 && options.maxHeight === 2000 && options.type === 'image/png'));
+      options.maxWidth === 2000 && options.maxHeight === 2000 && options.type === 'image/jpeg'));
 
     wide.id = 'test-wide-image';
     tall.id = 'test-tall-image';
