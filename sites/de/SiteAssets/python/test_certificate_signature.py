@@ -372,7 +372,12 @@ class TestSignedPDFGenerator(TestCertificateGeneration):
             document_hash=doc_hash
         )
 
-        pdf_text = pdf_buffer.getvalue().decode('latin-1', errors='ignore')
+        # ReportLab compresses page streams, so read the text through a PDF parser
+        # rather than searching the raw bytes.
+        from io import BytesIO
+        from PyPDF2 import PdfReader
+        reader = PdfReader(BytesIO(pdf_buffer.getvalue()))
+        pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
 
         # Check for expected content
         self.assertIn("Test Document", pdf_text)

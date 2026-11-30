@@ -169,7 +169,7 @@ test('signature updates keep the hidden value and preview synchronized', async (
 });
 
 test('signature upload in the copy remains on the upload tab with a removable preview', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
   const dom = await createForm(source);
   let restored;
   try {
@@ -234,7 +234,7 @@ test('signature upload in the copy remains on the upload tab with a removable pr
 
 for (const mode of ['uninitialized', 'fallback']) {
   test(`paired comment editors in the copy size independently (${mode})`, async () => {
-    let source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8');
+    let source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
     if (mode === 'fallback') {
       source = source.replace('      #loadDependencies () {', '      #loadDependencies () { return Promise.reject(new Error("offline"));');
     }
@@ -384,7 +384,7 @@ test('eligible sections remain collapsed across unrelated changes and reopen whe
 });
 
 test('medium risk tracks newly opened required fields and retains collapsed-section progress', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
   const dom = await createForm(source);
   try {
     const { document, __checkFormInstance: form } = dom.window;
@@ -416,7 +416,7 @@ test('medium risk tracks newly opened required fields and retains collapsed-sect
 });
 
 test('medium-risk progress includes incomplete fields in a collapsed Check section', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
   const dom = await createForm(source);
   try {
     const { document, __checkFormInstance: form } = dom.window;
@@ -668,7 +668,7 @@ test('a saved fallback editor reopens and continues updating its hidden field', 
 });
 
 test('PDF comments and responses in the copy are stacked for every review section', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
   const dom = await createForm(source);
   try {
     const { document, __checkFormInstance: form } = dom.window;
@@ -748,7 +748,7 @@ test('PDF comments and responses in the copy are stacked for every review sectio
 
 test('PDF comment screenshots in the copy use the available width and fit on a page', async () => {
   const marker = "      async #imageForPdf (dataUrl, description, { maxWidth = 1200, maxHeight = 400, type = 'image/png' } = {}) {";
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
   assert.ok(source.includes(marker));
   const dom = await createForm(source.replace(marker, marker +
     "\n        (window.imageOptions ||= []).push({ description, maxWidth, maxHeight, type });\n        return dataUrl;"));
@@ -772,8 +772,9 @@ test('PDF comment screenshots in the copy use the available width and fit on a p
     assert.equal(tall.image, portrait);
     assert.ok(wide.fit[0] > 500);
     assert.ok(wide.fit[1] > 700);
+    // Screenshots are re-encoded as JPEG (on white) to keep PDFs small.
     assert.ok(dom.window.imageOptions.every(options =>
-      options.maxWidth === 2000 && options.maxHeight === 2000 && options.type === 'image/png'));
+      options.maxWidth === 2000 && options.maxHeight === 2000 && options.type === 'image/jpeg'));
 
     wide.id = 'test-wide-image';
     tall.id = 'test-tall-image';
@@ -808,7 +809,7 @@ test('PDF comment screenshots in the copy use the available width and fit on a p
 
 test('PDF image conversion preserves screenshot detail and keeps signature limits', async () => {
   const marker = '      async #buildPdfDefinition () {';
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108 copy.html'), 'utf8')
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8')
     .replace(marker, '      imageForPdfForTest (url, opts) { return this.#imageForPdf(url, "test", opts); }\n' + marker);
   const dom = await createForm(source);
   try {

@@ -4,3 +4,14 @@ node_modules
 .venv
 sites/de/SiteAssets/python/cympy
 
+
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs and generated test output
+*.log
+out.txt
+test_results*.json
+test_results*.txt

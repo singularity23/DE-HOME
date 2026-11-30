@@ -101,7 +101,8 @@ class TestChromeBrowser(unittest.TestCase):
         path = sc2_opt.ChromeBrowser.get_chrome_path()
         self.assertIsNotNone(path)
 
-    @patch("ShortCircuit_2_optimized.webbrowser.open_new")
+    # open_url falls back to webbrowser.open (not open_new); mock it so no real browser opens.
+    @patch("ShortCircuit_2_optimized.webbrowser.open")
     @patch.object(sc2_opt.ChromeBrowser, "get_chrome_path", return_value=None)
     @patch.object(sc2_opt.ChromeBrowser, "register_chrome", return_value=False)
     @patch("ShortCircuit_2_optimized.webbrowser.get", side_effect=None)
@@ -115,7 +116,7 @@ class TestChromeBrowser(unittest.TestCase):
         # The function should return True if it successfully opens the URL
         # even if it falls back to the default browser
         self.assertTrue(result)
-        mock_open.assert_called_once_with("https://example.com")
+        mock_open.assert_called_once_with("https://example.com", new=0, autoraise=True)
 
     def test_get_platform_key_windows(self):
         with patch("ShortCircuit_2_optimized.os.name", "nt"):

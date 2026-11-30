@@ -27,14 +27,13 @@ test('PDF places direct supervision between the self-check and its signature', a
       await new Promise((resolve) => dom.window.addEventListener('load', resolve, { once: true }));
       const doc = dom.window.document;
       const form = dom.window.__checkFormInstance;
-      assert.equal(form.hasData({ commentsImages: [], responseImages: [] }), false);
-      assert.equal(form.hasData({ commentsImages: ['image'], responseImages: [] }), true);
+      // Section inclusion is decided by card visibility (#isPdfCardVisible), covered by
+      // 'PDF includes only visible and expanded cards'; hasData() no longer exists.
       const reviewData = {
         checklist: [],
-        comments: 'Comment text\nSecond line',
-        response: 'Response text',
-        commentsImages: ['data:image/png;base64,comment'],
-        responseImages: ['data:image/png;base64,response']
+        // Comments arrive as ready-built pdfmake content (text runs and images).
+        comments: [{ text: 'Comment text\nSecond line' }, { image: 'data:image/png;base64,comment' }],
+        response: [{ text: 'Response text' }, { image: 'data:image/png;base64,response' }]
       };
       for (const buildSection of ['buildSection3_Check', 'buildSection4_PeerReview', 'buildSection5_IndependentReview']) {
         const review = form[buildSection](reviewData);
@@ -51,13 +50,13 @@ test('PDF places direct supervision between the self-check and its signature', a
         assert.equal(table.widths.length, 2);
         assert.equal(table.body[0][1].text, 'Engineer Response');
         assert.equal(table.body[0][0].fillColor, '#EDEDED');
-        assert.equal(table.body[1][0].stack[0].text, reviewData.comments);
-        assert.equal(table.body[1][1].stack[0].text, reviewData.response);
-        assert.equal(table.body[1][0].stack[1].image, reviewData.commentsImages[0]);
-        assert.equal(table.body[1][1].stack[1].image, reviewData.responseImages[0]);
+        assert.equal(table.body[1][0].stack[0].text, reviewData.comments[0].text);
+        assert.equal(table.body[1][1].stack[0].text, reviewData.response[0].text);
+        assert.equal(table.body[1][0].stack[1].image, reviewData.comments[1].image);
+        assert.equal(table.body[1][1].stack[1].image, reviewData.response[1].image);
         assert.equal(block.stack[0].layout.hLineColor(), '#BFBFBF');
       }
-      const emptyComments = form.buildCommentsBlock('', '');
+      const emptyComments = form.buildCommentsBlock([], []);
       const signedSeal = form.buildSection5_IndependentReview({ ...reviewData, signature: 'data:image/png;base64,test' })
         .stack.find((item) => item.id === 'keep-table:signature:ir');
       assert.equal(signedSeal.table.body.length, 2);
@@ -229,7 +228,7 @@ test('CDN assets retry alternate URLs on failure or invalid scripts', async () =
         const url = element.src || element.href;
         requests.push(url);
         window.queueMicrotask(() => {
-          if (mode === 'fail' || (mode === 'fallback' && url.startsWith('https://cdn.jsdelivr.net/'))) {
+          if (mode === 'fail' || (mode === 'fallback' && url.includes('/sites/de/SiteAssets/'))) {
             element.onerror?.();
           } else {
             element.onload?.();
@@ -253,8 +252,8 @@ test('CDN assets retry alternate URLs on failure or invalid scripts', async () =
       requests.length = 0;
       await dom.window.testLoadCdnAsset(key, key.endsWith('_CSS') ? 'stylesheet' : 'script', 100);
       assert.equal(requests.length, 2);
-      assert.ok(requests[0].startsWith('https://cdn.jsdelivr.net/'));
-      assert.equal(new URL(requests[1]).pathname, alternate);
+      assert.equal(new URL(requests[0]).pathname, alternate, 'same-origin copy is tried first');
+      assert.ok(requests[1].startsWith('https://cdn.jsdelivr.net/'), 'CDN is the fallback');
     }
     mode = 'primary';
     requests.length = 0;
@@ -263,7 +262,7 @@ test('CDN assets retry alternate URLs on failure or invalid scripts', async () =
     requests.length = 0;
     let checks = 0;
     await dom.window.testLoadCdnAsset('PDFMAKE_JS', 'script', 100, () => ++checks === 2);
-    assert.equal(requests.length, 2, 'invalid primary script retries alternate');
+    assert.equal(requests.length, 2, 'invalid same-origin script retries the CDN');
     mode = 'fail';
     const existingPdfLibScripts = dom.window.document.querySelectorAll('script[src*="pdf-lib"]').length;
     await assert.rejects(dom.window.testLoadCdnAsset('PDFLIB_JS', 'script', 100), /Failed to load .*pdf-lib/);
@@ -303,7 +302,7 @@ test('comment editor loads alternate scripts and stylesheet together', async () 
         if (!url) return result;
         requests.push(url);
         window.queueMicrotask(() => {
-          if (url.startsWith('https://cdn.jsdelivr.net/') || (failCss && url.endsWith('quill.snow.css'))) {
+          if (url.includes('/sites/de/SiteAssets/') || (failCss && url.endsWith('quill.snow.css'))) {
             element.onerror?.();
           } else {
             if (url.endsWith('quill.js')) window.Quill = function () {};
@@ -352,7 +351,7 @@ test('PDF export retries alternate libraries and reports failed signature depend
         if (!url) return result;
         requests.push(url);
         window.queueMicrotask(() => {
-          if (url.startsWith('https://cdn.jsdelivr.net/') || (failPdfLib && url.endsWith('pdf-lib.min.js'))) {
+          if (url.includes('/sites/de/SiteAssets/') || (failPdfLib && url.endsWith('pdf-lib.min.js'))) {
             element.onerror?.();
             return;
           }
@@ -391,8 +390,9 @@ test('PDF export retries alternate libraries and reports failed signature depend
     form.pdfValidation = () => true;
     form.toast = (message) => messages.push(message);
     await form.exportPdf();
-    for (const suffix of ['pdfmake-0.2.20.min.js', 'vfs_fonts-0.2.20.js', 'pdf-lib.min.js']) {
-      assert.equal(requests.filter((url) => url.endsWith(suffix)).length, 2, suffix);
+    for (const [local, cdn] of [['pdfmake-0.2.20.min.js', 'pdfmake.min.js'], ['vfs_fonts-0.2.20.js', 'vfs_fonts.js'], ['pdf-lib.min.js', 'pdf-lib.min.js']]) {
+      assert.equal(requests.filter((url) => url.endsWith('/SiteAssets/js/' + local)).length, 1, local);
+      assert.equal(requests.filter((url) => url.startsWith('https://cdn.jsdelivr.net/') && url.endsWith('/' + cdn)).length, 1, cdn);
     }
     assert.equal(downloaded, 1);
     assert.equal(fieldWasAdded, true);
@@ -418,6 +418,7 @@ test('role changes keep self-check answers and progress synchronized', async () 
     virtualConsole,
     beforeParse (window) {
       window.HTMLCanvasElement.prototype.getContext = () => ({ clearRect () {} });
+      window.CSS = { escape: (value) => value };
     }
   });
 
@@ -426,29 +427,33 @@ test('role changes keep self-check answers and progress synchronized', async () 
     const doc = dom.window.document;
     const form = dom.window.__checkFormInstance;
     const badge = () => doc.getElementById('badge-1').textContent.trim();
-    const select = (id) => doc.getElementById(id).click();
+    // Progress refreshes are debounced (scheduleUpdateProgress, 50 ms); wait them out.
+    const select = async (id) => {
+      doc.getElementById(id).click();
+      await new Promise((resolve) => dom.window.setTimeout(resolve, 80));
+    };
 
     assert.ok(form);
     assert.equal(badge(), '0 / 11');
-    select('sc_role_eit');
+    await select('sc_role_eit');
     assert.equal(doc.getElementById('sc11_no').checked, true);
     assert.equal(badge(), '1 / 11');
     assert.equal(doc.getElementById('progressPct').textContent, '6');
-    select('sc1_yes');
+    await select('sc1_yes');
     form.updateProgress();
     assert.equal(badge(), '2 / 11');
-    select('sc11_yes');
+    await select('sc11_yes');
     assert.equal(doc.getElementById('sc11_yes').checked, true);
     assert.equal(form.formState.sc[11], 'yes');
     assert.equal(badge(), '2 / 11');
-    select('sc_role_eng');
+    await select('sc_role_eng');
     assert.equal(doc.getElementById('sc11_no').checked, false);
     assert.equal(doc.getElementById('sc11_yes').checked, false);
     assert.equal(form.formState.sc[11], undefined);
     assert.equal(form.formState.sc[1], 'yes');
     assert.equal(badge(), '1 / 11');
     assert.equal(doc.getElementById('progressPct').textContent, '9');
-    select('sc_role_eit');
+    await select('sc_role_eit');
     assert.equal(form.formState.sc[11], 'no');
     assert.equal(badge(), '2 / 11');
     assert.deepEqual(errors, []);
@@ -613,12 +618,19 @@ test('PDF includes embedded screenshots from all comment editors and saved HTML'
           }
           set src (value) {
             this.source = value;
-            window.queueMicrotask(() => value.includes('invalid') ? this.onerror() : this.onload());
+            window.queueMicrotask(() => value.includes('invalid') ? this.onerror?.() : this.onload?.());
+          }
+          // The form waits on image.decode(); mirror the onload/onerror outcome.
+          decode () {
+            return this.source?.includes('invalid')
+              ? Promise.reject(new Error('decode failed'))
+              : Promise.resolve();
           }
         };
         window.HTMLCanvasElement.prototype.getContext = function () {
           return {
             clearRect () {},
+            fillRect () {},
             drawImage: (image) => { this.imageSource = image.source; }
           };
         };
@@ -677,8 +689,9 @@ test('PDF includes embedded screenshots from all comment editors and saved HTML'
           if (index === 1 || index >= 4) assert.equal(cells[column].stack.some((entry) => entry.text === 'None'), false);
         }
       }
+      // Comment text is emitted as styled runs so bold/italic survive into the PDF.
       assert.equal(reviewSections[0].stack.find((item) => item.stack?.[0]?.table?.body?.[0]?.[0]?.text === 'Comments & Corrections')
-        .stack[0].table.body[1][0].stack[0].text, 'Fallback text');
+        .stack[0].table.body[1][0].stack[0].text.map((run) => run.text).join(''), 'Fallback text');
 
       doc.getElementById('checkerComments-editor').innerHTML = '<img src="https://example.invalid/screenshot.png">';
       await assert.rejects(form.buildPdfForTest(), /not an embedded image/);
