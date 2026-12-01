@@ -18,8 +18,22 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap">
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=block">
-
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var ready = function () { root.classList.add('icons-ready'); };
+        setTimeout(ready, 3000);
+        if (document.fonts && document.fonts.load) {
+          // Runs after the icon stylesheet, so its @font-face is known and this starts the download.
+          document.fonts.load('20px "Material Symbols Sharp"', 'info').then(function (faces) {
+            if (faces.length) ready(); else document.fonts.ready.then(ready, ready);
+          }, ready);
+        } else {
+          ready();
+        }
+      })();
+    </script>
     <!-- Quill CSS loaded on demand (lazy) -->
     <style>
     /* ============================================================
@@ -306,16 +320,21 @@
 
     .header-logo {
       width: 192px;
-      background: var(--color-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
+    .header-logo {
+      padding: var(--space-12) var(--space-16);
+      box-sizing: border-box;
+    }
+
     .header-logo svg {
-      width: 28px;
-      height: 28px;
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .header-group {
@@ -1158,7 +1177,7 @@
     .pill-group label {
       font-size: var(--font-size-xs);
       font-weight: 600;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       cursor: pointer;
       color: var(--text-muted);
       transition: background-color 0.3s ease, color 0.3s ease, border 0.01s ease;
@@ -1225,7 +1244,7 @@
 
     /* Yes/No only variant (no N/A column) */
     .pill-group--yes-no .pill-slot-empty {
-      width: 36px;
+      width: 44px;
       color: transparent;
       white-space: nowrap;
       pointer-events: none;
@@ -1281,7 +1300,7 @@
     }
 
     #main>#globalNotice.notice {
-      margin: 0 0 var(--gap-xs) 0;
+      margin: 0 0 var(--gap-lg) 0;
     }
 
     .notice.warn,
@@ -1805,9 +1824,14 @@
       height: auto;
       overflow: hidden;
       box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+
     }
 
     .comments-area .ql-editor {
+      flex: 1 1 auto;
+
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
       font-family: var(--font-sans);
@@ -2377,7 +2401,8 @@
     const URL_PREFIX = 'https://hydroshare.bchydro.bc.ca';
     const CDN_ALT_WITH_PREFIX = Object.freeze(Object.fromEntries(Object.entries(CDN_ALT).map(([key, url]) => [key, URL_PREFIX + url])));
 
-    const BC_HYDRO_LOGO_URL = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-colour-rgb.png';
+
+    const BC_HYDRO_LOGO_SVG = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-colour-rgb.SVG';
 
     const PDF_PAGE_SIZE = Object.freeze({ width: 595.28, height: 841.89 }); // A4 in points
     const PDF_PAGE_MARGINS = Object.freeze([40, 25, 40, 30]);
@@ -2763,7 +2788,7 @@
           const disabled = binary && value === 'na';
           return [
             el('input', { ...attrs, type: 'radio', name, id, value, disabled }),
-            el('label', { for: id, text: disabled ? ' ' : text, disabled }),
+            el('label', { for: id, ...(disabled ? {class: 'pill-slot-empty'} : {}), text: disabled ? ' ' : text, disabled }),
           ];
         });
       }
@@ -3339,11 +3364,7 @@
           el(
             'div',
             null,
-            el('img', {
-              class: 'header-logo',
-              src: 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-reversed.jpg',
-              alt: 'BC Hydro logo',
-            })
+            el('div', { class: 'header-logo' }, BC_HYDRO_LOGO_SVG)
           ),
           el(
             'div',
@@ -4024,6 +4045,7 @@
       #el;
       #text;
       #timer = null;
+      #lastTrigger = null;
 
       /**
        * @param {HTMLElement|null} el Notice container.
@@ -4032,6 +4054,13 @@
       constructor(el, textEl) {
         this.#el = el;
         this.#text = textEl;
+        // Remember the last control the user interacted with, so the notice can appear next to it.
+        const track = (e) => {
+          if (e.target instanceof Element && !this.#el?.contains(e.target)) this.#lastTrigger = e.target;
+        };
+        document.addEventListener('pointerdown', track, true);
+        document.addEventListener('focusin', track, true);
+        document.addEventListener('change', track, true);
       }
 
       /**
@@ -4046,6 +4075,7 @@
         this.#text.innerHTML = msg;
         this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
         this.#el.classList.add(type);
+        this.#placeNearTrigger();
         clearTimeout(this.#timer);
         this.#timer = setTimeout(() => this.hide(), duration);
       }
@@ -4058,6 +4088,47 @@
         if (!this.#el) return;
         this.#el.classList.add('hidden');
         clearTimeout(this.#timer);
+      }
+
+      /**
+       * Moves the notice into the gap between two adjacent visible cards (top-level cards
+       * and the actions bar) whose midpoint is vertically closest to the triggering control.
+       * Keeps the trigger where it was on screen, then scrolls just enough to show the notice.
+       * @returns {void}
+       */
+      #placeNearTrigger () {
+        const parent = this.#el.parentElement;
+        const trigger = this.#lastTrigger?.isConnected ? this.#lastTrigger : document.activeElement;
+        if (!parent || !(trigger instanceof Element) || trigger === document.body) return;
+
+        const blocks = [...parent.children].filter(
+          (n) => n !== this.#el && (n.matches('.card, .actions')) && n.getClientRects().length > 0
+        );
+        if (blocks.length < 2) return;
+
+        const triggerRect = trigger.getBoundingClientRect();
+        if (!triggerRect.width && !triggerRect.height) return;
+        const y = triggerRect.top + triggerRect.height / 2;
+
+        let best = null;
+        let bestDist = Infinity;
+        for (let i = 1; i < blocks.length; i++) {
+          const gapY = (blocks[i - 1].getBoundingClientRect().bottom + blocks[i].getBoundingClientRect().top) / 2;
+          const dist = Math.abs(gapY - y);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = blocks[i];
+          }
+        }
+        if (!best) return;
+
+        if (this.#el.nextElementSibling !== best) {
+          const before = trigger.getBoundingClientRect().top;
+          parent.insertBefore(this.#el, best);
+          const shift = trigger.getBoundingClientRect().top - before;
+          if (shift) window.scrollBy(0, shift);
+        }
+        this.#el.scrollIntoView?.({ block: 'nearest' });
       }
     }
 
@@ -4774,7 +4845,6 @@
             if (mode === 'quill') this.#initQuillEditor(id, placeholder);
             else this.#initFallbackEditor(id, placeholder);
           }
-          this.syncHeights();
           if (shouldFocus) this.#focusEditorNear(activeWrapper);
         }).catch(err => {
           console.error('Comment editor initialization failed:', err);
@@ -4879,7 +4949,6 @@
       setHtml (fieldId, html) {
         const ad = this.#adapter(fieldId);
         ad.setHtml(html);
-        if (ad.container) this.scheduleSyncHeights();
       }
 
       /**
@@ -4976,7 +5045,6 @@
           this.#setQuillHtml(quill, existingHtml);
         }
         this.#bindQuillEditor(quill, fieldId);
-        this.scheduleSyncHeights();
       }
 
       /**
@@ -4986,14 +5054,11 @@
        * @returns {void}
        */
       #bindQuillEditor (quill, fieldId) {
-        // Sync the hidden field and schedule a sizing pass after changes.
+        // Keep the hidden field in sync after changes.
         quill.on('text-change', () => {
           this.syncHidden(fieldId);
-          this.scheduleSyncHeights();
         });
         quill.root.tabIndex = 0;
-        // Pasted images change height when they finish loading (load doesn't bubble, so capture).
-        quill.root.addEventListener('load', () => this.scheduleSyncHeights(), true);
       }
 
       // ---------- Fallback editors (Quill failed / unavailable) ----------
@@ -5041,7 +5106,6 @@
           hint.textContent = 'Tip: Ctrl+V to paste screenshots inside the comment box.';
           commentsArea.appendChild(hint);
         }
-        this.scheduleSyncHeights();
       }
 
       /**
@@ -5086,10 +5150,8 @@
         editor.addEventListener('input', () => {
           this.syncHidden(fieldId);
           this.updatePlaceholder(editor);
-          this.scheduleSyncHeights();
         });
         editor.addEventListener('blur', () => this.updatePlaceholder(editor));
-        editor.addEventListener('load', () => this.scheduleSyncHeights(), true);
         editor.addEventListener('paste', e => {
           const items = e.clipboardData?.items;
           if (!items) return;
@@ -5127,7 +5189,6 @@
           this.#insertImage(editor, await readBlobAsDataUrl(file));
           this.syncHidden(fieldId);
           this.updatePlaceholder(editor);
-          this.scheduleSyncHeights();
         } catch {
           this.#host.showToast('Failed to read image.', 'error');
         }
@@ -5204,111 +5265,6 @@
         document.body.appendChild(modal);
       }
 
-      // ---------- Editor sizing ----------
-
-      /**
-       * Resolves the outer container and the inner editing surface for any editor element.
-       * @param {Element|null} el A Quill container, Quill editor, or fallback editor.
-       * @returns {{container: (Element|null), surface: (Element|null)}}
-       */
-      #getNodes (el) {
-        if (!el) return { container: null, surface: null };
-        if (el.classList.contains('comments-inline-editor')) return { container: null, surface: el };
-        if (el.classList.contains('ql-editor')) return { container: el.closest('.ql-container'), surface: el };
-        if (el.classList.contains('ql-container')) return { container: el, surface: el.querySelector('.ql-editor') };
-        const container = el.closest?.('.ql-container');
-        if (container) return { container, surface: container.querySelector('.ql-editor') };
-        return { container: null, surface: el };
-      }
-
-      /**
-       * Sets an editor's height, never below the minimum.
-       * @param {Element} el Editor element.
-       * @param {number} heightPx Height in pixels.
-       * @returns {void}
-       */
-      setHeight (el, heightPx) {
-        const { container, surface } = this.#getNodes(el);
-        const minH = CONFIG.COMMENT_EDITOR_MIN_HEIGHT;
-        const px = `${Math.max(minH, heightPx)}px`;
-        if (surface) {
-          surface.style.minHeight = '0';
-          surface.style.height = px;
-        }
-        if (container) {
-          container.style.minHeight = `${minH}px`;
-          container.style.height = px;
-        }
-      }
-
-      /**
-       * Measures how tall an editor's content is.
-       * Technique: set height to auto, read scrollHeight (the natural content height), then restore
-       * the old height. The result is never below the minimum.
-       * @param {Element} el Editor element.
-       * @returns {number} Height in pixels.
-       */
-      measureHeight (el) {
-        const { container, surface } = this.#getNodes(el);
-        if (!surface) return CONFIG.COMMENT_EDITOR_MIN_HEIGHT;
-        const prevSurface = surface.style.height;
-        const prevContainer = container?.style.height;
-        surface.style.height = 'auto';
-        if (container) container.style.height = 'auto';
-        const h = Math.max(CONFIG.COMMENT_EDITOR_MIN_HEIGHT, surface.scrollHeight);
-        surface.style.height = prevSurface;
-        if (container) container.style.height = prevContainer;
-        return h;
-      }
-
-      /**
-       * Resizes one editor to fit its content.
-       * @param {Element|null} el Editor element.
-       * @returns {void}
-       */
-      autosize (el) {
-        if (el) this.setHeight(el, this.measureHeight(el));
-      }
-
-      /**
-       * Schedules a height sync when the event target is inside a comment editor.
-       * @param {Element} target Event target.
-       * @returns {void}
-       */
-      handleFieldEvent (target) {
-        if (resolveCommentEditor(target)) this.scheduleSyncHeights();
-      }
-
-      /**
-       * Sizes each editor whose comments cell does not have the hidden class.
-       * An immediate pass replaces any queued height pass.
-       * @returns {void}
-       */
-      syncHeights () {
-        if (this.#syncRaf) {
-          cancelAnimationFrame(this.#syncRaf);
-          this.#syncRaf = 0;
-        }
-        CONFIG.COMMENT_FIELDS.forEach(([fieldId]) => {
-          const editor = getById(`${fieldId}-editor`);
-          if (editor && !editor.closest('.comments-cell')?.classList.contains('hidden')) {
-            this.autosize(editor);
-          }
-        });
-      }
-
-      /**
-       * Runs syncHeights at most once per animation frame (batches rapid edits).
-       * @returns {void}
-       */
-      scheduleSyncHeights () {
-        if (this.#syncRaf) return;
-        this.#syncRaf = requestAnimationFrame(() => {
-          this.#syncRaf = 0;
-          this.syncHeights();
-        });
-      }
-
       // ---------- Clear / restore ----------
 
       /**
@@ -5348,7 +5304,6 @@
        * @returns {void}
        */
       destroy () {
-        if (this.#syncRaf) cancelAnimationFrame(this.#syncRaf);
         if (this.#quillEditors) {
           Object.values(this.#quillEditors).forEach(q => {
             q.off('text-change');
@@ -5653,7 +5608,6 @@
         this.applyVisibilityState(this.computeVisibilityState());
         this.syncCssStateClasses();
         this.updateProgress();
-        this.#comments.syncHeights();
       }
 
       /**
@@ -5881,7 +5835,6 @@
         if (target.id === 'minCheckLevel') {
           this.syncSectionVisibility();
         }
-        this.#comments.handleFieldEvent(target);
       }
 
       /**
