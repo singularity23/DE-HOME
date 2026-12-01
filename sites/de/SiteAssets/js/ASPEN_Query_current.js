@@ -17,7 +17,6 @@ javascript: (function () {
     lastQuery: null,
     queryCount: 0,
     startTime: null,
-    cacheIdleTimer: null,
   });
 
   // ============================================================================
@@ -25,7 +24,7 @@ javascript: (function () {
   // ============================================================================
 
   const CONFIG = Object.freeze({
-    version: '2.6.1',
+    version: '2.7.0',
     debug: false,
 
     selectors: Object.freeze({
@@ -48,12 +47,9 @@ javascript: (function () {
     // Input validation with named capture groups
     patterns: Object.freeze({
       device: /^(?<prefix>[A-Z]{3})\s(?<type>4|12|25|35)F(?<number>\d{2,3})(?<suffix>[A-Z]?)$/i,
-      get input () {
+      get input() {
         // Strip anchors and named-group syntax for use as the HTML pattern attribute
-        return new RegExp(
-          this.device.source.replace(/\?<[^>]+>/g, ''),
-          this.device.flags
-        );
+        return new RegExp(this.device.source.replace(/\?<[^>]+>/g, ''), this.device.flags);
       },
     }),
 
@@ -80,16 +76,49 @@ javascript: (function () {
     // SQL query configuration
     sql: Object.freeze({
       settingNames: Object.freeze([
-        '51P1P', '51P1TD', '51P1C', '50P1P', '50P2P', '50P3P', '50P4P', '50P5P',
-        '67P2D', '67P3D', '67P4D', '51G1P', '51G1TD', '51G1C', '50G1P', '50G5P',
-        '51PP', '51PTD', '51PC', '51GP', '51GTD', '51GC', '51P', '51TD', '51C',
-        '50L', '50LT', '50H', '51NP', '51NTD', '51NC', '50NL', '50NLT', '50NH',
-        '51QP', '51QTD', '51QC', '79OI1',
+        '51P1P',
+        '51P1TD',
+        '51P1C',
+        '50P1P',
+        '50P2P',
+        '50P3P',
+        '50P4P',
+        '50P5P',
+        '67P2D',
+        '67P3D',
+        '67P4D',
+        '51G1P',
+        '51G1TD',
+        '51G1C',
+        '50G1P',
+        '50G5P',
+        '51PP',
+        '51PTD',
+        '51PC',
+        '51GP',
+        '51GTD',
+        '51GC',
+        '51P',
+        '51TD',
+        '51C',
+        '50L',
+        '50LT',
+        '50H',
+        '51NP',
+        '51NTD',
+        '51NC',
+        '50NL',
+        '50NLT',
+        '50NH',
+        '51QP',
+        '51QTD',
+        '51QC',
+        '79OI1',
       ]),
 
+      // Results are detected by polling for a change of the grid fingerprint until `timeout`.
       timing: Object.freeze({
-        queryDelay: 3000,
-        timeout: 15000,
+        timeout: 30000,
         pollInterval: 200,
         startDelay: 300,
       }),
@@ -160,22 +189,11 @@ javascript: (function () {
       AREVA: 'AREVA',
       UNKNOWN: 'UNKNOWN', // Consistent casing
     }),
-
-    // Performance and caching settings
-    performance: Object.freeze({
-      maxCacheSize: 50, // Maximum cached SQL queries
-      debounceDelay: 300, // Input debounce delay (ms)
-      throttleLimit: 1000, // Event throttle limit (ms)
-      maxRetries: 1, // Maximum query retries
-      /** Clear SQL + DOM element caches after this many ms with no cache use */
-      cacheIdleClearMs: 5 * 60 * 1000,
-    }),
   });
 
   // ============================================================================
   // STATE MANAGEMENT
   // ============================================================================
-
 
   let state = { ...INITIAL_STATE };
 
@@ -184,11 +202,11 @@ javascript: (function () {
      * Updates state with validation and change tracking
      * @param {Object} updates - State updates to apply
      */
-    get (key) {
+    get(key) {
       return state[key];
     },
 
-    update (updates) {
+    update(updates) {
       if (!updates || typeof updates !== 'object') throw new Error('State updates must be an object');
 
       Object.assign(state, updates);
@@ -198,28 +216,10 @@ javascript: (function () {
     /*
      * Resets state to initial values
      */
-    reset () {
+    reset() {
       Object.assign(state, { ...INITIAL_STATE });
       MyConsole.debug('State reset');
     },
-  };
-
-  /*
-   * Resets idle timer: after cacheIdleClearMs with no further cache activity, SQL + DOM caches clear.
-   */
-  const _touchCacheIdleClear = () => {
-    const delay = CONFIG.performance.cacheIdleClearMs;
-    if (!delay || delay <= 0) return;
-
-    let cacheIdleTimer = StateManager.get('cacheIdleTimer');
-    clearTimeout(cacheIdleTimer);
-    cacheIdleTimer = setTimeout(() => {
-      StateManager.update({ cacheIdleTimer: null });
-      SQL.clearCache();
-      DOM.clearCache();
-      MyConsole.debug('SQL and DOM caches auto-cleared after idle period');
-    }, delay);
-    StateManager.update({ cacheIdleTimer });
   };
 
   // ============================================================================
@@ -227,28 +227,27 @@ javascript: (function () {
   // ============================================================================
 
   const MyConsole = {
-    log (...args) {
+    log(...args) {
       const timestamp = new Date().toISOString();
       console.log(`[ASPEN ${timestamp}]:`, ...args);
     },
 
-    debug (...args) {
+    debug(...args) {
       if (CONFIG.debug) {
         const timestamp = new Date().toISOString();
         console.log(`[ASPEN ${timestamp}]:`, ...args);
       }
     },
 
-    table (...args) {
+    table(...args) {
       if (CONFIG.debug) {
         console.table(...args);
       }
     },
   };
 
-
   const ErrorHandler = {
-    _normalizeLogArgs (contextOrError = '', errorOrContext = null) {
+    _normalizeLogArgs(contextOrError = '', errorOrContext = null) {
       const contextFirst = typeof contextOrError === 'string';
       const errorFirst = typeof errorOrContext === 'string' && !contextFirst;
 
@@ -257,35 +256,29 @@ javascript: (function () {
       return { context: '', error: contextOrError };
     },
 
-    log (contextOrError = '', errorOrContext = null) {
+    log(contextOrError = '', errorOrContext = null) {
       const { context, error } = this._normalizeLogArgs(contextOrError, errorOrContext);
       const contextText = context ? ` [${context}]` : '';
       console.error(`ASPEN Query Error${contextText}:`, error);
       if (CONFIG.debug) console.trace();
     },
 
-    notify (userMessage, error = null) {
+    notify(userMessage, error = null) {
       DOM.showWarning(userMessage);
       if (error) this.log('User Notification', error);
     },
 
-    handle (error, context = '', userMessage = CONFIG.messages.error.general) {
+    handle(error, context = '', userMessage = CONFIG.messages.error.general) {
       this.log(context, error);
       this.notify(userMessage);
     },
   };
-
 
   // ============================================================================
   // SQL GENERATION
   // ============================================================================
 
   const SQL = {
-    // Cache management
-    _cache: new Map(),
-    _componentCache: new Map(),
-    _stats: { hits: 0, misses: 0, generated: 0 },
-
     // Optimized regex patterns for SQL minification
     _regexPatterns: Object.freeze({
       lineComments: /--.*$/gm,
@@ -301,7 +294,7 @@ javascript: (function () {
      * @returns {string} Sanitized input code
      * @throws {Error} If input code is invalid
      */
-    _validateInput (inputCode) {
+    _validateInput(inputCode) {
       if (!inputCode || typeof inputCode !== 'string') throw new Error('Input code must be a non-empty string');
 
       const trimmed = inputCode.trim().toUpperCase();
@@ -316,7 +309,7 @@ javascript: (function () {
      * @returns {string} Validated status
      * @throws {Error} If status is invalid
      */
-    _validateStatus (status) {
+    _validateStatus(status) {
       const validStatuses = [CONFIG.status.IN_SERVICE, CONFIG.status.ISSUED];
       if (!validStatuses.includes(status)) throw new Error(`Invalid status: ${status}`);
       return status;
@@ -327,7 +320,7 @@ javascript: (function () {
      * @param {string} sql - SQL query string
      * @returns {string} Minified SQL
      */
-    _minify (sql) {
+    _minify(sql) {
       if (!sql?.trim()) return '';
 
       try {
@@ -351,72 +344,24 @@ javascript: (function () {
      * @returns {string} Generated and minified SQL query
      * @throws {Error} For invalid input parameters
      */
-    generate (inputCode, status = CONFIG.status.IN_SERVICE) {
+    generate(inputCode, status = CONFIG.status.IN_SERVICE) {
       try {
         // Validate inputs
         const validatedCode = this._validateInput(inputCode);
         const validatedStatus = this._validateStatus(status);
-        // Check cache first
-        const cacheKey = `${validatedCode}|${validatedStatus}`;
-
-        if (this._cache.has(cacheKey)) {
-          this._stats.hits++;
-          MyConsole.debug(`SQL cache hit for: ${cacheKey}`);
-          return this._cache.get(cacheKey);
-        }
-
-        // Generate new SQL
-        this._stats.misses++;
-        const sql = this._buildSQL(validatedCode, validatedStatus);
-        const minifiedSql = this._minify(sql);
-
-        // Cache with size management
-        this._cacheWithLimit(cacheKey, minifiedSql);
-        this._stats.generated++;
-
-        MyConsole.debug(`SQL generated for: ${cacheKey}`);
-        return minifiedSql;
+        // Building the string takes microseconds, so it is not cached.
+        return this._minify(this._buildSQL(validatedCode, validatedStatus));
       } catch (error) {
         ErrorHandler.log('SQL generation failed:', error);
         throw error;
-      } finally {
-        _touchCacheIdleClear();
       }
-    },
-
-    /*
-     * Manages cache size to prevent memory leaks
-     * @private
-     */
-    _cacheWithLimit (key, value) {
-      if (this._cache.size >= CONFIG.performance.maxCacheSize) {
-        // Remove oldest entries (FIFO)
-        const firstKey = this._cache.keys().next().value;
-        this._cache.delete(firstKey);
-      }
-      this._cache.set(key, value);
-    },
-
-    /*
-     * Gets cached SQL component list with validation
-     * @private
-     */
-    _getCachedList (key, array) {
-      if (!Array.isArray(array)) throw new Error(`Expected array for key '${key}'`);
-
-      MyConsole.debug(`Getting cached list for: ${this._formatSqlList(array)}`);
-      if (!this._componentCache.has(key)) {
-        this._componentCache.set(key, this._formatSqlList(array));
-      }
-      _touchCacheIdleClear();
-      return this._componentCache.get(key);
     },
 
     /*
      * Formats array as SQL IN list with proper escaping
      * @private
      */
-    _formatSqlList (array) {
+    _formatSqlList(array) {
       return array
         .filter((item) => item != null)
         .map((item) => `'${String(item).replace(/'/g, `''`)}'`) // Remove null/undefined
@@ -427,9 +372,9 @@ javascript: (function () {
      * Builds complete SQL query string with proper formatting
      * @private
      */
-    _buildSQL (inputCode, status) {
+    _buildSQL(inputCode, status) {
       try {
-        const settingsList = this._getCachedList('settings', CONFIG.sql.settingNames);
+        const settingsList = this._formatSqlList(CONFIG.sql.settingNames);
         const lobLen = CONFIG.sql.dbmsLobLength;
 
         const baseSettings = `
@@ -630,56 +575,12 @@ javascript: (function () {
         const sql = `${baseSettings} ${enableSettings} ${selCtr} ${selTr} 
         ${arevaMain} UNION ALL ${selMain} UNION ALL ${electroMain}`;
         return sql;
-
       } catch (error) {
         ErrorHandler.log('SQL building failed:', error);
-        throw new Error(`Failed to build SQL query: ${error.message} `);
-      }
-    },
-
-    /*
-     * Clears all caches and resets statistics
-     */
-    clearCache () {
-      this._cache.clear();
-      this._componentCache.clear();
-      this._stats = { hits: 0, misses: 0, generated: 0 };
-      MyConsole.debug('SQL caches cleared');
-    },
-
-    /*
-     * Gets cache performance statistics
-     * @returns {Object} Cache statistics
-     */
-    getStats () {
-      return {
-        ...this._stats,
-        cacheSize: this._cache.size,
-        componentCacheSize: this._componentCache.size,
-        hitRatio: this._stats.hits > 0
-          ? (this._stats.hits / (this._stats.hits + this._stats.misses)).toFixed(3)
-          : '0.000',
-        memoryUsage: this._estimateMemoryUsage(),
-      };
-    },
-
-    /*
-     * Estimates memory usage of caches
-     * @returns {string} Estimated memory usage
-     * @private
-     */
-    _estimateMemoryUsage () {
-      try {
-        const cacheEntries = Array.from(this._cache.values()).join('');
-        const componentEntries = Array.from(this._componentCache.values()).join('');
-        const totalChars = cacheEntries.length + componentEntries.length;
-        return `~${Math.round((totalChars * 2) / 1024)} KB`; // Rough estimate (2 bytes per char)
-      } catch {
-        return 'Unknown';
+        throw new Error(`Failed to build SQL query: ${error.message} `, { cause: error });
       }
     },
   };
-
 
   // ============================================================================
   // UTILITY FUNCTIONS
@@ -693,7 +594,7 @@ javascript: (function () {
      * @param {*} defaultValue - Default value if path not found
      * @returns {*} Property value or default
      */
-    safeGet (obj, path, defaultValue = null) {
+    safeGet(obj, path, defaultValue = null) {
       if (!obj || typeof obj !== 'object' || !path) return defaultValue;
 
       try {
@@ -713,11 +614,15 @@ javascript: (function () {
      * @param {*} value - Value to convert
      * @returns {Array} Converted array
      */
-    toArray (value) {
+    toArray(value) {
       if (value === null || value === undefined) return [];
       if (Array.isArray(value)) return [...value];
       if (typeof value === 'object' && typeof value.length === 'number') {
-        try { return Array.from(value); } catch { return []; }
+        try {
+          return Array.from(value);
+        } catch {
+          return [];
+        }
       }
       if (typeof value === 'object') return Object.values(value);
       return [value];
@@ -728,7 +633,7 @@ javascript: (function () {
      * @param {*} value - Value to check
      * @returns {boolean} True if non-empty array
      */
-    hasElements (value) {
+    hasElements(value) {
       return Array.isArray(value) && value.length > 0;
     },
 
@@ -738,7 +643,7 @@ javascript: (function () {
      * @param {*} value - Value to test
      * @returns {boolean} True if pattern matches
      */
-    validatePattern (pattern, value) {
+    validatePattern(pattern, value) {
       if (!(pattern instanceof RegExp)) return false;
       try {
         return pattern.test(String(value.trim() || ''));
@@ -749,42 +654,11 @@ javascript: (function () {
     },
 
     /*
-     * Debounces function execution
-     * @param {Function} func - Function to debounce
-     * @param {number} delay - Delay in milliseconds
-     * @returns {Function} Debounced function
-     */
-    debounce (func, delay = CONFIG.performance.debounceDelay) {
-      let timeoutId;
-      return function (...args) {
-        clearTimeout(timeoutId);
-        timeoutId = setTimeout(() => func.apply(this, args), delay);
-      };
-    },
-
-    /*
-     * Throttles function execution
-     * @param {Function} func - Function to throttle
-     * @param {number} limit - Time limit in milliseconds
-     * @returns {Function} Throttled function
-     */
-    throttle (func, limit = CONFIG.performance.throttleLimit) {
-      let inThrottle;
-      return function (...args) {
-        if (!inThrottle) {
-          func.apply(this, args);
-          inThrottle = true;
-          setTimeout(() => (inThrottle = false), limit);
-        }
-      };
-    },
-
-    /*
      * Validates device code format
      * @param {string} code - Device code to validate
      * @returns {boolean} True if valid format
      */
-    isValidDeviceCode (code) {
+    isValidDeviceCode(code) {
       return this.validatePattern(CONFIG.patterns.device, code);
     },
 
@@ -793,33 +667,8 @@ javascript: (function () {
      * @param {string} code - Device code to format
      * @returns {string} Formatted code
      */
-    formatDeviceCode (code) {
+    formatDeviceCode(code) {
       return String(code || '').toUpperCase();
-    },
-
-    /*
-     * Creates a retry wrapper for async functions
-     * @param {Function} asyncFn - Async function to retry
-     * @param {number} maxRetries - Maximum retry attempts
-     * @param {number} delay - Delay between retries
-     * @returns {Function} Wrapped function with retry logic
-     */
-    withRetry (asyncFn, maxRetries = CONFIG.performance.maxRetries, delay = 1000) {
-      return async function retryWrapper (...args) {
-        let lastError;
-        for (let attempt = 0; attempt <= maxRetries; attempt++) {
-          try {
-            return await asyncFn.apply(this, args);
-          } catch (error) {
-            StateManager.update({ lastError: error });
-            if (attempt < maxRetries) {
-              MyConsole.debug(`Retry attempt ${attempt + 1}/${maxRetries} after error:`, error.message);
-              await new Promise((resolve) => setTimeout(resolve, delay * (attempt + 1))); // Exponential backoff
-            }
-          }
-        }
-        throw lastError;
-      };
     },
 
     /*
@@ -827,9 +676,9 @@ javascript: (function () {
      * @param {string} label - Performance label
      * @returns {Function} Function to end timing
      */
-    startTiming (label) {
+    startTiming(label) {
       const startTime = performance.now();
-      return function endTiming () {
+      return function endTiming() {
         const duration = performance.now() - startTime;
         MyConsole.log(`${label}: ${duration.toFixed(2)}ms`);
         return duration;
@@ -842,8 +691,6 @@ javascript: (function () {
   // ============================================================================
 
   const DOM = {
-    // Element cache for improved performance
-    _elementCache: new Map(),
     _propertySetters: new Map([
       ['style', (el, val) => (el.style.cssText = val)],
       ['textContent', (el, val) => (el.textContent = val)],
@@ -853,7 +700,6 @@ javascript: (function () {
       ['id', (el, val) => (el.id = val)],
       ['title', (el, val) => (el.title = val)],
       ['placeholder', (el, val) => (el.placeholder = val)],
-
     ]),
 
     /*
@@ -863,7 +709,7 @@ javascript: (function () {
      * @returns {HTMLElement} Created element
      * @throws {Error} If element creation fails
      */
-    createElement (tag, options = {}) {
+    createElement(tag, options = {}) {
       if (!tag || typeof tag !== 'string') {
         throw new Error('Invalid tag name for createElement');
       }
@@ -880,8 +726,11 @@ javascript: (function () {
           } else if (key === 'classList') {
             element.classList.add(...value.split(/\s+/).filter(Boolean));
           } else {
-            try { element[key] = value; }
-            catch { element.setAttribute(key, String(value)); }
+            try {
+              element[key] = value;
+            } catch {
+              element.setAttribute(key, String(value));
+            }
           }
         });
         return element;
@@ -892,54 +741,23 @@ javascript: (function () {
     },
 
     /*
-     * Gets element by ID with intelligent caching
+     * Gets element by ID (getElementById is already a fast hash lookup, so no cache is kept)
      * @param {string} id - Element ID
      * @param {boolean} [silent=false] - Suppress warnings
      * @returns {HTMLElement|null} Found element or null
      */
-    getElement (id, silent = false) {
-      if (!id || typeof id !== 'string') {
-        if (!silent) MyConsole.debug('Invalid element ID provided:', id);
-        return null;
-      }
-
-      try {
-        // Check cache first
-        if (this._elementCache.has(id)) {
-          const element = this._elementCache.get(id);
-          // Verify element is still in DOM
-          if (document.contains(element)) return element;
-          // Remove stale cache entry
-          this._elementCache.delete(id);
-        }
-
-        // Query DOM
-        const element = document.getElementById(id);
-
-        if (!element && !silent) MyConsole.debug(`Element with id '${id}' not found in DOM`);
-        // Cache successful lookups
-        if (element) this._elementCache.set(id, element);
-        return element;
-      } catch (error) {
-        if (!silent) ErrorHandler.log('Element lookup failed:', error);
-        return null;
-      } finally {
-        _touchCacheIdleClear();
-      }
+    getElement(id, silent = false) {
+      const element = typeof id === 'string' && id ? document.getElementById(id) : null;
+      if (!element && !silent) MyConsole.debug(`Element with id '${id}' not found in DOM`);
+      return element;
     },
 
-    cacheElement (id, element) {
-      if (id && element) {
-        this._elementCache.set(id, element);
-        _touchCacheIdleClear();
-      }
-    },
     /*
      * Shows warning message with enhanced UX
      * @param {string} message - Warning message text
      * @param {string} [type='warning'] - Message type (warning, error, info)
      */
-    showWarning (message, type = 'warning') {
+    showWarning(message, type = 'warning') {
       const warningEl = this.getElement(CONFIG.selectors.warning, true);
       if (!warningEl) return;
 
@@ -956,7 +774,7 @@ javascript: (function () {
      * Shows success message
      * @param {string} message - Success message
      */
-    showSuccess (message) {
+    showSuccess(message) {
       this.showWarning(message, 'success');
     },
 
@@ -964,7 +782,7 @@ javascript: (function () {
      * Shows error message
      * @param {string} message - Error message
      */
-    showError (message) {
+    showError(message) {
       this.showWarning(message, 'error');
     },
 
@@ -972,18 +790,20 @@ javascript: (function () {
      * Shows info message
      * @param {string} message - Info message
      */
-    showInfo (message) {
+    showInfo(message) {
       this.showWarning(message, 'info');
     },
 
     /*
      * Resets application state through StateManager
      */
-    resetState () { StateManager.reset(); },
+    resetState() {
+      StateManager.reset();
+    },
     /*
      * Clears all UI elements and state
      */
-    clearAll () {
+    clearAll() {
       try {
         // Clear messages
         this.showWarning('');
@@ -996,35 +816,23 @@ javascript: (function () {
         if (sqlEditor) sqlEditor.textContent = '';
         // Reset state
         this.resetState();
-        // Clear element cache for removed elements
-        this._clearStaleCache();
       } catch (error) {
         ErrorHandler.log('Clear all failed:', error);
-      }
-    },
-
-    /*
-     * Removes stale entries from element cache
-     * @private
-     */
-    _clearStaleCache () {
-      for (const [id, element] of this._elementCache.entries()) {
-        if (!document.contains(element)) this._elementCache.delete(id);
       }
     },
     /*
      * Injects CSS for input validation styling
      */
-    injectStyles () {
+    injectStyles() {
       if (this.getElement(CONFIG.selectors.style, true)) return;
 
       const style = this.createElement('style', { id: CONFIG.selectors.style });
       style.textContent = `
-        input:valid { background-color: #dcf1da; }
-        input:invalid { background-color: #fedad0; }
+        #searchInput:valid { background-color: #dcf1da; }
+        #searchInput:invalid { background-color: #fedad0; }
         .aspen-search-wrapper {padding: 10px;box-shadow: rgba(23, 43, 77, 0.1) 0px 2px 2px, rgba(23, 43, 77, 0.1) 2px 2px 2px; justify-content: center; display: grid;grid-template-columns: minmax(150px, 13%) minmax(150px, 7%);grid-template-rows: 1fr 1fr;grid-column-gap: 10px; z-index: 1000;}
         .aspen-warning { color: #fa4616; font-size: 0.9rem; margin: auto 5px; font-weight: bold; grid-column: 1 / span 2; grid-row: 2; }
-        .aspen-table { border-collapse: collapse; max-width: 100%; font-family: monospace; font-size: 0.9rem; border: 1px solid #bbb; box-shadow: rgba(23, 43, 77, 0.1) 0px 2px 2px, rgba(23, 43, 77, 0.1) 2px 2px 2pxs; text-wrap-style: balance; }
+        .aspen-table { border-collapse: collapse; max-width: 100%; font-family: monospace; font-size: 0.9rem; border: 1px solid #bbb; box-shadow: rgba(23, 43, 77, 0.1) 0px 2px 2px, rgba(23, 43, 77, 0.1) 2px 2px 2px; text-wrap-style: balance; }
         .aspen-table th { padding: 8px;  text-align: left; background-color: #eee; font-weight: bold; border: 1px solid #bbb; font-size: 1rem; }
         .aspen-table td { padding: 6px;  vertical-align: middle; white-space: pre-wrap; border: 1px solid #bbb; }
         .aspen-container { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
@@ -1035,37 +843,20 @@ javascript: (function () {
       document.head.appendChild(style);
     },
 
-    attachEventListener (element, event, handler, options = {}) {
+    attachEventListener(element, event, handler, options = {}) {
       if (!element || typeof handler !== 'function') {
         throw new Error('Invalid element or handler for addEventListener');
       }
 
       const wrapped = (e) => {
-        try { return handler(e); }
-        catch (error) { ErrorHandler.log(`Event handler error for ${event}:`, error); }
+        try {
+          return handler(e);
+        } catch (error) {
+          ErrorHandler.log(`Event handler error for ${event}:`, error);
+        }
       };
       element.addEventListener(event, wrapped, options);
       return () => element.removeEventListener(event, wrapped, options);
-    },
-
-    /*
-     * Gets cache statistics
-     * @returns {Object} Cache statistics
-     */
-    getCacheStats () {
-      return {
-        size: this._elementCache.size,
-        keys: Array.from(this._elementCache.keys()),
-        memoryEstimate: `~${this._elementCache.size * 50}B`, // Rough estimate
-      };
-    },
-
-    /*
-     * Clears all DOM cache
-     */
-    clearCache () {
-      this._elementCache.clear();
-      MyConsole.debug('DOM cache cleared');
     },
   };
   // ============================================================================
@@ -1073,26 +864,19 @@ javascript: (function () {
   // ============================================================================
 
   const SearchComponent = {
-    _initialized: false,
     _eventHandlers: new Map(),
     /*
-     * Initializes search component
+     * Initializes (or re-initializes) the search component.
+     * Running the bookmarklet again replaces the search bar, so handlers are never attached twice.
      */
-    async init () {
-      if (this._initialized) {
-        this._cleanupEventHandlers();
-        this._initialized = false;
-        MyConsole.debug('Search component already initialized');
-        return;
-      }
-
+    async init() {
       const endInitTiming = Utils.startTiming('SearchComponent.init');
 
       try {
+        this._cleanupEventHandlers();
         await this._createSearchUI();
         this._switchQueryEditor();
         this._attachEventHandlers();
-        this._initialized = true;
 
         MyConsole.debug('Search component initialized successfully');
       } catch (error) {
@@ -1108,7 +892,7 @@ javascript: (function () {
      * Injects external dependencies if available
      * @private
      */
-    _switchQueryEditor () {
+    _switchQueryEditor() {
       try {
         if (typeof window.editorReady === 'function') {
           window.editorReady('SQLEditor');
@@ -1128,8 +912,10 @@ javascript: (function () {
      * Creates search bar UI elements
      * @private
      */
-    async _createSearchUI () {
-      if (DOM.getElement(CONFIG.selectors.searchContainer, true)) return;
+    async _createSearchUI() {
+      // A search bar left by an earlier run of the bookmarklet still has that run's handlers
+      // attached. Replace it, so one click never starts two queries.
+      DOM.getElement(CONFIG.selectors.searchContainer, true)?.remove();
       try {
         const wrapper = DOM.createElement('div', {
           id: CONFIG.selectors.searchContainer,
@@ -1188,18 +974,10 @@ javascript: (function () {
         wrapper.append(input, userQueryMenu, warning);
         document.body.insertBefore(wrapper, document.body.firstChild);
 
-        DOM.cacheElement(CONFIG.selectors.searchContainer, wrapper);
-        DOM.cacheElement(CONFIG.selectors.input, input);
-        DOM.cacheElement(CONFIG.selectors.button, button);
-        DOM.cacheElement(CONFIG.selectors.warning, warning);
-        DOM.cacheElement(CONFIG.selectors.statusMenu, statusMenu);
-        DOM.cacheElement(CONFIG.selectors.inService, inService);
-        DOM.cacheElement(CONFIG.selectors.issued, issued);
-
         DOM.injectStyles();
       } catch (error) {
         ErrorHandler.log('Failed to create search UI:', error);
-        throw new Error('Search interface creation failed');
+        throw new Error('Search interface creation failed', { cause: error });
       }
     },
 
@@ -1207,7 +985,7 @@ javascript: (function () {
      * Attaches modern event handlers with proper error handling
      * @private
      */
-    _attachEventHandlers () {
+    _attachEventHandlers() {
       const button = DOM.getElement(CONFIG.selectors.button);
       const input = DOM.getElement(CONFIG.selectors.input);
       const inService = DOM.getElement(CONFIG.selectors.inService);
@@ -1221,34 +999,32 @@ javascript: (function () {
       const inServiceHandler = (event) => {
         event.preventDefault();
         this._handleSearch(input, CONFIG.status.IN_SERVICE);
-        DOM.showInfo(CONFIG.messages.info.searching);
       };
       this._eventHandlers.set('in-service-click', DOM.attachEventListener(inService, 'click', inServiceHandler));
 
       const issuedHandler = (event) => {
         event.preventDefault();
         this._handleSearch(input, CONFIG.status.ISSUED);
-        DOM.showInfo(CONFIG.messages.info.searching);
       };
       this._eventHandlers.set('issued-click', DOM.attachEventListener(issued, 'click', issuedHandler));
 
-      // Enter key handler
-      const keyHandler = Utils.debounce((event) => {
-        if (event.key === 'Enter') {
-          event.preventDefault();
-          this._handleSearch(input);
-          DOM.showInfo(CONFIG.messages.info.searching);
-        }
-      }, 150);
+      // Enter key: search IN SERVICE, falling back to ISSUED.
+      // Not debounced, so preventDefault() still runs while the event is being dispatched.
+      const keyHandler = (event) => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        this._handleSearch(input);
+      };
       this._eventHandlers.set('input-keydown', DOM.attachEventListener(input, 'keydown', keyHandler));
-      // Real-time input formatting and validation
-      const inputHandler = Utils.throttle(() => {
+      // Real-time input formatting and validation. Cheap, so it runs on every input event:
+      // throttling it dropped the last keystrokes and left the field lowercase or wrongly flagged.
+      const inputHandler = () => {
         const formatted = Utils.formatDeviceCode(input.value);
         if (input.value !== formatted) {
           input.value = formatted;
         }
         this._validateInputRealtime(input);
-      }, 150);
+      };
 
       this._eventHandlers.set('input-change', DOM.attachEventListener(input, 'input', inputHandler));
 
@@ -1257,11 +1033,10 @@ javascript: (function () {
       this._eventHandlers.set('input-focusin', DOM.attachEventListener(input, 'focusin', focusHandler));
 
       MyConsole.debug('Event handlers attached successfully');
-
     },
 
-    _cleanupEventHandlers () {
-      for (const [key, cleanup] of this._eventHandlers.entries()) {
+    _cleanupEventHandlers() {
+      for (const cleanup of this._eventHandlers.values()) {
         if (typeof cleanup === 'function') cleanup();
       }
       this._eventHandlers.clear();
@@ -1272,7 +1047,7 @@ javascript: (function () {
      * @param {HTMLInputElement} input - Input element to validate
      * @private
      */
-    _validateInputRealtime (input) {
+    _validateInputRealtime(input) {
       const value = input.value;
       const isValid = Utils.isValidDeviceCode(value);
 
@@ -1283,7 +1058,6 @@ javascript: (function () {
       // Update button state
       const button = DOM.getElement(CONFIG.selectors.button, true);
       if (button) button.disabled = !isValid && value.length > 0;
-
     },
 
     /*
@@ -1292,7 +1066,7 @@ javascript: (function () {
      * @returns {Promise<void>}
      * @private
      */
-    async _handleSearch (inputEl, status = null) {
+    async _handleSearch(inputEl, status = null) {
       if (StateManager.get('isProcessing')) return;
 
       try {
@@ -1312,15 +1086,14 @@ javascript: (function () {
           lastQuery: searchValue,
           queryCount: StateManager.get('queryCount') + 1,
         });
-        // Execute search
+        // Shown only once the input is valid, so it never hides a validation message.
+        DOM.showInfo(CONFIG.messages.info.searching);
         await this._executeSearch(searchValue, status);
       } catch (error) {
+        // Validation errors only: _executeSearch reports its own errors with friendly messages.
         ErrorHandler.log('Search execution failed:', error);
-        if (error.message === CONFIG.messages.validation.invalidFormat) {
-          DOM.showWarning(error.message, 'warning');
-        } else {
-          DOM.showError(error.message || CONFIG.messages.error.general);
-        }
+        StateManager.update({ lastError: error });
+        DOM.showWarning(error.message || CONFIG.messages.error.general, 'warning');
       } finally {
         StateManager.update({ isProcessing: false });
       }
@@ -1332,7 +1105,7 @@ javascript: (function () {
      * @returns {Promise<void>}
      * @private
      */
-    async _executeSearch (searchValue, status = null) {
+    async _executeSearch(searchValue, status = null) {
       const endSearchTiming = Utils.startTiming('Search Execution');
 
       try {
@@ -1360,16 +1133,17 @@ javascript: (function () {
         MyConsole.debug('No results found for either status');
         DOM.showWarning(CONFIG.messages.info.noResults, 'warning');
       } catch (error) {
+        // Reported here and not re-thrown, so the caller cannot replace this message with raw error text.
         ErrorHandler.log('Search execution failed:', error);
-        // Provide specific error messages based on error type
-        if (error.message.includes('timeout')) {
+        StateManager.update({ lastError: error });
+        const message = String(error?.message ?? '');
+        if (message.includes('timed out')) {
           DOM.showError(CONFIG.messages.error.timeout);
-        } else if (error.message.includes('unavailable')) {
+        } else if (message.includes('unavailable')) {
           DOM.showError(CONFIG.messages.error.queryUnavailable);
         } else {
           DOM.showError(CONFIG.messages.error.general);
         }
-        throw error;
       } finally {
         endSearchTiming();
       }
@@ -1382,21 +1156,13 @@ javascript: (function () {
      * @returns {Promise<boolean>} Success status
      * @private
      */
-    async _executeStatusSearch (searchValue, status) {
+    async _executeStatusSearch(searchValue, status) {
       MyConsole.debug(`Starting ${status} search for: ${searchValue}`);
 
       try {
         const [fingerPrint, startTime] = this._runQuery(searchValue, status);
         MyConsole.debug(`Query initiated for ${status}, waiting for results...`);
-        const getQueryResultsWithRetry = Utils.withRetry(
-          () => {
-            console.debug('getQueryResultsWithRetry:', ...arguments);
-            return DataProcessor.getQueryResults(fingerPrint, startTime, status);
-          },
-          1,
-          300
-        );
-        await getQueryResultsWithRetry();
+        await DataProcessor.getQueryResults(fingerPrint, startTime, status);
         const success = await DataProcessor.processResults();
 
         MyConsole.debug(`${status} search completed with success: ${success}`);
@@ -1415,7 +1181,7 @@ javascript: (function () {
      * @throws {Error} If query execution fails
      * @private
      */
-    _runQuery (searchValue, status) {
+    _runQuery(searchValue, status) {
       try {
         // Generate SQL with validation
         const sql = SQL.generate(searchValue, status);
@@ -1452,7 +1218,7 @@ javascript: (function () {
      * @param {string} sql - SQL query to display
      * @private
      */
-    _displaySql (sql) {
+    _displaySql(sql) {
       const editor = DOM.getElement(CONFIG.selectors.sqlEditor, true);
       if (!editor) {
         MyConsole.debug('SQL editor not available for display');
@@ -1479,12 +1245,11 @@ javascript: (function () {
       numeric: true,
       sensitivity: 'base',
     }),
-    _queryDelay: 0,
     /*
      * Main processing pipeline for query results
      * @returns {Promise<boolean>} True if results were processed successfully
      */
-    async processResults () {
+    async processResults() {
       const endProcessingTiming = Utils.startTiming('DataProcessor.processResults');
 
       try {
@@ -1519,14 +1284,14 @@ javascript: (function () {
       } catch (error) {
         ErrorHandler.log('Results processing pipeline failed:', error);
         DOM.showError('Failed to process query results');
-        this._handleProcessingFailure(error);
+        this._handleProcessingFailure();
         return false;
       } finally {
         endProcessingTiming();
       }
     },
 
-    _handleProcessingFailure (originalError) {
+    _handleProcessingFailure() {
       MyConsole.debug('Attempting graceful degradation');
       let headRow = StateManager.get('headerRow');
       let tableRows = StateManager.get('tableRows');
@@ -1539,10 +1304,12 @@ javascript: (function () {
     },
 
     /*
-     * Waits for query to complete
+     * Waits for the query to complete: ASPEN replaces the grid source (`_src`) when new results
+     * arrive. Polls until that happens or CONFIG.sql.timing.timeout passes. (It used to give up
+     * after about 5 s, so slower queries always failed.)
      * @private
      */
-    async getQueryResults (fingerPrint, startTime, status) {
+    async getQueryResults(fingerPrint, startTime, status) {
       return new Promise((resolve, reject) => {
         // Validate inputs
         if (typeof startTime !== 'number' || startTime <= 0) {
@@ -1578,28 +1345,19 @@ javascript: (function () {
             // Check for completion indicators
             const currentFingerprint = queryResult._src;
             const fingerprintChanged = currentFingerprint !== fingerPrint;
-            const timeExceeded = elapsed > CONFIG.sql.timing.queryDelay + this._queryDelay;
 
             MyConsole.debug(`Query poll ${pollCount}/${maxPolls}:`, {
               elapsed: `${elapsed}ms`,
               fingerprintChanged,
-              timeExceeded,
               currentFingerprint,
             });
-            // Query completion conditions
             if (fingerprintChanged) {
               MyConsole.log(`✓ Query completed for '${status}' after ${elapsed}ms`);
               resolve();
-              return;
-            } else if (timeExceeded) {
-              MyConsole.log(`Query for '${status}' - delay exceeded after ${elapsed}ms`);
-              this._queryDelay = this._queryDelay + 2000;
-              reject(new Error(`Query delay exceeded after ${elapsed}ms for '${status}'`));
-              return;
             } else if (pollCount < maxPolls) {
               setTimeout(poll, CONFIG.sql.timing.pollInterval);
             } else {
-              reject(new Error(`Maximum polling attempts exceeded for '${status}'`));
+              reject(new Error(`Query timed out after ${elapsed}ms for '${status}'`));
             }
           } catch (error) {
             reject(new Error(`Query monitoring failed for '${status}': ${error.message}`));
@@ -1614,7 +1372,7 @@ javascript: (function () {
      * Loads state from global query result objects
      * @private
      */
-    _prepareTableData () {
+    _prepareTableData() {
       try {
         // Access global result grid with comprehensive null checking
         const resultGrid = window.resultGrid;
@@ -1650,15 +1408,19 @@ javascript: (function () {
      * Detects relay type from first row of data (optimized)
      * @private
      */
-    _detectFeederRelay () {
+    _detectFeederRelay() {
       try {
         // Extract relay information from second column (index 1)
         const firstRow = StateManager.get('tableRows')[0];
         const relayCell = firstRow[1];
-        const relayText = String(relayCell || '').trim().toUpperCase();
+        const relayText = String(relayCell || '')
+          .trim()
+          .toUpperCase();
 
         const feederCell = firstRow[0];
-        const feederText = String(feederCell || '').trim().toUpperCase();
+        const feederText = String(feederCell || '')
+          .trim()
+          .toUpperCase();
 
         if (!relayText || !feederText) {
           MyConsole.debug('No relay or feeder information found in data');
@@ -1679,9 +1441,7 @@ javascript: (function () {
 
         // Detect general relay types
         let detectedType = CONFIG.relayTypes.UNKNOWN;
-        const relayTypeEntries = Object.entries(CONFIG.relayTypes);
-
-        for (const [key, value] of relayTypeEntries) {
+        for (const value of Object.values(CONFIG.relayTypes)) {
           if (value !== CONFIG.relayTypes.UNKNOWN && relayText.includes(value)) {
             detectedType = value;
             break; // Use first match for priority
@@ -1719,7 +1479,7 @@ javascript: (function () {
      * Enhances table data with decoded setting descriptions
      * @private
      */
-    _rearrangeTableData () {
+    _rearrangeTableData() {
       let headerRow = StateManager.get('headerRow');
       let tableRows = StateManager.get('tableRows');
 
@@ -1768,21 +1528,20 @@ javascript: (function () {
 
       // Filter out matching IDMT/DTOC rows based on trip equation components, and remove trip equation row
       if (relayType === CONFIG.relayTypes.AREVA) {
-        const tripEquationRow = tableRows.find(row =>
-          Array.isArray(row) && row[2] === '_Trip Equation'
-        );
+        const tripEquationRow = tableRows.find((row) => Array.isArray(row) && row[2] === '_Trip Equation');
 
         if (tripEquationRow) {
           const tripEquationValue = tripEquationRow[3];
           MyConsole.debug('Found trip equation row with value:', tripEquationValue);
-          const decodedComponents = tripEquationValue.split(';')
-            .map(comp => AREVADecoder._decodeTripEquationComponent(comp))
+          const decodedComponents = tripEquationValue
+            .split(';')
+            .map((comp) => AREVADecoder._decodeTripEquationComponent(comp))
             .filter(Boolean);
 
           MyConsole.debug('Decoded trip equation components:', decodedComponents);
 
           // Remove rows with TIMED OVERCURRENT or DEFINITE TIME that match decoded trip equation, and remove trip equation row
-          tableRows = tableRows.filter(row => {
+          tableRows = tableRows.filter((row) => {
             if (!Array.isArray(row) || row.length < 3) return true;
             const settingName = String(row[2] || '').toUpperCase();
             MyConsole.debug('Evaluating row for filtering:', settingName);
@@ -1792,15 +1551,15 @@ javascript: (function () {
             }
 
             // Remove rows that match any decoded trip equation component
-            const matches = decodedComponents.filter(comp => {
-              return settingName.includes(comp.toUpperCase())
+            const matches = decodedComponents.filter((comp) => {
+              return settingName.includes(comp.toUpperCase());
             });
             MyConsole.debug(`Matches: ${matches}`);
 
             if (matches.length === 0) {
               MyConsole.debug('Filtering out non-matching trip equation element:', settingName);
             }
-            return matches.length > 0;  // Keep only if it MATCHES decoded trip equation
+            return matches.length > 0; // Keep only if it MATCHES decoded trip equation
           });
         }
       }
@@ -1819,7 +1578,7 @@ javascript: (function () {
      * @param {Array<Array>} rows - Table rows to merge
      * @returns {Array<Array>} Rows with merge information
      */
-    _mergeConsecutiveCells (rows) {
+    _mergeConsecutiveCells(rows) {
       try {
         if (!Array.isArray(rows) || rows.length === 0) {
           MyConsole.debug('No rows provided for cell merging');
@@ -1848,8 +1607,7 @@ javascript: (function () {
             const startRow = currentRow;
             const cellValue = rows[startRow]?.[col];
             // Find consecutive identical values
-            while (currentRow + 1 < rowCount &&
-              rows[currentRow + 1]?.[col] === cellValue && cellValue != null && cellValue !== '') {
+            while (currentRow + 1 < rowCount && rows[currentRow + 1]?.[col] === cellValue && cellValue != null && cellValue !== '') {
               currentRow++;
             }
 
@@ -1863,7 +1621,6 @@ javascript: (function () {
         MyConsole.debug(`Generated ${rowspanMap.size} rowspan mappings`);
         // Build enhanced rows with merge information
         const mergedRows = rows.map((row, rowIndex) => {
-
           const rowArray = Utils.toArray(row);
           return rowArray
             .map((cell, colIndex) => {
@@ -1903,7 +1660,7 @@ javascript: (function () {
      * Swaps two columns in an array
      * @private
      */
-    _swapColumns (array, index1, index2) {
+    _swapColumns(array, index1, index2) {
       if (!Array.isArray(array)) {
         MyConsole.debug('Cannot swap columns: not an array');
         return;
@@ -1929,7 +1686,7 @@ javascript: (function () {
      * Sorts results by setting column
      * @private
      */
-    _sortResults () {
+    _sortResults() {
       try {
         let relayType = StateManager.get('relayType');
         const sortIdx = CONFIG.table.sortColumnIndex[relayType];
@@ -1979,8 +1736,7 @@ javascript: (function () {
      * Renders processed table to page
      * @private
      */
-    _renderResults () {
-
+    _renderResults() {
       MyConsole.debug('Starting result rendering process');
       let relayType = StateManager.get('relayType');
       let tableRows = [...StateManager.get('tableRows')];
@@ -2002,14 +1758,13 @@ javascript: (function () {
       tableRows = [...StateManager.get('tableRows')];
       TableRenderer.render(container, headerRow, tableRows);
       MyConsole.debug(`Results rendered successfully: ${tableRows.length} rows, ${headerRow.length} columns`);
-
     },
 
     /*
      * Gets processing statistics and performance metrics
      * @returns {Object} Processing statistics
      */
-    getStats () {
+    getStats() {
       return {
         tableRows: StateManager.get('tableRows')?.length || 0,
         headerColumns: StateManager.get('headerRow')?.length || 0,
@@ -2027,25 +1782,17 @@ javascript: (function () {
      * @param {string} [context='Query'] - Execution context
      * @private
      */
-    _logExecutionTime (startTime, context = 'Query') {
-
+    _logExecutionTime(startTime, context = 'Query') {
       const duration = ((performance.now() - startTime) / 1000).toFixed(2);
-      const sqlStats = SQL.getStats();
-      const domStats = DOM.getCacheStats();
 
-      MyConsole.debug('sqlStats:', sqlStats);
-      MyConsole.debug('domStats:', domStats);
       MyConsole.debug(`${context} Performance Metrics:`, {
         duration: `${duration}s`,
-        sqlCacheHitRatio: sqlStats.hitRatio,
-        sqlCacheSize: sqlStats.cacheSize,
-        domCacheSize: domStats.size,
         totalQueries: StateManager.get('queryCount'),
         memoryUsage: performance.memory
           ? {
-            used: Math.round(performance.memory.usedJSHeapSize / 1024 / 1024) + 'MB',
-            total: Math.round(performance.memory.totalJSHeapSize / 1024 / 1024) + 'MB',
-          }
+              used: Math.round(performance.memory.usedJSHeapSize / 1024 / 1024) + 'MB',
+              total: Math.round(performance.memory.totalJSHeapSize / 1024 / 1024) + 'MB',
+            }
           : 'Not available',
       });
     },
@@ -2054,7 +1801,7 @@ javascript: (function () {
      * Validates current data integrity
      * @returns {Object} Validation results
      */
-    _validateData () {
+    _validateData() {
       const issues = [];
       let headerRow = [...StateManager.get('headerRow')];
       let tableRows = [...StateManager.get('tableRows')];
@@ -2064,7 +1811,7 @@ javascript: (function () {
 
       if (headerRow && tableRows) {
         const expected = state.headerRow.length;
-        const inconsistent = state.tableRows.filter(r => Utils.toArray(r).length !== expected).length;
+        const inconsistent = state.tableRows.filter((r) => Utils.toArray(r).length !== expected).length;
         if (inconsistent > 0) issues.push(`${inconsistent} rows have inconsistent column count`);
       }
 
@@ -2089,11 +1836,11 @@ javascript: (function () {
       { type: 'GND', pattern: /N(\.|\s+|\.?\s)?PS1$/ },
       { type: 'NEG', pattern: /NEG(\.|\s+|\.?\s)?PS1$/ },
     ]),
-    phaseText: Object.freeze({ I: 'PHS', IN: 'GND', INEG: 'NEG', }),
+    phaseText: Object.freeze({ I: 'PHS', IN: 'GND', INEG: 'NEG' }),
     phaseIDMT: Object.freeze({ N: 'GND', NEG: 'NEG', P: 'PHS' }),
     // Suffix descriptions
     OCSuffix: Object.freeze([
-      { text: 'IREF', desc: 'Pick Up (A)', },
+      { text: 'IREF', desc: 'Pick Up (A)' },
       { text: 'CHARACTER', desc: 'Curve' },
       { text: 'FACTOR', desc: 'Time Dial' },
       { text: 'TRIP TIME', desc: 'Min. Trip Time (s)' },
@@ -2112,11 +1859,12 @@ javascript: (function () {
     overCurrentType: 'Timed Overcurrent',
     definiteTimeType: 'Definite Time',
 
-    preDecode (settingName, settingValue) {
+    preDecode(settingName, settingValue) {
       MyConsole.debug('settingName:', settingName);
       MyConsole.debug('settingValue:', settingValue);
 
-      if (typeof settingName !== 'string' || (!settingName.toUpperCase().includes('INOM') && !settingName.toUpperCase().includes('LOGIC'))) return [settingName, settingValue];
+      if (typeof settingName !== 'string' || (!settingName.toUpperCase().includes('INOM') && !settingName.toUpperCase().includes('LOGIC')))
+        return [settingName, settingValue];
 
       if (settingName.toUpperCase().includes('LOGIC')) return ['_Trip Equation', settingValue];
 
@@ -2130,7 +1878,7 @@ javascript: (function () {
      * @param {string|number} settingValue - Setting value
      * @returns {Array<string>} [description, value]
      */
-    decode (settingName, settingValue, ctPrimary = 0) {
+    decode(settingName, settingValue, ctPrimary = 0) {
       if (!this._isValid(settingName, settingValue)) return ['', ''];
 
       try {
@@ -2139,28 +1887,25 @@ javascript: (function () {
 
         if (settingName.includes('IDMT')) return this._decodeOverCurrent(settingName, settingValue, ctPrimary);
         if (settingName.includes('DTOC')) return this._decodeDefiniteTime(settingName, settingValue, ctPrimary);
-
       } catch (error) {
         ErrorHandler.log('AREVADecoder.decode', error);
       }
       return ['', ''];
     },
 
-    _extractTripEquation (settingValue) {
+    _extractTripEquation(settingValue) {
       const tripEquation = String(settingValue ?? '');
       const extracted = tripEquation
         .split(/\s+OR\s+/)
-        .map(condition => {
+        .map((condition) => {
           // Extract relay type (IDMT1|DTOC) and setting (t followed by identifier with > chars)
           const match = condition.match(/(IDMT1|DTOC)\s+t([A-Za-z,]+>*)/);
           if (match) {
-            const relayType = match[1].replace('1', '');    // IDMT1 → IDMT
+            const relayType = match[1].replace('1', ''); // IDMT1 → IDMT
             const setting = match[2];
 
             // For IDMT: strip trailing >, for DTOC: keep it
-            const cleaned = relayType === 'IDMT'
-              ? setting.replace(/>+$/, '')
-              : setting;
+            const cleaned = relayType === 'IDMT' ? setting.replace(/>+$/, '') : setting;
 
             return `${relayType} ${cleaned}`;
           }
@@ -2177,7 +1922,7 @@ javascript: (function () {
      * @returns {string} e.g., "GND TIMED OVERCURRENT", "PHS DEFINITE TIME STAGE 3"
      * @private
      */
-    _decodeTripEquationComponent (component) {
+    _decodeTripEquationComponent(component) {
       if (!component || typeof component !== 'string') return '';
 
       const [relayType, ...settingParts] = component.split(/\s+/);
@@ -2212,11 +1957,11 @@ javascript: (function () {
      * Validates input parameters
      * @private
      */
-    _isValid (settingName, settingValue) {
+    _isValid(settingName, settingValue) {
       return !!(settingName && typeof settingName === 'string' && settingValue !== undefined);
     },
 
-    _parseLeadingNumber (settingValue) {
+    _parseLeadingNumber(settingValue) {
       const raw = String(settingValue ?? '').trim();
       const [head = '0'] = raw.split(/\s+/, 1);
       const parsed = Number(head);
@@ -2227,7 +1972,7 @@ javascript: (function () {
      * Parses setting value with INOM conversion
      * @private
      */
-    _parseSettingValue (settingValue, ctPrimary = 0) {
+    _parseSettingValue(settingValue, ctPrimary = 0) {
       const rawValue = String(settingValue ?? '');
       const normalized = rawValue.toUpperCase();
 
@@ -2245,11 +1990,14 @@ javascript: (function () {
      * Decodes phase-specific pattern
      * @private
      */
-    _decodeOverCurrent (settingName, settingValue, ctPrimary) {
+    _decodeOverCurrent(settingName, settingValue, ctPrimary) {
       let phase = this._getOCPhase(settingName);
       let suffix = this._getOCSuffix(settingName);
 
-      if (suffix === '_Enabled') { phase = suffix; suffix = ''; }
+      if (suffix === '_Enabled') {
+        phase = suffix;
+        suffix = '';
+      }
 
       const description = [phase, this.overCurrentType, suffix].filter(Boolean).join(' ').toUpperCase();
       let value = this._parseSettingValue(settingValue, ctPrimary);
@@ -2257,7 +2005,7 @@ javascript: (function () {
       return [description, value];
     },
 
-    _decodeDefiniteTime (name, val, ctPrimary) {
+    _decodeDefiniteTime(name, val, ctPrimary) {
       const [phase, suffix] = this._getDTSuffix(name);
       MyConsole.debug('Decoded name:', name, 'suffix:', suffix);
       const desc = [phase, this.definiteTimeType, suffix].filter(Boolean).join(' ').toUpperCase();
@@ -2268,21 +2016,21 @@ javascript: (function () {
      * Gets suffix description from code
      * @private
      */
-    _getOCSuffix (settingName) {
+    _getOCSuffix(settingName) {
       for (const { text, desc } of this.OCSuffix) {
         if (settingName.includes(text)) return desc;
       }
       return '';
     },
 
-    _getOCPhase (settingName) {
+    _getOCPhase(settingName) {
       for (const { type, pattern } of this.phasePatterns) {
         if (pattern.test(settingName)) return type;
       }
       return '';
     },
 
-    _getDTSuffix (settingName) {
+    _getDTSuffix(settingName) {
       for (const { pattern, desc } of this.DTSuffix) {
         const match = settingName.match(pattern);
         if (!match) continue;
@@ -2306,14 +2054,16 @@ javascript: (function () {
   const SELDecoder = {
     // Curve type mappings
     curves: Object.freeze({
-      1: '(Moderately Inverse)', 2: '(Inverse)',
-      3: '(Very Inverse)', 4: '(Extremely Inverse)',
+      1: '(Moderately Inverse)',
+      2: '(Inverse)',
+      3: '(Very Inverse)',
+      4: '(Extremely Inverse)',
     }),
 
     // Phase type mappings
-    phases: Object.freeze({ G: 'GND', P: 'PHS', Q: 'NEG', N: 'GND', }),
+    phases: Object.freeze({ G: 'GND', P: 'PHS', Q: 'NEG', N: 'GND' }),
     // Setting suffix mappings
-    suffixes: Object.freeze({ P: 'Pick Up (A)', C: 'Curve', TD: 'Time Dial', TC: 'Torque Control', H: 'Pick Up (A)', }),
+    suffixes: Object.freeze({ P: 'Pick Up (A)', C: 'Curve', TD: 'Time Dial', TC: 'Torque Control', H: 'Pick Up (A)' }),
     // Decoding patterns and descriptions
     definiteTimePatterns: Object.freeze([
       { pattern: /^50(?:P[234]P|N?L)$/, desc: 'Definite Time Pick Up (A)' },
@@ -2329,7 +2079,7 @@ javascript: (function () {
      * @param {string|number} settingValue - Setting value
      * @returns {Array<string>} [description, value]
      */
-    decode (settingName, settingValue) {
+    decode(settingName, settingValue) {
       if (!this._isValid(settingName, settingValue)) return ['', ''];
 
       try {
@@ -2342,7 +2092,8 @@ javascript: (function () {
           return this._decodeOverCurrent(settingName, overCurrentType, settingValue);
         }
         // Check special trip equation pattern
-        if (this.tripEquation.pattern.test(settingName) || settingValue.split('+').length > 1) return [this.tripEquation.desc, settingValue];
+        if (this.tripEquation.pattern.test(settingName) || settingValue.split('+').length > 1)
+          return [this.tripEquation.desc, settingValue];
         if (this.autoReclose.pattern.test(settingName)) return [this.autoReclose.desc, settingValue];
       } catch (error) {
         ErrorHandler.log('SELDecoder.decode', error);
@@ -2354,21 +2105,23 @@ javascript: (function () {
      * Validates input parameters
      * @private
      */
-    _isValid (settingName, settingValue) {
+    _isValid(settingName, settingValue) {
       return !!(
-        settingName && typeof settingName === 'string' &&
-        settingValue !== undefined && settingValue !== null &&
+        settingName &&
+        typeof settingName === 'string' &&
+        settingValue !== undefined &&
+        settingValue !== null &&
         (typeof settingValue === 'string' || typeof settingValue === 'number')
       );
     },
 
-    _decodeDefiniteTime (settingName, settingValue) {
+    _decodeDefiniteTime(settingName, settingValue) {
       for (const { pattern, desc } of this.definiteTimePatterns) {
         if (!pattern.test(settingName)) continue;
 
         const base = this._getPhaseDescription(settingName);
         const stageMatch = /^(?:50P([234])P|67P([234])D)$/.exec(settingName);
-        const stageNum = stageMatch ? stageMatch[1] ?? stageMatch[2] : '';
+        const stageNum = stageMatch ? (stageMatch[1] ?? stageMatch[2]) : '';
         const stageText = stageNum ? `Stage ${stageNum} ` : '';
         const description = `${base} ${stageText}${desc}`.replace(/\s+/g, ' ').trim();
         MyConsole.debug(description, settingName);
@@ -2377,7 +2130,7 @@ javascript: (function () {
       return null;
     },
 
-    _getOverCurrentType (settingName) {
+    _getOverCurrentType(settingName) {
       if (settingName.startsWith('50')) return 'Inst. Overcurrent';
       if (settingName.startsWith('51')) return 'Timed Overcurrent';
       return '';
@@ -2387,7 +2140,7 @@ javascript: (function () {
      * Gets phase description from code
      * @private
      */
-    _getPhaseDescription (settingName) {
+    _getPhaseDescription(settingName) {
       const thirdChar = settingName.charAt(2);
       return this.phases[thirdChar] ?? 'PHS';
     },
@@ -2396,7 +2149,7 @@ javascript: (function () {
      * Gets suffix description from code
      * @private
      */
-    _getOCSuffix (settingName) {
+    _getOCSuffix(settingName) {
       const last2 = settingName.slice(-2);
       const last1 = settingName.slice(-1);
       return this.suffixes[last2] ?? this.suffixes[last1] ?? '';
@@ -2406,7 +2159,7 @@ javascript: (function () {
      * Decodes overcurrent setting
      * @private
      */
-    _decodeOverCurrent (settingName, OC_desc, settingValue) {
+    _decodeOverCurrent(settingName, OC_desc, settingValue) {
       const phase = this._getPhaseDescription(settingName);
       const suffix = this._getOCSuffix(settingName);
       const isLiveLine = this.liveLine.pattern.test(settingName);
@@ -2434,7 +2187,7 @@ javascript: (function () {
      * @param {Array} rows - Row data
      * @returns {HTMLTableElement}
      */
-    _createTable (headers, rows) {
+    _createTable(headers, rows) {
       const table = DOM.createElement('table', { className: CONFIG.classes.table });
       table.appendChild(this._createHead(headers));
       table.appendChild(this._createBody(rows));
@@ -2445,7 +2198,7 @@ javascript: (function () {
      * Creates table header section
      * @private
      */
-    _createHead (headers) {
+    _createHead(headers) {
       const thead = DOM.createElement('thead');
       const tr = DOM.createElement('tr');
 
@@ -2466,7 +2219,7 @@ javascript: (function () {
      * Creates table body section
      * @private
      */
-    _createBody (rows) {
+    _createBody(rows) {
       const tbody = DOM.createElement('tbody');
 
       const trElements = rows.map((row) => {
@@ -2474,13 +2227,16 @@ javascript: (function () {
         const rowData = Array.isArray(row) ? row : Object.values(row);
 
         const tdElements = rowData.map((cell) => {
-          const content = typeof cell === 'object' ? cell.value : cell;
+          // Cells are plain values, or {value, rowspan, merged} after merging. Empty database
+          // values arrive as null (typeof null === 'object'), which used to crash the render.
+          const isCellObject = cell !== null && typeof cell === 'object';
+          const content = isCellObject ? cell.value : cell;
           const td = DOM.createElement('td', {
             textContent: content,
-            classList: cell.merged ? 'aspen-cell merged' : 'aspen-cell',
+            classList: isCellObject && cell.merged ? 'aspen-cell merged' : 'aspen-cell',
           });
 
-          if (typeof cell === 'object' && cell.rowspan > 1) {
+          if (isCellObject && cell.rowspan > 1) {
             td.rowSpan = cell.rowspan;
           }
           return td;
@@ -2497,7 +2253,7 @@ javascript: (function () {
      * Gets display header name (applies replacements)
      * @private
      */
-    _changeHeader (header) {
+    _changeHeader(header) {
       if (StateManager.get('relayType') === CONFIG.relayTypes.ELECTRO && header === 'ELEMENT') {
         return CONFIG.table.headerReplacements.ELEMENT;
       }
@@ -2508,7 +2264,7 @@ javascript: (function () {
      * Calculates column width in viewport units
      * @private
      */
-    _getColumnWidth (index, columnCount) {
+    _getColumnWidth(index, columnCount) {
       const widths = CONFIG.table.widthConfig[StateManager.get('relayModel')] ?? CONFIG.table.widthConfig[StateManager.get('relayType')];
       return widths?.[index] ?? 100 / columnCount;
     },
@@ -2517,7 +2273,7 @@ javascript: (function () {
      * Renders table to container
      * @private
      */
-    render (container, headers, rows) {
+    render(container, headers, rows) {
       if (!container) return;
 
       const table = this._createTable(headers, rows);
@@ -2528,7 +2284,7 @@ javascript: (function () {
     /*
      * Hides original query result grid
      */
-    hideOriginalResults () {
+    hideOriginalResults() {
       const grid = DOM.getElement(CONFIG.selectors.resultGrid, true);
       if (grid) grid.style.display = 'none';
       const gridClass = document.querySelector(`.${CONFIG.selectors.resultGridClass}`);
@@ -2541,7 +2297,7 @@ javascript: (function () {
      * Adds download button to results
      * @private
      */
-    setupDownloadButton (feederId) {
+    setupDownloadButton(feederId) {
       const container = DOM.getElement(CONFIG.selectors.container, true);
       if (!container) return;
 
@@ -2561,12 +2317,11 @@ javascript: (function () {
      * Downloads table as HTML file
      * @private
      */
-    _downloadAsHtml (filename, headers, rows) {
+    _downloadAsHtml(filename, headers, rows) {
       const tableHtml = this._createTable(headers, rows).outerHTML;
       const currentDate = new Date().toLocaleDateString();
 
-      const htmlContent =
-        `<!DOCTYPE html>
+      const htmlContent = `<!DOCTYPE html>
         <html>
         <head>
           <meta charset='UTF-8'>
@@ -2603,7 +2358,7 @@ javascript: (function () {
      * Ensures table container exists in DOM
      * @returns {HTMLElement}
      */
-    ensureContainer () {
+    ensureContainer() {
       return DOM.getElement(CONFIG.selectors.container, true) ?? this._createContainer();
     },
 
@@ -2611,13 +2366,12 @@ javascript: (function () {
      * Creates and appends table container element
      * @returns {HTMLElement}
      */
-    _createContainer () {
+    _createContainer() {
       const container = DOM.createElement('div', {
         id: CONFIG.selectors.container,
         className: CONFIG.classes.container,
       });
       document.body.appendChild(container);
-      DOM.cacheElement(CONFIG.selectors.container, container);
       return container;
     },
   };
@@ -2654,8 +2408,12 @@ javascript: (function () {
      * Extracts and decodes full trip equation
      */
     extractAndDecodeTripEquation: (settingValue) => {
+      // _extractTripEquation returns a ';'-separated string, not an array.
       const extracted = AREVADecoder._extractTripEquation(settingValue);
-      return extracted.map(comp => AREVADecoder._decodeTripEquationComponent(comp));
+      return extracted
+        .split(';')
+        .filter(Boolean)
+        .map((comp) => AREVADecoder._decodeTripEquationComponent(comp));
     },
 
     /*

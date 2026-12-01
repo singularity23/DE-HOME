@@ -14,6 +14,8 @@
   "scripts": {
     "test": "node --test \"sites/de/SiteAssets/js/*.test.js\"",
     "test:py": "python -m pytest sites/de/SiteAssets/python",
+    "build:aspen": "node tools/build-aspen-bookmarklet.mjs",
+    "check:aspen": "node tools/build-aspen-bookmarklet.mjs --check",
     "lint": "eslint pdf-generator tools eslint.config.mjs \"sites/de/SiteAssets/js/*.test.js\"",
     "dead-code-review": "node tools/engineering-dead-code-review.mjs",
     "dead-code-review:json": "node tools/engineering-dead-code-review.mjs --json",
