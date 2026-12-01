@@ -16,7 +16,7 @@
     },
     "djlint.showInstallError": false,
     "[html]": {
-        "editor.defaultFormatter": "vscode.html-language-features"
+        "editor.defaultFormatter": "mohd-akram.vscode-html-format"
     },
     "python-envs.defaultEnvManager": "ms-python.python:venv",
     "python-envs.pythonProjects": [],
@@ -31,7 +31,7 @@
     "console-ninja.captureFunctions": true,
     "editor.fontSize": 14,
     "[javascript]": {
-        "editor.defaultFormatter": "vscode.typescript-language-features"
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
     "[javascriptreact]": {
         "editor.defaultFormatter": "vscode.typescript-language-features"
@@ -55,7 +55,7 @@
     },
     "editor.tabSize": 2,
     "[jsonc]": {
-        "editor.defaultFormatter": "mblode.pretty-formatter"
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
     "[markdown]": {
         "editor.defaultFormatter": "yzhang.markdown-all-in-one"

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BC Hydro Distribution Engineering Check & Review Form">
-  <title>Distribution Engineering Check Form</title>
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23046a38'/><path d='M8 17l5.5 5.5L24 11' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BC Hydro Distribution Engineering Check & Review Form">
+    <title>Distribution Engineering Check Form</title>
+    <link rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23046a38'/><path d='M8 17l5.5 5.5L24 11' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
-  <!-- Quill CSS loaded on demand (lazy) -->
-  <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <!-- Quill CSS loaded on demand (lazy) -->
+    <style>
     /* ============================================================
        OPTIMIZED VERSION 3.0 - modernized 2026-09-17
        - Consolidated CSS with custom properties
@@ -1268,10 +1268,19 @@
       position-anchor: --card-pr;
     }
 
+    #riskButtons {
+      anchor-name: --risk-buttons;
+    }
+
+    #riskTooltip {
+      position-anchor: --risk-buttons;
+    }
+
 
 
     .sig-tooltip,
-    .sec-tooltip {
+    .sec-tooltip,
+    .risk-tooltip {
 
       /* Place it above the anchor; shift or flip if it would leave the viewport */
       position: absolute;
@@ -1293,6 +1302,23 @@
       border-radius: 8px;
 
       overflow: visible;
+    }
+
+    .risk-tooltip.right {
+      position: absolute;
+      position-area: center inline-end;
+      position-try-fallbacks: flip-inline, flip-block;
+      width: 200px;
+      left: 20px;
+    }
+
+    .risk-tooltip-text {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .risk-tooltip a {
+      color: var(--color-error);
     }
 
     .sig-tooltip::after,
@@ -1909,12 +1935,12 @@
       background: var(--bg);
     }
   </style>
-</head>
+  </head>
 
-<body>
-  <article id="readerSummary" class="sr-only" aria-label="Form summary (text version)"></article>
-  <div id="app"></div>
-  <script type="module">
+  <body>
+    <article id="readerSummary" class="sr-only" aria-label="Form summary (text version)"></article>
+    <div id="app"></div>
+    <script type="module">
     /**
      * @file BC Hydro Distribution Engineering "Check & Review Form".
      *
@@ -2725,32 +2751,27 @@
         /** Returns one risk toggle button. */
         const btn = (risk, label) =>
           el('button', {
-            class: 'risk-btn',
+            class: 'risk-btn tooltip-trigger',
             type: 'button',
             'data-risk': risk,
-            'aria-describedby': 'riskLevelLabel',
+            'aria-describedby': 'riskTooltip',
             'aria-pressed': 'false',
             text: label,
           });
         return this.metaCell(
           'risk-level-cell',
           null,
-          el(
-            'div',
-            { class: 'field-label', id: 'riskLevelLabel', text: 'Risk Level ' },
-            el(
-              'a',
-              {
-                href: '#',
-                class: 'help-link',
-                'aria-label': 'Show reference',
-                'aria-controls': 'card-re',
-                'aria-expanded': 'false',
-              },
-              el('span', { class: 'material-symbols-sharp', text: 'contact_support' })
+          el('div', { class: 'field-label', id: 'riskLevelLabel', text: 'Risk Level' }),
+          el('div', { class: 'risk-row', id: 'riskButtons' }, btn('low', 'Low'), btn('medium', 'Medium'), btn('high', 'High')),
+          el('div', { class: 'risk-tooltip right', id: 'riskTooltip', popover: 'auto' },
+            el('div', { class: 'risk-tooltip-text' },
+              el('div', null, 'Risk Level should be determined as per the latest '),
+              el('a', { href: 'file://bchydro.adroot.bchydro.bc.ca/data/Engineering/Distribution/0%20EGBC%20Filing/0%20Guidelines%20and%20References/', target: '_blank', rel: 'noopener noreferrer', text: 'DE Documents and Processes' }),
+              el('div', null, ' sheet, or per a completed ',),
+              el('a', { href: 'https://hydroshare.bchydro.bc.ca/sites/engineering/HydroWeb%20Documents/Engineering%20Check%20%2526%20Review%20Documents/Risk%20Assessment%20-%20Project%20Based%20Work.xlsx?d=w78127d17a5794a559fb2d8bf31cf31ae', target: '_blank', rel: 'noopener noreferrer', text: 'Project Based Risk Assessment' }),
+              el('div', null, ' for work not listed in that sheet.')
             )
           ),
-          el('div', { class: 'risk-row', id: 'riskButtons' }, btn('low', 'Low'), btn('medium', 'Medium'), btn('high', 'High'))
         );
       }
 
@@ -7412,6 +7433,6 @@
     });
 
   </script>
-</body>
+  </body>
 
 </html>
