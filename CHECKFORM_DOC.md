@@ -2,16 +2,221 @@
 
 **Source:** [`sites/de/SiteAssets/html/DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) (form revision `1.0`, see `REVISION`)
 
-## 1. Overview
+**CheckForm** is the BC Hydro Distribution Engineering (DE) **Check & Review Form**. It records the EGBC-compliant check and review of a piece of DE work and produces a signed PDF record.
 
-**CheckForm** is the BC Hydro Distribution Engineering (DE) **Check & Review Form**: a single, self-contained HTML page that records the EGBC-compliant check and review of a piece of DE work. The page builds its own markup, works out which sections apply from the risk level, role, and answers, validates the result, and exports a signed PDF.
+This document has two parts:
 
-**Why it exists:**
-- Enforces consistent engineering governance and risk assessment across DE work
-- Derives the required review path (Self-Check → Check → Peer Review → Independent Structural Review → Team Lead sign-off) from the risk level and Self-Check answers
-- Accommodates both Professional Engineers and Engineers-in-Training (EIT), who need Direct Supervision
-- Produces a PDF/A-3b record with embedded electronic signatures or empty digital-signature fields
-- Lets users save progress as a standalone HTML snapshot and reopen it later
+| Part                                                             | For                                              | Read this if you want to…                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------- |
+| **[Part A – User Guide](#part-a--user-guide)**                   | Engineers, EITs, checkers, reviewers, Team Leads | Fill in, save, and complete a Check & Review Form                   |
+| **[Part B – Developer Reference](#part-b--developer-reference)** | People maintaining the page's code               | Understand the architecture, API, rules in code, and known pitfalls |
+
+---
+
+# Part A – User Guide
+
+## A1. What the form does
+
+- Guides you through the **required review path** for your work: Self-Check → Check → Peer Review → Independent Structural Review → Team Lead sign-off.
+- Works out **which sections you need** from your risk level, your role, and your answers. You only see what applies.
+- Supports both **Professional Engineers** and **Engineers-in-Training (EIT)**, who need Direct Supervision.
+- Lets you **save your progress** to a file and pick it up later.
+- Produces a **PDF record** (PDF/A-3b) with your signatures embedded, or with empty digital-signature fields for anyone who has not signed yet.
+
+## A2. Quick start (6 steps)
+
+1. **Open the form** — `DE_Check_Review_Form.html` on HydroShare, or a saved copy from your computer.
+2. **Fill in Work Information** (top card):
+   - Work title and revision
+   - **Your Role** — *Engineer* or *Engineer-in-Training*
+   - **Risk Level** — *Low*, *Medium*, or *High*
+   - **Deliverable** — Memo, Standard Form, Settings Sheet, Preliminary Design, Detailed Design, Final Design, In Construction, or Report
+
+   *Minimum Check / Review Level* fills itself in from the risk level — you cannot change it.
+   Not sure which role or risk level applies? Click the **?** next to *Your Role* or *Risk Level* to open the reference card.
+3. **Section 1 – Self-Check** — answer all 11 questions, fix any **red** notices (see [A4](#a4-red-and-yellow-notices-under-questions-18111)), then sign as Professional of Record.
+4. **Complete every other section that appears** (see [A3](#a3-which-sections-you-need-to-complete)).
+5. **Save Progress** at any time to download a copy you can reopen later (see [A7](#a7-saving-and-coming-back-later)).
+6. When the progress bar reaches **100 %** and there are no red notices, click **Complete (PDF)** (see [A8](#a8-completing-the-form-pdf)).
+
+## A3. Which sections you need to complete
+
+Sections appear automatically. You do not choose them.
+
+| Section                                                   | Appears when…                                        | Who completes it                         |
+| --------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------- |
+| **Work Information**                                      | Always                                               | Engineer / EIT                           |
+| **1. Self-Check** (11 questions)                          | Always                                               | Professional of Record (POR)             |
+| **2. Direct Supervision** (5 statements)                  | Your role is EIT, **or** you answer 1.11 = No        | POR / Direct Supervisor                  |
+| **3. Check** (10 questions)                               | Risk is **Medium** or **High**                       | Checker, with POR responses              |
+| **4. Peer Review** (9 questions)                          | Any risk level is set — **optional** unless required | Team Lead / Peer Reviewer                |
+| **5. Independent Structural Review** (7 items)            | 1.9 = Yes **and** risk is not Low                    | Independent reviewer, with POR responses |
+| **6. Team Lead: Tier 1 Reviewer Appointment & Signature** | Risk is **High**                                     | Team Lead                                |
+
+**About Peer Review (Section 4):**
+- It is shown but collapsed and **optional** — it does not hold up completion unless you open it.
+- If you **expand it**, its fields count and must be completed.
+- If **any answer in Section 3 – Check is "No"**, Peer Review becomes **required** and opens automatically. A notice tells you your Team Lead must complete it.
+
+**Minimum Check / Review Level by risk:**
+
+| Risk   | Minimum Check / Review Level       |
+| ------ | ---------------------------------- |
+| Low    | Self-Check                         |
+| Medium | Check                              |
+| High   | Type 1 Independent Review Required |
+
+## A4. Red and yellow notices under questions 1.8–1.11
+
+Questions 1.8–1.11 are **Yes / No only** and are checked against your risk level and role.
+
+- **Red (error)** — must be fixed. The PDF cannot be created while any red notice shows.
+- **Yellow (warning)** — tells you what else you must complete. Does not block the PDF.
+
+**Expected answers by risk level:**
+
+| Question                       | Low | Medium | High |
+| ------------------------------ | --- | ------ | ---- |
+| 1.8 — Is this Low-Risk work?   | Yes | No     | No   |
+| 1.10 — Is this High-Risk work? | No  | No     | Yes  |
+
+**All notices:**
+
+| Question | When                      | Notice                                                                              |
+| -------- | ------------------------- | ----------------------------------------------------------------------------------- |
+| 1.8      | Answer doesn't match risk | 🔴 Correction required — not consistent with the Risk Level                          |
+| 1.9      | Yes                       | 🟡 POR must complete Section 3 – Check and Section 5 – Independent Structural Review |
+| 1.9      | Yes, and risk is Low      | 🔴 Non-standard structural design cannot be Low risk                                 |
+| 1.10     | Answer doesn't match risk | 🔴 Correction required — not consistent with the Risk Level                          |
+| 1.10     | Yes                       | 🟡 Complete the *High Risk Work Independent Review Record* (link provided)           |
+| 1.11     | Yes, and you are an EIT   | 🔴 An EIT requires direct supervision — answer "No"                                  |
+| 1.11     | No                        | 🟡 POR / Direct Supervisor must complete Section 2 – Direct Supervision              |
+
+> **Tip:** When you choose *Engineer-in-Training*, 1.11 is set to **No** for you and Section 2 appears.
+
+## A5. Names that fill in automatically
+
+To save retyping, some name fields mirror each other as you type:
+
+| Situation                                   | These fields stay the same                     |
+| ------------------------------------------- | ---------------------------------------------- |
+| No Direct Supervision needed                | Work Info *Engineer* ↔ Section 1 name          |
+| Direct Supervision needed (EIT / 1.11 = No) | Work Info *Direct Supervisor* ↔ Section 1 name |
+| Always                                      | Work Info *Checker* ↔ Section 3 name           |
+
+The *Direct Supervisor* field is only enabled when Section 2 applies; the *Checker* field only when Section 3 applies.
+
+## A6. Signatures and comments
+
+### Signing
+
+Each signature block has two tabs:
+- **Upload** (default) — choose or drag in an image: PNG, JPEG, GIF, or WEBP, up to **5 MB**.
+- **Draw** — click **Open signature pad** and sign with mouse, pen, or finger. Double-click the pad to clear it; press **Esc** to close without saving.
+
+**Review signatures are locked at first.** In Sections 3, 4, and 5, the signature stays locked (and the question text shows red) until **"Are all comments and corrections addressed?"** is answered **Yes** or **N/A**.
+
+**Section 5 (Independent Structural Review)** has no on-screen signature — the reviewer **signs and seals the PDF** afterwards.
+
+**Leaving a signature blank is fine** if someone will sign digitally later: the PDF gets an empty, clickable digital-signature box in that spot. (The Team Lead block in Section 6 shows "Not signed" instead.)
+
+### Comments and responses
+
+Sections 3, 4, and 5 each have a **reviewer comments** box and a **POR response** box.
+- Basic formatting: bold, italic, underline, numbered list, link.
+- **Paste screenshots** straight in with **Ctrl+V**. The boxes grow to fit.
+- Screenshots must be pasted (embedded) — a linked web image will stop the PDF from being created.
+- If the rich editor cannot load (e.g. network blocked), you get a plain box with a warning; pasting screenshots still works.
+
+## A7. Saving and coming back later
+
+- Click **Save Progress** to download an `.html` copy named `<Work_Title>_Check_Form_<YYYY-MM-DD>.html`. Everything you entered — answers, names, signatures, comments — is inside.
+- To continue, **open that file** in your browser and carry on.
+- If you are already working from a saved file, you are asked for a filename first.
+- A saved copy keeps the **form version it was saved with**. To get the latest form, start a new one from HydroShare.
+
+**Clearing:**
+- Each section has a **Clear** button that empties just that section (clearing Section 1 also clears Section 2, which sits inside it).
+- **Reset Form** clears everything after you confirm.
+
+## A8. Completing the form (PDF)
+
+Use the **progress bar** and the **"answered / total"** badge on each section to see what's left. A section number turns into a ✓ when all its questions are answered. Fields with a **red underline** are required.
+
+**Complete (PDF)** works only when all four are true:
+
+1. ✅ Progress is **100 %**
+2. ✅ All required (red-underlined) fields are filled
+3. ✅ In every active review section, *"Are all comments and corrections addressed?"* is **Yes** or **N/A**
+4. ✅ No **red** notices on questions 1.8–1.11
+
+If something is missing, a message appears and the labels of empty required fields turn red for a few seconds.
+
+When ready, the PDF downloads as `<Work Title>_Check_Form_<YYYY-MM-DD>.pdf`. It contains only the sections that apply to your work.
+
+## A9. Troubleshooting
+
+| Problem                                          | What to do                                                                                          |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| **Complete (PDF)** does nothing / shows an error | Check the four conditions in [A8](#a8-completing-the-form-pdf); look for red labels and red notices |
+| Can't sign in Section 3, 4, or 5                 | Answer *"Are all comments and corrections addressed?"* with Yes or N/A                              |
+| Can't change *Minimum Check / Review Level*      | It's set from the Risk Level — change the risk level instead                                        |
+| "…screenshot N is not an embedded image"         | Delete that image and paste the screenshot with Ctrl+V instead of linking it                        |
+| Peer Review is showing but I don't need it       | Leave it collapsed — it isn't required unless a Check answer is "No"                                |
+| Section 2 appeared unexpectedly                  | You're an EIT, or answered 1.11 = No                                                                |
+| Signature upload rejected                        | Use PNG, JPEG, GIF, or WEBP under 5 MB                                                              |
+| Missing BC Hydro logo in the PDF                 | The logo couldn't be fetched; a text header is used instead — the PDF is still valid                |
+
+**Keyboard:** Enter or Space opens/closes a section header; Esc closes the signature pad.
+
+## A10. Form workflow at a glance
+
+```
+Start
+  ↓
+[Work Information: title, revision, role, risk level, deliverable]
+  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
+  ↓
+[1. Self-Check: 11 questions + POR name/date/signature]
+  │   1.8 / 1.10 must match the risk level (errors block the PDF)
+  │   1.9 = Yes with Low risk → error
+  │   EIT with 1.11 = Yes → error
+  ↓
+[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
+  ↓
+[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
+  ↓
+[Any risk set?] ── yes → [4. Peer Review offered (optional)]
+  │                        └─ any "No" in Check → Peer Review required and opened
+  ↓
+[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
+  │                                    "addressed?", sign & seal in the PDF]
+  ↓
+[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
+  ↓
+[Save Progress → HTML snapshot]  (any time)
+  ↓
+[Complete (PDF)] requires:
+  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
+  ├─ not ready → red labels + error toast
+  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
+  ↓
+End
+```
+
+## A11. Reference links
+
+The form links to:
+- DE Doc Hub (SharePoint): *DE Check and Review Practice*, *DE Global Risk Assessment*, *Risk Assessment – Project Based Work*
+- HydroShare: *High Risk Work Independent Review Record*
+
+---
+
+# Part B – Developer Reference
+
+## B1. Technical overview
+
+The page is a single, self-contained HTML file that builds its own markup, works out which sections apply from the risk level, role, and answers, validates the result, and exports a signed PDF.
 
 **Key capabilities:**
 - Work Information card plus six numbered sections (Self-Check, Direct Supervision, Check, Peer Review, Independent Structural Review, Team Lead Tier 1 appointment)
@@ -23,24 +228,6 @@
 - PDF export with pdfmake + pdf-lib (PDF/A-3b, tagged, A4) that adds clickable signature fields for unsigned blocks
 - HTML snapshot ("Save Progress") with the form state embedded as JSON
 - A console API (`window.CheckFormAPI`) for inspecting state and for tests
-
----
-
-## 2. Quick Start
-
-### Using the form
-
-1. Open `DE_Check_Review_Form.html` (on HydroShare or from disk).
-2. **Work Information:** enter the work title and revision, pick **Your Role** (Engineer / Engineer-in-Training), pick a **Risk Level** (Low / Medium / High), and choose the deliverable. *Minimum Check / Review Level* is filled in from the risk level and cannot be edited.
-3. **Section 1 – Self-Check:** answer the 11 questions. Fix any red notices under 1.8–1.11. Sign as Professional of Record.
-4. Complete each section that appears (see [Section visibility](#syncsectionvisibility--computevisibilitystate--applyvisibilitystate)):
-   - **2 – Direct Supervision** (EIT, or 1.11 = No)
-   - **3 – Check** (Medium or High risk)
-   - **4 – Peer Review** (always offered once a risk level is set; required when the Check has a "No")
-   - **5 – Independent Structural Review** (1.9 = Yes and risk is not Low)
-   - **6 – Team Lead: Tier 1 Reviewer Appointment & Signature** (High risk)
-5. Click **Save Progress** at any time to download an HTML snapshot; reopen it later to continue.
-6. When the progress bar reaches 100 % and no errors remain, click **Complete (PDF)**.
 
 ### Boot sequence
 
@@ -68,7 +255,7 @@ CheckFormAPI.setRiskLevel('high');
 
 ---
 
-## 3. Architecture
+## B2. Architecture
 
 The page is one HTML file: a large `<style>` block, a minimal `<body>` (an `#app` host and a footer), and one `<script type="module">` organised into numbered parts:
 
@@ -108,7 +295,7 @@ Naming conventions used throughout:
 
 ---
 
-## 4. API Reference
+## B3. API Reference
 
 ### `CheckForm` — lifecycle
 
@@ -201,13 +388,7 @@ Run once at start-up. Sets the labels that do not depend on role: Section 1 name
 ### `CheckForm` — risk and notices
 
 #### `setRiskLevel(level)`
-`level` is `'low' | 'medium' | 'high'`. Marks the matching risk button active (`aria-pressed`), sets `#minCheckLevel` from `CONFIG.RISK_TO_CHECK_LEVEL` and dispatches `change` on it (which re-runs section visibility), refreshes risk notices, and schedules a progress update.
-
-| Risk   | Minimum Check / Review Level       |
-| ------ | ---------------------------------- |
-| Low    | Self-Check                         |
-| Medium | Check                              |
-| High   | Type 1 Independent Review Required |
+`level` is `'low' | 'medium' | 'high'`. Marks the matching risk button active (`aria-pressed`), sets `#minCheckLevel` from `CONFIG.RISK_TO_CHECK_LEVEL` and dispatches `change` on it (which re-runs section visibility), refreshes risk notices, and schedules a progress update. Risk → level mapping: see [A3](#a3-which-sections-you-need-to-complete).
 
 #### `getActiveRiskLevel()` → `'low' | 'medium' | 'high' | null`
 
@@ -373,7 +554,7 @@ The JSON state a snapshot would contain, without downloading.
 | `syncLinkedFields(source, ...targets)`          | Copies a value into linked inputs and clears their red label colour                                          |
 | `syncCssStateClasses()`                         | Sets `.has-role-selector`, `.is-disabled` (meta cells), `.has-fallback-editor` so CSS does not need `:has()` |
 | `showToast(msg, type = 'info')` / `hideToast()` | Global notice; `type` is `info`, `success`, `error`, or `warn`                                               |
-| `formState`                                     | `{ sc, ds, ch, pr, ir }` → `{ [questionNumber]: 'yes'                                                        | 'no' | 'na' }` cache of answers |
+| `formState`                                     | `{ sc, ds, ch, pr, ir }` → `{ [questionNumber]: 'yes' \| 'no' \| 'na' }` cache of answers                    |
 
 ---
 
@@ -511,7 +692,7 @@ Deliverable options: Memo, Standard Form, Settings Sheet, Preliminary Design, De
 
 ---
 
-## 5. Common Patterns
+## B4. Common Patterns
 
 ### Pattern 1: Risk level drives both visibility and validation
 
@@ -568,7 +749,7 @@ CheckFormAPI.evaluateRiskNotices({ answers: { 8: 'yes', 10: 'no' }, level: 'high
 
 ---
 
-## 6. Gotchas
+## B5. Gotchas
 
 ### 1. Setting radios from code does not update state
 
@@ -629,12 +810,12 @@ The Material Symbols stylesheet in `<head>` requests only the icons the form use
 
 ---
 
-## 7. Related Modules & Integration Points
+## B6. Related Modules & Integration Points
 
 ### Hosting (SharePoint / HydroShare)
 - **Page:** `/sites/de/SiteAssets/html/DE_Check_Review_Form.html`
 - Older variants in the same folder (`CheckReviewForm.html`, `DE_Check_Review_Form_prefixed.html`) are separate files; this document covers `DE_Check_Review_Form.html` only.
-- Reference links point to the DE Doc Hub on SharePoint (*DE Check and Review Practice*, *DE Global Risk Assessment*, *Risk Assessment – Project Based Work*) and HydroShare (*High Risk Work Independent Review Record*).
+- Reference links: see [A11](#a11-reference-links).
 
 ### External libraries (lazy-loaded; HydroShare copy first, then jsDelivr)
 
@@ -664,40 +845,3 @@ Google Analytics `G-MYQM69XE6F` is injected at build; events `export_pdf` (title
 - `CheckForm.Optimized261108.sections.test.js`
 - `CheckForm.reference-card.test.js`
 - `DE_Check_Review_Form.tooltip.test.js`
-
----
-
-## Appendix: Form Workflow
-
-```
-Start
-  ↓
-[Work Information: title, revision, role, risk level, deliverable]
-  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
-  ↓
-[1. Self-Check: 11 questions + POR name/date/signature]
-  │   1.8 / 1.10 must match the risk level (errors block the PDF)
-  │   1.9 = Yes with Low risk → error
-  │   EIT with 1.11 = Yes → error
-  ↓
-[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
-  ↓
-[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
-  ↓
-[Any risk set?] ── yes → [4. Peer Review offered (optional)]
-  │                        └─ any "No" in Check → Peer Review required and opened
-  ↓
-[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
-  │                                    "addressed?", sign & seal in the PDF]
-  ↓
-[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
-  ↓
-[Save Progress → HTML snapshot]  (any time)
-  ↓
-[Complete (PDF)] requires:
-  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
-  ├─ not ready → red labels + error toast
-  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
-  ↓
-End
-```

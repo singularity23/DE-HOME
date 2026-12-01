@@ -1,0 +1,3840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data: https:; font-src data: https://cdnjs.cloudflare.com; connect-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #1c1917;
+      font-family: ui-sans-serif, system-ui, sans-serif, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+      padding: 10mm 10mm 10mm 10mm;
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body * {
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+
+    .doc-layout {
+      font-size: 16px;
+      line-height: 1.4;
+      max-width: 100%;
+      margin-inline: auto;
+      font-family: ui-sans-serif, system-ui, sans-serif, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .doc-layout h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 0.5rem;
+    }
+
+    .doc-layout h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 1.25rem;
+      margin-bottom: 0.625rem;
+    }
+
+    .doc-layout h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .doc-layout p {
+      margin-block: 1rem;
+    }
+
+    .doc-layout ul,
+    .doc-layout ol {
+      margin: 0.75rem 0;
+      padding-left: 1.5rem;
+    }
+
+    .doc-layout ul {
+      list-style-type: disc;
+    }
+
+    .doc-layout ol {
+      list-style-type: decimal;
+    }
+
+    .doc-layout li {
+      margin: 0.125rem 0;
+    }
+
+    .doc-layout code {
+      background: #e7e5e4;
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
+      font-size: 0.875em;
+    }
+
+    .doc-layout pre:not(:has(code.hljs)) {
+      background: #e7e5e4;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+
+    .doc-layout pre:has(code.hljs) {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+
+    .doc-layout pre code:not(.hljs) {
+      background: transparent;
+      padding: 0;
+    }
+
+    .doc-layout pre code.hljs {
+      padding: 1rem;
+      display: block;
+    }
+
+    .doc-layout blockquote {
+      border-left: 4px solid #d6d3d1;
+      padding-left: 1rem;
+      margin: 0.75rem 0;
+      color: #57534e;
+      font-style: italic;
+    }
+
+    .doc-layout table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+    }
+
+    .doc-layout th,
+    .doc-layout td {
+      border: 1px solid #d6d3d1;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .doc-layout th {
+      background: #f5f5f4;
+      font-weight: 600;
+    }
+
+    .doc-layout hr {
+      margin: 1rem 0;
+      border-color: #e7e5e4;
+    }
+
+    .doc-layout img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0.75rem 0;
+    }
+
+    /* プレビューで付いたリサイズ枠（Tailwind なしの印刷・HTML 保存でも幅 % が効くよう最小スタイル） */
+    .doc-layout .preview-resize-frame {
+      width: 100%;
+      max-width: 100%;
+      margin: 1.5rem 0;
+      box-sizing: border-box;
+      overflow-x: auto;
+    }
+
+    .doc-layout .preview-resize-inner {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .doc-layout .preview-resize-inner>img {
+      width: 100%;
+    }
+
+    .doc-layout .mermaid-hydrated {
+      margin: 0.75rem 0;
+      max-width: 100%;
+    }
+
+    .doc-layout .mermaid-hydrated svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-inline: auto;
+    }
+
+    /* 数式（MathJax SVG）。行内はベースラインに揃え、ディスプレイ数式は中央寄せ */
+    .doc-layout .math-inline svg {
+      display: inline;
+    }
+
+    .doc-layout .math-display {
+      text-align: center;
+      margin: 0.9em 0;
+      overflow-x: auto;
+    }
+
+    .doc-layout .math-display svg {
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .doc-layout a {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    .doc-layout a:hover {
+      color: #1e40af;
+    }
+
+    .doc-layout .page-break {
+      margin: 1rem 0;
+      padding: 0.5rem 0.75rem;
+      background: #f5f5f4;
+      border: 1px dashed #d6d3d1;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      color: #57534e;
+      text-align: center;
+      min-height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .doc-layout .page-break::before {
+      content: '改ページ';
+      font-weight: 500;
+    }
+
+    .doc-layout .page-break-before {
+      break-before: page;
+    }
+
+    .doc-layout .no-break {
+      break-inside: avoid;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+      background: #ffffff;
+    }
+
+    /* PDF・HTML 保存時のみ挿入する目次（プレビューには出さない） */
+    .doc-layout .pdf-toc-page {
+      margin: 0 0 1.25rem;
+      padding: 0 0 1rem;
+    }
+
+    .doc-layout .pdf-toc-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 1.75rem;
+      padding: 0;
+      border: none;
+      text-align: center;
+    }
+
+    .doc-layout .pdf-toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .doc-layout .pdf-toc-item {
+      margin: 0.48rem 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .doc-layout .pdf-toc-item a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      color: #1c1917;
+      text-decoration: none;
+    }
+
+    .doc-layout .pdf-toc-bullet {
+      width: 0.75rem;
+      flex: 0 0 0.75rem;
+      color: #57534e;
+      text-align: center;
+    }
+
+    .doc-layout .pdf-toc-level-0 .pdf-toc-entry-title {
+      font-weight: 650;
+    }
+
+    .doc-layout .pdf-toc-entry-title {
+      flex: 0 1 auto;
+    }
+
+    .doc-layout .pdf-toc-leader {
+      flex: 1 1 2rem;
+      min-width: 1.5rem;
+      border-bottom: 1px dotted #d6d3d1;
+      transform: translateY(-0.2rem);
+    }
+
+    .doc-layout .pdf-toc-page-number {
+      min-width: 1.5rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doc-layout .pdf-toc-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* MD→PDF テンプレート表紙（高さは内容に合わせて詰め、無駄な縦伸びを防ぐ） */
+    .doc-layout .pdf-template-cover {
+      min-height: min(42vh, 16rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      border: 1px solid #e7e5e4;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      background: #fafaf9;
+    }
+
+    .doc-layout .pdf-cover-minutes-accent {
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      margin: 0 auto 1rem;
+      max-width: 12rem;
+    }
+
+    .doc-layout .pdf-template-cover.pdf-template-cover--report {
+      align-items: stretch;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 1.25rem 1.5rem 0.75rem;
+      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+      color: #1c1917;
+    }
+
+    .doc-layout .pdf-cover-report-accentline {
+      height: 4px;
+      width: 100%;
+      margin: 0 0 0.75rem;
+      border-radius: 1px;
+      background: #1c1917;
+    }
+
+    .doc-layout .pdf-cover-report-top {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .doc-layout .pdf-cover-report-date {
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .doc-layout .pdf-cover-report-middle {
+      flex: 0 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 0;
+      padding: 1rem 0.5rem;
+    }
+
+    .doc-layout .pdf-cover-report-tagline {
+      font-size: 1rem;
+      color: #57534e;
+      margin: 0 0 1rem;
+      text-align: center;
+      line-height: 1.5;
+      max-width: 28rem;
+    }
+
+    .doc-layout .pdf-cover-report-footnote {
+      font-size: 0.85rem;
+      color: #57534e;
+      margin: 1rem 0 0;
+      text-align: center;
+      line-height: 1.5;
+      max-width: 28rem;
+    }
+
+    .doc-layout .pdf-cover-report-grid {
+      display: grid;
+      grid-template-columns: 4.5em 1fr;
+      column-gap: 1.25rem;
+      row-gap: 0.85rem;
+      max-width: 90%;
+      width: min(28rem, 100%);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .doc-layout .pdf-cover-report-grid .pdf-cover-label {
+      text-align: justify;
+      text-align-last: justify;
+      font-weight: 500;
+    }
+
+    .doc-layout .pdf-cover-report-grid .pdf-cover-value {
+      word-break: break-word;
+    }
+
+    .doc-layout .pdf-cover-report-bottom {
+      align-self: flex-end;
+      text-align: right;
+      width: 100%;
+      padding: 0.5rem 0 0.25rem;
+      font-size: 1rem;
+      line-height: 1.95;
+    }
+
+    .doc-layout .pdf-cover-report-bottom .pdf-cover-bottom-line {
+      margin: 0.1rem 0;
+    }
+
+    .doc-layout .pdf-template-subline {
+      font-size: 1rem;
+      color: #57534e;
+      margin: 0.25rem 0 1rem;
+      text-align: center;
+    }
+
+    /* 決算報告書風：黒枠・中央・明朝（画面・印刷共通） */
+    .doc-layout .pdf-template-cover.pdf-template-cover--financial {
+      border: none;
+      background: transparent;
+      padding: 0;
+      min-height: 0;
+      display: block;
+      align-items: unset;
+      justify-content: unset;
+    }
+
+    .doc-layout .pdf-cover-financial-frame {
+      border: 1px solid #000;
+      border-radius: 0;
+      margin: 0 auto;
+      max-width: 100%;
+      min-height: 0;
+      box-sizing: border-box;
+      padding: 10mm 8mm 10mm;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+      color: #000;
+    }
+
+    .doc-layout .pdf-cover-financial-frame h1 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #000;
+      text-align: center;
+    }
+
+    .doc-layout .pdf-cover-financial-tagline {
+      font-size: 1rem;
+      color: #444;
+      margin: 0.75rem 0 0;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .doc-layout .pdf-cover-financial-footnote {
+      font-size: 0.8rem;
+      color: #555;
+      margin: 0.75rem 0 0;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .doc-layout .pdf-cover-financial-session {
+      font-size: 1.1rem;
+      margin: 1rem 0 0;
+      text-align: center;
+    }
+
+    .doc-layout .pdf-cover-financial-mid {
+      flex: 0 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 1rem;
+      line-height: 1.85;
+      text-align: center;
+      padding: 0.75rem 0;
+    }
+
+    .doc-layout .pdf-cover-financial-bottom {
+      flex-shrink: 0;
+      text-align: center;
+      padding-top: 0.5rem;
+    }
+
+    .doc-layout .pdf-cover-financial-org {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* コーポレート表紙 */
+    .doc-layout .pdf-template-cover.pdf-template-cover--corporate {
+      border: none;
+      background: linear-gradient(180deg, #fafaf9 0%, #fff 40%);
+      padding: 0;
+      min-height: 0;
+      display: block;
+      text-align: center;
+      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+      color: #1c1917;
+    }
+
+    .doc-layout .pdf-template-cover--corporate .pdf-cover-corp-accent-bar {
+      height: 6px;
+      width: 100%;
+      background: var(--pdf-cover-accent, #334155);
+    }
+
+    .doc-layout .pdf-cover-corp-inner {
+      padding: 1.75rem 1.25rem 1.5rem;
+      max-width: 36rem;
+      margin: 0 auto;
+    }
+
+    .doc-layout .pdf-cover-corp-org {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: #57534e;
+      margin: 0 0 1rem;
+    }
+
+    .doc-layout .pdf-cover-corp-inner h1 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #1c1917;
+    }
+
+    .doc-layout .pdf-cover-corp-tagline {
+      font-size: 1.05rem;
+      color: #57534e;
+      margin: 1rem 0 0;
+      line-height: 1.55;
+    }
+
+    .doc-layout .pdf-cover-corp-meta {
+      margin: 1.5rem 0 0;
+      font-size: 0.95rem;
+      color: #57534e;
+      letter-spacing: 0.02em;
+    }
+
+    .doc-layout .pdf-cover-corp-meta-sep {
+      margin: 0 0.5rem;
+      opacity: 0.6;
+    }
+
+    .doc-layout .pdf-cover-corp-footnote {
+      margin: 1.75rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* シンプル表紙 */
+    .doc-layout .pdf-template-cover--simple {
+      border: none;
+      background: transparent;
+      padding: 2rem 1rem;
+    }
+
+    .doc-layout .pdf-cover-simple-org {
+      font-size: 0.9rem;
+      color: #57534e;
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .doc-layout .pdf-template-cover--simple h1 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .doc-layout .pdf-cover-simple-sub {
+      margin: 1rem 0 0;
+      font-size: 1.05rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-simple-date {
+      margin: 1.5rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-simple-foot {
+      margin: 1.25rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    /* 提案書 */
+    .doc-layout .pdf-template-cover--proposal {
+      border: 1px solid #d6d3d1;
+      border-radius: 0.5rem;
+      background: #fff;
+      padding: 1.75rem 1.25rem;
+      max-width: 36rem;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-prop-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #fff;
+      background: #1c1917;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .doc-layout .pdf-template-cover--proposal h1 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-prop-tagline {
+      margin: 0.5rem 0 0;
+      font-size: 0.95rem;
+      color: #57534e;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-prop-client {
+      margin: 0.75rem 0 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-prop-grid {
+      display: grid;
+      grid-template-columns: 5em 1fr;
+      gap: 0.5rem 1rem;
+      margin: 1.25rem 0 0;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-prop-k {
+      color: #57534e;
+      font-weight: 500;
+    }
+
+    .doc-layout .pdf-cover-prop-sub {
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+      color: #57534e;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-prop-foot {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    /* 連絡票 */
+    .doc-layout .pdf-template-cover--memo {
+      border: 2px solid #1c1917;
+      border-radius: 0.25rem;
+      background: #fff;
+      padding: 0;
+      max-width: 40rem;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-memo-titlebar {
+      background: #e7e5e4;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #1c1917;
+    }
+
+    .doc-layout .pdf-cover-memo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-memo-table th {
+      border: 1px solid #d6d3d1;
+      padding: 0.5rem 0.75rem;
+      background: #f5f5f4;
+      width: 5em;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .doc-layout .pdf-cover-memo-table td {
+      border: 1px solid #d6d3d1;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .doc-layout .pdf-cover-memo-section {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #fafaf9;
+      border-top: 1px solid #d6d3d1;
+    }
+
+    .doc-layout .pdf-cover-memo-body {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      min-height: 4rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    /* 学術 */
+    .doc-layout .pdf-template-cover--academic {
+      padding: 2.5rem 1.5rem;
+      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+    }
+
+    .doc-layout .pdf-template-cover--academic h1 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .doc-layout .pdf-cover-acad-sub {
+      margin: 1.25rem 0 0;
+      font-size: 1.05rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-acad-name {
+      margin: 1.75rem 0 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .doc-layout .pdf-cover-acad-affil {
+      margin: 0.75rem 0 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-acad-date {
+      margin: 1.5rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    /* チラシ・告知 */
+    .doc-layout .pdf-template-cover--leaflet {
+      border: none;
+      background: linear-gradient(165deg, #fff 0%, #fafaf9 100%);
+      padding: 0 0 1.5rem;
+      overflow: hidden;
+    }
+
+    .doc-layout .pdf-cover-leaf-band {
+      height: 12px;
+      width: 100%;
+      background: var(--pdf-cover-accent, #dc2626);
+    }
+
+    .doc-layout .pdf-template-cover--leaflet h1 {
+      border: none;
+      margin: 0;
+      padding: 1.5rem 1.25rem 0;
+      font-size: 2rem;
+      font-weight: 800;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .doc-layout .pdf-cover-leaf-lead {
+      margin: 1rem 1.25rem 0;
+      font-size: 1.15rem;
+      color: #57534e;
+      line-height: 1.5;
+    }
+
+    .doc-layout .pdf-cover-leaf-info {
+      margin: 1.5rem 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-leaf-sep {
+      margin: 0 0.5rem;
+      opacity: 0.5;
+    }
+
+    /* 追加テンプレ（tech / magazine / elegant / banner / splitPane / spec / newsletter / contract / portfolio / studio） */
+    .doc-layout .pdf-template-cover--tech,
+    .doc-layout .pdf-template-cover--magazine,
+    .doc-layout .pdf-template-cover--elegant,
+    .doc-layout .pdf-template-cover--banner,
+    .doc-layout .pdf-template-cover--splitPane,
+    .doc-layout .pdf-template-cover--spec,
+    .doc-layout .pdf-template-cover--newsletter,
+    .doc-layout .pdf-template-cover--contract,
+    .doc-layout .pdf-template-cover--portfolio,
+    .doc-layout .pdf-template-cover--studio {
+      border: none;
+      background: transparent;
+      min-height: 0;
+      margin-bottom: 1rem;
+    }
+
+    .doc-layout .pdf-template-cover--tech {
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .doc-layout .pdf-template-cover--tech h1 {
+      border: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .doc-layout .pdf-cover-tech-meta {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #57534e;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .doc-layout .pdf-cover-tech-sub {
+      margin: 0.75rem 0 0;
+      font-size: 0.95rem;
+      color: #57534e;
+      line-height: 1.5;
+    }
+
+    .doc-layout .pdf-cover-tech-tagline {
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-tech-date {
+      margin: 1.25rem 0 0;
+      font-size: 0.85rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-tech-footnote {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--magazine {
+      text-align: left;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .doc-layout .pdf-template-cover--magazine h1 {
+      border: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .doc-layout .pdf-cover-mag-kicker {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-mag-deck {
+      margin: 0.75rem 0 0;
+      font-size: 1.05rem;
+      color: #57534e;
+      line-height: 1.5;
+    }
+
+    .doc-layout .pdf-cover-mag-tagline {
+      margin: 1rem 0 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-mag-date {
+      margin: 1.5rem 0 0;
+      font-size: 0.9rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-mag-footnote {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--elegant {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Times New Roman', serif;
+    }
+
+    .doc-layout .pdf-template-cover--elegant h1 {
+      border: none;
+      margin: 1rem 0 0;
+      padding: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    .doc-layout .pdf-cover-ele-org {
+      margin: 0;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-ele-rule {
+      height: 1px;
+      width: 4rem;
+      margin: 1.25rem auto 0;
+      background: #d6d3d1;
+    }
+
+    .doc-layout .pdf-cover-ele-sub {
+      margin: 1rem 0 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-ele-tagline {
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+      color: #57534e;
+      font-style: italic;
+    }
+
+    .doc-layout .pdf-cover-ele-date {
+      margin: 1.5rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .doc-layout .pdf-cover-ele-footnote {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--banner {
+      padding: 0;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-banner-strip {
+      height: 14px;
+      width: 100%;
+      background: var(--pdf-cover-accent, #334155);
+    }
+
+    .doc-layout .pdf-cover-banner-inner {
+      padding: 1.25rem 1.25rem 1.5rem;
+    }
+
+    .doc-layout .pdf-template-cover--banner h1 {
+      border: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .doc-layout .pdf-cover-banner-org {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-banner-sub {
+      margin: 0.5rem 0 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-banner-tagline {
+      margin: 0.75rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-banner-date {
+      margin: 1rem 0 0;
+      font-size: 0.85rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-banner-footnote {
+      margin: 0.75rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--splitPane {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      padding: 0;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-split-pane-side {
+      width: 10px;
+      flex-shrink: 0;
+      background: var(--pdf-cover-accent, #475569);
+    }
+
+    .doc-layout .pdf-cover-split-pane-main {
+      flex: 1;
+      padding: 1.5rem 1.25rem;
+      min-width: 0;
+    }
+
+    .doc-layout .pdf-template-cover--splitPane h1 {
+      border: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .doc-layout .pdf-cover-split-pane-org {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #57534e;
+      font-weight: 600;
+    }
+
+    .doc-layout .pdf-cover-split-pane-sub {
+      margin: 0.5rem 0 0;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-split-pane-tagline {
+      margin: 0.75rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-split-pane-date {
+      margin: 1rem 0 0;
+      font-size: 0.85rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-split-pane-footnote {
+      margin: 0.75rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--spec {
+      text-align: left;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .doc-layout .pdf-template-cover--spec h1 {
+      border: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .doc-layout .pdf-cover-spec-eyebrow {
+      margin: 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-spec-rows {
+      margin: 1rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .doc-layout .pdf-cover-spec-row {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: 0.75rem;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 0.35rem;
+    }
+
+    .doc-layout .pdf-cover-spec-row span:first-child {
+      color: #57534e;
+      font-size: 0.8rem;
+    }
+
+    .doc-layout .pdf-cover-spec-tagline {
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-spec-footnote {
+      margin: 0.75rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--newsletter {
+      padding: 0;
+      text-align: left;
+    }
+
+    .doc-layout .pdf-cover-nl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      background: #f5f5f4;
+      border-bottom: 2px solid var(--pdf-cover-accent, #d6d3d1);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .doc-layout .pdf-template-cover--newsletter h1 {
+      border: none;
+      margin: 0;
+      padding: 1.25rem 1.25rem 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .doc-layout .pdf-cover-nl-sub {
+      margin: 0.5rem 1.25rem 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-nl-tagline {
+      margin: 0.75rem 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-nl-footnote {
+      margin: 1rem 1.25rem 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--contract {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .doc-layout .pdf-cover-contract-rule {
+      height: 2px;
+      width: 100%;
+      max-width: 12rem;
+      margin: 0 auto;
+      background: #1c1917;
+    }
+
+    .doc-layout .pdf-template-cover--contract h1 {
+      border: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .doc-layout .pdf-cover-contract-org {
+      margin: 0;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-contract-sub {
+      margin: 0.75rem 0 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-contract-tagline {
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-contract-date {
+      margin: 1.25rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .doc-layout .pdf-cover-contract-footnote {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--portfolio {
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .doc-layout .pdf-template-cover--portfolio h1 {
+      border: none;
+      margin: 1rem 0 0;
+      padding: 0;
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    .doc-layout .pdf-cover-port-org {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #57534e;
+      letter-spacing: 0.06em;
+    }
+
+    .doc-layout .pdf-cover-port-author {
+      margin: 0.75rem 0 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .doc-layout .pdf-cover-port-sub {
+      margin: 0.5rem 0 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-port-tagline {
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-port-date {
+      margin: 1.5rem 0 0;
+      font-size: 0.85rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-port-footnote {
+      margin: 1rem 0 0;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--studio {
+      text-align: left;
+      padding: 0;
+      position: relative;
+    }
+
+    .doc-layout .pdf-cover-studio-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, var(--pdf-cover-accent, #f59e0b));
+    }
+
+    .doc-layout .pdf-cover-studio-org {
+      margin: 0;
+      padding: 1.5rem 1.25rem 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-template-cover--studio h1 {
+      border: none;
+      margin: 0.5rem 0 0;
+      padding: 0 1.25rem;
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .doc-layout .pdf-cover-studio-sub {
+      margin: 0.5rem 1.25rem 0;
+      font-size: 1rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-studio-tagline {
+      margin: 0.75rem 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    .doc-layout .pdf-cover-studio-date {
+      margin: 1.25rem 1.25rem 0;
+      font-size: 0.85rem;
+      color: #57534e;
+    }
+
+    .doc-layout .pdf-cover-studio-footnote {
+      margin: 0.75rem 1.25rem 0;
+      padding-bottom: 1.25rem;
+      font-size: 0.8rem;
+      color: #57534e;
+    }
+
+    /* カスタム表紙: 既定の中央寄せ flex を打ち消し、中身の HTML/CSS で自由に配置 */
+    .doc-layout .pdf-template-cover.pdf-template-cover--custom {
+      display: block;
+      align-items: stretch;
+      text-align: left;
+      justify-content: flex-start;
+    }
+
+    .doc-layout .pdf-template-cover--custom h1 {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .doc-layout .pdf-cover-custom-tagline {
+      font-size: 1rem;
+      color: #57534e;
+      margin: 0.75rem 0 0;
+      line-height: 1.5;
+      max-width: 36rem;
+    }
+
+    .doc-layout .pdf-cover-custom-footnote {
+      font-size: 0.85rem;
+      color: #57534e;
+      margin: 1rem 0 0;
+      line-height: 1.5;
+      max-width: 36rem;
+    }
+
+    @media print {
+      .doc-layout .pdf-template-cover {
+        min-height: 0;
+        page-break-after: always;
+        border: none;
+        border-radius: 0;
+        margin-bottom: 0;
+        padding: 10mm 12mm;
+        background: transparent;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-layout .pdf-template-cover h1 {
+        page-break-before: avoid;
+      }
+
+      .doc-layout .pdf-template-cover.pdf-template-cover--report {
+        padding: 8mm 12mm 10mm;
+      }
+
+      .doc-layout .pdf-template-cover.pdf-template-cover--financial {
+        min-height: 0;
+        padding: 8mm 10mm;
+      }
+
+      .doc-layout .pdf-cover-financial-frame {
+        min-height: 0;
+        padding: 8mm 8mm 10mm;
+      }
+
+      .doc-layout .pdf-cover-report-middle {
+        min-height: 0;
+        flex: 0 1 auto;
+      }
+
+      .doc-layout .pdf-toc-page {
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0;
+        padding: 10mm 12mm;
+      }
+    }
+
+    /* 表紙の PDF/HTML 保存・印刷: モーダルプレビューと同じ左右・上下寄せ（composePdfMarkdown が .pdf-cover-export-align でラップ）。
+   buildPrintSheets() が表紙を <section class="print-page-sheet"> でもう1段包むため、.doc-layout の
+   直接の子ではなくなる。直接子セレクタ（>）のままだと一致しなくなるので子孫セレクタにしておく。 */
+    .doc-layout .pdf-cover-export-align {
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    /* 297mm は印刷で余白超過しやすいため画面のみ。印刷は後段 @media print で min-block-size を指定 */
+    @media screen {
+      .doc-layout .pdf-cover-export-align {
+        min-height: 297mm;
+      }
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-v-start {
+      justify-content: flex-start;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-v-center {
+      justify-content: center;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-v-end {
+      justify-content: flex-end;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover {
+      align-items: flex-start !important;
+      text-align: left !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover {
+      align-items: center !important;
+      text-align: center !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover {
+      align-items: flex-end !important;
+      text-align: right !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover *,
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover *,
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover * {
+      text-align: inherit !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-cover-report-grid .pdf-cover-label,
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-cover-report-grid .pdf-cover-label,
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-cover-report-grid .pdf-cover-label {
+      text-align: justify !important;
+      text-align-last: justify !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-cover-report-top {
+      justify-content: flex-start !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-cover-report-top {
+      justify-content: center !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-cover-report-top {
+      justify-content: flex-end !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-cover-report-middle {
+      align-items: flex-start !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-cover-report-middle {
+      align-items: center !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-cover-report-middle {
+      align-items: flex-end !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover--corporate {
+      text-align: left !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover--corporate {
+      text-align: center !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover--corporate {
+      text-align: right !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover--corporate .pdf-cover-corp-inner {
+      margin-left: 0 !important;
+      margin-right: auto !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover--corporate .pdf-cover-corp-inner {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover--corporate .pdf-cover-corp-inner {
+      margin-left: auto !important;
+      margin-right: 0 !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover--splitPane {
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover--splitPane {
+      align-items: stretch !important;
+      justify-content: center !important;
+    }
+
+    .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover--splitPane {
+      align-items: stretch !important;
+      justify-content: flex-end !important;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+
+      @page {
+        margin: 0;
+      }
+
+      body>.doc-layout {
+        max-width: none;
+        width: auto;
+        margin: 0;
+      }
+
+      .print-page-sheet {
+        position: relative;
+        box-sizing: border-box;
+        background: #ffffff;
+        padding: 10mm 10mm 10mm 10mm;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        overflow: hidden;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /*
+   * キャンバス表紙の Y 座標は A4 全高（297mm）を基準に保存される。
+   * 本文用の上下余白を表紙シートにも足すと、全要素が marginTop の分だけ下へずれるため、
+   * 表紙だけは用紙全高を座標領域として使う。左右は従来どおり本文余白内へ収める。
+   */
+      .print-page-sheet--cover {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      .print-page-sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .print-page-sheet {
+        width: 210mm;
+        height: 297mm;
+      }
+
+      .print-page-sheet .pdf-cover-export-align,
+      .print-page-sheet .pdf-toc-page {
+        break-after: auto !important;
+        page-break-after: auto !important;
+      }
+
+      .print-page-sheet img,
+      .print-page-sheet .mermaid-hydrated {
+        max-height: calc(100% - 10mm - 10mm);
+        object-fit: contain;
+      }
+
+      .print-sheet-page-number {
+        position: absolute;
+        left: 10mm;
+        right: 10mm;
+        bottom: 3mm;
+        text-align: center;
+        color: #57534e;
+        font-size: 9pt;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .doc-layout code:not(.hljs),
+      .doc-layout pre:not(:has(code.hljs)) {
+        background: #e7e5e4 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-layout pre code:not(.hljs) {
+        background: transparent !important;
+      }
+
+      .doc-layout pre:has(code.hljs) .hljs {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-layout img {
+        max-width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-layout .mermaid-hydrated {
+        page-break-inside: avoid;
+        color-scheme: light;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        forced-color-adjust: none;
+      }
+
+      /* svg 配下すべてに print 上書きを当てると foreignObject 内ラベルが消える環境があるため、ルート svg のみ指定（子は継承） */
+      .doc-layout .mermaid-hydrated svg {
+        max-width: 100% !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        forced-color-adjust: none;
+      }
+
+      .doc-layout .page-break {
+        margin: 0;
+        padding: 0;
+        min-height: 0;
+        height: 0;
+        overflow: hidden;
+        border: none;
+        background: transparent;
+        page-break-after: always;
+      }
+
+      .doc-layout .page-break::before {
+        display: none;
+      }
+
+      .doc-layout .page-break-before {
+        break-before: page;
+      }
+
+      .doc-layout .no-break {
+        break-inside: avoid;
+      }
+
+      .doc-layout table {
+        page-break-inside: avoid;
+      }
+
+      .doc-layout pre {
+        page-break-inside: avoid;
+      }
+
+      /*
+   * 文書先頭（および表紙直後の本文先頭）で白紙ページが挟まるのを防ぐ。
+   * テンプレートに依らず、先頭ブロックの .page-break-before / レイアウトの h1・h2 前改ページの重複を抑止する。
+   */
+      .doc-layout>.doc-layout>[data-block-id]:first-child {
+        break-before: auto !important;
+        page-break-before: auto !important;
+      }
+
+      .doc-layout>.doc-layout>[data-block-id]:first-child :is(h1, h2, h3) {
+        page-break-before: avoid !important;
+      }
+
+      /* Markdown 直変換（ブロックラッパなし）で先頭が見出しのとき */
+      .doc-layout>h1:first-child,
+      .doc-layout>h2:first-child,
+      .doc-layout>h3:first-child {
+        page-break-before: avoid !important;
+      }
+
+      /* 表紙の直後はすでに次ページ先頭のため、本文先頭見出しの前改ページを抑止 */
+      .doc-layout>.pdf-template-cover~h1:first-of-type,
+      .doc-layout>.pdf-template-cover~h2:first-of-type,
+      .doc-layout>.pdf-template-cover~h3:first-of-type,
+      .doc-layout>.pdf-cover-export-align~h1:first-of-type,
+      .doc-layout>.pdf-cover-export-align~h2:first-of-type,
+      .doc-layout>.pdf-cover-export-align~h3:first-of-type {
+        page-break-before: avoid !important;
+      }
+
+      /*
+   * 表紙寄せ（印刷）: 先頭の @media print で min-height:0 にしていた版では flex の縦位置が効かず、
+   * 左右の上書きも環境によって弱い。ここで !important 付きで再指定する。
+   * buildPrintSheets() 経由では .print-page-sheet 自体が余白ぶん padding を持つため、
+   * @page の余白は 0（下記参照）。高さは padding を差し引いた実際の印字可能領域ぴったりにする
+   * （旧来の固定 252mm は @page 余白がまだ効いていた頃の概算値で、余白設定次第ではみ出しうるため
+   * 実際の marginTop/marginBottom から計算する）。
+   */
+      .doc-layout .pdf-cover-export-align {
+        display: flex !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+        min-height: unset !important;
+        height: auto !important;
+        min-block-size: calc(297mm - 10mm - 10mm) !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      .doc-layout .pdf-cover-export-align .pdf-template-cover {
+        page-break-after: auto !important;
+        break-after: auto !important;
+        /* キャンバスモデル（cover-canvas.ts）は表紙ラッパーに min-height:297mm をインライン指定するため、
+       @page 余白を差し引いた印字可能領域（親の min-block-size）に収まるよう打ち消す。
+       打ち消さないと 297mm 分の高さが確保されて 2 ページ目へあふれる。 */
+        min-height: 0 !important;
+      }
+
+      .doc-layout .print-page-sheet--cover>.pdf-cover-export-align {
+        height: 297mm !important;
+        min-block-size: 297mm !important;
+      }
+
+      .doc-layout .print-page-sheet--cover>.pdf-cover-export-align>.pdf-template-cover {
+        height: 100% !important;
+        min-height: 100% !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-v-start {
+        justify-content: flex-start !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-v-center {
+        justify-content: center !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-v-end {
+        justify-content: flex-end !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover {
+        align-items: flex-start !important;
+        text-align: left !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover {
+        align-items: center !important;
+        text-align: center !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover {
+        align-items: flex-end !important;
+        text-align: right !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover *,
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover *,
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover * {
+        text-align: inherit !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-cover-report-grid .pdf-cover-label,
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-cover-report-grid .pdf-cover-label,
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-cover-report-grid .pdf-cover-label {
+        text-align: justify !important;
+        text-align-last: justify !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-cover-report-top {
+        justify-content: flex-start !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-cover-report-top {
+        justify-content: center !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-cover-report-top {
+        justify-content: flex-end !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-cover-report-middle {
+        align-items: flex-start !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-cover-report-middle {
+        align-items: center !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-cover-report-middle {
+        align-items: flex-end !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover--corporate {
+        text-align: left !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover--corporate {
+        text-align: center !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover--corporate {
+        text-align: right !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover--corporate .pdf-cover-corp-inner {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover--corporate .pdf-cover-corp-inner {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover--corporate .pdf-cover-corp-inner {
+        margin-left: auto !important;
+        margin-right: 0 !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-left .pdf-template-cover--splitPane {
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-center .pdf-template-cover--splitPane {
+        align-items: stretch !important;
+        justify-content: center !important;
+      }
+
+      .doc-layout .pdf-cover-export-align.pdf-cover-export-h-right .pdf-template-cover--splitPane {
+        align-items: stretch !important;
+        justify-content: flex-end !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="doc-layout">
+    <p></p>
+
+    <div class="export-container">
+      <h2 id="checkform-documentation">CheckForm Documentation</h2>
+      <p>
+        <strong>Source:</strong>
+        <a
+           href="sites/de/SiteAssets/html/DE_Check_Review_Form.html"><code>sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></a>
+        (form revision <code>1.0</code>, see <code>REVISION</code>)
+      </p>
+      <p>
+        <strong>CheckForm</strong> is the BC Hydro Distribution Engineering (DE) <strong>Check &amp; Review
+          Form</strong>. It records the
+        EGBC-compliant check and review of a piece of DE work and produces a signed PDF record.
+      </p>
+      <p>This document has two parts:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Part</th>
+            <th>For</th>
+            <th>Read this if you want to…</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong><a href="#part-a--user-guide">Part A – User Guide</a></strong>
+            </td>
+            <td>Engineers, EITs, checkers, reviewers, Team Leads</td>
+            <td>Fill in, save, and complete a Check &amp; Review Form</td>
+          </tr>
+          <tr>
+            <td>
+              <strong><a href="#part-b--developer-reference">Part B – Developer Reference</a></strong>
+            </td>
+            <td>People maintaining the page's code</td>
+            <td>Understand the architecture, API, rules in code, and known pitfalls</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <h2 id="part-a-user-guide">Part A – User Guide</h2>
+      <h2 id="a1-what-the-form-does">A1. What the form does</h2>
+      <ul>
+        <li>
+          Guides you through the <strong>required review path</strong> for your work: Self-Check → Check → Peer Review
+          → Independent
+          Structural Review → Team Lead sign-off.
+        </li>
+        <li>
+          Works out <strong>which sections you need</strong> from your risk level, your role, and your answers. You
+          only see what applies.
+        </li>
+        <li>
+          Supports both <strong>Professional Engineers</strong> and <strong>Engineers-in-Training (EIT)</strong>, who
+          need Direct
+          Supervision.
+        </li>
+        <li>Lets you <strong>save your progress</strong> to a file and pick it up later.</li>
+        <li>
+          Produces a <strong>PDF record</strong> (PDF/A-3b) with your signatures embedded, or with empty
+          digital-signature fields for
+          anyone who has not signed yet.
+        </li>
+      </ul>
+      <h2 id="a2-quick-start-6-steps-">A2. Quick start (6 steps)</h2>
+      <ol>
+        <li>
+          <p>
+            <strong>Open the form</strong> — <code>DE_Check_Review_Form.html</code> on HydroShare, or a saved copy
+            from your computer.
+          </p>
+        </li>
+        <li>
+          <p><strong>Fill in Work Information</strong> (top card):</p>
+          <ul>
+            <li>Work title and revision</li>
+            <li><strong>Your Role</strong> — <em>Engineer</em> or <em>Engineer-in-Training</em></li>
+            <li><strong>Risk Level</strong> — <em>Low</em>, <em>Medium</em>, or <em>High</em></li>
+            <li>
+              <strong>Deliverable</strong> — Memo, Standard Form, Settings Sheet, Preliminary Design, Detailed Design,
+              Final Design, In
+              Construction, or Report
+            </li>
+          </ul>
+          <p>
+            <em>Minimum Check / Review Level</em> fills itself in from the risk level — you cannot change it. Not sure
+            which role or risk
+            level applies? Click the <strong>?</strong> next to <em>Your Role</em> or <em>Risk Level</em> to open the
+            reference card.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Section 1 – Self-Check</strong> — answer all 11 questions, fix any <strong>red</strong> notices
+            (see
+            <a href="#a4-red-and-yellow-notices-under-questions-18111">A4</a>), then sign as Professional of Record.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Complete every other section that appears</strong> (see <a
+               href="#a3-which-sections-you-need-to-complete">A3</a>).
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Save Progress</strong> at any time to download a copy you can reopen later (see
+            <a href="#a7-saving-and-coming-back-later">A7</a>).
+          </p>
+        </li>
+        <li>
+          <p>
+            When the progress bar reaches <strong>100 %</strong> and there are no red notices, click <strong>Complete
+              (PDF)</strong> (see
+            <a href="#a8-completing-the-form-pdf">A8</a>).
+          </p>
+        </li>
+      </ol>
+      <h2 id="a3-which-sections-you-need-to-complete">A3. Which sections you need to complete</h2>
+      <p>Sections appear automatically. You do not choose them.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Appears when…</th>
+            <th>Who completes it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Work Information</strong></td>
+            <td>Always</td>
+            <td>Engineer / EIT</td>
+          </tr>
+          <tr>
+            <td><strong>1. Self-Check</strong> (11 questions)</td>
+            <td>Always</td>
+            <td>Professional of Record (POR)</td>
+          </tr>
+          <tr>
+            <td><strong>2. Direct Supervision</strong> (5 statements)</td>
+            <td>Your role is EIT, <strong>or</strong> you answer 1.11 = No</td>
+            <td>POR / Direct Supervisor</td>
+          </tr>
+          <tr>
+            <td><strong>3. Check</strong> (10 questions)</td>
+            <td>Risk is <strong>Medium</strong> or <strong>High</strong></td>
+            <td>Checker, with POR responses</td>
+          </tr>
+          <tr>
+            <td><strong>4. Peer Review</strong> (9 questions)</td>
+            <td>Any risk level is set — <strong>optional</strong> unless required</td>
+            <td>Team Lead / Peer Reviewer</td>
+          </tr>
+          <tr>
+            <td><strong>5. Independent Structural Review</strong> (7 items)</td>
+            <td>1.9 = Yes <strong>and</strong> risk is not Low</td>
+            <td>Independent reviewer, with POR responses</td>
+          </tr>
+          <tr>
+            <td><strong>6. Team Lead: Tier 1 Reviewer Appointment &amp; Signature</strong></td>
+            <td>Risk is <strong>High</strong></td>
+            <td>Team Lead</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>About Peer Review (Section 4):</strong></p>
+      <ul>
+        <li>It is shown but collapsed and <strong>optional</strong> — it does not hold up completion unless you open
+          it.</li>
+        <li>If you <strong>expand it</strong>, its fields count and must be completed.</li>
+        <li>
+          If <strong>any answer in Section 3 – Check is "No"</strong>, Peer Review becomes <strong>required</strong>
+          and opens
+          automatically. A notice tells you your Team Lead must complete it.
+        </li>
+      </ul>
+      <p><strong>Minimum Check / Review Level by risk:</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>Minimum Check / Review Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Low</td>
+            <td>Self-Check</td>
+          </tr>
+          <tr>
+            <td>Medium</td>
+            <td>Check</td>
+          </tr>
+          <tr>
+            <td>High</td>
+            <td>Type 1 Independent Review Required</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="a4-red-and-yellow-notices-under-questions-1-8-1-11">A4. Red and yellow notices under questions
+        1.8–1.11</h2>
+      <p>Questions 1.8–1.11 are <strong>Yes / No only</strong> and are checked against your risk level and role.</p>
+      <ul>
+        <li><strong>Red (error)</strong> — must be fixed. The PDF cannot be created while any red notice shows.</li>
+        <li><strong>Yellow (warning)</strong> — tells you what else you must complete. Does not block the PDF.</li>
+      </ul>
+      <p><strong>Expected answers by risk level:</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Low</th>
+            <th>Medium</th>
+            <th>High</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.8 — Is this Low-Risk work?</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>1.10 — Is this High-Risk work?</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>All notices:</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>When</th>
+            <th>Notice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.8</td>
+            <td>Answer doesn't match risk</td>
+            <td>🔴 Correction required — not consistent with the Risk Level</td>
+          </tr>
+          <tr>
+            <td>1.9</td>
+            <td>Yes</td>
+            <td>🟡 POR must complete Section 3 – Check and Section 5 – Independent Structural Review</td>
+          </tr>
+          <tr>
+            <td>1.9</td>
+            <td>Yes, and risk is Low</td>
+            <td>🔴 Non-standard structural design cannot be Low risk</td>
+          </tr>
+          <tr>
+            <td>1.10</td>
+            <td>Answer doesn't match risk</td>
+            <td>🔴 Correction required — not consistent with the Risk Level</td>
+          </tr>
+          <tr>
+            <td>1.10</td>
+            <td>Yes</td>
+            <td>🟡 Complete the <em>High Risk Work Independent Review Record</em> (link provided)</td>
+          </tr>
+          <tr>
+            <td>1.11</td>
+            <td>Yes, and you are an EIT</td>
+            <td>🔴 An EIT requires direct supervision — answer "No"</td>
+          </tr>
+          <tr>
+            <td>1.11</td>
+            <td>No</td>
+            <td>🟡 POR / Direct Supervisor must complete Section 2 – Direct Supervision</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Tip:</strong> When you choose <em>Engineer-in-Training</em>, 1.11 is set to <strong>No</strong> for
+          you and Section 2
+          appears.
+        </p>
+      </blockquote>
+      <h2 id="a5-names-that-fill-in-automatically">A5. Names that fill in automatically</h2>
+      <p>To save retyping, some name fields mirror each other as you type:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>These fields stay the same</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No Direct Supervision needed</td>
+            <td>Work Info <em>Engineer</em> ↔ Section 1 name</td>
+          </tr>
+          <tr>
+            <td>Direct Supervision needed (EIT / 1.11 = No)</td>
+            <td>Work Info <em>Direct Supervisor</em> ↔ Section 1 name</td>
+          </tr>
+          <tr>
+            <td>Always</td>
+            <td>Work Info <em>Checker</em> ↔ Section 3 name</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The <em>Direct Supervisor</em> field is only enabled when Section 2 applies; the <em>Checker</em> field only
+        when Section 3
+        applies.
+      </p>
+      <h2 id="a6-signatures-and-comments">A6. Signatures and comments</h2>
+      <h3 id="signing">Signing</h3>
+      <p>Each signature block has two tabs:</p>
+      <ul>
+        <li><strong>Upload</strong> (default) — choose or drag in an image: PNG, JPEG, GIF, or WEBP, up to <strong>5
+            MB</strong>.</li>
+        <li>
+          <strong>Draw</strong> — click <strong>Open signature pad</strong> and sign with mouse, pen, or finger.
+          Double-click the pad to
+          clear it; press <strong>Esc</strong> to close without saving.
+        </li>
+      </ul>
+      <p>
+        <strong>Review signatures are locked at first.</strong> In Sections 3, 4, and 5, the signature stays locked
+        (and the question text
+        shows red) until <strong>"Are all comments and corrections addressed?"</strong> is answered
+        <strong>Yes</strong> or
+        <strong>N/A</strong>.
+      </p>
+      <p>
+        <strong>Section 5 (Independent Structural Review)</strong> has no on-screen signature — the reviewer
+        <strong>signs and seals the PDF</strong> afterwards.
+      </p>
+      <p>
+        <strong>Leaving a signature blank is fine</strong> if someone will sign digitally later: the PDF gets an
+        empty, clickable
+        digital-signature box in that spot. (The Team Lead block in Section 6 shows "Not signed" instead.)
+      </p>
+      <h3 id="comments-and-responses">Comments and responses</h3>
+      <p>Sections 3, 4, and 5 each have a <strong>reviewer comments</strong> box and a <strong>POR response</strong>
+        box.</p>
+      <ul>
+        <li>Basic formatting: bold, italic, underline, numbered list, link.</li>
+        <li><strong>Paste screenshots</strong> straight in with <strong>Ctrl+V</strong>. The boxes grow to fit.</li>
+        <li>Screenshots must be pasted (embedded) — a linked web image will stop the PDF from being created.</li>
+        <li>
+          If the rich editor cannot load (e.g. network blocked), you get a plain box with a warning; pasting
+          screenshots still works.
+        </li>
+      </ul>
+      <h2 id="a7-saving-and-coming-back-later">A7. Saving and coming back later</h2>
+      <ul>
+        <li>
+          Click <strong>Save Progress</strong> to download an <code>.html</code> copy named
+          <code>&lt;Work_Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.html</code>. Everything you entered — answers, names,
+          signatures,
+          comments — is inside.
+        </li>
+        <li>To continue, <strong>open that file</strong> in your browser and carry on.</li>
+        <li>If you are already working from a saved file, you are asked for a filename first.</li>
+        <li>
+          A saved copy keeps the <strong>form version it was saved with</strong>. To get the latest form, start a new
+          one from HydroShare.
+        </li>
+      </ul>
+      <p><strong>Clearing:</strong></p>
+      <ul>
+        <li>
+          Each section has a <strong>Clear</strong> button that empties just that section (clearing Section 1 also
+          clears Section 2, which
+          sits inside it).
+        </li>
+        <li><strong>Reset Form</strong> clears everything after you confirm.</li>
+      </ul>
+      <h2 id="a8-completing-the-form-pdf-">A8. Completing the form (PDF)</h2>
+      <p>
+        Use the <strong>progress bar</strong> and the <strong>"answered / total"</strong> badge on each section to see
+        what's left. A
+        section number turns into a ✓ when all its questions are answered. Fields with a <strong>red
+          underline</strong> are required.
+      </p>
+      <p><strong>Complete (PDF)</strong> works only when all four are true:</p>
+      <ol>
+        <li>✅ Progress is <strong>100 %</strong></li>
+        <li>✅ All required (red-underlined) fields are filled</li>
+        <li>
+          ✅ In every active review section, <em>"Are all comments and corrections addressed?"</em> is
+          <strong>Yes</strong> or
+          <strong>N/A</strong>
+        </li>
+        <li>✅ No <strong>red</strong> notices on questions 1.8–1.11</li>
+      </ol>
+      <p>If something is missing, a message appears and the labels of empty required fields turn red for a few
+        seconds.</p>
+      <p>
+        When ready, the PDF downloads as <code>&lt;Work Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.pdf</code>. It
+        contains only the sections
+        that apply to your work.
+      </p>
+      <h2 id="a9-troubleshooting">A9. Troubleshooting</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Problem</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Complete (PDF)</strong> does nothing / shows an error</td>
+            <td>Check the four conditions in <a href="#a8-completing-the-form-pdf">A8</a>; look for red labels and red
+              notices</td>
+          </tr>
+          <tr>
+            <td>Can't sign in Section 3, 4, or 5</td>
+            <td>Answer <em>"Are all comments and corrections addressed?"</em> with Yes or N/A</td>
+          </tr>
+          <tr>
+            <td>Can't change <em>Minimum Check / Review Level</em></td>
+            <td>It's set from the Risk Level — change the risk level instead</td>
+          </tr>
+          <tr>
+            <td>"…screenshot N is not an embedded image"</td>
+            <td>Delete that image and paste the screenshot with Ctrl+V instead of linking it</td>
+          </tr>
+          <tr>
+            <td>Peer Review is showing but I don't need it</td>
+            <td>Leave it collapsed — it isn't required unless a Check answer is "No"</td>
+          </tr>
+          <tr>
+            <td>Section 2 appeared unexpectedly</td>
+            <td>You're an EIT, or answered 1.11 = No</td>
+          </tr>
+          <tr>
+            <td>Signature upload rejected</td>
+            <td>Use PNG, JPEG, GIF, or WEBP under 5 MB</td>
+          </tr>
+          <tr>
+            <td>Missing BC Hydro logo in the PDF</td>
+            <td>The logo couldn't be fetched; a text header is used instead — the PDF is still valid</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Keyboard:</strong> Enter or Space opens/closes a section header; Esc closes the signature pad.</p>
+      <h2 id="a10-form-workflow-at-a-glance">A10. Form workflow at a glance</h2>
+      <pre><code>Start
+  ↓
+[Work Information: title, revision, role, risk level, deliverable]
+  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
+  ↓
+[1. Self-Check: 11 questions + POR name/date/signature]
+  │   1.8 / 1.10 must match the risk level (errors block the PDF)
+  │   1.9 = Yes with Low risk → error
+  │   EIT with 1.11 = Yes → error
+  ↓
+[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
+  ↓
+[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
+  ↓
+[Any risk set?] ── yes → [4. Peer Review offered (optional)]
+  │                        └─ any "No" in Check → Peer Review required and opened
+  ↓
+[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
+  │                                    "addressed?", sign &amp; seal in the PDF]
+  ↓
+[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
+  ↓
+[Save Progress → HTML snapshot]  (any time)
+  ↓
+[Complete (PDF)] requires:
+  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
+  ├─ not ready → red labels + error toast
+  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
+  ↓
+End</code>
+</pre>
+      <h2 id="a11-reference-links">A11. Reference links</h2>
+      <p>The form links to:</p>
+      <ul>
+        <li>
+          DE Doc Hub (SharePoint): <em>DE Check and Review Practice</em>, <em>DE Global Risk Assessment</em>,
+          <em>Risk Assessment – Project Based Work</em>
+        </li>
+        <li>HydroShare: <em>High Risk Work Independent Review Record</em></li>
+      </ul>
+      <hr>
+      <h2 id="part-b-developer-reference">Part B – Developer Reference</h2>
+      <h2 id="b1-technical-overview">B1. Technical overview</h2>
+      <p>
+        The page is a single, self-contained HTML file that builds its own markup, works out which sections apply from
+        the risk level,
+        role, and answers, validates the result, and exports a signed PDF.
+      </p>
+      <p><strong>Key capabilities:</strong></p>
+      <ul>
+        <li>
+          Work Information card plus six numbered sections (Self-Check, Direct Supervision, Check, Peer Review,
+          Independent Structural
+          Review, Team Lead Tier 1 appointment)
+        </li>
+        <li>Section visibility driven by risk level, role, question 1.9 / 1.11, and "No" answers in the Check</li>
+        <li>Inline risk-consistency notices on questions 1.8–1.11 that block PDF export while they show errors</li>
+        <li>
+          Signatures by upload (default tab) or by drawing in a modal pen pad; Check / Peer / Independent signatures
+          stay locked until
+          "comments addressed" is Yes or N/A
+        </li>
+        <li>Six rich-text comment boxes (Quill, loaded lazily, with a contenteditable fallback) that accept pasted
+          screenshots</li>
+        <li>Progress bar and per-section "answered / total" badges</li>
+        <li>PDF export with pdfmake + pdf-lib (PDF/A-3b, tagged, A4) that adds clickable signature fields for unsigned
+          blocks</li>
+        <li>HTML snapshot ("Save Progress") with the form state embedded as JSON</li>
+        <li>A console API (<code>window.CheckFormAPI</code>) for inspecting state and for tests</li>
+      </ul>
+      <h3 id="boot-sequence">Boot sequence</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// End of the &lt;script type="module"&gt; block</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">boot</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">getById</span>(<span class="hljs-string">'check_form'</span>)) <span class="hljs-keyword">new</span> <span class="hljs-title class_">HtmlBuilder</span>().<span class="hljs-title function_">mount</span>();   <span class="hljs-comment">// a snapshot already has the markup</span>
+  <span class="hljs-comment">// restore comment editor HTML from hidden inputs (snapshot case)</span>
+  <span class="hljs-variable language_">window</span>.<span class="hljs-property">__checkFormInstance</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CheckForm</span>();             <span class="hljs-comment">// builds rows, binds events, refreshes state</span>
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> readerSummary.<span class="hljs-title function_">init</span>(), <span class="hljs-number">0</span>);
+}
+<span class="hljs-keyword">if</span> (<span class="hljs-variable language_">document</span>.<span class="hljs-property">readyState</span> === <span class="hljs-string">'loading'</span>) <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">'DOMContentLoaded'</span>, boot);
+<span class="hljs-keyword">else</span> <span class="hljs-title function_">boot</span>();</code></pre>
+      <h3 id="console-access">Console access</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">getState</span>();            <span class="hljs-comment">// { sc: {1: 'yes', ...}, ds: {}, ch: {}, pr: {}, ir: {} }</span>
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">getReadinessState</span>();   <span class="hljs-comment">// { pct, complete, fieldsValid, signaturesUnlocked, riskConsistent, canSubmit, canExportPdf, ... }</span>
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">computeVisibilityState</span>();
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">collectPdfData</span>();
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);</code></pre>
+      <hr>
+      <h2 id="b2-architecture">B2. Architecture</h2>
+      <p>
+        The page is one HTML file: a large <code>&lt;style&gt;</code> block, a minimal <code>&lt;body&gt;</code> (an
+        <code>#app</code> host and a footer), and one <code>&lt;script type="module"&gt;</code> organised into
+        numbered parts:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Part</th>
+            <th>Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Configuration</td>
+            <td>
+              <code>CONFIG</code> (question text, risk rules, comment fields, limits), <code>SECTION_DEFS</code>, CDN
+              URLs, PDF geometry
+              constants
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>DOM + asset helpers</td>
+            <td>
+              <code>getById</code>, <code>query</code>, <code>queryAll</code>, <code>loadAsset</code>,
+              <code>loadCdnAsset</code>,
+              <code>safeFileBase</code>, <code>downloadBlob</code>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Sanitization</td>
+            <td>
+              <code>sanitizeHtml</code> (DOMPurify, or an allowlist walker), <code>isSafeUrl</code>,
+              <code>escapeHtml</code>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>HtmlBuilder</code></td>
+            <td>Builds the whole form with DOM calls (no HTML strings)</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><code>Toast</code></td>
+            <td>Global notice banner (<code>#globalNotice</code>)</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><code>SignatureManager</code></td>
+            <td>Upload / draw tabs, file validation, draw modal and pen model, previews, locking</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><code>CommentEditorManager</code></td>
+            <td>Lazy Quill, fallback editors, pasted images, editor sizing</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><code>CheckForm</code></td>
+            <td>Orchestration: rows, events, visibility, notices, progress, validation, PDF export, snapshots</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><code>readerSummary</code></td>
+            <td>Plain-text mirror of the form for browser reader modes</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Boot</td>
+            <td><code>boot()</code> and <code>window.CheckFormAPI</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <code>CheckForm</code> owns one <code>SignatureManager</code>, one <code>CommentEditorManager</code>, and one
+        <code>Toast</code> (private fields <code>#sig</code>, <code>#comments</code>, <code>#toast</code>).
+      </p>
+      <h3 id="sections-and-element-ids">Sections and element IDs</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Prefix</th>
+            <th>Card</th>
+            <th>Header / body</th>
+            <th>Rows</th>
+            <th>Questions</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Work Information</td>
+            <td><code>info</code></td>
+            <td><code>#card-info</code></td>
+            <td><code>#sec-info-head</code> / <code>#sec-info-body</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Always shown</td>
+          </tr>
+          <tr>
+            <td>Reference</td>
+            <td><code>re</code></td>
+            <td><code>#card-re</code></td>
+            <td><code>#sec-re-head</code> / <code>#sec-re-body</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Opened by the <code>?</code> help links next to <em>Your Role</em> and <em>Risk Level</em></td>
+          </tr>
+          <tr>
+            <td>1. Self-Check</td>
+            <td><code>sc</code></td>
+            <td><code>#card-sc</code></td>
+            <td><code>#sec1-head</code> / <code>#s1</code></td>
+            <td><code>#sc-rows</code></td>
+            <td>11</td>
+            <td>Always shown</td>
+          </tr>
+          <tr>
+            <td>2. Direct Supervision</td>
+            <td><code>ds</code></td>
+            <td><code>#card-ds</code></td>
+            <td><code>#sec2-head</code> / <code>#s2</code></td>
+            <td><code>#ds-rows</code></td>
+            <td>5</td>
+            <td>Nested inside Section 1's body</td>
+          </tr>
+          <tr>
+            <td>3. Check</td>
+            <td><code>ch</code></td>
+            <td><code>#card-ch</code></td>
+            <td><code>#sec3-head</code> / <code>#s3</code></td>
+            <td><code>#ch-rows</code></td>
+            <td>10</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>4. Peer Review</td>
+            <td><code>pr</code></td>
+            <td><code>#card-pr</code></td>
+            <td><code>#sec4-head</code> / <code>#s4</code></td>
+            <td><code>#pr-rows</code></td>
+            <td>9</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>5. Independent Structural Review</td>
+            <td><code>ir</code></td>
+            <td><code>#card-ir</code></td>
+            <td><code>#sec5-head</code> / <code>#s5</code></td>
+            <td><code>#ir-rows</code></td>
+            <td>7</td>
+            <td>Signature is a "sign &amp; seal after PDF" placeholder</td>
+          </tr>
+          <tr>
+            <td>6. Team Lead: Tier 1 Reviewer Appointment &amp; Signature</td>
+            <td><code>fT1</code></td>
+            <td><code>#card-final</code></td>
+            <td><code>#sec6-head</code> / <code>#s6</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Assigned Type 1 Reviewer + TL signature</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Naming conventions used throughout:</p>
+      <ul>
+        <li>
+          Question radios: name <code>&lt;prefix&gt;&lt;n&gt;</code>, id
+          <code>&lt;prefix&gt;&lt;n&gt;_&lt;yes|no|na&gt;</code> (e.g.
+          <code>sc8_yes</code>); question text id <code>&lt;prefix&gt;&lt;n&gt;_text</code>; notice area
+          <code>&lt;prefix&gt;&lt;n&gt;_notice_stack</code>.
+        </li>
+        <li>
+          "Comments addressed" radios: name <code>&lt;prefix&gt;_c</code> (<code>ch_c</code>, <code>pr_c</code>,
+          <code>ir_c</code>).
+        </li>
+        <li>
+          Signature blocks: <code>&lt;prefix&gt;-date</code>, <code>&lt;prefix&gt;-name</code>,
+          <code>&lt;prefix&gt;SigContainer</code>,
+          <code>&lt;prefix&gt;SigUpload</code>, hidden <code>&lt;prefix&gt;_sig_data</code>.
+        </li>
+        <li>
+          Comment boxes: hidden input <code>&lt;id&gt;</code>, editor <code>&lt;id&gt;-editor</code>, gallery
+          <code>&lt;id&gt;-gallery</code>, label <code>for_&lt;id&gt;</code>.
+        </li>
+      </ul>
+      <hr>
+      <h2 id="b3-api-reference">B3. API Reference</h2>
+      <h3 id="checkform-lifecycle"><code>CheckForm</code> — lifecycle</h3>
+      <h4 id="constructor-"><code>constructor()</code></h4>
+      <p>
+        Caches elements (<code>#cacheElements</code>), builds <code>sectionConfig</code>, creates the
+        <code>SignatureManager</code>,
+        <code>CommentEditorManager</code>, and <code>Toast</code>, registers the button actions, and calls
+        <code>init()</code>. Created by
+        <code>boot()</code>; the instance is <code>window.__checkFormInstance</code> /
+        <code>CheckFormAPI.instance</code>.
+      </p>
+      <p>Registered button actions (<code>#clickActions</code>, keyed by button id):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Button</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>clearWorkInfoBtn</code></td>
+            <td><code>clearSection('sec-info-body')</code></td>
+          </tr>
+          <tr>
+            <td><code>clearSec1Btn</code> … <code>clearSec6Btn</code></td>
+            <td><code>clearSection('s1')</code> … <code>clearSection('s6')</code></td>
+          </tr>
+          <tr>
+            <td><code>resetFormBtn</code></td>
+            <td><code>resetForm()</code></td>
+          </tr>
+          <tr>
+            <td><code>saveSnapshotBtn</code></td>
+            <td><code>saveSnapshot()</code> ("Save Progress")</td>
+          </tr>
+          <tr>
+            <td><code>exportPdfBtn</code></td>
+            <td><code>exportPdf()</code> ("Complete (PDF)")</td>
+          </tr>
+          <tr>
+            <td><code>dismissNoticeBtn</code></td>
+            <td><code>hideToast()</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <h4 id="init-"><code>init()</code></h4>
+      <p>
+        Builds the question rows unless the page already has them (a saved snapshot), decides whether the page is
+        <strong>restored</strong>, applies static labels, attaches listeners, initialises signatures, re-renders
+        signature previews, and
+        runs a full state refresh.
+      </p>
+      <p>
+        A page counts as restored (<code>isRestored = true</code>) when it already contains rows <strong>and</strong>
+        it was opened from
+        <code>file:</code>, has a checked radio, or has a work title. On a restored page, question 1.11 is not reset
+        to match the role.
+      </p>
+      <h4 id="refreshstate-resetsc11-private">
+        <code>#refreshState({ resetSc11 })</code>
+        <em>(private)</em>
+      </h4>
+      <p>
+        The single "recompute everything" pass: role labels → <code>formState</code> from the DOM → risk notices →
+        section visibility →
+        CSS state classes → progress → comment editor heights. Used by <code>init()</code>,
+        <code>updateRoleLabels()</code>,
+        <code>clearSection()</code>, and <code>resetForm()</code>.
+      </p>
+      <h4 id="attacheventlisteners-destroy-"><code>attachEventListeners()</code> / <code>destroy()</code></h4>
+      <p>
+        Adds (or removes) delegated <code>click</code>, <code>change</code>, <code>input</code>, <code>keydown</code>,
+        <code>focusin</code>, and <code>pointerdown</code> listeners on <code>document</code>, plus a
+        <code>submit</code> listener on
+        <code>#check_form</code>. <code>destroy()</code> also clears the progress timer and tears down Quill
+        listeners.
+      </p>
+      <hr>
+      <h3 id="checkform-rows"><code>CheckForm</code> — rows</h3>
+      <h4 id="buildallrows-"><code>buildAllRows()</code></h4>
+      <p>
+        Calls <code>buildRows()</code> for each <code>SECTION_DEFS</code> entry that has <code>items</code> (sc, ds,
+        ch, pr, ir), then
+        <code>cacheRowRadios()</code>.
+      </p>
+      <h4 id="buildrows-container-prefix-items-binaryset-new-set">
+        <code>buildRows(container, prefix, items, binarySet = new Set())</code>
+      </h4>
+      <p>
+        Builds one section's rows. Each row is <code>.check-row</code> containing the number (<code>"1.8"</code>), the
+        text, a
+        <code>.pill-group</code> radiogroup with Yes / No / N/A, and a hidden <code>.row-notice-stack</code>.
+      </p>
+      <ul>
+        <li>Question text is written with <code>innerHTML</code> (it comes from trusted <code>CONFIG</code>).</li>
+        <li>
+          Questions in <code>binarySet</code> get <code>pill-group--yes-no</code>; their N/A radio is rendered
+          <strong>disabled and blank</strong> so columns stay aligned.
+        </li>
+      </ul>
+      <h4 id="cacherowradios-"><code>cacheRowRadios()</code></h4>
+      <p>Caches <code>sc11_no</code>, <code>sc11_yes</code>, and <code>sc9_yes</code> (they exist only after rows are
+        built).</p>
+      <hr>
+      <h3 id="checkform-events"><code>CheckForm</code> — events</h3>
+      <p>All interaction goes through delegated handlers.</p>
+      <ul>
+        <li>
+          <strong><code>#handleClick(e)</code></strong> — in order: reference card open/close (animated, respects
+          <code>prefers-reduced-motion</code>), signature tabs, "Open signature pad", clear inline signature,
+          signature modal actions
+          (<code>data-action="close-sig-modal" | "save-sig-modal" | "clear-sig-modal"</code>), section header toggle
+          (ignores clicks on
+          interactive children), risk buttons, then registered button ids.
+        </li>
+        <li>
+          <strong><code>#handleChange(e)</code></strong> — schedules a progress update; radios go to
+          <code>#onRadioChange</code>; a change
+          to <code>#minCheckLevel</code> re-runs <code>syncSectionVisibility()</code>.
+        </li>
+        <li>
+          <strong><code>#handleInput(e)</code></strong> — mirrors linked name fields (see below), then schedules a
+          progress update.
+        </li>
+        <li>
+          <strong><code>#handleKeydown(e)</code></strong> — Escape closes the signature modal; Enter/Space on the
+          reference close control
+          or a section header activates it.
+        </li>
+        <li>
+          <strong><code>focusin</code> / <code>pointerdown</code></strong> — entering a comment box triggers lazy
+          editor initialisation.
+        </li>
+        <li>
+          <strong><code>submit</code></strong> — prevented; calls <code>handleSubmitAttempt()</code>.
+        </li>
+      </ul>
+      <h4 id="onradiochange-radio-private-"><code>#onRadioChange(radio)</code> <em>(private)</em></h4>
+      <p>Updates <code>formState</code>. Then:</p>
+      <ul>
+        <li>
+          <code>sc11</code> or <code>sc_role</code> → <code>updateRoleLabels(name === 'sc_role')</code> (full refresh;
+          changing the role
+          resets 1.11).
+        </li>
+        <li>
+          <code>ch_c</code> / <code>pr_c</code> / <code>ir_c</code> → re-applies the signature lock for that section
+          and updates progress.
+        </li>
+        <li>anything else → <code>showRiskConsistencyNotices()</code> and <code>syncSectionVisibility()</code>.</li>
+      </ul>
+      <h4 id="linked-name-fields">Linked name fields</h4>
+      <p><code>LINKED_NAME_IDS = engineer, sc-name, direct-supervisor, checker, ch-name</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th>Fields kept equal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Direct Supervision does <strong>not</strong> apply</td>
+            <td>Work Info <em>Engineer</em> (<code>#engineer</code>) ↔ Section 1 name (<code>#sc-name</code>)</td>
+          </tr>
+          <tr>
+            <td>Direct Supervision applies (EIT or 1.11 = No)</td>
+            <td>Work Info <em>Direct Supervisor</em> (<code>#direct-supervisor</code>) ↔ Section 1 name
+              (<code>#sc-name</code>)</td>
+          </tr>
+          <tr>
+            <td>Always</td>
+            <td>Work Info <em>Checker</em> (<code>#checker</code>) ↔ Section 3 name (<code>#ch-name</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Sync happens only on user <code>input</code> events and writes <code>.value</code> directly, so it cannot
+        loop.</p>
+      <hr>
+      <h3 id="checkform-role"><code>CheckForm</code> — role</h3>
+      <h4 id="iseitrole-boolean">
+        <code>isEitRole()</code> →
+        <code>boolean</code>
+      </h4>
+      <p><code>true</code> when <code>sc_role</code> is <code>"Engineer-in-Training"</code>.</p>
+      <h4 id="updaterolelabels-resetsc11-true-"><code>updateRoleLabels(resetSc11 = true)</code></h4>
+      <p>
+        Runs <code>#refreshState({ resetSc11 })</code>. With <code>resetSc11</code>, question 1.11 is preset:
+        <strong>No</strong> for an
+        EIT, unanswered for an Engineer. The Work Info engineer label becomes <em>Engineer</em> or
+        <em>Engineer-in-Training</em> (placeholder <em>Engineer name...</em> / <em>EIT name...</em>).
+      </p>
+      <h4 id="applystaticlabels-"><code>applyStaticLabels()</code></h4>
+      <p>
+        Run once at start-up. Sets the labels that do not depend on role: Section 1 name → <em>Professional of
+          Record</em>, Section 1
+        signature → <em>Signature (POR)</em>, Section 3 response → <em>POR Response</em>, checker labels and
+        placeholder.
+      </p>
+      <hr>
+      <h3 id="checkform-risk-and-notices"><code>CheckForm</code> — risk and notices</h3>
+      <h4 id="setrisklevel-level-"><code>setRiskLevel(level)</code></h4>
+      <p>
+        <code>level</code> is <code>'low' | 'medium' | 'high'</code>. Marks the matching risk button active
+        (<code>aria-pressed</code>),
+        sets <code>#minCheckLevel</code> from <code>CONFIG.RISK_TO_CHECK_LEVEL</code> and dispatches
+        <code>change</code> on it (which
+        re-runs section visibility), refreshes risk notices, and schedules a progress update. Risk → level mapping:
+        see
+        <a href="#a3-which-sections-you-need-to-complete">A3</a>.
+      </p>
+      <h4 id="getactiverisklevel-low-medium-high-null">
+        <code>getActiveRiskLevel()</code> → <code>'low' | 'medium' | 'high' | null</code>
+      </h4>
+      <h4 id="static-evaluaterisknotices-answers-level-iseit-noticesbyquestion-haserrors-">
+        <code>static evaluateRiskNotices({ answers, level, isEit })</code> → <code>{ noticesByQuestion, hasErrors
+            }</code>
+      </h4>
+      <p>Pure function (no DOM access). <code>answers</code> is <code>formState.sc</code>. Returns notices for
+        questions 8–11:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Condition</th>
+            <th>Notice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.8</td>
+            <td>Answer ≠ <code>RISK_MAP[level].sc8</code> (N/A ignored)</td>
+            <td><strong>error</strong> — "Correction required: Not consistent with Risk Level … Expected …"</td>
+          </tr>
+          <tr>
+            <td>1.9</td>
+            <td>Yes</td>
+            <td>warn — POR must complete Section 3 – Check and Section 5 – Independent Structural Review</td>
+          </tr>
+          <tr>
+            <td>1.9</td>
+            <td>Yes and risk = Low</td>
+            <td><strong>error</strong> — non-standard application cannot be Low risk</td>
+          </tr>
+          <tr>
+            <td>1.10</td>
+            <td>Answer ≠ <code>RISK_MAP[level].sc10</code></td>
+            <td><strong>error</strong> — as for 1.8</td>
+          </tr>
+          <tr>
+            <td>1.10</td>
+            <td>Yes</td>
+            <td>warn — complete the <em>High Risk Work Independent Review Record</em> (linked)</td>
+          </tr>
+          <tr>
+            <td>1.11</td>
+            <td>Yes and role = EIT</td>
+            <td><strong>error</strong> — EIT requires direct supervision, expected "No"</td>
+          </tr>
+          <tr>
+            <td>1.11</td>
+            <td>No</td>
+            <td>warn — POR / Direct Supervisor must complete Section 2 – Direct Supervision</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><code>hasErrors</code> is <code>true</code> when any notice is an error.</p>
+      <h4 id="showriskconsistencynotices-"><code>showRiskConsistencyNotices()</code></h4>
+      <p>
+        Calls <code>evaluateRiskNotices</code> with the current state, stores <code>hasErrors</code> in the private
+        <code>#inconsistent</code> flag (which blocks PDF export), and renders each list with
+        <code>renderNoticeStack('sc', n, notices)</code>.
+      </p>
+      <h4 id="rendernoticestack-prefix-n-blocks-"><code>renderNoticeStack(prefix, n, blocks)</code></h4>
+      <p>
+        Writes <code>.notice.row-notice.&lt;type&gt;</code> blocks into
+        <code>#&lt;prefix&gt;&lt;n&gt;_notice_stack</code>
+        and hides the stack when empty. Skips the DOM write when the HTML has not changed (<code>#noticeCache</code>).
+      </p>
+      <hr>
+      <h3 id="checkform-section-visibility"><code>CheckForm</code> — section visibility</h3>
+      <h4 id="syncsectionvisibility-computevisibilitystate-applyvisibilitystate-state-">
+        <code>syncSectionVisibility()</code>
+        / <code>computeVisibilityState()</code> /
+        <code>applyVisibilityState(state)</code>
+      </h4>
+      <p><code>computeVisibilityState()</code> is read-only and returns:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Flag</th>
+            <th>Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>showDs</code></td>
+            <td>1.11 = No <strong>or</strong> role is EIT</td>
+          </tr>
+          <tr>
+            <td><code>showCheck</code></td>
+            <td>minimum level is <em>Check</em> <strong>or</strong> risk is High (i.e. Medium or High risk)</td>
+          </tr>
+          <tr>
+            <td><code>showPeer</code></td>
+            <td>
+              any "No" in the Check <strong>or</strong> any risk level is set <strong>or</strong> minimum level is
+              <em>Peer Review</em> /
+              <em>Type 1 Independent Review Required</em>
+            </td>
+          </tr>
+          <tr>
+            <td><code>openS4</code></td>
+            <td>
+              any "No" in the Check <strong>or</strong> minimum level is <em>Peer Review</em> — Peer Review becomes
+              <strong>required</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><code>openS5</code></td>
+            <td>1.9 = Yes <strong>and</strong> risk is not Low — shows Section 5</td>
+          </tr>
+          <tr>
+            <td><code>showChNotice</code></td>
+            <td>any "No" in the Check — shows "A 'No' answer requires your Team Lead to complete a Peer Review"</td>
+          </tr>
+          <tr>
+            <td><code>finalShown</code></td>
+            <td>risk is High — shows Section 6</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <code>applyVisibilityState(state)</code> shows/hides each card, opens a card the first time it appears, and
+        toggles
+        <code>required</code>/<code>disabled</code> on that card's <code>-date</code> / <code>-name</code> inputs. It
+        also enables and
+        requires the Work Info <em>Direct Supervisor</em> field with <code>showDs</code> and the <em>Checker</em>
+        field with
+        <code>showCheck</code>. When Peer Review becomes required it is forced open.
+      </p>
+      <p><code>syncSectionVisibility()</code> = compute + apply + <code>syncCssStateClasses()</code> + scheduled
+        progress update.</p>
+      <h4 id="issectionactive-card-boolean"><code>isSectionActive(card)</code> → <code>boolean</code></h4>
+      <p>
+        Whether a section counts for progress, validation, signature locking, and the PDF. A card inside
+        <code>.hidden</code>/<code>[hidden]</code>
+        is inactive. <strong>Peer Review is special:</strong> it is active only when required (<code>openS4</code>) or
+        when the user has
+        expanded it, so a visible-but-collapsed optional Peer Review does not block completion.
+      </p>
+      <h4
+          id="setsectionvisibility-card-head-body-visible-openonshow-true-setsectionopen-head-body-open-togglesection-head-">
+        <code>setSectionVisibility(card, head, body, visible, openOnShow = true)</code> / <code>setSectionOpen(head,
+            body, open)</code> /
+        <code>toggleSection(head)</code>
+      </h4>
+      <p>
+        Show/hide a card (changing its open state only on a visibility change), set <code>open</code> +
+        <code>aria-expanded</code>, or
+        toggle a section from its header (focusing the first control on expand).
+      </p>
+      <h4 id="setrequired-card-required-setdirectsuperrequired-required-setcheckerrequired-required-">
+        <code>setRequired(card, required)</code> / <code>setDirectSuperRequired(required)</code> /
+        <code>setCheckerRequired(required)</code>
+      </h4>
+      <p>Toggle <code>required</code> and <code>disabled</code> together on the given inputs.</p>
+      <hr>
+      <h3 id="checkform-progress-and-validation"><code>CheckForm</code> — progress and validation</h3>
+      <h4 id="getreadinessstate-object"><code>getReadinessState()</code> → object</h4>
+      <p>Read-only. Combines every readiness rule:</p>
+      <pre>
+      <code class="hljs language-javascript">
+        {
+          pct,                 <span class="hljs-comment">// 0–100</span>
+          sections,            <span class="hljs-comment">// [{ s: sectionConfig entry, cnt: answered count }]</span>
+          fieldsValid,         <span class="hljs-comment">// allRequiredFieldsValid()</span>
+          complete,            <span class="hljs-comment">// pct === 100</span>
+          signaturesUnlocked,  <span class="hljs-comment">// every active ch / pr / ir section has "comments addressed" = Yes or N/A</span>
+          riskConsistent,      <span class="hljs-comment">// no error notices on 1.8–1.11</span>
+          canSubmit,           <span class="hljs-comment">// complete &amp;&amp; fieldsValid</span>
+          canExportPdf,        <span class="hljs-comment">// complete &amp;&amp; fieldsValid &amp;&amp; signaturesUnlocked &amp;&amp; riskConsistent</span>
+        }
+      </code>
+      </pre>
+      <p>
+        <code>pct</code> counts the questions of every <strong>active</strong> section plus every applicable
+        <code>.required-field-underline</code> (not hidden, control not disabled, card active), and the
+        answered/satisfied share of those.
+      </p>
+      <h4 id="updateprogress-readiness-state"><code>updateProgress()</code> → readiness state</h4>
+      <p>
+        Updates the badges (<code>"n / total"</code>), swaps a section number for a check mark when all its questions
+        are answered, sets
+        <code>#progressBar</code> / <code>#progressPct</code>, toggles <code>.complete</code> on the progress strip,
+        and toggles
+        <code>.complete</code> on the PDF button when <code>canExportPdf</code>.
+      </p>
+      <h4 id="scheduleupdateprogress-"><code>scheduleUpdateProgress()</code></h4>
+      <p>Debounces <code>updateProgress()</code> by 50 ms.</p>
+      <h4 id="allrequiredfieldsvalid-boolean">
+        <code>allRequiredFieldsValid()</code> →
+        <code>boolean</code>
+      </h4>
+      <p>
+        <code>true</code> when every <code>.required-field-underline</code> is satisfied. Satisfaction is decided in
+        JavaScript
+        (<code>#isUnderlineHidden</code>), <strong>not</strong> from computed styles. The underline's
+        <code>previousElementSibling</code> is the control:
+      </p>
+      <ul>
+        <li>hidden card, inactive card, missing or disabled control → satisfied</li>
+        <li><code>.role-selector</code> → a role radio is checked</li>
+        <li><code>.risk-row</code> → a risk button is active</li>
+        <li><code>.select-wrapper</code> → the inner <code>&lt;select&gt;</code> is valid</li>
+        <li><code>input</code> / <code>select</code> / <code>textarea</code> → <code>validity.valid</code></li>
+      </ul>
+      <h4 id="highlightinvalidfields-"><code>highlightInvalidFields()</code></h4>
+      <p>Colours the labels of unsatisfied required fields red for 5 s.</p>
+      <h4 id="handlesubmitattempt-pdfvalidation-boolean">
+        <code>handleSubmitAttempt()</code> / <code>pdfValidation()</code> → <code>boolean</code>
+      </h4>
+      <p>
+        Show the
+        "Not all required (Red Underlines) fields are filled / Not all check questions are answered or answered
+        correctly."
+        toast
+        and screen-reader message when <code>canSubmit</code> / <code>canExportPdf</code> is false.
+        <code>pdfValidation()</code> also
+        highlights invalid fields.
+      </p>
+      <h4 id="showvalidationmessage-msg-"><code>showValidationMessage(msg)</code></h4>
+      <p>Writes <code>msg</code> to the <code>#validationMessages</code> live region.</p>
+      <hr>
+      <h3 id="checkform-clearing-and-reset"><code>CheckForm</code> — clearing and reset</h3>
+      <h4 id="clearsection-sectionid-"><code>clearSection(sectionId)</code></h4>
+      <p>
+        <code>sectionId</code> is <code>'sec-info-body'</code> or <code>'s1'</code> … <code>'s6'</code>. Clears
+        radios,
+        text/number/date/hidden/file inputs, selects, risk buttons, signature previews, comment editors, and galleries
+        inside that body;
+        restores defaults (revision <code>0</code>, role Engineer) if those fields are inside it; re-locks the ch / pr
+        / ir signature for
+        <code>s3</code> / <code>s4</code> / <code>s5</code>; runs a full refresh; shows "Section cleared".
+      </p>
+      <p>Clearing <code>s1</code> also clears the nested Direct Supervision rows, because Section 2 lives inside
+        Section 1's body.</p>
+      <h4 id="resetform-"><code>resetForm()</code></h4>
+      <p>
+        After <code>confirm('Reset entire form? All data will be lost.')</code>, clears the whole document, restores
+        defaults, locks the
+        ch / pr / ir signatures, re-renders previews, refreshes with <code>resetSc11: true</code>, and shows
+        "Form reset".
+      </p>
+      <h4 id="clearformcontrols-root-restoredefaults-root-document-">
+        <code>clearFormControls(root)</code> /
+        <code>restoreDefaults(root = document)</code>
+      </h4>
+      <p>The building blocks used by the two methods above.</p>
+      <hr>
+      <h3 id="checkform-pdf-export"><code>CheckForm</code> — PDF export</h3>
+      <h4 id="async-exportpdf-"><code>async exportPdf()</code></h4>
+      <ol>
+        <li><code>pdfValidation()</code> — stops if <code>canExportPdf</code> is false.</li>
+        <li>Disables the button and shows "Preparing PDF…".</li>
+        <li>Syncs comment editors, loads pdfmake and its Roboto fonts (HydroShare copy first, then jsDelivr).</li>
+        <li>
+          Builds the document definition (<code>#buildPdfDefinition</code>) and renders it with
+          <code>pdfMake.createPdf(...).getBuffer()</code>.
+        </li>
+        <li>
+          <code>#addSignatureFields</code> loads pdf-lib and adds an empty, clickable signature widget (<code>FT:
+              'Sig'</code>, AcroForm
+          <code>SigFlags: 1</code>) for every unsigned signature block.
+        </li>
+        <li>
+          Downloads <code>&lt;Work Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.pdf</code>, shows "PDF saved successfully",
+          and sends a GA
+          <code>export_pdf</code> event.
+        </li>
+      </ol>
+      <p>Errors show a toast; image and signature-field errors show their own message.</p>
+      <p>
+        <strong>Document settings:</strong> PDF 1.7, <code>subset: 'PDF/A-3b'</code>, <code>tagged: true</code>, A4
+        (<code>595.28 × 841.89 pt</code>), margins <code>[40, 25, 40, 30]</code>, Roboto font, all permissions
+        granted.
+      </p>
+      <p>
+        <strong>Content:</strong> header (BC Hydro logo fetched from bchydro.com, text fallback after 4 s), then only
+        the
+        <strong>active</strong> sections in order — Work Info, Self-Check (with Direct Supervision nested when it
+        applies), Check, Peer
+        Review, Independent Structural Review, Tier 1. Work Info omits <em>Direct Supervisor</em> / <em>Checker</em>
+        when those cells are
+        disabled.
+      </p>
+      <p>
+        <strong>Signature blocks:</strong> a three-column table (name 150 pt, date 150 pt, signature <code>*</code>).
+        An electronic
+        signature is embedded as an image (scaled to ≤ 480 px wide). Without one:
+      </p>
+      <ul>
+        <li>
+          sc / ch / pr / ir → an empty digital-signature field named <code>&lt;prefix&gt;_digital_signature</code>
+          covering the whole
+          cell. The Independent Review cell is twice as tall to fit a signature <strong>and seal</strong>.
+        </li>
+        <li>fT1 → the text "Not signed" (no field).</li>
+      </ul>
+      <p>
+        <strong>Comments:</strong> Quill/fallback HTML is converted to pdfmake runs (bold, italics, underline, safe
+        links, ordered/bullet
+        lists with Quill indents). Pasted screenshots must be <code>data:image/…</code> URLs; they are re-encoded as
+        JPEG (≤ 2000 px) and
+        fitted to the page width.
+      </p>
+      <h4 id="collectpdfdata-promise-object-">
+        <code>collectPdfData()</code> →
+        <code>Promise&lt;Object&gt;</code>
+      </h4>
+      <p>
+        Returns the data object used for the PDF (<code>workInfo</code>, <code>selfCheck</code>,
+        <code>directSupervision</code>,
+        <code>check</code>, <code>peerReview</code>, <code>independentReview</code>, <code>tier1Reviewer</code>)
+        without validating or
+        downloading. Useful for tests.
+      </p>
+      <hr>
+      <h3 id="checkform-snapshots"><code>CheckForm</code> — snapshots</h3>
+      <h4 id="savesnapshot-"><code>saveSnapshot()</code></h4>
+      <p>
+        Clones <code>document.documentElement</code>, copies every live control's state into attributes of the clone
+        (<code>value</code>,
+        <code>checked</code>, <code>selected</code>, textarea text), writes the progress value, empties comment editor
+        DOM whose HTML is
+        in the hidden input, and appends a <code>&lt;script type="application/json"
+            data-snapshot-form-state&gt;</code> block with the
+        same state (<code>&lt;</code> escaped as <code>&lt;</code>). Downloads
+        <code>&lt;Work_Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.html</code>; when the page itself was opened from
+        <code>file:</code>, the
+        user is prompted for the filename first. Sends a GA <code>save_snapshot</code>
+        event.
+      </p>
+      <p>
+        Opening the snapshot re-runs <code>boot()</code>: the markup already exists, so <code>HtmlBuilder</code> is
+        skipped, comment HTML
+        is restored from the hidden inputs, and <code>CheckForm</code> treats the page as restored.
+      </p>
+      <h4 id="getsnapshotstate-object"><code>getSnapshotState()</code> → <code>Object</code></h4>
+      <p>The JSON state a snapshot would contain, without downloading.</p>
+      <hr>
+      <h3 id="checkform-utilities"><code>CheckForm</code> — utilities</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns / does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>getRadioValue(name)</code></td>
+            <td>Checked value of a radio group, or <code>null</code></td>
+          </tr>
+          <tr>
+            <td><code>rowHasAnswer(rowsEl, value)</code></td>
+            <td>Whether any row in a section has the given answer</td>
+          </tr>
+          <tr>
+            <td><code>isSc11No()</code> / <code>isSc9Yes()</code></td>
+            <td>Shortcuts used by the visibility rules</td>
+          </tr>
+          <tr>
+            <td><code>syncLinkedFields(source, ...targets)</code></td>
+            <td>Copies a value into linked inputs and clears their red label colour</td>
+          </tr>
+          <tr>
+            <td><code>syncCssStateClasses()</code></td>
+            <td>
+              Sets <code>.has-role-selector</code>, <code>.is-disabled</code> (meta cells),
+              <code>.has-fallback-editor</code> so CSS does
+              not need <code>:has()</code>
+            </td>
+          </tr>
+          <tr>
+            <td><code>showToast(msg, type = 'info')</code> / <code>hideToast()</code></td>
+            <td>
+              Global notice; <code>type</code> is <code>info</code>, <code>success</code>, <code>error</code>, or
+              <code>warn</code>
+            </td>
+          </tr>
+          <tr>
+            <td><code>formState</code></td>
+            <td><code>{ sc, ds, ch, pr, ir }</code> → <code>{ [questionNumber]: 'yes' | 'no' | 'na' }</code> cache of
+              answers</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <h3 id="signaturemanager"><code>SignatureManager</code></h3>
+      <p>
+        Signature prefixes: <code>CONFIG.SIG_PREFIXES = ['sc', 'ch', 'pr', 'ir', 'fT1']</code> (<code>ir</code> has no
+        electronic
+        signature widget — only a "S&amp;S after converting to PDF" placeholder).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>init()</code></td>
+            <td>Sets up the canvas pen, upload controls (click, change, drag-and-drop), and tooltips</td>
+          </tr>
+          <tr>
+            <td><code>setTab(tabBtn)</code></td>
+            <td>Activates the draw or upload tab (the <strong>upload</strong> tab is the default)</td>
+          </tr>
+          <tr>
+            <td><code>setSignature(prefix, dataUrl, tab)</code></td>
+            <td>Stores a data URL in <code>#&lt;prefix&gt;_sig_data</code> and updates the preview</td>
+          </tr>
+          <tr>
+            <td><code>setPreview(prefix, dataUrl, tab = 'draw')</code></td>
+            <td>Shows/clears the inline preview (<code>.has-signature</code>) and hides an open tooltip</td>
+          </tr>
+          <tr>
+            <td><code>clearInline(prefix)</code></td>
+            <td>Removes the signature and resets the file input</td>
+          </tr>
+          <tr>
+            <td><code>refreshPreviews()</code></td>
+            <td>Re-renders all previews from the hidden inputs (snapshot load, clear, reset)</td>
+          </tr>
+          <tr>
+            <td><code>isEnabledByComments(prefix)</code></td>
+            <td>For ch / pr / ir: <code>&lt;prefix&gt;_c</code> is Yes or N/A. Others: always <code>true</code></td>
+          </tr>
+          <tr>
+            <td><code>setEnabled(prefix, enabled)</code></td>
+            <td>
+              Locks/unlocks the widget (<code>.is-locked</code>, <code>aria-disabled</code>, disables buttons and
+              empties file inputs)
+            </td>
+          </tr>
+          <tr>
+            <td><code>updateGating(prefix)</code></td>
+            <td>Applies the lock and colours the "Are all comments and corrections addressed?" text red while
+              locked</td>
+          </tr>
+          <tr>
+            <td><code>allOpenEnabled()</code></td>
+            <td><code>false</code> if any active ch / pr / ir section is still locked</td>
+          </tr>
+          <tr>
+            <td><code>open(prefix)</code> / <code>close(save)</code> / <code>isOpen()</code></td>
+            <td>
+              Draw modal. <code>open</code> loads the saved signature onto the canvas and traps focus;
+              <code>close(true)</code> saves (a
+              blank canvas saves as no signature); focus returns to the opener
+            </td>
+          </tr>
+          <tr>
+            <td><code>clearCanvas()</code></td>
+            <td>Erases the modal canvas (also on double-click)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Uploads:</strong> PNG, JPEG, GIF, or WEBP up to 5 MiB (<code>CONFIG.SIGNATURE_FILE_TYPES</code>,
+        <code>CONFIG.SIGNATURE_MAX_SIZE</code>); other files show an error toast.
+      </p>
+      <p><strong>Pen model</strong> (per animation frame, frame-rate independent):</p>
+      <ol>
+        <li>Lazy brush — the brush stays still until the pointer is more than 6 px away (hides jitter).</li>
+        <li>Exponential position smoothing at 26 Hz with 2 % friction: <code>alpha = 1 − e^(−hz·dt)</code>.</li>
+        <li>Width from speed — 12 px when still down to 4 px at ≥ 1100 px/s, smoothed at 26 Hz.</li>
+        <li>Quadratic curves through segment midpoints, so strokes have no corners.</li>
+      </ol>
+      <p>The canvas bitmap is sized at <code>CSS size × devicePixelRatio</code> each time the modal opens.</p>
+      <p>
+        <strong>Tooltips:</strong> each signature container and the Peer Review header use popovers shown after 150 ms
+        on hover/focus and
+        hidden after 100 ms (hoverable, WCAG 1.4.13). Signature tooltips are suppressed once a signature exists.
+      </p>
+      <hr>
+      <h3 id="commenteditormanager"><code>CommentEditorManager</code></h3>
+      <p>Six comment boxes (<code>CONFIG.COMMENT_FIELDS</code>), initialised in pairs
+        (<code>CONFIG.COMMENT_PAIRS</code>):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Reviewer comments</th>
+            <th>Engineer / POR response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3. Check</td>
+            <td><code>checkerComments</code></td>
+            <td><code>engineerResponse</code></td>
+          </tr>
+          <tr>
+            <td>4. Peer Review</td>
+            <td><code>reviewerComments</code></td>
+            <td><code>engineerResponse_2</code></td>
+          </tr>
+          <tr>
+            <td>5. Independent Review</td>
+            <td><code>ind_reviewerComments</code></td>
+            <td><code>ind_engineerResponse_2</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ensureInitialized(target, focusAfterInit)</code></td>
+            <td>
+              On first focus/pointerdown in a box, loads DOMPurify (optional), Quill 2.0.3 JS and CSS once, then
+              initialises that pair. If
+              Quill fails, shows a warning toast and uses fallback editors
+            </td>
+          </tr>
+          <tr>
+            <td><code>setHtml(fieldId, html)</code></td>
+            <td>Replaces a box's content (sanitised)</td>
+          </tr>
+          <tr>
+            <td><code>syncHidden(fieldId)</code> / <code>syncAllHidden()</code></td>
+            <td>Copies editor HTML into the hidden input(s)</td>
+          </tr>
+          <tr>
+            <td><code>isEditorEmpty(editorOrHtml)</code> / <code>htmlToPlainText(html)</code></td>
+            <td>Emptiness tests (images count as content)</td>
+          </tr>
+          <tr>
+            <td><code>syncHeights()</code> / <code>scheduleSyncHeights()</code> / <code>autosize(el)</code></td>
+            <td>Each editor grows to fit its content, minimum 150 px; batched per animation frame</td>
+          </tr>
+          <tr>
+            <td><code>showImageModal(dataUrl)</code></td>
+            <td>Full-size preview of a pasted image (fallback editor)</td>
+          </tr>
+          <tr>
+            <td><code>clearContent(root)</code> / <code>clearGalleries(root)</code> / <code>destroy()</code></td>
+            <td>Cleanup</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Quill toolbar: bold, italic, underline, ordered list, link, clean. In fallback mode, a contenteditable
+        <code>div.comments-inline-editor</code> accepts pasted images (inserted at the caret as data URLs) and shows a
+        "Ctrl+V to paste
+        screenshots" hint.
+      </p>
+      <hr>
+      <h3 id="htmlbuilder"><code>HtmlBuilder</code></h3>
+      <p>
+        Builds the form markup with <code>HtmlBuilder.el(tag, attrs, ...kids)</code> (attribute rules:
+        <code>false</code>/<code>null</code>
+        skip, <code>true</code> → empty attribute, <code>class</code> → <code>className</code>, <code>text</code> →
+        <code>textContent</code>).
+      </p>
+      <ul>
+        <li>
+          <code>new HtmlBuilder(host = '#app').mount()</code> builds <code>div#check_form.shell</code> (header +
+          <code>form#main</code>)
+          and appends it to the host (or <code>document.body</code>).
+        </li>
+        <li>
+          One builder per card: <code>buildInfoCard</code>, <code>buildReferenceCard</code>,
+          <code>buildSelfCheckCard</code> (includes
+          <code>buildDirectSupervisionCard</code>), <code>buildCheckCard</code>, <code>buildPeerReviewCard</code>,
+          <code>buildIndependentReviewCard</code>, <code>buildFinalCard</code>; plus <code>buildHeader</code>,
+          <code>buildProgress</code>,
+          <code>buildGlobalNotice</code>, <code>buildSigModal</code>, <code>buildActions</code>.
+        </li>
+        <li>
+          Shared pieces: <code>secHead</code>, <code>secBody</code>, <code>textCell</code>, <code>selectCell</code>,
+          <code>roleCell</code>, <code>riskCell</code>, <code>commentsGrid</code>, <code>addressedRow</code>,
+          <code>dateNameCell</code>,
+          <code>sigCell</code>, <code>sigGrid</code>, <code>answerPills</code>, <code>underline</code>,
+          <code>clearBtn</code>.
+        </li>
+        <li>
+          <code>build()</code> also injects Google Analytics (<code>initializeAnalytics</code>, tag
+          <code>G-MYQM69XE6F</code>) and writes
+          the revision into the footer (<code>updateRevision</code>).
+        </li>
+      </ul>
+      <hr>
+      <h3 id="toast"><code>Toast</code></h3>
+      <p>
+        <code>show(msg, type = 'info', duration = 5000)</code> writes <code>msg</code> into
+        <code>#globalNoticeText</code> with
+        <strong><code>innerHTML</code></strong> and hides it after <code>duration</code>; a newer message replaces the
+        current one.
+        <code>hide()</code> hides it immediately.
+      </p>
+      <hr>
+      <h3 id="module-level-helpers">Module-level helpers</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Helper</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>loadAsset(src, kind, timeoutMs, isReady)</code></td>
+            <td>
+              Loads one script/stylesheet; rejects on error, timeout, or a failed <code>isReady</code> check (e.g. a
+              captive portal
+              returning HTML)
+            </td>
+          </tr>
+          <tr>
+            <td><code>loadCdnAsset(key, kind = 'script', timeoutMs = 10000, isReady)</code></td>
+            <td>
+              Tries the HydroShare copy (<code>CDN_ALT</code>, relative when already on
+              <code>https://hydroshare.bchydro.bc.ca</code>)
+              first, then jsDelivr (<code>CDN</code>)
+            </td>
+          </tr>
+          <tr>
+            <td><code>sanitizeHtml(html)</code></td>
+            <td>
+              DOMPurify with an allowlist (<code>p br strong em u ol ul li a img span div</code>; attrs
+              <code>href src alt class data-list</code>), or a <code>&lt;template&gt;</code>-based allowlist walker
+              when DOMPurify is
+              missing
+            </td>
+          </tr>
+          <tr>
+            <td><code>isSafeUrl(value)</code></td>
+            <td>
+              Allows relative URLs, <code>#</code>, <code>http(s)</code>, <code>mailto</code>, <code>tel</code>,
+              <code>file</code>, and
+              PNG/JPEG/GIF/WEBP data URLs; strips control characters before checking the scheme
+            </td>
+          </tr>
+          <tr>
+            <td><code>escapeHtml(text)</code> / <code>answerLabel(value)</code></td>
+            <td>Escaping; <code>'yes' → 'Yes'</code>, <code>'no' → 'No'</code>, <code>'na' → 'N/A'</code></td>
+          </tr>
+          <tr>
+            <td><code>safeFileBase(title, { fallback = 'DE', underscores })</code></td>
+            <td>Filename-safe title, max 80 chars</td>
+          </tr>
+          <tr>
+            <td><code>downloadBlob(blob, filename)</code></td>
+            <td>Downloads through a temporary anchor</td>
+          </tr>
+          <tr>
+            <td><code>readBlobAsDataUrl(blob)</code></td>
+            <td>FileReader wrapper</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <h3 id="window-checkformapi"><code>window.CheckFormAPI</code></h3>
+      <p>Frozen object exposed for the console and tests:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>instance</code></td>
+            <td>The <code>CheckForm</code> instance (throws before boot)</td>
+          </tr>
+          <tr>
+            <td><code>getState()</code></td>
+            <td>Copy of <code>formState</code></td>
+          </tr>
+          <tr>
+            <td><code>getSnapshotState()</code></td>
+            <td>Snapshot JSON state</td>
+          </tr>
+          <tr>
+            <td><code>collectPdfData()</code></td>
+            <td>PDF data object (Promise)</td>
+          </tr>
+          <tr>
+            <td><code>getReadinessState()</code> / <code>updateProgress()</code></td>
+            <td>Readiness rules</td>
+          </tr>
+          <tr>
+            <td><code>allRequiredFieldsValid()</code></td>
+            <td>Required-field check</td>
+          </tr>
+          <tr>
+            <td><code>computeVisibilityState()</code></td>
+            <td>Visibility flags</td>
+          </tr>
+          <tr>
+            <td>
+              <code>getRadioValue(name)</code> / <code>getActiveRiskLevel()</code> /
+              <code>setRiskLevel(level)</code>
+            </td>
+            <td>Shortcuts</td>
+          </tr>
+          <tr>
+            <td><code>evaluateRiskNotices(input)</code></td>
+            <td>The static, pure notice rules</td>
+          </tr>
+          <tr>
+            <td><code>answerLabel</code>, <code>sanitizeHtml</code>, <code>CONFIG</code></td>
+            <td>Helpers and configuration</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><code>window.CheckForm</code> is the class itself.</p>
+      <hr>
+      <h3 id="static-configuration-config-">Static configuration (<code>CONFIG</code>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SC_ITEMS</code></td>
+            <td>
+              11 Self-Check questions. 1.8 "Low-Risk", 1.9 "non-standard structural design", 1.10 "High-Risk", 1.11
+              "qualified
+              Professional Registrant … to self-check"
+            </td>
+          </tr>
+          <tr>
+            <td><code>DS_ITEMS</code></td>
+            <td>5 Direct Supervision statements</td>
+          </tr>
+          <tr>
+            <td><code>CH_ITEMS</code></td>
+            <td>10 Check questions (3.1 is the checker's own qualification)</td>
+          </tr>
+          <tr>
+            <td><code>PR_ITEMS</code></td>
+            <td>9 Peer Review questions</td>
+          </tr>
+          <tr>
+            <td><code>IR_ITEMS</code></td>
+            <td>7 Independent Structural Review items</td>
+          </tr>
+          <tr>
+            <td><code>RISK_MAP</code></td>
+            <td><code>{ low: { sc8: 'yes', sc10: 'no' }, medium: { sc8: 'no', sc10: 'no' }, high: { sc8: 'no', sc10:
+                  'yes' } }</code></td>
+          </tr>
+          <tr>
+            <td><code>BINARY_QUESTIONS</code></td>
+            <td><code>{ sc: Set([8, 9, 10, 11]), ch: Set([1]) }</code> — Yes/No only</td>
+          </tr>
+          <tr>
+            <td><code>RISK_TO_CHECK_LEVEL</code></td>
+            <td><code>{ low: 'Self-Check', medium: 'Check', high: 'Type 1 Independent Review Required' }</code></td>
+          </tr>
+          <tr>
+            <td><code>COMMENT_FIELDS</code> / <code>COMMENT_PAIRS</code></td>
+            <td>The six comment boxes and how they pair</td>
+          </tr>
+          <tr>
+            <td><code>SIG_PREFIXES</code></td>
+            <td><code>['sc', 'ch', 'pr', 'ir', 'fT1']</code></td>
+          </tr>
+          <tr>
+            <td><code>EMPTY_EDITOR_HTML</code></td>
+            <td><code>'&lt;p&gt;&lt;br&gt;&lt;/p&gt;'</code></td>
+          </tr>
+          <tr>
+            <td><code>COMMENT_EDITOR_MIN_HEIGHT</code></td>
+            <td><code>150</code> (px)</td>
+          </tr>
+          <tr>
+            <td><code>SIGNATURE_FILE_TYPES</code> / <code>SIGNATURE_MAX_SIZE</code></td>
+            <td>PNG, JPEG, GIF, WEBP / 5 MiB</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Other constants: <code>SECTION_DEFS</code> (prefix, number, card id per section), <code>REVISION</code>,
+        <code>CDN</code> /
+        <code>CDN_ALT</code>, <code>PDF_PAGE_SIZE</code>, <code>PDF_PAGE_MARGINS</code>, <code>SIG_CELL_HEIGHT</code>
+        (40 pt),
+        <code>SIG_TABLE_FIXED_COLUMN_WIDTHS</code> (<code>[150, 150]</code>), <code>LINKED_NAME_IDS</code>,
+        <code>ROW_NAME_RE</code> (<code>/^(sc|ds|ch|pr|ir)(\d+)$/</code>).
+      </p>
+      <p>
+        Deliverable options: Memo, Standard Form, Settings Sheet, Preliminary Design, Detailed Design, Final Design,
+        In Construction,
+        Report.
+      </p>
+      <hr>
+      <h2 id="b4-common-patterns">B4. Common Patterns</h2>
+      <h3 id="pattern-1-risk-level-drives-both-visibility-and-validation">Pattern 1: Risk level drives both visibility
+        and validation</h3>
+      <pre>
+          <code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);
+          <span class="hljs-comment">// minCheckLevel → "Type 1 Independent Review Required" (change event dispatched)</span>
+          <span class="hljs-comment">// computeVisibilityState(): showCheck, showPeer, finalShown = true</span>
+          <span class="hljs-comment">// → Section 3 Check and Section 6 Tier 1 appear and open; Peer Review appears (optional)</span>
+          <span class="hljs-comment">// showRiskConsistencyNotices(): 1.8 must be "No", 1.10 must be "Yes"</span>
+          </code>
+
+          <span>
+            <code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">evaluateRiskNotices</span>({ <span class="hljs-attr">answers</span>: { <span class="hljs-number">8</span>: <span class="hljs-string">'yes'</span>, <span class="hljs-number">10</span>: <span class="hljs-string">'no'</span> }, <span class="hljs-attr">level</span>: <span class="hljs-string">'high'</span>, <span class="hljs-attr">isEit</span>: <span class="hljs-literal">false</span> });<br><span class="hljs-comment">// → { noticesByQuestion: { 8: [error], 9: [], 10: [error], 11: [] }, hasErrors: true }</span><br><span class="hljs-comment">// → PDF export is blocked until both answers are corrected</span>
+            </code>
+          </span>
+        </pre>
+
+      <h3 id="pattern-2-role-and-direct-supervision">Pattern 2: Role and Direct Supervision</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// User selects "Engineer-in-Training"</span><br><span class="hljs-comment">// #onRadioChange → updateRoleLabels(true) → #refreshState({ resetSc11: true })</span><br><span class="hljs-comment">// - 1.11 is preset to "No" (an EIT answering "Yes" gets an error notice)</span><br><span class="hljs-comment">// - Section 2 Direct Supervision appears; Work Info "Direct Supervisor" becomes enabled + required</span><br><span class="hljs-comment">// - Section 1 name now mirrors the Direct Supervisor field instead of the Engineer field</span></code></pre>
+      <h3 id="pattern-3-optional-vs-required-peer-review">Pattern 3: Optional vs required Peer Review</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Any risk level → Section 4 is visible but collapsed and NOT counted (isSectionActive === false)</span><br><span class="hljs-comment">// User expands it voluntarily → it becomes active and its fields count toward 100 %</span><br><span class="hljs-comment">// Any "No" in Section 3 → openS4: Section 4 is forced open and required,</span><br><span class="hljs-comment">//                         and #chNotice tells the user a Team Lead Peer Review is needed</span></code></pre>
+      <h3 id="pattern-4-signature-locking-in-review-sections">Pattern 4: Signature locking in review sections</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Section 3/4/5 signatures start locked.</span><br><span class="hljs-comment">// "Are all comments and corrections addressed?" (ch_c / pr_c / ir_c) = Yes or N/A</span><br><span class="hljs-comment">//   → SignatureManager.updateGating(prefix) unlocks the widget</span><br><span class="hljs-comment">// While an active section is locked, getReadinessState().signaturesUnlocked === false</span><br><span class="hljs-comment">//   → canExportPdf === false</span></code></pre>
+      <h3 id="pattern-5-electronic-vs-digital-signatures-in-the-pdf">Pattern 5: Electronic vs digital signatures in
+        the PDF</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Electronic: the user uploads or draws → #&lt;prefix&gt;_sig_data holds a PNG data URL → embedded as an image</span><br><span class="hljs-comment">// Digital: no image → #signatureField() leaves a 'sigfield:&lt;prefix&gt;_digital_signature' marker;</span><br><span class="hljs-comment">//   pdfmake's pageBreakBefore callback records its page and position;</span><br><span class="hljs-comment">//   #addSignatureFields() uses pdf-lib to place a clickable /Sig widget over the cell.</span><br><span class="hljs-comment">//   y is flipped from top-based (pdfmake) to bottom-based (PDF): y = pageHeight − top − height</span></code></pre>
+      <hr>
+      <p></p>
+      <h2 id="b5-gotchas">B5. Gotchas</h2>
+      <h3 id="setting-radios-from-code-does-not-update-state">1. Setting radios from code does not update state</h3>
+      <p>
+        <code>formState</code>, notices, visibility, and progress are updated only by the delegated
+        <code>change</code> handler or a full
+        refresh.
+      </p>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// ❌ formState and visibility stay stale</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">'sc11_no'</span>).<span class="hljs-property">checked</span> = <span class="hljs-literal">true</span>;
+
+<span><span class="hljs-comment">// ✅ fire the event the form listens for</span><br><span class="hljs-keyword">const</span> r = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">'sc11_no'</span>);<br>r.<span class="hljs-property">checked</span> = <span class="hljs-literal">true</span>;<br>r.<span class="hljs-title function_">dispatchEvent</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Event</span>(<span class="hljs-string">'change'</span>, { <span class="hljs-attr">bubbles</span>: <span class="hljs-literal">true</span> }));</span>
+</code>
+
+<span><code class="hljs language-javascript"><span class="hljs-comment">// ✅ or, after bulk changes, refresh once</span><br><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-property">instance</span>.<span class="hljs-title function_">updateRoleLabels</span>(<span class="hljs-literal">false</span>);   <span class="hljs-comment">// full #refreshState without resetting 1.11</span></code></span></pre>
+      <h3 id="required-field-validation-depends-on-markup-order-not-css">
+        2. Required-field validation depends on markup order, not CSS
+      </h3>
+      <p>
+        A required control must be <strong>immediately followed</strong> by its
+        <code>.required-field-underline</code> (<code>HtmlBuilder.underline()</code>), because
+        <code>#isUnderlineHidden</code> reads
+        <code>underline.previousElementSibling</code>. The list of underlines is cached at start-up
+        (<code>elements.allRequiredFields</code>), so underlines added later are ignored.
+      </p>
+      <p></p>
+      <h3 id="visible-required-for-peer-review">3. Visible ≠ required for Peer Review</h3>
+      <p>
+        Use <code>isSectionActive(card)</code>, not <code>!card.classList.contains('hidden')</code>, to decide whether
+        a section counts. A
+        collapsed, optional Peer Review is visible but inactive.
+      </p>
+      <h3 id="comment-editors-are-lazy">4. Comment editors are lazy</h3>
+      <p>
+        Quill is not loaded until a user focuses a comment box. Until then, the editors are plain placeholders and
+        their content lives in
+        the hidden inputs. Call <code>syncAllHidden()</code> (already done by <code>exportPdf</code>,
+        <code>collectPdfData</code>, and
+        <code>getSnapshotState</code>) before reading the hidden inputs.
+      </p>
+      <h3 id="screenshots-must-be-embedded">5. Screenshots must be embedded</h3>
+      <p>
+        The PDF accepts only <code>data:image/png|jpeg|gif|webp</code> images in comments. A linked image (an
+        <code>http</code> URL) makes
+        export fail with "The … screenshot N is not an embedded image".
+      </p>
+      <h3 id="innerhtml-sinks-are-trusted-only">6. <code>innerHTML</code> sinks are trusted-only</h3>
+      <p>
+        <code>Toast.show()</code> / <code>showToast()</code>, <code>renderNoticeStack()</code>, and
+        <code>buildRows()</code> (question
+        text) write HTML directly. Pass only trusted strings; user content must go through <code>sanitizeHtml()</code>
+        /
+        <code>escapeHtml()</code>.
+      </p>
+      <h3 id="radio-names-are-parsed">7. Radio names are parsed</h3>
+      <p>
+        <code>ROW_NAME_RE = /^(sc|ds|ch|pr|ir)(\d+)$/</code> maps radio names to <code>formState</code>. Renaming a
+        prefix or adding a
+        section requires updating <code>SECTION_DEFS</code>, <code>ROW_NAME_RE</code>, and the <code>formState</code>
+        shape (<code>{ sc, ds, ch, pr, ir }</code>, set in two places: the <code>formState</code> field and
+        <code>#hydrateFormStateFromDom</code>).
+      </p>
+      <h3 id="signature-field-geometry-is-coupled-to-the-table-layout">8. Signature field geometry is coupled to the
+        table layout</h3>
+      <p>
+        The PDF widget width is computed from <code>SIG_TABLE_FIXED_COLUMN_WIDTHS</code>,
+        <code>SIG_CELL_HORIZONTAL_PADDING</code>, and
+        the 0.5 pt borders; the height from <code>#signatureCellHeight()</code>. Change the signature table and these
+        constants together,
+        or the clickable field will not line up with the cell.
+      </p>
+      <h3 id="snapshots-opened-from-disk-are-restored-">9. Snapshots opened from disk are "restored"</h3>
+      <p>
+        Any snapshot opened via <code>file:</code> counts as restored even if empty, so 1.11 is not preset from the
+        role on load.
+        Snapshots carry the full page (including the script), so a snapshot keeps the code version it was saved with.
+      </p>
+      <h3 id="icons-are-a-fixed-subset">10. Icons are a fixed subset</h3>
+      <p>
+        The Material Symbols stylesheet in <code>&lt;head&gt;</code> requests only the icons the form uses
+        (<code>icon_names=percent,info_i,clear_all,…</code>). A new <code>HtmlBuilder.icon('name')</code> renders as
+        plain text until its
+        name is added to that URL.
+      </p>
+      <h3 id="minimum-check-review-level-is-locked">11. Minimum Check / Review Level is locked</h3>
+      <p>
+        <code>#minCheckLevel</code> is a disabled <code>&lt;select&gt;</code> set only by <code>setRiskLevel()</code>.
+        The
+        <em>Peer Review</em> option exists in the rules but cannot be chosen through the UI.
+      </p>
+      <hr>
+      <h2 id="b6-related-modules-integration-points">B6. Related Modules &amp; Integration Points</h2>
+      <h3 id="hosting-sharepoint-hydroshare-">Hosting (SharePoint / HydroShare)</h3>
+      <ul>
+        <li><strong>Page:</strong> <code>/sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></li>
+        <li>
+          Older variants in the same folder (<code>CheckReviewForm.html</code>,
+          <code>DE_Check_Review_Form_prefixed.html</code>) are
+          separate files; this document covers <code>DE_Check_Review_Form.html</code> only.
+        </li>
+        <li>Reference links: see <a href="#a11-reference-links">A11</a>.</li>
+      </ul>
+      <h3 id="external-libraries-lazy-loaded-hydroshare-copy-first-then-jsdelivr-">
+        External libraries (lazy-loaded; HydroShare copy first, then jsDelivr)
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Library</th>
+            <th>Version</th>
+            <th>Loaded when</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Quill (JS + snow CSS)</td>
+            <td>2.0.3</td>
+            <td>First focus in a comment box</td>
+          </tr>
+          <tr>
+            <td>DOMPurify</td>
+            <td>3.2.4</td>
+            <td>With Quill (optional — fallback sanitizer otherwise)</td>
+          </tr>
+          <tr>
+            <td>pdfmake + <code>vfs_fonts.js</code></td>
+            <td>0.3.14</td>
+            <td>First PDF export</td>
+          </tr>
+          <tr>
+            <td>pdf-lib</td>
+            <td>1.17.1</td>
+            <td>PDF export with at least one unsigned signature block</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Same-origin copies live in <code>/sites/de/SiteAssets/js/</code> and
+        <code>/sites/de/SiteAssets/css/quill.snow.css</code>. Fonts
+        (Google Fonts) and Material Symbols are loaded in <code>&lt;head&gt;</code>.
+      </p>
+      <h3 id="analytics">Analytics</h3>
+      <p>
+        Google Analytics <code>G-MYQM69XE6F</code> is injected at build; events <code>export_pdf</code> (title, date)
+        and
+        <code>save_snapshot</code>.
+      </p>
+      <h3 id="accessibility">Accessibility</h3>
+      <ul>
+        <li>
+          Section headers are <code>role="button"</code> with <code>aria-expanded</code> / <code>aria-controls</code>;
+          Enter/Space toggle
+          them.
+        </li>
+        <li>
+          Answer groups are <code>role="radiogroup"</code> labelled by the question text; signature tabs use
+          <code>tablist</code> /
+          <code>tab</code> / <code>tabpanel</code>.
+        </li>
+        <li>
+          Signature modal: <code>role="dialog"</code>, <code>aria-modal</code>, focus trap, Escape to close, focus
+          returned to the opener.
+        </li>
+        <li>
+          Live regions: <code>#globalNotice</code> (<code>status</code>), <code>#validationMessages</code> (assertive
+          alert), row notice
+          stacks (<code>polite</code>).
+        </li>
+        <li><code>.sr-only</code> "(required)" hints on required labels; tooltips are hoverable and dismissable.</li>
+        <li>
+          <code>readerSummary</code> renders a text mirror into <code>#readerSummary</code> for browser reader modes,
+          on start-up and
+          again on <code>pageshow</code> / <code>visibilitychange</code>. The
+          <code>&lt;article id="readerSummary" class="sr-only"&gt;</code> host is written directly in the page's
+          <code>&lt;body&gt;</code> (not built by <code>HtmlBuilder</code>, where the equivalent line is commented out
+          to avoid a
+          duplicate).
+        </li>
+      </ul>
+      <h3 id="tests">Tests</h3>
+      <p><code>npm test</code> runs <code>node --test "sites/de/SiteAssets/js/*.test.js"</code>. Tests that load this
+        page:</p>
+      <ul>
+        <li><code>CheckForm.Optimized261108.pdf.test.js</code></li>
+        <li><code>CheckForm.Optimized261108.sections.test.js</code></li>
+        <li><code>CheckForm.reference-card.test.js</code></li>
+        <li><code>DE_Check_Review_Form.tooltip.test.js</code></li>
+      </ul>
+    </div>
+  </div>
+</body>
+
+</html>
