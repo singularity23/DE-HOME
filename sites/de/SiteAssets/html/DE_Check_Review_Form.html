@@ -1281,7 +1281,7 @@
     }
 
     #main>#globalNotice.notice {
-      margin: 0 0 var(--gap-xs) 0;
+      margin: 0 0 var(--gap-lg) 0;
     }
 
     .notice.warn,
@@ -4024,6 +4024,7 @@
       #el;
       #text;
       #timer = null;
+      #lastTrigger = null;
 
       /**
        * @param {HTMLElement|null} el Notice container.
@@ -4032,6 +4033,13 @@
       constructor(el, textEl) {
         this.#el = el;
         this.#text = textEl;
+        // Remember the last control the user interacted with, so the notice can appear next to it.
+        const track = (e) => {
+          if (e.target instanceof Element && !this.#el?.contains(e.target)) this.#lastTrigger = e.target;
+        };
+        document.addEventListener('pointerdown', track, true);
+        document.addEventListener('focusin', track, true);
+        document.addEventListener('change', track, true);
       }
 
       /**
@@ -4046,6 +4054,7 @@
         this.#text.innerHTML = msg;
         this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
         this.#el.classList.add(type);
+        this.#placeNearTrigger();
         clearTimeout(this.#timer);
         this.#timer = setTimeout(() => this.hide(), duration);
       }
@@ -4058,6 +4067,47 @@
         if (!this.#el) return;
         this.#el.classList.add('hidden');
         clearTimeout(this.#timer);
+      }
+
+      /**
+       * Moves the notice into the gap between two adjacent visible cards (top-level cards
+       * and the actions bar) whose midpoint is vertically closest to the triggering control.
+       * Keeps the trigger where it was on screen, then scrolls just enough to show the notice.
+       * @returns {void}
+       */
+      #placeNearTrigger () {
+        const parent = this.#el.parentElement;
+        const trigger = this.#lastTrigger?.isConnected ? this.#lastTrigger : document.activeElement;
+        if (!parent || !(trigger instanceof Element) || trigger === document.body) return;
+
+        const blocks = [...parent.children].filter(
+          (n) => n !== this.#el && (n.matches('.card, .actions')) && n.getClientRects().length > 0
+        );
+        if (blocks.length < 2) return;
+
+        const triggerRect = trigger.getBoundingClientRect();
+        if (!triggerRect.width && !triggerRect.height) return;
+        const y = triggerRect.top + triggerRect.height / 2;
+
+        let best = null;
+        let bestDist = Infinity;
+        for (let i = 1; i < blocks.length; i++) {
+          const gapY = (blocks[i - 1].getBoundingClientRect().bottom + blocks[i].getBoundingClientRect().top) / 2;
+          const dist = Math.abs(gapY - y);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = blocks[i];
+          }
+        }
+        if (!best) return;
+
+        if (this.#el.nextElementSibling !== best) {
+          const before = trigger.getBoundingClientRect().top;
+          parent.insertBefore(this.#el, best);
+          const shift = trigger.getBoundingClientRect().top - before;
+          if (shift) window.scrollBy(0, shift);
+        }
+        this.#el.scrollIntoView?.({ block: 'nearest' });
       }
     }
 
