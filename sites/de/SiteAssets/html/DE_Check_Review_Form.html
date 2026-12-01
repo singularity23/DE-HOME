@@ -315,7 +315,7 @@
       align-items: center;
       gap: var(--gap-lg);
       justify-content: space-between;
-      padding: var(--space-12) var(--space-32) var(--space-12) 0;
+      padding: var(--space-12) var(--space-32);
     }
 
     .header-logo {
@@ -2402,7 +2402,7 @@
     const CDN_ALT_WITH_PREFIX = Object.freeze(Object.fromEntries(Object.entries(CDN_ALT).map(([key, url]) => [key, URL_PREFIX + url])));
 
 
-    const BC_HYDRO_LOGO_SVG = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-colour-rgb.SVG';
+    const BC_HYDRO_LOGO_SVG = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-reverse-rgb.svg';
 
     const PDF_PAGE_SIZE = Object.freeze({ width: 595.28, height: 841.89 }); // A4 in points
     const PDF_PAGE_MARGINS = Object.freeze([40, 25, 40, 30]);
@@ -3364,7 +3364,7 @@
           el(
             'div',
             null,
-            el('div', { class: 'header-logo' }, BC_HYDRO_LOGO_SVG)
+            el('img', { class: 'header-logo', src: BC_HYDRO_LOGO_SVG, alt: 'BC Hydro Logo' })
           ),
           el(
             'div',
