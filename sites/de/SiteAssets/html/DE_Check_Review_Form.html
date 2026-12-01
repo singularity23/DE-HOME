@@ -3691,27 +3691,6 @@
             's4',
             'pr',
             false,
-            el(
-              'div',
-              { class: 'sec-banner' },
-              el(
-                'div',
-                { class: 'notice warn', id: 'prType1Notice', role: 'note' },
-                icon('warning'),
-                el(
-                  'span',
-                  null,
-                  bold('Note:'),
-                  ' This section applies when the POR requests an ',
-                  bold('additional'),
-                  ' peer review by another professional engineer, ',
-                  bold('at any risk level'),
-                  '. ',
-                  bold('NOT'),
-                  ' for the Type 1 High Risk Work Independent Review.'
-                )
-              )
-            ),
             el('div', { id: 'pr-rows', 'data-section': 'pr' }),
             this.commentsGrid(
               null,
