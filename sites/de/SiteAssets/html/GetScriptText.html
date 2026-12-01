@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Read and Process Text Files</title>
-  <style>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read and Process Text Files</title>
+    <style>
     .output {
       white-space: pre-wrap;
       border: 1px solid #ccc;
@@ -129,36 +129,36 @@
       border: 1px solid #f5c6cb;
     }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-</head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  </head>
 
-<body>
-  <h1>Read and Process Text Files</h1>
-  <div id="output" class="output"></div>
-  <div id="output1" class="output"></div>
-  <div id="output2" class="output"></div>
-  <div id="output3" class="output"></div>
-  <a href="https://bookmarklet.io/">bookmarklet Generator</a>
+  <body>
+    <h1>Read and Process Text Files</h1>
+    <div id="output" class="output"></div>
+    <div id="output1" class="output"></div>
+    <div id="output2" class="output"></div>
+    <div id="output3" class="output"></div>
+    <a href="https://bookmarklet.io/">bookmarklet Generator</a>
 
-  <div class="table-container">
-    <table id="settingsTable">
-      <thead>
-        <tr>
-          <th class="device-col">DEVICE</th>
-          <th class="relay-col">RELAY</th>
-          <th class="element-col">ELEMENT</th>
-          <th class="setting-col">SETTING</th>
-          <th class="memo-col">MEMO</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Table rows will be populated by JavaScript -->
-      </tbody>
-    </table>
-  </div>
-  <script>
+    <div class="table-container">
+      <table id="settingsTable">
+        <thead>
+          <tr>
+            <th class="device-col">DEVICE</th>
+            <th class="relay-col">RELAY</th>
+            <th class="element-col">ELEMENT</th>
+            <th class="setting-col">SETTING</th>
+            <th class="memo-col">MEMO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Table rows will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <script>
     const SQL_URL = '/sites/de/SiteAssets/js/ASPEN_Query_current.js';
-    const SCRIPT_URL = '/sites/de/SiteAssets/js/ASPEN_Query_current.js';
+    const SCRIPT_URL = '/sites/de/SiteAssets/js/recorder.js';
 
     // Utility function to minify SQL code
     function minifyCode(sql) {
@@ -232,6 +232,6 @@
 
 
   </script>
-</body>
+  </body>
 
 </html>

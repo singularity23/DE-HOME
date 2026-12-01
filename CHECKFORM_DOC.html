@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>pasted-markdown.md</title>
+    <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #24292e;
+    }
+
+    .export-container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      box-sizing: border-box;
+    }
+
+    .export-container li:has(> input[type="checkbox"]) {
+      list-style: none;
+    }
+
+    .export-container li>input[type="checkbox"] {
+      margin: 0 .4em .18em -1.35em;
+      vertical-align: middle;
+    }
+
+    @media print {
+      .export-container {
+        padding: 0;
+        max-width: none;
+      }
+    }
+  </style>
+    <style>
+    .tool-md-preview,
+    .export-container {
+      width: min(100%, 900px);
+      max-width: 900px;
+      min-height: 100%;
+      margin-inline: auto;
+      padding: clamp(32px, 5vw, 68px) clamp(22px, 5vw, 58px);
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+
+    .tool-md-preview img,
+    .export-container img,
+    .tool-md-preview video,
+    .export-container video,
+    .tool-md-preview svg,
+    .export-container svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .tool-md-preview pre,
+    .export-container pre {
+      max-width: 100%;
+      margin: 1.4em 0;
+      padding: 1.05em 1.2em;
+      overflow-x: auto;
+      box-sizing: border-box;
+      color: var(--html-code-text) !important;
+      font-size: 0.9em;
+      line-height: 1.62;
+      tab-size: 2;
+    }
+
+    .tool-md-preview pre code,
+    .export-container pre code {
+      display: block;
+      min-width: max-content;
+      border: 0;
+      background: transparent !important;
+      color: var(--html-code-text) !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .tool-md-preview table,
+    .export-container table {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 640px) {
+
+      .tool-md-preview,
+      .export-container {
+        padding: 28px 20px;
+      }
+
+      .tool-md-preview pre,
+      .export-container pre {
+        margin-inline: -4px;
+        padding: 0.9em 1em;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: #eaf3fb;
+      color: #18324a;
+    }
+
+    .tool-md-preview,
+    .export-container {
+      background-color: #f8fbff;
+      color: #18324a;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      --html-code-text: #e0f2fe;
+      --html-code-keyword: #f0abfc;
+      --html-code-title: #7dd3fc;
+      --html-code-string: #a7f3d0;
+      --html-code-number: #fde68a;
+      --html-code-comment: #7dd3fc;
+      background-image: linear-gradient(rgba(14, 116, 144, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(14, 116, 144, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: #0c4a6e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    h1 {
+      border: 2px solid #0e7490;
+      padding: 0.45em 0.6em;
+      background: rgba(224, 242, 254, 0.85);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+    }
+
+    h2 {
+      margin-top: 2em;
+      padding: 0.35em 0.55em;
+      border-left: 7px solid #0284c7;
+      background: rgba(224, 242, 254, 0.82);
+    }
+
+    h3::before {
+      color: #0ea5e9;
+      content: "// ";
+    }
+
+    a {
+      color: #0369a1;
+      font-weight: 650;
+      text-underline-offset: 0.18em;
+    }
+
+    blockquote {
+      border: 1px solid #7dd3fc;
+      border-left-width: 7px;
+      background: rgba(240, 249, 255, 0.9);
+      color: #164e63;
+    }
+
+    code {
+      border: 1px solid #bae6fd;
+      border-radius: 4px;
+      background: #e0f2fe;
+      color: #075985;
+      padding: 0.12em 0.35em;
+    }
+
+    pre {
+      border: 1px solid #0e7490;
+      border-radius: 6px;
+      background: #082f49;
+      box-shadow: 5px 5px 0 #7dd3fc;
+    }
+
+    pre code {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      display: table;
+      width: 100%;
+      background: rgba(248, 251, 255, 0.92);
+    }
+
+    th {
+      background: #0e7490;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    th,
+    td {
+      padding: 0.68em 0.8em;
+      border-color: #7dd3fc;
+    }
+
+    .tool-md-preview pre .hljs-keyword,
+    .export-container pre .hljs-keyword,
+    .tool-md-preview pre .hljs-selector-tag,
+    .export-container pre .hljs-selector-tag,
+    .tool-md-preview pre .hljs-literal,
+    .export-container pre .hljs-literal {
+      color: var(--html-code-keyword) !important;
+    }
+
+    .tool-md-preview pre .hljs-title,
+    .export-container pre .hljs-title,
+    .tool-md-preview pre .hljs-title.function_,
+    .export-container pre .hljs-title.function_,
+    .tool-md-preview pre .hljs-built_in,
+    .export-container pre .hljs-built_in {
+      color: var(--html-code-title) !important;
+    }
+
+    .tool-md-preview pre .hljs-string,
+    .export-container pre .hljs-string,
+    .tool-md-preview pre .hljs-attr,
+    .export-container pre .hljs-attr,
+    .tool-md-preview pre .hljs-name,
+    .export-container pre .hljs-name {
+      color: var(--html-code-string) !important;
+    }
+
+    .tool-md-preview pre .hljs-number,
+    .export-container pre .hljs-number,
+    .tool-md-preview pre .hljs-symbol,
+    .export-container pre .hljs-symbol,
+    .tool-md-preview pre .hljs-variable,
+    .export-container pre .hljs-variable {
+      color: var(--html-code-number) !important;
+    }
+
+    .tool-md-preview pre .hljs-comment,
+    .export-container pre .hljs-comment,
+    .tool-md-preview pre .hljs-quote,
+    .export-container pre .hljs-quote {
+      color: var(--html-code-comment) !important;
+      font-style: italic;
+    }
+
+    .tool-md-preview pre .hljs-params,
+    .export-container pre .hljs-params,
+    .tool-md-preview pre .hljs-punctuation,
+    .export-container pre .hljs-punctuation {
+      color: var(--html-code-text) !important;
+    }
+  </style>
+  </head>
+
+  <body>
+    <div class="export-container">
+      <h2 id="checkform-documentation">CheckForm Documentation</h2>
+      <p><strong>Source:</strong> <a
+          href="sites/de/SiteAssets/html/DE_Check_Review_Form.html"><code>sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></a>
+        (form revision <code>1.0</code>, see <code>REVISION</code>)</p>
+      <h2 id="overview">1. Overview</h2>
+      <p><strong>CheckForm</strong> is the BC Hydro Distribution Engineering (DE)
+        <strong>Check &amp; Review Form</strong>: a single, self-contained HTML page that records the EGBC-compliant
+        check and review of a piece of DE work. The page builds its own markup, works out which sections apply from the
+        risk level, role, and answers, validates the result, and exports a signed PDF.
+      </p>
+      <p><strong>Why it exists:</strong></p>
+      <ul>
+        <li>Enforces consistent engineering governance and risk assessment across DE work</li>
+        <li>Derives the required review path (Self-Check → Check → Peer Review → Independent Structural Review → Team
+          Lead sign-off) from the risk level and Self-Check answers</li>
+        <li>Accommodates both Professional Engineers and Engineers-in-Training (EIT), who need Direct Supervision</li>
+        <li>Produces a PDF/A-3b record with embedded electronic signatures or empty digital-signature fields</li>
+        <li>Lets users save progress as a standalone HTML snapshot and reopen it later</li>
+      </ul>
+      <p><strong>Key capabilities:</strong></p>
+      <ul>
+        <li>Work Information card plus six numbered sections (Self-Check, Direct Supervision, Check, Peer Review,
+          Independent Structural Review, Team Lead Tier 1 appointment)</li>
+        <li>Section visibility driven by risk level, role, question 1.9 / 1.11, and "No" answers in the Check</li>
+        <li>Inline risk-consistency notices on questions 1.8–1.11 that block PDF export while they show errors</li>
+        <li>Signatures by upload (default tab) or by drawing in a modal pen pad; Check / Peer / Independent signatures
+          stay locked until "comments addressed" is Yes or N/A</li>
+        <li>Six rich-text comment boxes (Quill, loaded lazily, with a contenteditable fallback) that accept pasted
+          screenshots</li>
+        <li>Progress bar and per-section "answered / total" badges</li>
+        <li>PDF export with pdfmake + pdf-lib (PDF/A-3b, tagged, A4) that adds clickable signature fields for unsigned
+          blocks</li>
+        <li>HTML snapshot ("Save Progress") with the form state embedded as JSON</li>
+        <li>A console API (<code>window.CheckFormAPI</code>) for inspecting state and for tests</li>
+      </ul>
+      <hr>
+      <h2 id="quick-start">2. Quick Start</h2>
+      <h3 id="using-the-form">Using the form</h3>
+      <ol>
+        <li>Open <code>DE_Check_Review_Form.html</code> (on HydroShare or from disk).</li>
+        <li><strong>Work Information:</strong> enter the work title and revision, pick <strong>Your Role</strong>
+          (Engineer / Engineer-in-Training), pick a <strong>Risk Level</strong> (Low / Medium / High), and choose the
+          deliverable. <em>Minimum Check / Review Level</em> is filled in from the risk level and cannot be edited.</li>
+        <li><strong>Section 1 – Self-Check:</strong> answer the 11 questions. Fix any red notices under 1.8–1.11. Sign
+          as Professional of Record.</li>
+        <li>Complete each section that appears (see <a
+            href="#syncsectionvisibility--computevisibilitystate--applyvisibilitystate">Section visibility</a>):<ul>
+            <li><strong>2 – Direct Supervision</strong> (EIT, or 1.11 = No)</li>
+            <li><strong>3 – Check</strong> (Medium or High risk)</li>
+            <li><strong>4 – Peer Review</strong> (always offered once a risk level is set; required when the Check has a
+              "No")</li>
+            <li><strong>5 – Independent Structural Review</strong> (1.9 = Yes and risk is not Low)</li>
+            <li><strong>6 – Team Lead: Tier 1 Reviewer Appointment &amp; Signature</strong> (High risk)</li>
+          </ul>
+        </li>
+        <li>Click <strong>Save Progress</strong> at any time to download an HTML snapshot; reopen it later to
+          continue.</li>
+        <li>When the progress bar reaches 100 % and no errors remain, click <strong>Complete (PDF)</strong>.</li>
+      </ol>
+      <h3 id="boot-sequence">Boot
+        sequence</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// End of the &lt;script type="module"&gt; block</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">boot</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">getById</span>(<span class="hljs-string">'check_form'</span>)) <span class="hljs-keyword">new</span> <span class="hljs-title class_">HtmlBuilder</span>().<span class="hljs-title function_">mount</span>();   <span class="hljs-comment">// a snapshot already has the markup</span>
+  <span class="hljs-comment">// restore comment editor HTML from hidden inputs (snapshot case)</span>
+  <span class="hljs-variable language_">window</span>.<span class="hljs-property">__checkFormInstance</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CheckForm</span>();             <span class="hljs-comment">// builds rows, binds events, refreshes state</span>
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> readerSummary.<span class="hljs-title function_">init</span>(), <span class="hljs-number">0</span>);
+}
+<span class="hljs-keyword">if</span> (<span class="hljs-variable language_">document</span>.<span class="hljs-property">readyState</span> === <span class="hljs-string">'loading'</span>) <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">'DOMContentLoaded'</span>, boot);
+<span class="hljs-keyword">else</span> <span class="hljs-title function_">boot</span>();</code></pre>
+      <h3 id="console-access">Console
+        access</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">getState</span>();            <span class="hljs-comment">// { sc: {1: 'yes', ...}, ds: {}, ch: {}, pr: {}, ir: {} }</span>
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">getReadinessState</span>();   <span class="hljs-comment">// { pct, complete, fieldsValid, signaturesUnlocked, riskConsistent, canSubmit, canExportPdf, ... }</span>
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">computeVisibilityState</span>();
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">collectPdfData</span>();
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);</code></pre>
+      <hr>
+      <h2 id="architecture">3. Architecture</h2>
+      <p>The page is one HTML file: a large <code>&lt;style&gt;</code>
+        block, a minimal <code>&lt;body&gt;</code> (an <code>#app</code> host and a footer), and one <code>&lt;script
+          type="module"&gt;</code> organised into numbered parts:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Part</th>
+            <th>Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Configuration</td>
+            <td><code>CONFIG</code> (question text, risk rules, comment fields, limits), <code>SECTION_DEFS</code>, CDN
+              URLs, PDF geometry constants</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>DOM + asset helpers</td>
+            <td><code>getById</code>, <code>query</code>, <code>queryAll</code>, <code>loadAsset</code>,
+              <code>loadCdnAsset</code>, <code>safeFileBase</code>, <code>downloadBlob</code>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Sanitization</td>
+            <td><code>sanitizeHtml</code> (DOMPurify, or an allowlist walker), <code>isSafeUrl</code>,
+              <code>escapeHtml</code>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>HtmlBuilder</code></td>
+            <td>Builds the whole form with DOM calls (no HTML strings)</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><code>Toast</code></td>
+            <td>Global notice banner (<code>#globalNotice</code>)</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><code>SignatureManager</code></td>
+            <td>Upload / draw tabs, file validation, draw modal and pen model, previews, locking</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><code>CommentEditorManager</code></td>
+            <td>Lazy Quill, fallback editors, pasted images, editor sizing</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><code>CheckForm</code></td>
+            <td>Orchestration: rows, events, visibility, notices, progress, validation, PDF export, snapshots</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><code>readerSummary</code></td>
+            <td>Plain-text mirror of the form for browser reader modes</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Boot</td>
+            <td><code>boot()</code> and <code>window.CheckFormAPI</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><code>CheckForm</code> owns one <code>SignatureManager</code>, one <code>CommentEditorManager</code>, and one
+        <code>Toast</code> (private fields <code>#sig</code>, <code>#comments</code>, <code>#toast</code>).
+      </p>
+      <h3 id="sections-and-element-ids">Sections and element IDs</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Prefix</th>
+            <th>Card</th>
+            <th>Header / body</th>
+            <th>Rows</th>
+            <th>Questions</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Work Information</td>
+            <td><code>info</code></td>
+            <td><code>#card-info</code></td>
+            <td><code>#sec-info-head</code> / <code>#sec-info-body</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Always shown</td>
+          </tr>
+          <tr>
+            <td>Reference</td>
+            <td><code>re</code></td>
+            <td><code>#card-re</code></td>
+            <td><code>#sec-re-head</code> / <code>#sec-re-body</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Opened by the <code>?</code> help links next to <em>Your Role</em> and <em>Risk Level</em></td>
+          </tr>
+          <tr>
+            <td>1. Self-Check</td>
+            <td><code>sc</code></td>
+            <td><code>#card-sc</code></td>
+            <td><code>#sec1-head</code> / <code>#s1</code></td>
+            <td><code>#sc-rows</code></td>
+            <td>11</td>
+            <td>Always shown</td>
+          </tr>
+          <tr>
+            <td>2. Direct Supervision</td>
+            <td><code>ds</code></td>
+            <td><code>#card-ds</code></td>
+            <td><code>#sec2-head</code> / <code>#s2</code></td>
+            <td><code>#ds-rows</code></td>
+            <td>5</td>
+            <td>Nested inside Section 1's body</td>
+          </tr>
+          <tr>
+            <td>3. Check</td>
+            <td><code>ch</code></td>
+            <td><code>#card-ch</code></td>
+            <td><code>#sec3-head</code> / <code>#s3</code></td>
+            <td><code>#ch-rows</code></td>
+            <td>10</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>4. Peer Review</td>
+            <td><code>pr</code></td>
+            <td><code>#card-pr</code></td>
+            <td><code>#sec4-head</code> / <code>#s4</code></td>
+            <td><code>#pr-rows</code></td>
+            <td>9</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>5. Independent Structural Review</td>
+            <td><code>ir</code></td>
+            <td><code>#card-ir</code></td>
+            <td><code>#sec5-head</code> / <code>#s5</code></td>
+            <td><code>#ir-rows</code></td>
+            <td>7</td>
+            <td>Signature is a "sign &amp; seal after PDF" placeholder</td>
+          </tr>
+          <tr>
+            <td>6. Team Lead: Tier 1 Reviewer Appointment &amp; Signature</td>
+            <td><code>fT1</code></td>
+            <td><code>#card-final</code></td>
+            <td><code>#sec6-head</code> / <code>#s6</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Assigned Type 1 Reviewer + TL signature</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Naming conventions used throughout:</p>
+      <ul>
+        <li>Question radios: name <code>&lt;prefix&gt;&lt;n&gt;</code>, id
+          <code>&lt;prefix&gt;&lt;n&gt;_&lt;yes|no|na&gt;</code> (e.g. <code>sc8_yes</code>); question text id
+          <code>&lt;prefix&gt;&lt;n&gt;_text</code>; notice area <code>&lt;prefix&gt;&lt;n&gt;_notice_stack</code>.
+        </li>
+        <li>"Comments addressed" radios: name <code>&lt;prefix&gt;_c</code> (<code>ch_c</code>, <code>pr_c</code>,
+          <code>ir_c</code>).
+        </li>
+        <li>Signature blocks: <code>&lt;prefix&gt;-date</code>, <code>&lt;prefix&gt;-name</code>,
+          <code>&lt;prefix&gt;SigContainer</code>, <code>&lt;prefix&gt;SigUpload</code>, hidden
+          <code>&lt;prefix&gt;_sig_data</code>.
+        </li>
+        <li>Comment boxes: hidden input <code>&lt;id&gt;</code>, editor <code>&lt;id&gt;-editor</code>, gallery
+          <code>&lt;id&gt;-gallery</code>, label <code>for_&lt;id&gt;</code>.
+        </li>
+      </ul>
+      <hr>
+      <h2 id="api-reference">4. API Reference</h2>
+      <h3 id="checkform-lifecycle"><code>CheckForm</code> —
+        lifecycle</h3>
+      <h4 id="constructor-"><code>constructor()</code></h4>
+      <p>Caches elements
+        (<code>#cacheElements</code>), builds <code>sectionConfig</code>, creates the <code>SignatureManager</code>,
+        <code>CommentEditorManager</code>, and <code>Toast</code>, registers the button actions, and calls
+        <code>init()</code>. Created by <code>boot()</code>; the instance is <code>window.__checkFormInstance</code> /
+        <code>CheckFormAPI.instance</code>.
+      </p>
+      <p>Registered button actions (<code>#clickActions</code>, keyed by button id):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Button</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>clearWorkInfoBtn</code></td>
+            <td><code>clearSection('sec-info-body')</code></td>
+          </tr>
+          <tr>
+            <td><code>clearSec1Btn</code> … <code>clearSec6Btn</code></td>
+            <td><code>clearSection('s1')</code> … <code>clearSection('s6')</code></td>
+          </tr>
+          <tr>
+            <td><code>resetFormBtn</code></td>
+            <td><code>resetForm()</code></td>
+          </tr>
+          <tr>
+            <td><code>saveSnapshotBtn</code></td>
+            <td><code>saveSnapshot()</code> ("Save Progress")</td>
+          </tr>
+          <tr>
+            <td><code>exportPdfBtn</code></td>
+            <td><code>exportPdf()</code> ("Complete (PDF)")</td>
+          </tr>
+          <tr>
+            <td><code>dismissNoticeBtn</code></td>
+            <td><code>hideToast()</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <h4 id="init-"><code>init()</code></h4>
+      <p>Builds the question rows unless the page already has them (a saved
+        snapshot), decides whether the page is <strong>restored</strong>, applies static labels, attaches listeners,
+        initialises signatures, re-renders signature previews, and runs a full state refresh.</p>
+      <p>A page counts as restored (<code>isRestored = true</code>) when it already contains rows <strong>and</strong>
+        it was opened from <code>file:</code>, has a checked radio, or has a work title. On a restored page, question
+        1.11 is not reset to match the role.</p>
+      <h4 id="refreshstate-resetsc11-private"><code>#refreshState({ resetSc11 })</code> <em>(private)</em></h4>
+      <p>The
+        single "recompute everything" pass: role labels → <code>formState</code> from the DOM → risk notices → section
+        visibility → CSS state classes → progress → comment editor heights. Used by <code>init()</code>,
+        <code>updateRoleLabels()</code>, <code>clearSection()</code>, and <code>resetForm()</code>.
+      </p>
+      <h4 id="attacheventlisteners-destroy-"><code>attachEventListeners()</code> / <code>destroy()</code></h4>
+      <p>Adds
+        (or removes) delegated <code>click</code>, <code>change</code>, <code>input</code>, <code>keydown</code>,
+        <code>focusin</code>, and <code>pointerdown</code> listeners on <code>document</code>, plus a
+        <code>submit</code> listener on <code>#check_form</code>. <code>destroy()</code> also clears the progress timer
+        and tears down Quill listeners.
+      </p>
+      <hr>
+      <h3 id="checkform-rows"><code>CheckForm</code> — rows</h3>
+      <h4 id="buildallrows-"><code>buildAllRows()</code></h4>
+      <p>Calls <code>buildRows()</code> for each
+        <code>SECTION_DEFS</code> entry that has <code>items</code> (sc, ds, ch, pr, ir), then
+        <code>cacheRowRadios()</code>.
+      </p>
+      <h4 id="buildrows-container-prefix-items-binaryset-new-set-"><code>buildRows(container, prefix, items, binarySet =
+          new Set())</code></h4>
+      <p>Builds one section's rows. Each row is <code>.check-row</code> containing the number
+        (<code>"1.8"</code>), the text, a <code>.pill-group</code> radiogroup with Yes / No / N/A, and a hidden
+        <code>.row-notice-stack</code>.
+      </p>
+      <ul>
+        <li>Question text is written with <code>innerHTML</code> (it comes from trusted <code>CONFIG</code>).</li>
+        <li>Questions in <code>binarySet</code> get <code>pill-group--yes-no</code>; their N/A radio is rendered
+          <strong>disabled and blank</strong> so columns stay aligned.
+        </li>
+      </ul>
+      <h4 id="cacherowradios-"><code>cacheRowRadios()</code></h4>
+      <p>Caches <code>sc11_no</code>, <code>sc11_yes</code>,
+        and <code>sc9_yes</code> (they exist only after rows are built).</p>
+      <hr>
+      <h3 id="checkform-events"><code>CheckForm</code> — events</h3>
+      <p>All interaction goes through delegated
+        handlers.</p>
+      <ul>
+        <li><strong><code>#handleClick(e)</code></strong> — in order: reference card open/close (animated, respects
+          <code>prefers-reduced-motion</code>), signature tabs, "Open signature pad", clear inline signature, signature
+          modal actions (<code>data-action="close-sig-modal" | "save-sig-modal" | "clear-sig-modal"</code>), section
+          header toggle (ignores clicks on interactive children), risk buttons, then registered button ids.
+        </li>
+        <li><strong><code>#handleChange(e)</code></strong> — schedules a progress update; radios go to
+          <code>#onRadioChange</code>; a change to <code>#minCheckLevel</code> re-runs
+          <code>syncSectionVisibility()</code>.
+        </li>
+        <li><strong><code>#handleInput(e)</code></strong> — mirrors linked name fields (see below), then schedules a
+          progress update.</li>
+        <li><strong><code>#handleKeydown(e)</code></strong> — Escape closes the signature modal; Enter/Space on the
+          reference close control or a section header activates it.</li>
+        <li><strong><code>focusin</code> / <code>pointerdown</code></strong> — entering a comment box triggers lazy
+          editor initialisation.</li>
+        <li><strong><code>submit</code></strong> — prevented; calls <code>handleSubmitAttempt()</code>.</li>
+      </ul>
+      <h4 id="onradiochange-radio-private-"><code>#onRadioChange(radio)</code> <em>(private)</em></h4>
+      <p>Updates
+        <code>formState</code>. Then:
+      </p>
+      <ul>
+        <li><code>sc11</code> or <code>sc_role</code> → <code>updateRoleLabels(name === 'sc_role')</code> (full refresh;
+          changing the role resets 1.11).</li>
+        <li><code>ch_c</code> / <code>pr_c</code> / <code>ir_c</code> → re-applies the signature lock for that section
+          and updates progress.</li>
+        <li>anything else → <code>showRiskConsistencyNotices()</code> and <code>syncSectionVisibility()</code>.</li>
+      </ul>
+      <h4 id="linked-name-fields">Linked name fields</h4>
+      <p><code>LINKED_NAME_IDS = engineer, sc-name,
+          direct-supervisor, checker, ch-name</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th>Fields kept equal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Direct Supervision does <strong>not</strong> apply</td>
+            <td>Work Info <em>Engineer</em> (<code>#engineer</code>) ↔ Section 1 name (<code>#sc-name</code>)</td>
+          </tr>
+          <tr>
+            <td>Direct Supervision applies (EIT or 1.11 = No)</td>
+            <td>Work Info <em>Direct Supervisor</em> (<code>#direct-supervisor</code>) ↔ Section 1 name
+              (<code>#sc-name</code>)</td>
+          </tr>
+          <tr>
+            <td>Always</td>
+            <td>Work Info <em>Checker</em> (<code>#checker</code>) ↔ Section 3 name (<code>#ch-name</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Sync happens only on user <code>input</code> events and writes <code>.value</code> directly, so it cannot
+        loop.</p>
+      <hr>
+      <h3 id="checkform-role"><code>CheckForm</code> — role</h3>
+      <h4 id="iseitrole-boolean"><code>isEitRole()</code> →
+        <code>boolean</code>
+      </h4>
+      <p><code>true</code> when <code>sc_role</code> is
+        <code>"Engineer-in-Training"</code>.
+      </p>
+      <h4 id="updaterolelabels-resetsc11-true-"><code>updateRoleLabels(resetSc11 = true)</code></h4>
+      <p>Runs
+        <code>#refreshState({ resetSc11 })</code>. With <code>resetSc11</code>, question 1.11 is preset:
+        <strong>No</strong> for an EIT, unanswered for an Engineer. The Work Info engineer label becomes
+        <em>Engineer</em> or <em>Engineer-in-Training</em> (placeholder <em>Engineer name...</em> / <em>EIT
+          name...</em>).
+      </p>
+      <h4 id="applystaticlabels-"><code>applyStaticLabels()</code></h4>
+      <p>Run once at start-up. Sets the labels that do
+        not depend on role: Section 1 name → <em>Professional of Record</em>, Section 1 signature → <em>Signature
+          (POR)</em>, Section 3 response → <em>POR Response</em>, checker labels and placeholder.</p>
+      <hr>
+      <h3 id="checkform-risk-and-notices"><code>CheckForm</code> — risk and notices</h3>
+      <h4 id="setrisklevel-level-"><code>setRiskLevel(level)</code></h4>
+      <p><code>level</code> is <code>'low' | 'medium' |
+          'high'</code>. Marks the matching risk button active (<code>aria-pressed</code>), sets
+        <code>#minCheckLevel</code> from <code>CONFIG.RISK_TO_CHECK_LEVEL</code> and dispatches <code>change</code> on
+        it (which re-runs section visibility), refreshes risk notices, and schedules a progress update.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>Minimum Check / Review Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Low</td>
+            <td>Self-Check</td>
+          </tr>
+          <tr>
+            <td>Medium</td>
+            <td>Check</td>
+          </tr>
+          <tr>
+            <td>High</td>
+            <td>Type 1 Independent Review Required</td>
+          </tr>
+        </tbody>
+      </table>
+      <h4 id="getactiverisklevel-low-medium-high-null"><code>getActiveRiskLevel()</code> → <code>'low' | 'medium' |
+          'high' | null</code></h4>
+      <h4 id="static-evaluaterisknotices-answers-level-iseit-noticesbyquestion-haserrors-"><code>static
+          evaluateRiskNotices({ answers, level, isEit })</code> → <code>{ noticesByQuestion, hasErrors
+          }</code></h4>
+      <p>Pure function (no DOM access). <code>answers</code> is <code>formState.sc</code>. Returns
+        notices for questions 8–11:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Condition</th>
+            <th>Notice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.8</td>
+            <td>Answer ≠ <code>RISK_MAP[level].sc8</code> (N/A ignored)</td>
+            <td><strong>error</strong> — "Correction required: Not consistent with Risk Level … Expected …"</td>
+          </tr>
+          <tr>
+            <td>1.9</td>
+            <td>Yes</td>
+            <td>warn — POR must complete Section 3 – Check and Section 5 – Independent Structural Review</td>
+          </tr>
+          <tr>
+            <td>1.9</td>
+            <td>Yes and risk = Low</td>
+            <td><strong>error</strong> — non-standard application cannot be Low risk</td>
+          </tr>
+          <tr>
+            <td>1.10</td>
+            <td>Answer ≠ <code>RISK_MAP[level].sc10</code></td>
+            <td><strong>error</strong> — as for 1.8</td>
+          </tr>
+          <tr>
+            <td>1.10</td>
+            <td>Yes</td>
+            <td>warn — complete the <em>High Risk Work Independent Review Record</em> (linked)</td>
+          </tr>
+          <tr>
+            <td>1.11</td>
+            <td>Yes and role = EIT</td>
+            <td><strong>error</strong> — EIT requires direct supervision, expected "No"</td>
+          </tr>
+          <tr>
+            <td>1.11</td>
+            <td>No</td>
+            <td>warn — POR / Direct Supervisor must complete Section 2 – Direct Supervision</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><code>hasErrors</code> is <code>true</code> when any notice is an error.</p>
+      <h4 id="showriskconsistencynotices-"><code>showRiskConsistencyNotices()</code></h4>
+      <p>Calls
+        <code>evaluateRiskNotices</code> with the current state, stores <code>hasErrors</code> in the private
+        <code>#inconsistent</code> flag (which blocks PDF export), and renders each list with
+        <code>renderNoticeStack('sc', n, notices)</code>.
+      </p>
+      <h4 id="rendernoticestack-prefix-n-blocks-"><code>renderNoticeStack(prefix, n, blocks)</code></h4>
+      <p>Writes
+        <code>.notice.row-notice.&lt;type&gt;</code> blocks into <code>#&lt;prefix&gt;&lt;n&gt;_notice_stack</code> and
+        hides the stack when empty. Skips the DOM write when the HTML has not changed (<code>#noticeCache</code>).
+      </p>
+      <hr>
+      <h3 id="checkform-section-visibility"><code>CheckForm</code> — section visibility</h3>
+      <h4 id="syncsectionvisibility-computevisibilitystate-applyvisibilitystate-state-">
+        <code>syncSectionVisibility()</code>
+        / <code>computeVisibilityState()</code> /
+        <code>applyVisibilityState(state)</code>
+      </h4>
+      <p><code>computeVisibilityState()</code> is read-only and
+        returns:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Flag</th>
+            <th>Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>showDs</code></td>
+            <td>1.11 = No <strong>or</strong> role is EIT</td>
+          </tr>
+          <tr>
+            <td><code>showCheck</code></td>
+            <td>minimum level is <em>Check</em> <strong>or</strong> risk is High (i.e. Medium or High risk)</td>
+          </tr>
+          <tr>
+            <td><code>showPeer</code></td>
+            <td>any "No" in the Check <strong>or</strong> any risk level is set <strong>or</strong> minimum level is
+              <em>Peer Review</em> / <em>Type 1 Independent Review Required</em>
+            </td>
+          </tr>
+          <tr>
+            <td><code>openS4</code></td>
+            <td>any "No" in the Check <strong>or</strong> minimum level is <em>Peer Review</em> — Peer Review becomes
+              <strong>required</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><code>openS5</code></td>
+            <td>1.9 = Yes <strong>and</strong> risk is not Low — shows Section 5</td>
+          </tr>
+          <tr>
+            <td><code>showChNotice</code></td>
+            <td>any "No" in the Check — shows "A 'No' answer requires your Team Lead to complete a Peer Review"</td>
+          </tr>
+          <tr>
+            <td><code>finalShown</code></td>
+            <td>risk is High — shows Section 6</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><code>applyVisibilityState(state)</code> shows/hides each card, opens a card the first time it appears, and
+        toggles <code>required</code>/<code>disabled</code> on that card's <code>-date</code> / <code>-name</code>
+        inputs. It also enables and requires the Work Info <em>Direct Supervisor</em> field with <code>showDs</code> and
+        the <em>Checker</em> field with <code>showCheck</code>. When Peer Review becomes required it is forced open.</p>
+      <p><code>syncSectionVisibility()</code> = compute + apply + <code>syncCssStateClasses()</code> + scheduled
+        progress update.</p>
+      <h4 id="issectionactive-card-boolean"><code>isSectionActive(card)</code> → <code>boolean</code></h4>
+      <p>Whether a
+        section counts for progress, validation, signature locking, and the PDF. A card inside
+        <code>.hidden</code>/<code>[hidden]</code> is inactive. <strong>Peer Review is special:</strong> it is active
+        only when required (<code>openS4</code>) or when the user has expanded it, so a visible-but-collapsed optional
+        Peer Review does not block completion.
+      </p>
+      <h4
+        id="setsectionvisibility-card-head-body-visible-openonshow-true-setsectionopen-head-body-open-togglesection-head-">
+        <code>setSectionVisibility(card,
+          head, body, visible, openOnShow = true)</code> / <code>setSectionOpen(head, body, open)</code> /
+        <code>toggleSection(head)</code>
+      </h4>
+      <p>Show/hide a card (changing its open state only on a visibility change),
+        set <code>open</code> + <code>aria-expanded</code>, or toggle a section from its header (focusing the first
+        control on expand).</p>
+      <h4
+        id="setrequired-card-required-setdirectsuperrequired-required-setcheckerrequired-required-"><code>setRequired(card,
+          required)</code> / <code>setDirectSuperRequired(required)</code> /
+        <code>setCheckerRequired(required)</code>
+      </h4>
+      <p>Toggle <code>required</code> and <code>disabled</code> together
+        on the given inputs.</p>
+      <hr>
+      <h3 id="checkform-progress-and-validation"><code>CheckForm</code> — progress and validation</h3>
+      <h4 id="getreadinessstate-object"><code>getReadinessState()</code> → object</h4>
+      <p>Read-only. Combines every
+        readiness rule:</p>
+      <pre><code class="hljs language-javascript">{
+  pct,                 <span class="hljs-comment">// 0–100</span>
+  sections,            <span class="hljs-comment">// [{ s: sectionConfig entry, cnt: answered count }]</span>
+  complete,            <span class="hljs-comment">// pct === 100</span>
+  fieldsValid,         <span class="hljs-comment">// allRequiredFieldsValid()</span>
+  signaturesUnlocked,  <span class="hljs-comment">// every active ch / pr / ir section has "comments addressed" = Yes or N/A</span>
+  riskConsistent,      <span class="hljs-comment">// no error notices on 1.8–1.11</span>
+  canSubmit,           <span class="hljs-comment">// complete &amp;&amp; fieldsValid</span>
+  canExportPdf,        <span class="hljs-comment">// complete &amp;&amp; fieldsValid &amp;&amp; signaturesUnlocked &amp;&amp; riskConsistent</span>
+}</code></pre>
+      <p><code>pct</code> counts the questions of every <strong>active</strong> section plus every applicable
+        <code>.required-field-underline</code> (not hidden, control not disabled, card active), and the
+        answered/satisfied share of those.
+      </p>
+      <h4 id="updateprogress-readiness-state"><code>updateProgress()</code> → readiness state</h4>
+      <p>Updates the badges
+        (<code>"n / total"</code>), swaps a section number for a check mark when all its questions are answered, sets
+        <code>#progressBar</code> / <code>#progressPct</code>, toggles <code>.complete</code> on the progress strip, and
+        toggles <code>.complete</code> on the PDF button when <code>canExportPdf</code>.
+      </p>
+      <h4 id="scheduleupdateprogress-"><code>scheduleUpdateProgress()</code></h4>
+      <p>Debounces
+        <code>updateProgress()</code> by 50 ms.
+      </p>
+      <h4 id="allrequiredfieldsvalid-boolean"><code>allRequiredFieldsValid()</code> →
+        <code>boolean</code>
+      </h4>
+      <p><code>true</code> when every <code>.required-field-underline</code> is satisfied.
+        Satisfaction is decided in JavaScript (<code>#isUnderlineHidden</code>), <strong>not</strong> from computed
+        styles. The underline's <code>previousElementSibling</code> is the control:</p>
+      <ul>
+        <li>hidden card, inactive card, missing or disabled control → satisfied</li>
+        <li><code>.role-selector</code> → a role radio is checked</li>
+        <li><code>.risk-row</code> → a risk button is active</li>
+        <li><code>.select-wrapper</code> → the inner <code>&lt;select&gt;</code> is valid</li>
+        <li><code>input</code> / <code>select</code> / <code>textarea</code> → <code>validity.valid</code></li>
+      </ul>
+      <h4 id="highlightinvalidfields-"><code>highlightInvalidFields()</code></h4>
+      <p>Colours the labels of unsatisfied
+        required fields red for 5 s.</p>
+      <h4 id="handlesubmitattempt-pdfvalidation-boolean"><code>handleSubmitAttempt()</code> /
+        <code>pdfValidation()</code> → <code>boolean</code>
+      </h4>
+      <p>Show the
+        "Not all required (Red Underlines) fields are filled / Not all check questions are answered or answered
+        correctly."
+        toast and screen-reader message when <code>canSubmit</code> / <code>canExportPdf</code> is false.
+        <code>pdfValidation()</code> also highlights invalid fields.
+      </p>
+      <h4 id="showvalidationmessage-msg-"><code>showValidationMessage(msg)</code></h4>
+      <p>Writes <code>msg</code> to the
+        <code>#validationMessages</code> live region.
+      </p>
+      <hr>
+      <h3 id="checkform-clearing-and-reset"><code>CheckForm</code> — clearing and reset</h3>
+      <h4 id="clearsection-sectionid-"><code>clearSection(sectionId)</code></h4>
+      <p><code>sectionId</code> is
+        <code>'sec-info-body'</code> or <code>'s1'</code> … <code>'s6'</code>. Clears radios,
+        text/number/date/hidden/file inputs, selects, risk buttons, signature previews, comment editors, and galleries
+        inside that body; restores defaults (revision <code>0</code>, role Engineer) if those fields are inside it;
+        re-locks the ch / pr / ir signature for <code>s3</code> / <code>s4</code> / <code>s5</code>; runs a full
+        refresh; shows "Section cleared".
+      </p>
+      <p>Clearing <code>s1</code> also clears the nested Direct Supervision rows, because Section 2 lives inside Section
+        1's body.</p>
+      <h4 id="resetform-"><code>resetForm()</code></h4>
+      <p>After
+        <code>confirm('Reset entire form? All data will be lost.')</code>, clears the whole document, restores defaults,
+        locks the ch / pr / ir signatures, re-renders previews, refreshes with <code>resetSc11: true</code>, and shows
+        "Form reset".
+      </p>
+      <h4 id="clearformcontrols-root-restoredefaults-root-document-"><code>clearFormControls(root)</code> /
+        <code>restoreDefaults(root = document)</code>
+      </h4>
+      <p>The building blocks used by the two methods above.</p>
+      <hr>
+      <h3 id="checkform-pdf-export"><code>CheckForm</code> — PDF export</h3>
+      <h4 id="async-exportpdf-"><code>async
+          exportPdf()</code></h4>
+      <ol>
+        <li><code>pdfValidation()</code> — stops if <code>canExportPdf</code> is false.</li>
+        <li>Disables the button and shows "Preparing PDF…".</li>
+        <li>Syncs comment editors, loads pdfmake and its Roboto fonts (HydroShare copy first, then jsDelivr).</li>
+        <li>Builds the document definition (<code>#buildPdfDefinition</code>) and renders it with
+          <code>pdfMake.createPdf(...).getBuffer()</code>.
+        </li>
+        <li><code>#addSignatureFields</code> loads pdf-lib and adds an empty, clickable signature widget (<code>FT:
+            'Sig'</code>, AcroForm <code>SigFlags: 1</code>) for every unsigned signature block.</li>
+        <li>Downloads <code>&lt;Work Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.pdf</code>, shows "PDF saved successfully",
+          and sends a GA <code>export_pdf</code> event.</li>
+      </ol>
+      <p>Errors show a toast; image and signature-field errors show their own message.</p>
+      <p><strong>Document settings:</strong> PDF 1.7, <code>subset: 'PDF/A-3b'</code>, <code>tagged: true</code>, A4
+        (<code>595.28 × 841.89 pt</code>), margins <code>[40, 25, 40, 30]</code>, Roboto font, all permissions
+        granted.</p>
+      <p><strong>Content:</strong> header (BC Hydro logo fetched from bchydro.com, text fallback after 4 s), then only
+        the <strong>active</strong> sections in order — Work Info, Self-Check (with Direct Supervision nested when it
+        applies), Check, Peer Review, Independent Structural Review, Tier 1. Work Info omits <em>Direct Supervisor</em>
+        / <em>Checker</em> when those cells are disabled.</p>
+      <p><strong>Signature blocks:</strong> a three-column table (name 150 pt, date 150 pt, signature <code>*</code>).
+        An electronic signature is embedded as an image (scaled to ≤ 480 px wide). Without one:</p>
+      <ul>
+        <li>sc / ch / pr / ir → an empty digital-signature field named <code>&lt;prefix&gt;_digital_signature</code>
+          covering the whole cell. The Independent Review cell is twice as tall to fit a signature <strong>and
+            seal</strong>.</li>
+        <li>fT1 → the text "Not signed" (no field).</li>
+      </ul>
+      <p><strong>Comments:</strong> Quill/fallback HTML is converted to pdfmake runs (bold, italics, underline, safe
+        links, ordered/bullet lists with Quill indents). Pasted screenshots must be <code>data:image/…</code> URLs; they
+        are re-encoded as JPEG (≤ 2000 px) and fitted to the page width.</p>
+      <h4 id="collectpdfdata-promise-object-"><code>collectPdfData()</code> →
+        <code>Promise&lt;Object&gt;</code>
+      </h4>
+      <p>Returns the data object used for the PDF (<code>workInfo</code>,
+        <code>selfCheck</code>, <code>directSupervision</code>, <code>check</code>, <code>peerReview</code>,
+        <code>independentReview</code>, <code>tier1Reviewer</code>) without validating or downloading. Useful for
+        tests.
+      </p>
+      <hr>
+      <h3 id="checkform-snapshots"><code>CheckForm</code> — snapshots</h3>
+      <h4 id="savesnapshot-"><code>saveSnapshot()</code></h4>
+      <p>Clones <code>document.documentElement</code>, copies every
+        live control's state into attributes of the clone (<code>value</code>, <code>checked</code>,
+        <code>selected</code>, textarea text), writes the progress value, empties comment editor DOM whose HTML is in
+        the hidden input, and appends a <code>&lt;script type="application/json" data-snapshot-form-state&gt;</code>
+        block with the same state (<code>&lt;</code> escaped as <code>&lt;</code>). Downloads
+        <code>&lt;Work_Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.html</code>; when the page itself was opened from
+        <code>file:</code>, the user is prompted for the filename first. Sends a GA <code>save_snapshot</code>
+        event.
+      </p>
+      <p>Opening the snapshot re-runs <code>boot()</code>: the markup already exists, so <code>HtmlBuilder</code> is
+        skipped, comment HTML is restored from the hidden inputs, and <code>CheckForm</code> treats the page as
+        restored.</p>
+      <h4 id="getsnapshotstate-object"><code>getSnapshotState()</code> → <code>Object</code></h4>
+      <p>The JSON state a
+        snapshot would contain, without downloading.</p>
+      <hr>
+      <h3 id="checkform-utilities"><code>CheckForm</code> — utilities</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns / does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>getRadioValue(name)</code></td>
+            <td>Checked value of a radio group, or <code>null</code></td>
+          </tr>
+          <tr>
+            <td><code>rowHasAnswer(rowsEl, value)</code></td>
+            <td>Whether any row in a section has the given answer</td>
+          </tr>
+          <tr>
+            <td><code>isSc11No()</code> / <code>isSc9Yes()</code></td>
+            <td>Shortcuts used by the visibility rules</td>
+          </tr>
+          <tr>
+            <td><code>syncLinkedFields(source, ...targets)</code></td>
+            <td>Copies a value into linked inputs and clears their red label colour</td>
+          </tr>
+          <tr>
+            <td><code>syncCssStateClasses()</code></td>
+            <td>Sets <code>.has-role-selector</code>, <code>.is-disabled</code> (meta cells),
+              <code>.has-fallback-editor</code> so CSS does not need <code>:has()</code>
+            </td>
+          </tr>
+          <tr>
+            <td><code>showToast(msg, type = 'info')</code> / <code>hideToast()</code></td>
+            <td>Global notice; <code>type</code> is <code>info</code>, <code>success</code>, <code>error</code>, or
+              <code>warn</code>
+            </td>
+          </tr>
+          <tr>
+            <td><code>formState</code></td>
+            <td><code>{ sc, ds, ch, pr, ir }</code> → `{ [questionNumber]: 'yes'</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <h3 id="signaturemanager"><code>SignatureManager</code></h3>
+      <p>Signature prefixes: <code>CONFIG.SIG_PREFIXES =
+          ['sc', 'ch', 'pr', 'ir', 'fT1']</code> (<code>ir</code> has no electronic signature widget — only a
+        "S&amp;S after converting to PDF" placeholder).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>init()</code></td>
+            <td>Sets up the canvas pen, upload controls (click, change, drag-and-drop), and tooltips</td>
+          </tr>
+          <tr>
+            <td><code>setTab(tabBtn)</code></td>
+            <td>Activates the draw or upload tab (the <strong>upload</strong> tab is the default)</td>
+          </tr>
+          <tr>
+            <td><code>setSignature(prefix, dataUrl, tab)</code></td>
+            <td>Stores a data URL in <code>#&lt;prefix&gt;_sig_data</code> and updates the preview</td>
+          </tr>
+          <tr>
+            <td><code>setPreview(prefix, dataUrl, tab = 'draw')</code></td>
+            <td>Shows/clears the inline preview (<code>.has-signature</code>) and hides an open tooltip</td>
+          </tr>
+          <tr>
+            <td><code>clearInline(prefix)</code></td>
+            <td>Removes the signature and resets the file input</td>
+          </tr>
+          <tr>
+            <td><code>refreshPreviews()</code></td>
+            <td>Re-renders all previews from the hidden inputs (snapshot load, clear, reset)</td>
+          </tr>
+          <tr>
+            <td><code>isEnabledByComments(prefix)</code></td>
+            <td>For ch / pr / ir: <code>&lt;prefix&gt;_c</code> is Yes or N/A. Others: always <code>true</code></td>
+          </tr>
+          <tr>
+            <td><code>setEnabled(prefix, enabled)</code></td>
+            <td>Locks/unlocks the widget (<code>.is-locked</code>, <code>aria-disabled</code>, disables buttons and
+              empties file inputs)</td>
+          </tr>
+          <tr>
+            <td><code>updateGating(prefix)</code></td>
+            <td>Applies the lock and colours the "Are all comments and corrections addressed?" text red while
+              locked</td>
+          </tr>
+          <tr>
+            <td><code>allOpenEnabled()</code></td>
+            <td><code>false</code> if any active ch / pr / ir section is still locked</td>
+          </tr>
+          <tr>
+            <td><code>open(prefix)</code> / <code>close(save)</code> / <code>isOpen()</code></td>
+            <td>Draw modal. <code>open</code> loads the saved signature onto the canvas and traps focus;
+              <code>close(true)</code> saves (a blank canvas saves as no signature); focus returns to the opener
+            </td>
+          </tr>
+          <tr>
+            <td><code>clearCanvas()</code></td>
+            <td>Erases the modal canvas (also on double-click)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Uploads:</strong> PNG, JPEG, GIF, or WEBP up to 5 MiB (<code>CONFIG.SIGNATURE_FILE_TYPES</code>,
+        <code>CONFIG.SIGNATURE_MAX_SIZE</code>); other files show an error toast.
+      </p>
+      <p><strong>Pen model</strong> (per animation frame, frame-rate independent):</p>
+      <ol>
+        <li>Lazy brush — the brush stays still until the pointer is more than 6 px away (hides jitter).</li>
+        <li>Exponential position smoothing at 26 Hz with 2 % friction: <code>alpha = 1 − e^(−hz·dt)</code>.</li>
+        <li>Width from speed — 12 px when still down to 4 px at ≥ 1100 px/s, smoothed at 26 Hz.</li>
+        <li>Quadratic curves through segment midpoints, so strokes have no corners.</li>
+      </ol>
+      <p>The canvas bitmap is sized at <code>CSS size × devicePixelRatio</code> each time the modal opens.</p>
+      <p><strong>Tooltips:</strong> each signature container and the Peer Review header use popovers shown after 150 ms
+        on hover/focus and hidden after 100 ms (hoverable, WCAG 1.4.13). Signature tooltips are suppressed once a
+        signature exists.</p>
+      <hr>
+      <h3 id="commenteditormanager"><code>CommentEditorManager</code></h3>
+      <p>Six comment boxes
+        (<code>CONFIG.COMMENT_FIELDS</code>), initialised in pairs (<code>CONFIG.COMMENT_PAIRS</code>):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Reviewer comments</th>
+            <th>Engineer / POR response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3. Check</td>
+            <td><code>checkerComments</code></td>
+            <td><code>engineerResponse</code></td>
+          </tr>
+          <tr>
+            <td>4. Peer Review</td>
+            <td><code>reviewerComments</code></td>
+            <td><code>engineerResponse_2</code></td>
+          </tr>
+          <tr>
+            <td>5. Independent Review</td>
+            <td><code>ind_reviewerComments</code></td>
+            <td><code>ind_engineerResponse_2</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ensureInitialized(target, focusAfterInit)</code></td>
+            <td>On first focus/pointerdown in a box, loads DOMPurify (optional), Quill 2.0.3 JS and CSS once, then
+              initialises that pair. If Quill fails, shows a warning toast and uses fallback editors</td>
+          </tr>
+          <tr>
+            <td><code>setHtml(fieldId, html)</code></td>
+            <td>Replaces a box's content (sanitised)</td>
+          </tr>
+          <tr>
+            <td><code>syncHidden(fieldId)</code> / <code>syncAllHidden()</code></td>
+            <td>Copies editor HTML into the hidden input(s)</td>
+          </tr>
+          <tr>
+            <td><code>isEditorEmpty(editorOrHtml)</code> / <code>htmlToPlainText(html)</code></td>
+            <td>Emptiness tests (images count as content)</td>
+          </tr>
+          <tr>
+            <td><code>syncHeights()</code> / <code>scheduleSyncHeights()</code> / <code>autosize(el)</code></td>
+            <td>Each editor grows to fit its content, minimum 150 px; batched per animation frame</td>
+          </tr>
+          <tr>
+            <td><code>showImageModal(dataUrl)</code></td>
+            <td>Full-size preview of a pasted image (fallback editor)</td>
+          </tr>
+          <tr>
+            <td><code>clearContent(root)</code> / <code>clearGalleries(root)</code> / <code>destroy()</code></td>
+            <td>Cleanup</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Quill toolbar: bold, italic, underline, ordered list, link, clean. In fallback mode, a contenteditable
+        <code>div.comments-inline-editor</code> accepts pasted images (inserted at the caret as data URLs) and shows a
+        "Ctrl+V to paste screenshots" hint.
+      </p>
+      <hr>
+      <h3 id="htmlbuilder"><code>HtmlBuilder</code></h3>
+      <p>Builds the form markup with <code>HtmlBuilder.el(tag, attrs,
+          ...kids)</code> (attribute rules: <code>false</code>/<code>null</code> skip, <code>true</code> → empty
+        attribute, <code>class</code> → <code>className</code>, <code>text</code> → <code>textContent</code>).</p>
+      <ul>
+        <li><code>new HtmlBuilder(host = '#app').mount()</code> builds <code>div#check_form.shell</code> (header +
+          <code>form#main</code>) and appends it to the host (or <code>document.body</code>).
+        </li>
+        <li>One builder per card: <code>buildInfoCard</code>, <code>buildReferenceCard</code>,
+          <code>buildSelfCheckCard</code> (includes <code>buildDirectSupervisionCard</code>),
+          <code>buildCheckCard</code>, <code>buildPeerReviewCard</code>, <code>buildIndependentReviewCard</code>,
+          <code>buildFinalCard</code>; plus <code>buildHeader</code>, <code>buildProgress</code>,
+          <code>buildGlobalNotice</code>, <code>buildSigModal</code>, <code>buildActions</code>.
+        </li>
+        <li>Shared pieces: <code>secHead</code>, <code>secBody</code>, <code>textCell</code>, <code>selectCell</code>,
+          <code>roleCell</code>, <code>riskCell</code>, <code>commentsGrid</code>, <code>addressedRow</code>,
+          <code>dateNameCell</code>, <code>sigCell</code>, <code>sigGrid</code>, <code>answerPills</code>,
+          <code>underline</code>, <code>clearBtn</code>.
+        </li>
+        <li><code>build()</code> also injects Google Analytics (<code>initializeAnalytics</code>, tag
+          <code>G-MYQM69XE6F</code>) and writes the revision into the footer (<code>updateRevision</code>).
+        </li>
+      </ul>
+      <hr>
+      <h3 id="toast"><code>Toast</code></h3>
+      <p><code>show(msg, type = 'info', duration = 5000)</code> writes
+        <code>msg</code> into <code>#globalNoticeText</code> with <strong><code>innerHTML</code></strong> and hides it
+        after <code>duration</code>; a newer message replaces the current one. <code>hide()</code> hides it
+        immediately.
+      </p>
+      <hr>
+      <h3 id="module-level-helpers">Module-level helpers</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Helper</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>loadAsset(src, kind, timeoutMs, isReady)</code></td>
+            <td>Loads one script/stylesheet; rejects on error, timeout, or a failed <code>isReady</code> check (e.g. a
+              captive portal returning HTML)</td>
+          </tr>
+          <tr>
+            <td><code>loadCdnAsset(key, kind = 'script', timeoutMs = 10000, isReady)</code></td>
+            <td>Tries the HydroShare copy (<code>CDN_ALT</code>, relative when already on
+              <code>https://hydroshare.bchydro.bc.ca</code>) first, then jsDelivr (<code>CDN</code>)
+            </td>
+          </tr>
+          <tr>
+            <td><code>sanitizeHtml(html)</code></td>
+            <td>DOMPurify with an allowlist (<code>p br strong em u ol ul li a img span div</code>; attrs <code>href src
+                alt class data-list</code>), or a <code>&lt;template&gt;</code>-based allowlist walker when DOMPurify
+              is
+              missing</td>
+          </tr>
+          <tr>
+            <td><code>isSafeUrl(value)</code></td>
+            <td>Allows relative URLs, <code>#</code>, <code>http(s)</code>, <code>mailto</code>, <code>tel</code>,
+              <code>file</code>, and PNG/JPEG/GIF/WEBP data URLs; strips control characters before checking the
+              scheme
+            </td>
+          </tr>
+          <tr>
+            <td><code>escapeHtml(text)</code> / <code>answerLabel(value)</code></td>
+            <td>Escaping; <code>'yes' → 'Yes'</code>, <code>'no' → 'No'</code>, <code>'na' → 'N/A'</code></td>
+          </tr>
+          <tr>
+            <td><code>safeFileBase(title, { fallback = 'DE', underscores })</code></td>
+            <td>Filename-safe title, max 80 chars</td>
+          </tr>
+          <tr>
+            <td><code>downloadBlob(blob, filename)</code></td>
+            <td>Downloads through a temporary anchor</td>
+          </tr>
+          <tr>
+            <td><code>readBlobAsDataUrl(blob)</code></td>
+            <td>FileReader wrapper</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <h3 id="window-checkformapi"><code>window.CheckFormAPI</code></h3>
+      <p>Frozen object exposed for the console and
+        tests:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>instance</code></td>
+            <td>The <code>CheckForm</code> instance (throws before boot)</td>
+          </tr>
+          <tr>
+            <td><code>getState()</code></td>
+            <td>Copy of <code>formState</code></td>
+          </tr>
+          <tr>
+            <td><code>getSnapshotState()</code></td>
+            <td>Snapshot JSON state</td>
+          </tr>
+          <tr>
+            <td><code>collectPdfData()</code></td>
+            <td>PDF data object (Promise)</td>
+          </tr>
+          <tr>
+            <td><code>getReadinessState()</code> / <code>updateProgress()</code></td>
+            <td>Readiness rules</td>
+          </tr>
+          <tr>
+            <td><code>allRequiredFieldsValid()</code></td>
+            <td>Required-field check</td>
+          </tr>
+          <tr>
+            <td><code>computeVisibilityState()</code></td>
+            <td>Visibility flags</td>
+          </tr>
+          <tr>
+            <td><code>getRadioValue(name)</code> / <code>getActiveRiskLevel()</code> /
+              <code>setRiskLevel(level)</code>
+            </td>
+            <td>Shortcuts</td>
+          </tr>
+          <tr>
+            <td><code>evaluateRiskNotices(input)</code></td>
+            <td>The static, pure notice rules</td>
+          </tr>
+          <tr>
+            <td><code>answerLabel</code>, <code>sanitizeHtml</code>, <code>CONFIG</code></td>
+            <td>Helpers and configuration</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><code>window.CheckForm</code> is the class itself.</p>
+      <hr>
+      <h3 id="static-configuration-config-">Static configuration (<code>CONFIG</code>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SC_ITEMS</code></td>
+            <td>11 Self-Check questions. 1.8 "Low-Risk", 1.9 "non-standard structural design", 1.10 "High-Risk", 1.11
+              "qualified Professional Registrant … to self-check"</td>
+          </tr>
+          <tr>
+            <td><code>DS_ITEMS</code></td>
+            <td>5 Direct Supervision statements</td>
+          </tr>
+          <tr>
+            <td><code>CH_ITEMS</code></td>
+            <td>10 Check questions (3.1 is the checker's own qualification)</td>
+          </tr>
+          <tr>
+            <td><code>PR_ITEMS</code></td>
+            <td>9 Peer Review questions</td>
+          </tr>
+          <tr>
+            <td><code>IR_ITEMS</code></td>
+            <td>7 Independent Structural Review items</td>
+          </tr>
+          <tr>
+            <td><code>RISK_MAP</code></td>
+            <td><code>{ low: { sc8: 'yes', sc10: 'no' }, medium: { sc8: 'no', sc10: 'no' }, high: { sc8: 'no', sc10:
+                'yes' } }</code></td>
+          </tr>
+          <tr>
+            <td><code>BINARY_QUESTIONS</code></td>
+            <td><code>{ sc: Set([8, 9, 10, 11]), ch: Set([1]) }</code> — Yes/No only</td>
+          </tr>
+          <tr>
+            <td><code>RISK_TO_CHECK_LEVEL</code></td>
+            <td><code>{ low: 'Self-Check', medium: 'Check', high: 'Type 1 Independent Review Required' }</code></td>
+          </tr>
+          <tr>
+            <td><code>COMMENT_FIELDS</code> / <code>COMMENT_PAIRS</code></td>
+            <td>The six comment boxes and how they pair</td>
+          </tr>
+          <tr>
+            <td><code>SIG_PREFIXES</code></td>
+            <td><code>['sc', 'ch', 'pr', 'ir', 'fT1']</code></td>
+          </tr>
+          <tr>
+            <td><code>EMPTY_EDITOR_HTML</code></td>
+            <td><code>'&lt;p&gt;&lt;br&gt;&lt;/p&gt;'</code></td>
+          </tr>
+          <tr>
+            <td><code>COMMENT_EDITOR_MIN_HEIGHT</code></td>
+            <td><code>150</code> (px)</td>
+          </tr>
+          <tr>
+            <td><code>SIGNATURE_FILE_TYPES</code> / <code>SIGNATURE_MAX_SIZE</code></td>
+            <td>PNG, JPEG, GIF, WEBP / 5 MiB</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Other constants: <code>SECTION_DEFS</code> (prefix, number, card id per section), <code>REVISION</code>,
+        <code>CDN</code> / <code>CDN_ALT</code>, <code>PDF_PAGE_SIZE</code>, <code>PDF_PAGE_MARGINS</code>,
+        <code>SIG_CELL_HEIGHT</code> (40 pt), <code>SIG_TABLE_FIXED_COLUMN_WIDTHS</code> (<code>[150, 150]</code>),
+        <code>LINKED_NAME_IDS</code>, <code>ROW_NAME_RE</code> (<code>/^(sc|ds|ch|pr|ir)(\d+)$/</code>).
+      </p>
+      <p>Deliverable options: Memo, Standard Form, Settings Sheet, Preliminary Design, Detailed Design, Final Design, In
+        Construction, Report.</p>
+      <hr>
+      <h2 id="common-patterns">5. Common Patterns</h2>
+      <h3 id="pattern-1-risk-level-drives-both-visibility-and-validation">Pattern 1: Risk level drives both visibility
+        and
+        validation</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);
+<span class="hljs-comment">// minCheckLevel → "Type 1 Independent Review Required" (change event dispatched)</span>
+<span class="hljs-comment">// computeVisibilityState(): showCheck, showPeer, finalShown = true</span>
+<span class="hljs-comment">// → Section 3 Check and Section 6 Tier 1 appear and open; Peer Review appears (optional)</span>
+<span class="hljs-comment">// showRiskConsistencyNotices(): 1.8 must be "No", 1.10 must be "Yes"</span>
+
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">evaluateRiskNotices</span>({ <span class="hljs-attr">answers</span>: { <span class="hljs-number">8</span>: <span class="hljs-string">'yes'</span>, <span class="hljs-number">10</span>: <span class="hljs-string">'no'</span> }, <span class="hljs-attr">level</span>: <span class="hljs-string">'high'</span>, <span class="hljs-attr">isEit</span>: <span class="hljs-literal">false</span> });
+<span class="hljs-comment">// → { noticesByQuestion: { 8: [error], 9: [], 10: [error], 11: [] }, hasErrors: true }</span>
+<span class="hljs-comment">// → PDF export is blocked until both answers are corrected</span></code></pre>
+      <h3 id="pattern-2-role-and-direct-supervision">Pattern 2: Role and Direct
+        Supervision</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// User selects "Engineer-in-Training"</span>
+<span class="hljs-comment">// #onRadioChange → updateRoleLabels(true) → #refreshState({ resetSc11: true })</span>
+<span class="hljs-comment">// - 1.11 is preset to "No" (an EIT answering "Yes" gets an error notice)</span>
+<span class="hljs-comment">// - Section 2 Direct Supervision appears; Work Info "Direct Supervisor" becomes enabled + required</span>
+<span class="hljs-comment">// - Section 1 name now mirrors the Direct Supervisor field instead of the Engineer field</span></code></pre>
+      <h3 id="pattern-3-optional-vs-required-peer-review">Pattern 3: Optional vs required Peer
+        Review</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Any risk level → Section 4 is visible but collapsed and NOT counted (isSectionActive === false)</span>
+<span class="hljs-comment">// User expands it voluntarily → it becomes active and its fields count toward 100 %</span>
+<span class="hljs-comment">// Any "No" in Section 3 → openS4: Section 4 is forced open and required,</span>
+<span class="hljs-comment">//                         and #chNotice tells the user a Team Lead Peer Review is needed</span></code></pre>
+      <h3 id="pattern-4-signature-locking-in-review-sections">Pattern 4: Signature locking in review
+        sections</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Section 3/4/5 signatures start locked.</span>
+<span class="hljs-comment">// "Are all comments and corrections addressed?" (ch_c / pr_c / ir_c) = Yes or N/A</span>
+<span class="hljs-comment">//   → SignatureManager.updateGating(prefix) unlocks the widget</span>
+<span class="hljs-comment">// While an active section is locked, getReadinessState().signaturesUnlocked === false</span>
+<span class="hljs-comment">//   → canExportPdf === false</span></code></pre>
+      <h3 id="pattern-5-electronic-vs-digital-signatures-in-the-pdf">Pattern 5: Electronic vs digital signatures in the
+        PDF</h3>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Electronic: the user uploads or draws → #&lt;prefix&gt;_sig_data holds a PNG data URL → embedded as an image</span>
+<span class="hljs-comment">// Digital: no image → #signatureField() leaves a 'sigfield:&lt;prefix&gt;_digital_signature' marker;</span>
+<span class="hljs-comment">//   pdfmake's pageBreakBefore callback records its page and position;</span>
+<span class="hljs-comment">//   #addSignatureFields() uses pdf-lib to place a clickable /Sig widget over the cell.</span>
+<span class="hljs-comment">//   y is flipped from top-based (pdfmake) to bottom-based (PDF): y = pageHeight − top − height</span></code></pre>
+      <hr>
+      <h2 id="gotchas-6">6. Gotchas</h2>
+      <h3 id="setting-radios-from-code-does-not-update-state">1. Setting radios from
+        code does not update state</h3>
+      <p><code>formState</code>, notices, visibility, and progress are updated only by
+        the delegated <code>change</code> handler or a full refresh.</p>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// ❌ formState and visibility stay stale</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">'sc11_no'</span>).<span class="hljs-property">checked</span> = <span class="hljs-literal">true</span>;
+
+<span class="hljs-comment">// ✅ fire the event the form listens for</span>
+<span class="hljs-keyword">const</span> r = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">'sc11_no'</span>);
+r.<span class="hljs-property">checked</span> = <span class="hljs-literal">true</span>;
+r.<span class="hljs-title function_">dispatchEvent</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Event</span>(<span class="hljs-string">'change'</span>, { <span class="hljs-attr">bubbles</span>: <span class="hljs-literal">true</span> }));
+
+<span class="hljs-comment">// ✅ or, after bulk changes, refresh once</span>
+<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-property">instance</span>.<span class="hljs-title function_">updateRoleLabels</span>(<span class="hljs-literal">false</span>);   <span class="hljs-comment">// full #refreshState without resetting 1.11</span></code></pre>
+      <h3 id="required-field-validation-depends-on-markup-order-not-css">2. Required-field validation depends on
+        markup
+        order, not CSS</h3>
+      <p>A required control must be <strong>immediately followed</strong> by its
+        <code>.required-field-underline</code> (<code>HtmlBuilder.underline()</code>), because
+        <code>#isUnderlineHidden</code> reads <code>underline.previousElementSibling</code>. The list of underlines is
+        cached at start-up (<code>elements.allRequiredFields</code>), so underlines added later are ignored.
+      </p>
+      <h3 id="visible-required-for-peer-review">3. Visible ≠ required for Peer Review</h3>
+      <p>Use
+        <code>isSectionActive(card)</code>, not <code>!card.classList.contains('hidden')</code>, to decide whether a
+        section counts. A collapsed, optional Peer Review is visible but inactive.
+      </p>
+      <h3 id="comment-editors-are-lazy">4. Comment editors are lazy</h3>
+      <p>Quill is not loaded until a user focuses a
+        comment box. Until then, the editors are plain placeholders and their content lives in the hidden inputs. Call
+        <code>syncAllHidden()</code> (already done by <code>exportPdf</code>, <code>collectPdfData</code>, and
+        <code>getSnapshotState</code>) before reading the hidden inputs.
+      </p>
+      <h3 id="screenshots-must-be-embedded">5. Screenshots must be embedded</h3>
+      <p>The PDF accepts only
+        <code>data:image/png|jpeg|gif|webp</code> images in comments. A linked image (an <code>http</code> URL) makes
+        export fail with "The … screenshot N is not an embedded image".
+      </p>
+      <h3 id="innerhtml-sinks-are-trusted-only">6. <code>innerHTML</code> sinks are
+        trusted-only</h3>
+      <p><code>Toast.show()</code> / <code>showToast()</code>, <code>renderNoticeStack()</code>, and
+        <code>buildRows()</code> (question text) write HTML directly. Pass only trusted strings; user content must go
+        through <code>sanitizeHtml()</code> / <code>escapeHtml()</code>.
+      </p>
+      <h3 id="radio-names-are-parsed">7. Radio names are parsed</h3>
+      <p><code>ROW_NAME_RE =
+          /^(sc|ds|ch|pr|ir)(\d+)$/</code> maps radio names to <code>formState</code>. Renaming a prefix or adding a
+        section requires updating <code>SECTION_DEFS</code>, <code>ROW_NAME_RE</code>, and the <code>formState</code>
+        shape (<code>{ sc, ds, ch, pr, ir }</code>, set in two places: the <code>formState</code> field and
+        <code>#hydrateFormStateFromDom</code>).
+      </p>
+      <h3 id="signature-field-geometry-is-coupled-to-the-table-layout">8. Signature field geometry is coupled to the
+        table layout</h3>
+      <p>The PDF widget width is computed from <code>SIG_TABLE_FIXED_COLUMN_WIDTHS</code>,
+        <code>SIG_CELL_HORIZONTAL_PADDING</code>, and the 0.5 pt borders; the height from
+        <code>#signatureCellHeight()</code>. Change the signature table and these constants together, or the clickable
+        field will not line up with the cell.
+      </p>
+      <h3 id="snapshots-opened-from-disk-are-restored-">9. Snapshots opened from disk are "restored"</h3>
+      <p>Any
+        snapshot opened via <code>file:</code> counts as restored even if empty, so 1.11 is not preset from the role on
+        load. Snapshots carry the full page (including the script), so a snapshot keeps the code version it was saved
+        with.</p>
+      <h3 id="icons-are-a-fixed-subset">10. Icons are a fixed subset</h3>
+      <p>The Material Symbols stylesheet in
+        <code>&lt;head&gt;</code> requests only the icons the form uses
+        (<code>icon_names=percent,info_i,clear_all,…</code>). A new <code>HtmlBuilder.icon('name')</code> renders as
+        plain text until its name is added to that URL.
+      </p>
+      <h3 id="minimum-check-review-level-is-locked">11. Minimum Check / Review Level is
+        locked</h3>
+      <p><code>#minCheckLevel</code> is a disabled <code>&lt;select&gt;</code> set only by
+        <code>setRiskLevel()</code>. The <em>Peer Review</em> option exists in the rules but cannot be chosen through
+        the UI.
+      </p>
+      <hr>
+      <h2 id="related-modules-integration-points">7. Related Modules &amp; Integration Points</h2>
+      <h3 id="hosting-sharepoint-hydroshare-">Hosting (SharePoint / HydroShare)</h3>
+      <ul>
+        <li><strong>Page:</strong> <code>/sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></li>
+        <li>Older variants in the same folder (<code>CheckReviewForm.html</code>,
+          <code>DE_Check_Review_Form_prefixed.html</code>) are separate files; this document covers
+          <code>DE_Check_Review_Form.html</code> only.
+        </li>
+        <li>Reference links point to the DE Doc Hub on SharePoint (<em>DE Check and Review Practice</em>, <em>DE Global
+            Risk Assessment</em>, <em>Risk Assessment – Project Based Work</em>) and HydroShare (<em>High Risk Work
+            Independent Review Record</em>).</li>
+      </ul>
+      <h3 id="external-libraries-lazy-loaded-hydroshare-copy-first-then-jsdelivr-">External libraries (lazy-loaded;
+        HydroShare copy first, then jsDelivr)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Library</th>
+            <th>Version</th>
+            <th>Loaded when</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Quill (JS + snow CSS)</td>
+            <td>2.0.3</td>
+            <td>First focus in a comment box</td>
+          </tr>
+          <tr>
+            <td>DOMPurify</td>
+            <td>3.2.4</td>
+            <td>With Quill (optional — fallback sanitizer otherwise)</td>
+          </tr>
+          <tr>
+            <td>pdfmake + <code>vfs_fonts.js</code></td>
+            <td>0.3.14</td>
+            <td>First PDF export</td>
+          </tr>
+          <tr>
+            <td>pdf-lib</td>
+            <td>1.17.1</td>
+            <td>PDF export with at least one unsigned signature block</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Same-origin copies live in <code>/sites/de/SiteAssets/js/</code> and
+        <code>/sites/de/SiteAssets/css/quill.snow.css</code>. Fonts (Google Fonts) and Material Symbols are loaded in
+        <code>&lt;head&gt;</code>.
+      </p>
+      <h3 id="analytics">Analytics</h3>
+      <p>Google Analytics <code>G-MYQM69XE6F</code> is injected at build; events
+        <code>export_pdf</code> (title, date) and <code>save_snapshot</code>.
+      </p>
+      <h3 id="accessibility">Accessibility</h3>
+      <ul>
+        <li>Section headers are <code>role="button"</code> with <code>aria-expanded</code> / <code>aria-controls</code>;
+          Enter/Space toggle them.</li>
+        <li>Answer groups are <code>role="radiogroup"</code> labelled by the question text; signature tabs use
+          <code>tablist</code> / <code>tab</code> / <code>tabpanel</code>.
+        </li>
+        <li>Signature modal: <code>role="dialog"</code>, <code>aria-modal</code>, focus trap, Escape to close, focus
+          returned to the opener.</li>
+        <li>Live regions: <code>#globalNotice</code> (<code>status</code>), <code>#validationMessages</code> (assertive
+          alert), row notice stacks (<code>polite</code>).</li>
+        <li><code>.sr-only</code> "(required)" hints on required labels; tooltips are hoverable and dismissable.</li>
+        <li><code>readerSummary</code> renders a text mirror into <code>#readerSummary</code> for browser reader modes,
+          on start-up and again on <code>pageshow</code> / <code>visibilitychange</code>. The <code>&lt;article
+            id="readerSummary" class="sr-only"&gt;</code> host is written directly in the page's
+          <code>&lt;body&gt;</code> (not built by <code>HtmlBuilder</code>, where the equivalent line is commented out
+          to avoid a duplicate).
+        </li>
+      </ul>
+      <h3 id="tests">Tests</h3>
+      <p><code>npm test</code> runs <code>node --test
+          "sites/de/SiteAssets/js/*.test.js"</code>. Tests that load this page:</p>
+      <ul>
+        <li><code>CheckForm.Optimized261108.pdf.test.js</code></li>
+        <li><code>CheckForm.Optimized261108.sections.test.js</code></li>
+        <li><code>CheckForm.reference-card.test.js</code></li>
+        <li><code>DE_Check_Review_Form.tooltip.test.js</code></li>
+      </ul>
+      <hr>
+      <h2 id="appendix-form-workflow">Appendix: Form Workflow</h2>
+      <pre><code>Start
+  ↓
+[Work Information: title, revision, role, risk level, deliverable]
+  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
+  ↓
+[1. Self-Check: 11 questions + POR name/date/signature]
+  │   1.8 / 1.10 must match the risk level (errors block the PDF)
+  │   1.9 = Yes with Low risk → error
+  │   EIT with 1.11 = Yes → error
+  ↓
+[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
+  ↓
+[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
+  ↓
+[Any risk set?] ── yes → [4. Peer Review offered (optional)]
+  │                        └─ any "No" in Check → Peer Review required and opened
+  ↓
+[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
+  │                                    "addressed?", sign &amp; seal in the PDF]
+  ↓
+[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
+  ↓
+[Save Progress → HTML snapshot]  (any time)
+  ↓
+[Complete (PDF)] requires:
+  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
+  ├─ not ready → red labels + error toast
+  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
+  ↓
+End</code></pre>
+    </div>
+  </body>
+
+</html>
