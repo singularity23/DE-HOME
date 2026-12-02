@@ -6,18 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data: https:; font-src data: https://cdnjs.cloudflare.com; connect-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+        content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data: https:; font-src data: https://cdnjs.cloudflare.com; connect-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Document</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+        rel="stylesheet">
   <style>
+    :root {
+      --font-sans: 'Google Sans Flex', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
     body {
       margin: 0;
       background: #ffffff;
       color: #1c1917;
-      font-family: inter, ui-sans-serif, system-ui, sans-serif, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+      font-family: var(--font-sans);
       padding: 10mm 10mm 10mm 10mm;
       box-sizing: border-box;
       -webkit-print-color-adjust: exact;
@@ -34,7 +38,7 @@
       line-height: 1.4;
       max-width: 100%;
       margin-inline: auto;
-      font-family: ui-sans-serif, system-ui, sans-serif, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+      font-family: var(--font-sans);
       background: #ffffff;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -90,6 +94,7 @@
       padding: 0.125rem 0.375rem;
       border-radius: 0.25rem;
       font-size: 0.875em;
+      font-family: var(--font-mono);
     }
 
     .doc-layout pre:not(:has(code.hljs)) {
@@ -342,7 +347,7 @@
       text-align: left;
       justify-content: flex-start;
       padding: 1.25rem 1.5rem 0.75rem;
-      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+      font-family: var(--font-sans);
       color: #1c1917;
     }
 
@@ -456,7 +461,7 @@
       padding: 10mm 8mm 10mm;
       display: flex;
       flex-direction: column;
-      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+      font-family: var(--font-sans);
       color: #000;
     }
 
@@ -523,7 +528,7 @@
       min-height: 0;
       display: block;
       text-align: center;
-      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+      font-family: var(--font-sans);
       color: #1c1917;
     }
 
@@ -754,7 +759,7 @@
     /* 学術 */
     .doc-layout .pdf-template-cover--academic {
       padding: 2.5rem 1.5rem;
-      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS Mincho', serif;
+      font-family: var(--font-sans);
     }
 
     .doc-layout .pdf-template-cover--academic h1 {
@@ -809,7 +814,7 @@
       padding: 1.5rem 1.25rem 0;
       font-size: 2rem;
       font-weight: 800;
-      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-family: var(--font-sans);
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
@@ -850,7 +855,7 @@
 
     .doc-layout .pdf-template-cover--tech {
       text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono);
       padding: 1.5rem 1.25rem;
     }
 
@@ -947,7 +952,7 @@
     .doc-layout .pdf-template-cover--elegant {
       text-align: center;
       padding: 2rem 1.5rem;
-      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Times New Roman', serif;
+      font-family: var(--font-sans);
     }
 
     .doc-layout .pdf-template-cover--elegant h1 {
@@ -1884,7 +1889,7 @@
       <p>
         <strong>Source:</strong>
         <a
-          href="sites/de/SiteAssets/html/DE_Check_Review_Form.html"><code>sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></a>
+           href="sites/de/SiteAssets/html/DE_Check_Review_Form.html"><code>sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></a>
         (form revision <code>1.0</code>, see <code>REVISION</code>)
       </p>
       <p>
@@ -1920,6 +1925,40 @@
       </table>
       <hr>
       <h2 id="part-a-user-guide">Part A – User Guide</h2>
+      <h2 id="a0-form-workflow-at-a-glance">A0. Form workflow at a glance</h2>
+      <pre><code>Start
+  ↓
+[Work Information: title, revision, role, risk level, deliverable]
+  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
+  ↓
+[1. Self-Check: 11 questions + POR name/date/signature]
+  │   1.8 / 1.10 must match the risk level (errors block the PDF)
+  │   1.9 = Yes with Low risk → error
+  │   EIT with 1.11 = Yes → error
+  ↓
+[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
+  ↓
+[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
+  ↓
+[Any risk set?] ── yes → [4. Peer Review offered (optional)]
+  │                        └─ any "No" in Check → Peer Review required and opened
+  ↓
+[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
+  │                                    "addressed?", sign &amp; seal in the PDF]
+  ↓
+[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
+  ↓
+[Save Progress → HTML snapshot]  (any time)
+  ↓
+[Complete (PDF)] requires:
+  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
+  ├─ not ready → red labels + error toast
+  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
+  ↓
+End</code>
+</pre>
+      <hr>
+
       <h2 id="a1-what-the-form-does">A1. What the form does</h2>
       <ul>
         <li>
@@ -1943,6 +1982,8 @@
           anyone who has not signed yet.
         </li>
       </ul>
+      <hr>
+
       <h2 id="a2-quick-start-6-steps-">A2. Quick start (6 steps)</h2>
       <ol>
         <li>
@@ -1974,13 +2015,13 @@
           <p>
             <strong>Section 1 – Self-Check</strong> — answer all 11 questions, fix any <strong>red</strong> notices
             (see
-            <a href="#a4-red-and-yellow-notices-under-questions-18111">A4</a>), then sign as Professional of Record.
+            <a href="#a4-red-and-blue-notices-under-questions-1-8-1-11">A4</a>), then sign as Professional of Record.
           </p>
         </li>
         <li>
           <p>
             <strong>Complete every other section that appears</strong> (see <a
-              href="#a3-which-sections-you-need-to-complete">A3</a>).
+               href="#a3-which-sections-you-need-to-complete">A3</a>).
           </p>
         </li>
         <li>
@@ -1997,6 +2038,8 @@
           </p>
         </li>
       </ol>
+      <hr>
+
       <h2 id="a3-which-sections-you-need-to-complete">A3. Which sections you need to complete</h2>
       <p>Sections appear automatically. You do not choose them.</p>
       <table>
@@ -2079,12 +2122,14 @@
           </tr>
         </tbody>
       </table>
-      <h2 id="a4-red-and-yellow-notices-under-questions-1-8-1-11">A4. Red and yellow notices under questions
+      <hr>
+
+      <h2 id="a4-red-and-blue-notices-under-questions-1-8-1-11">A4. Red and blue notices under questions
         1.8–1.11</h2>
       <p>Questions 1.8–1.11 are <strong>Yes / No only</strong> and are checked against your risk level and role.</p>
       <ul>
         <li><strong>Red (error)</strong> — must be fixed. The PDF cannot be created while any red notice shows.</li>
-        <li><strong>Yellow (warning)</strong> — tells you what else you must complete. Does not block the PDF.</li>
+        <li><strong>Blue (warning)</strong> — tells you what else you must complete. Does not block the PDF.</li>
       </ul>
       <p><strong>Expected answers by risk level:</strong></p>
       <table>
@@ -2129,7 +2174,7 @@
           <tr>
             <td>1.9</td>
             <td>Yes</td>
-            <td>🟡 POR must complete Section 3 – Check and Section 5 – Independent Structural Review</td>
+            <td>🔵 POR must complete Section 3 – Check and Section 5 – Independent Structural Review</td>
           </tr>
           <tr>
             <td>1.9</td>
@@ -2144,7 +2189,7 @@
           <tr>
             <td>1.10</td>
             <td>Yes</td>
-            <td>🟡 Complete the <em>High Risk Work Independent Review Record</em> (link provided)</td>
+            <td>🔵 Complete the <em>High Risk Work Independent Review Record</em> (link provided)</td>
           </tr>
           <tr>
             <td>1.11</td>
@@ -2154,7 +2199,7 @@
           <tr>
             <td>1.11</td>
             <td>No</td>
-            <td>🟡 POR / Direct Supervisor must complete Section 2 – Direct Supervision</td>
+            <td>🔵 POR / Direct Supervisor must complete Section 2 – Direct Supervision</td>
           </tr>
         </tbody>
       </table>
@@ -2165,6 +2210,8 @@
           appears.
         </p>
       </blockquote>
+      <hr>
+
       <h2 id="a5-names-that-fill-in-automatically">A5. Names that fill in automatically</h2>
       <p>To save retyping, some name fields mirror each other as you type:</p>
       <table>
@@ -2194,6 +2241,8 @@
         when Section 3
         applies.
       </p>
+      <hr>
+
       <h2 id="a6-signatures-and-comments">A6. Signatures and comments</h2>
       <h3 id="signing">Signing</h3>
       <p>Each signature block has two tabs:</p>
@@ -2234,6 +2283,8 @@
           screenshots still works.
         </li>
       </ul>
+      <hr>
+
       <h2 id="a7-saving-and-coming-back-later">A7. Saving and coming back later</h2>
       <ul>
         <li>
@@ -2258,6 +2309,8 @@
         </li>
         <li><strong>Reset Form</strong> clears everything after you confirm.</li>
       </ul>
+      <hr>
+
       <h2 id="a8-completing-the-form-pdf-">A8. Completing the form (PDF)</h2>
       <p>
         Use the <strong>progress bar</strong> and the <strong>"answered / total"</strong> badge on each section to see
@@ -2283,6 +2336,8 @@
         contains only the sections
         that apply to your work.
       </p>
+      <hr>
+
       <h2 id="a9-troubleshooting">A9. Troubleshooting</h2>
       <table>
         <thead>
@@ -2328,39 +2383,9 @@
         </tbody>
       </table>
       <p><strong>Keyboard:</strong> Enter or Space opens/closes a section header; Esc closes the signature pad.</p>
-      <h2 id="a10-form-workflow-at-a-glance">A10. Form workflow at a glance</h2>
-      <pre><code>Start
-  ↓
-[Work Information: title, revision, role, risk level, deliverable]
-  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
-  ↓
-[1. Self-Check: 11 questions + POR name/date/signature]
-  │   1.8 / 1.10 must match the risk level (errors block the PDF)
-  │   1.9 = Yes with Low risk → error
-  │   EIT with 1.11 = Yes → error
-  ↓
-[EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
-  ↓
-[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
-  ↓
-[Any risk set?] ── yes → [4. Peer Review offered (optional)]
-  │                        └─ any "No" in Check → Peer Review required and opened
-  ↓
-[1.9 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
-  │                                    "addressed?", sign &amp; seal in the PDF]
-  ↓
-[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
-  ↓
-[Save Progress → HTML snapshot]  (any time)
-  ↓
-[Complete (PDF)] requires:
-  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
-  ├─ not ready → red labels + error toast
-  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
-  ↓
-End</code>
-</pre>
-      <h2 id="a11-reference-links">A11. Reference links</h2>
+      <hr>
+
+      <h2 id="a10-reference-links">A10. Reference links</h2>
       <p>The form links to:</p>
       <ul>
         <li>
@@ -2962,7 +2987,7 @@ End</code>
         expanded it, so a visible-but-collapsed optional Peer Review does not block completion.
       </p>
       <h4
-        id="setsectionvisibility-card-head-body-visible-openonshow-true-setsectionopen-head-body-open-togglesection-head-">
+          id="setsectionvisibility-card-head-body-visible-openonshow-true-setsectionopen-head-body-open-togglesection-head-">
         <code>setSectionVisibility(card, head, body, visible, openOnShow = true)</code> / <code>setSectionOpen(head,
             body, open)</code> /
         <code>toggleSection(head)</code>
