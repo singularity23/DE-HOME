@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="anonymous">
   <!-- Fonts -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,400..700&family=JetBrains+Mono:wght@400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
 
 
   <script>
@@ -118,10 +118,11 @@
       --font-size-base: 18px;
       --font-size-lg: 20px;
       --font-size-xl: 22px;
+      --font-size-xxl: 24px;
       --font-size-sm: 16px;
       --font-size-xs: 14px;
-      --line-height-base: 1.6;
-      --line-height-tight: 1.2;
+      --line-height-base: 1.5;
+      --line-height-tight: 1;
       --shadow: 0 1px 3px #00000033;
 
     }
@@ -348,27 +349,28 @@
     }
 
     .header-title {
-      font-size: var(--font-size-xl);
+      font-size: var(--font-size-xxl);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
+      letter-spacing: 0.01em;
+      line-height: var(--line-height-base);
       text-align: right;
       color: var(--surface);
+      text-transform: uppercase;
+
     }
 
     .header-sub {
       font-size: var(--font-size-base);
       font-weight: 400;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       text-align: right;
       color: var(--surface);
     }
 
     .form-revision {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
       font-weight: 400;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
       text-align: right;
       color: var(--surface);
@@ -794,7 +796,7 @@
     textarea.field-input {
       min-height: 64px;
       resize: none;
-      line-height: 1.6;
+      line-height: var(--line-height-base);
       overflow: hidden;
     }
 
@@ -1128,9 +1130,10 @@
 
     .check-num,
     .reference-bullet {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
+      font-family: var(--font-mono);
       color: var(--color-primary);
-      min-width: 28px;
+      min-width: 44px;
       align-self: center;
     }
 
@@ -1391,7 +1394,7 @@
       min-height: var(--space-24);
       display: flex;
       align-items: center;
-      line-height: var(--line-height-tight);
+      line-height: 1;
     }
 
     .sig-cell:first-child {
@@ -1403,7 +1406,7 @@
       min-height: var(--space-24);
       display: flex;
       align-items: center;
-      line-height: var(--line-height-tight);
+      line-height: 1;
     }
 
     .sig-cell-sub .date-icon-wrap,
@@ -1777,7 +1780,7 @@
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: var(--line-height-base);
       resize: none;
       overflow: hidden;
       background: var(--surface);
@@ -1840,7 +1843,7 @@
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: var(--line-height-base);
       min-height: 0;
       height: auto;
       overflow-y: hidden;
@@ -2157,8 +2160,8 @@
     }
 
     .seal {
-      width: 80px;
-      height: 80px;
+      width: 100px;
+      height: 100px;
       border: 1px dashed var(--border-soft);
       border-radius: 50%;
       display: flex;
@@ -2168,6 +2171,7 @@
       font-size: var(--font-size-xs);
       text-align: center;
       background: var(--bg);
+      flex-direction: column;
     }
   </style>
 </head>
@@ -2178,7 +2182,7 @@
   <div id="app"></div>
   <footer>
 
-    <a href=".\\CHECKFORM_DOC.html">Check &amp; Review Form Documentation</a>
+    <a href="./CHECKFORM_DOC.html">Check &amp; Review Form Documentation</a>
     <p>Please report issues to
       <a href="mailto:kan.tang@bchydro.com" class="contact">Kan Tang</a>
     </p>
@@ -2410,7 +2414,10 @@
     const CDN_ALT_WITH_PREFIX = Object.freeze(Object.fromEntries(Object.entries(CDN_ALT).map(([key, url]) => [key, URL_PREFIX + url])));
 
 
+    /** Fill used for the logo in the PDF (the page's dark header colour). */
     const BC_HYDRO_LOGO_SVG = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-reverse-rgb.svg';
+    const BC_HYDRO_LOGO_URL = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-colour-rgb.png';
+
 
     const PDF_PAGE_SIZE = Object.freeze({ width: 595.28, height: 841.89 }); // A4 in points
     const PDF_PAGE_MARGINS = Object.freeze([40, 25, 40, 30]);
@@ -2435,7 +2442,27 @@
 
     const DURATION = 5000;
 
-    let pdfMakeFontsLoaded = false;
+    /** True once pdfmake's virtual file system holds the Roboto fonts. */
+    const pdfMakeFontsReady = () => !!window.pdfMake?.sharedVirtualfs?.existsSync?.('Roboto-Regular.ttf');
+    let pdfMakePromise = null;
+
+    /**
+     * Loads pdfmake and its fonts once. A failed load clears the cached promise so the
+     * next export (or prefetch) tries again instead of failing until the page reloads.
+     * @returns {Promise<void>}
+     */
+    function loadPdfMake () {
+      pdfMakePromise ??= (async () => {
+        if (typeof window.pdfMake?.createPdf !== 'function') {
+          await loadCdnAsset('PDFMAKE_JS', 'script', 30000, () => typeof window.pdfMake?.createPdf === 'function');
+        }
+        if (!pdfMakeFontsReady()) await loadCdnAsset('PDFMAKE_FONTS_JS', 'script', 30000, pdfMakeFontsReady);
+      })().catch(err => {
+        pdfMakePromise = null;
+        throw err;
+      });
+      return pdfMakePromise;
+    }
 
     // ============================================================
     // 2. DOM + asset helpers
@@ -2504,6 +2531,8 @@
     function loadAsset (src, kind, timeoutMs, isReady) {
       return new Promise((resolve, reject) => {
         const element = document.createElement(kind === 'script' ? 'script' : 'link');
+        // Runtime assets are stripped from saved snapshots (see #buildSnapshot).
+        element.dataset.runtimeAsset = '';
         if (kind === 'script') element.src = src;
         else {
           element.rel = 'stylesheet';
@@ -3673,7 +3702,7 @@
        * @returns {HTMLDivElement}
        */
       buildPeerReviewCard () {
-        const { el, icon, bold, tooltip } = HtmlBuilder;
+        const { el, icon, bold } = HtmlBuilder;
         return this.card(
           { id: 'card-pr', prefix: 'pr', hidden: true },
           this.secHead({
@@ -3740,7 +3769,7 @@
        * @returns {HTMLDivElement}
        */
       buildIndependentReviewCard () {
-        const { el, srOnly } = HtmlBuilder;
+        const { el, icon, btnText, srOnly } = HtmlBuilder;
         return this.card(
           { id: 'card-ir', prefix: 'ir', hidden: true },
           this.secHead({
@@ -3781,7 +3810,9 @@
                     'aria-labelledby': 'ir_sig',
                     'aria-describedby': 'irSigTooltip'
                   },
-                  el('div', { class: 'seal', text: 'S&S after converting to PDF' })
+                  el('div', { class: 'seal' },
+                    icon('approval'),
+                    btnText('S&S after converting to PDF'))
                 ),
                 el(
                   'div',
@@ -3963,16 +3994,11 @@
           gtag('config', 'G-MYQM69XE6F');
         `;
 
-        // Insert scripts into head using modern DOM manipulation
-        const head = document.head || document.getElementsByTagName('head')[0];
-        [script1, script2].forEach(script => head.appendChild(script));
-      }
-
-      updateRevision () {
-        const revisionElement = document.getElementById('formRevision');
-        if (revisionElement) {
-          revisionElement.textContent = REVISION;
-        }
+        // Snapshots must not re-run analytics when opened, so these are marked as runtime assets.
+        [script1, script2].forEach(script => {
+          script.dataset.runtimeAsset = '';
+          document.head.appendChild(script);
+        });
       }
 
       /* ---------- assemble ---------- */
@@ -3989,7 +4015,8 @@
           this.buildHeader(),
           el(
             'form',
-            { id: 'main' },
+            // Validation is custom (underlines + toasts); native bubbles would fire on Enter.
+            { id: 'main', novalidate: true },
             this.buildProgress(),
             // Reader-mode summary: plain-text mirror of the form, kept in sync by script
             //el('article', { id: 'readerSummary', class: 'sr-only', 'aria-label': 'Form summary (text version)' }),
@@ -4005,8 +4032,6 @@
             this.buildGlobalNotice(),
             this.buildSigModal(),
             this.buildActions(),
-            this.initializeAnalytics(),
-            this.updateRevision(),
           )
         );
       }
@@ -4452,8 +4477,9 @@
 
           trigger.addEventListener('mouseenter', show);
           trigger.addEventListener('mouseleave', hide);
-          trigger.addEventListener('focus', show);
-          trigger.addEventListener('blur', hide);
+          // focusin/focusout bubble, so focusing a control inside the container shows its tooltip.
+          trigger.addEventListener('focusin', show);
+          trigger.addEventListener('focusout', hide);
 
           // Keep the tooltip open while the pointer is over it
           tooltip?.addEventListener('mouseenter', () => clearTimeout(hideTimer));
@@ -4502,9 +4528,30 @@
         if (save && prefix) {
           const { width, height } = this.#canvas;
           const px = this.#canvas.getContext('2d').getImageData(0, 0, width, height).data;
-          let blank = true;
-          for (let i = 3; i < px.length; i += 4) if (px[i]) { blank = false; break; }
-          this.setSignature(prefix, blank ? '' : this.#canvas.toDataURL());
+          // Bounding box of the ink, so the saved image has no empty margins and fills its PDF cell.
+          let minX = width, minY = height, maxX = -1, maxY = -1;
+          for (let y = 0; y < height; y++) {
+            for (let x = 0, i = y * width * 4 + 3; x < width; x++, i += 4) {
+              if (!px[i]) continue;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+          if (maxX < 0) this.setSignature(prefix, '');
+          else {
+            const pad = Math.round(8 * (window.devicePixelRatio || 1));
+            const sx = Math.max(0, minX - pad);
+            const sy = Math.max(0, minY - pad);
+            const sw = Math.min(width, maxX + pad + 1) - sx;
+            const sh = Math.min(height, maxY + pad + 1) - sy;
+            const out = document.createElement('canvas');
+            out.width = sw;
+            out.height = sh;
+            out.getContext('2d').drawImage(this.#canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            this.setSignature(prefix, out.toDataURL());
+          }
         }
         this.#modal.classList.remove('open');
         this.#activePrefix = null;
@@ -4619,7 +4666,13 @@
         const ctx = canvas.getContext('2d');
         const { width: cssW, height: cssH } = this.#getCssSize(canvas);
         const img = new Image();
-        img.onload = () => ctx.drawImage(img, 0, 0, cssW, cssH);
+        // Fit inside the canvas and center, keeping the aspect ratio (saved signatures are cropped).
+        img.onload = () => {
+          const scale = Math.min(1, cssW / img.naturalWidth, cssH / img.naturalHeight) || 1;
+          const w = img.naturalWidth * scale;
+          const h = img.naturalHeight * scale;
+          ctx.drawImage(img, (cssW - w) / 2, (cssH - h) / 2, w, h);
+        };
         img.src = dataUrl;
       }
 
@@ -5171,7 +5224,6 @@
         if (!file?.type?.startsWith('image/')) return;
         const editor = this.#fallbackEditors?.[fieldId];
         if (!editor) return;
-        let dataUrl;
         try {
           this.#insertImage(editor, await readBlobAsDataUrl(file));
           this.syncHidden(fieldId);
@@ -5235,9 +5287,11 @@
         img.src = dataUrl;
         img.alt = 'Screenshot preview';
         /** Removes the modal and its Escape listener. */
+        const returnFocus = document.activeElement;
         const close = () => {
           document.removeEventListener('keydown', onEsc);
           modal.remove();
+          if (returnFocus?.isConnected) returnFocus.focus?.();
         };
         /** Closes the modal on Escape. */
         const onEsc = e => {
@@ -5250,6 +5304,7 @@
         document.addEventListener('keydown', onEsc);
         modal.append(closeBtn, img);
         document.body.appendChild(modal);
+        closeBtn.focus();
       }
 
       // ---------- Clear / restore ----------
@@ -5337,6 +5392,8 @@
       #sigFields = [];
       #sigTooltips = {};
       #inconsistent = false;
+      /** Last applied Direct Supervision state; null until the first refresh. */
+      #lastShowDs = null;
 
       /**
        * Caches elements, creates the helper managers, and starts the form.
@@ -5371,6 +5428,7 @@
         this.#boundPointerdown = e => {
           if (e.target.closest?.('.rich-text-wrapper')) this.#comments.ensureInitialized(e.target, true);
         };
+        // Enter in a text field submits implicitly; ignore it. Validation runs on Complete (PDF).
         this.#boundSubmit = e => {
           e.preventDefault();
           this.handleSubmitAttempt();
@@ -5529,7 +5587,8 @@
        * @returns {boolean}
        */
       rowHasAnswer (rowsEl, value) {
-        return !!rowsEl?.querySelector(`.check-row input[type="radio"][value="${value}"]:checked`);
+        const checked = rowsEl?.querySelector(`.check-row input[type="radio"][value="${value}"]:checked`);
+        return checked ? [true, checked.name] : [false, null];
       }
 
       /**
@@ -5580,6 +5639,8 @@
         this.attachEventListeners();
         this.#sig.init();
         this.#sig.refreshPreviews();
+        // Lock Check / Peer / Independent signatures and colour their prompts from the start.
+        ['ch', 'pr', 'ir'].forEach(prefix => this.#sig.updateGating(prefix));
         this.#refreshState({ resetSc11: !this.isRestored });
       }
 
@@ -5590,6 +5651,7 @@
        */
       #refreshState ({ resetSc11 = false } = {}) {
         this.#applyRoleLabels(resetSc11);
+        this.#syncPorName();
         this.#hydrateFormStateFromDom();
         this.showRiskConsistencyNotices();
         this.applyVisibilityState(this.computeVisibilityState());
@@ -5609,6 +5671,7 @@
         document.addEventListener('focusin', this.#boundFocusin);
         document.addEventListener('pointerdown', this.#boundPointerdown);
         getById('check_form')?.addEventListener('submit', this.#boundSubmit);
+
       }
 
       // ---------- Build rows ----------
@@ -5685,12 +5748,6 @@
         if (!target.matches('input, select')) return;
         this.scheduleUpdateProgress();
       }
-
-      /**
-       * Schedules a progress refresh when an input or select loses focus.
-       * @param {FocusEvent} e Blur event.
-       * @returns {void}
-       */
 
       /**
        * Single click handler for the whole page (event delegation).
@@ -6077,7 +6134,7 @@
         const isHighRisk = risk === 'high';
         const isLowRisk = risk === 'low';
         const minLevel = this.elements.minCheckLevel.value;
-        const chHasNo = this.rowHasAnswer(this.elements.chRows, 'no');
+        const [chHasNo, prefix] = this.rowHasAnswer(this.elements.chRows, 'no');
 
         return {
           showDs: this.isSc11No() || isEit,
@@ -6086,6 +6143,7 @@
           openS4: chHasNo || minLevel === 'Peer Review',
           openS5: !isLowRisk && this.isSc9Yes(),
           showChNotice: chHasNo,
+          noticePrefix: prefix,
           finalShown: isHighRisk,
         };
       }
@@ -6097,7 +6155,12 @@
        */
       applyVisibilityState (state) {
         const e = this.elements;
+        const chNoticeStack = getById(`${state.noticePrefix}_notice_stack`);
+        console.log(!state.showChNotice);
+        chNoticeStack?.appendChild(e.chNotice);
         e.chNotice.classList.toggle('hidden', !state.showChNotice);
+        e.chNotice.parentElement.classList.toggle('hidden', !state.showChNotice);
+
         this.setSectionVisibility(e.cardDs, e.s2Head, e.s2Body, state.showDs);
         this.setDirectSuperRequired(state.showDs);
         this.setRequired(e.cardDs, state.showDs);
@@ -6110,7 +6173,10 @@
         this.setSectionVisibility(e.cardPr, e.s4Head, e.s4Body, state.showPeer, state.openS4);
         if (state.showPeer && state.openS4 && this.#peerRequired === false) {
           this.setSectionOpen(e.s4Head, e.s4Body, true);
+        } else if (state.showPeer && !state.openS4 && this.#peerRequired === true) {
+          this.setSectionOpen(e.s4Head, e.s4Body, false);
         }
+
         this.#peerRequired = state.openS4;
         this.setRequired(e.cardPr, this.isSectionActive(e.cardPr));
 
@@ -6262,6 +6328,23 @@
         if (engInput) engInput.placeholder = isEit ? 'EIT name...' : 'Engineer name...';
       }
 
+      /**
+       * Re-links the Self-Check (POR) name when Direct Supervision starts or stops applying.
+       * Without DS the POR is the Engineer; with DS the POR is the Direct Supervisor.
+       * The first call only records the state, so restored snapshots keep their values.
+       * @returns {void}
+       */
+      #syncPorName () {
+        const showDs = this.isSc11No() || this.isEitRole();
+        if (showDs === this.#lastShowDs) return;
+        const first = this.#lastShowDs === null;
+        this.#lastShowDs = showDs;
+        if (first) return;
+        const { scName, directSuper, engineer } = this.elements;
+        const source = showDs ? directSuper : engineer;
+        if (scName && source) scName.value = source.value;
+      }
+
       // ---------- Progress ----------
       /**
         * Counts answered questions and required fields across applicable sections. Does not change the DOM.
@@ -6337,6 +6420,7 @@
         this.elements.progressBar.value = state.pct;
         this.elements.progressPct.textContent = `${state.pct}`;
         this.elements.exportPdf?.classList.toggle('complete', state.canExportPdf);
+        readerSummary.render();
 
         return state;
       }
@@ -6455,8 +6539,8 @@
         this.clearFormControls(sec);
         this.restoreDefaults(sec);
         this.#sig.refreshPreviews();
-
         if (sectionId === 's1') this.elements.scRoleEng.checked = true;
+
         if (sectionId === 's3') this.#sig.setEnabled('ch', false);
         if (sectionId === 's4') this.#sig.setEnabled('pr', false);
         if (sectionId === 's5') this.#sig.setEnabled('ir', false);
@@ -6648,15 +6732,12 @@
         const originalText = buttonText?.textContent || 'Save PDF';
         if (buttonText) buttonText.textContent = 'Preparing PDF…';
 
+
         try {
           this.#comments.syncAllHidden();
-          if (!window.pdfMake?.createPdf)
-            await loadCdnAsset('PDFMAKE_JS', 'script', 30000, () => typeof window.pdfMake?.createPdf === 'function');
-          if (!window.pdfMake?.createPdf) throw new Error('PDF library failed to load.');
-          if (!pdfMakeFontsLoaded) {
-            await loadCdnAsset('PDFMAKE_FONTS_JS', 'script', 30000);
-            pdfMakeFontsLoaded = true;
-          }
+
+          await loadPdfMake();
+
           window.pdfMake.addFonts({
             Roboto: {
               normal: 'Roboto-Regular.ttf',
@@ -6665,20 +6746,16 @@
               bolditalics: 'Roboto-MediumItalic.ttf'
             }
           });
-
           const definition = await this.#buildPdfDefinition();
           const title = safeFileBase(getById('workTitle')?.value);
           const ts = new Date().toLocaleDateString('en-CA');
-
           const pdfBytes = await window.pdfMake.createPdf(definition).getBuffer();
 
           const finalBytes = await this.#addSignatureFields(pdfBytes);
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), `${title}_Check_Form_${ts}.pdf`);
           this.showToast('PDF saved successfully', 'success');
-          window.gtag?.('event', 'export_pdf', {
-            title: title,
-            timestamp: ts
-          });
+          // No work title: project names must not leave the organization.
+          window.gtag?.('event', 'export_pdf');
         } catch (error) {
           console.error('PDF export failed:', error);
           const message =
@@ -6781,7 +6858,7 @@
 
         /** Converts an embedded image to a page-sized pdfmake image block. */
         const pdfImage = async image => {
-          const src = image.getAttribute('src') || '';
+          let src = image.getAttribute('src') || '';
           imageIndex += 1;
           if (!SAFE_DATA_IMAGE.test(src)) {
             throw new Error(`The ${id} screenshot ${imageIndex} is not an embedded image. Paste it into the editor and
@@ -7041,8 +7118,6 @@
         if (visible.ir) content.push(this.#buildIndependentReviewSection(data.independentReview));
         if (visible.fT1) content.push(this.#buildTier1Section(data.tier1Reviewer));
 
-        console.log(data.engineer);
-
         return {
           version: '1.7',
           subset: 'PDF/A-3b',
@@ -7059,12 +7134,15 @@
             documentAssembly: true
           },
           info: {
-            title: 'BC Hydro Distribution Engineering Check & Review Form',
-            author: 'Kan Tang',
-            subject: 'Check & Review Form',
+            title: data.workInfo.title
+              ? `${data.workInfo.title} - DE Check & Review Form`
+              : 'BC Hydro Distribution Engineering Check & Review Form',
+            // The record belongs to the Professional of Record, not to the tool's author.
+            author: data.selfCheck.name || data.workInfo.engineer || 'BC Hydro Distribution Engineering',
+            subject: 'Distribution Engineering Check & Review Form',
             keywords: 'EGBC Compliance',
-            creator: 'Kan Tang',
-            producer: 'Kan Tang',
+            creator: `DE Check & Review Form Rev ${REVISION}`,
+            producer: `DE Check & Review Form Rev ${REVISION}`,
           },
           content,
           styles: {
@@ -7288,7 +7366,7 @@
             },
           ],
           margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
-          unbreakable: ![...comments, ...response].some(b => b.image) && comments.length + response.length <= 10,
+          unbreakable: true,
         };
       }
 
@@ -7755,7 +7833,12 @@
      * @returns {void}
      */
     function boot () {
-      if (!getById('check_form')) new HtmlBuilder().mount();
+      if (!getById('check_form')) {
+        const builder = new HtmlBuilder();
+        builder.mount();
+        builder.initializeAnalytics();
+      }
+      getById('formRevision').textContent = REVISION;
       for (const [fieldId] of CONFIG.COMMENT_FIELDS) {
         const hidden = getById(fieldId);
         const editor = commentSurface(fieldId);
