@@ -1,10 +1,17 @@
 {
-  "version": 1,
   "skills": {
+    "rtk": {
+      "commit": "66c016e46841c9b991bd9d66488c5654b161b0cb",
+      "computedHash": "9fe98b93c955cd63889ed455498b56161439db8471fbf52a5b48ae9c41eaa9e8",
+      "skillPath": ".agent-skills/rtk/SKILL.md",
+      "source": "akillness/jeo-skills",
+      "sourceType": "github"
+    },
     "ui-ux-pro-max": {
+      "computedHash": "",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "computedHash": "1d70f4e82bae766934977ea6fb32623358e2ecb562926f7d2cd8ca6c31024cc5"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
