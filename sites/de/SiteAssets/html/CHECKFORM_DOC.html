@@ -1886,6 +1886,24 @@
 
     <div class="export-container">
       <h2 id="checkform-documentation">CheckForm Documentation</h2>
+      <hr>
+      <table>
+        <thead>
+          <tr>
+            <th>Revision</th>
+            <th>Changes Made</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Revision 1.1</strong>
+            </td>
+            <td>Added document control related checks</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
       <blockquote>
         <p>
           <strong>Tip:</strong> If you form opened with styles messed up, try typing <a
@@ -1893,11 +1911,13 @@
           load the page, then come back to the form and refresh it.
         </p>
       </blockquote>
+      <hr>
+
       <p>
         <strong>Source:</strong>
         <a
            href="sites/de/SiteAssets/html/DE_Check_Review_Form.html"><code>sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></a>
-        (form revision <code>1.0</code>, see <code>REVISION</code>)
+        (form revision <code>1.1</code>, see <code>REVISION</code>)
       </p>
       <p>
         <strong>CheckForm</strong> is the BC Hydro Distribution Engineering (DE) <strong>Check &amp; Review
@@ -1938,14 +1958,14 @@
 [Work Information: title, revision, role, risk level, deliverable]
   │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
   ↓
-[1. Self-Check: 11 questions + POR name/date/signature]
+[1. Self-Check: 12 questions + POR name/date/signature]
   │   1.8 / 1.10 must match the risk level (errors block the PDF)
   │   1.9 = Yes with Low risk → error
   │   EIT with 1.11 = Yes → error
   ↓
 [EIT or 1.11 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
   ↓
-[Risk Medium or High?] ── yes → [3. Check: 10 questions, comments, "addressed?", checker signature]
+[Risk Medium or High?] ── yes → [3. Check: 11 questions, comments, "addressed?", checker signature]
   ↓
 [Any risk set?] ── yes → [4. Peer Review offered (optional)]
   │                        └─ any "No" in Check → Peer Review required and opened
@@ -2020,7 +2040,7 @@ End</code>
         </li>
         <li>
           <p>
-            <strong>Section 1 – Self-Check</strong> — answer all 11 questions, fix any <strong>red</strong> notices
+            <strong>Section 1 – Self-Check</strong> — answer all 12 questions, fix any <strong>red</strong> notices
             (see
             <a href="#a4-red-and-blue-notices-under-questions-1-8-1-11">A4</a>), then sign as Professional of Record.
           </p>
@@ -2064,7 +2084,7 @@ End</code>
             <td>Engineer / EIT</td>
           </tr>
           <tr>
-            <td><strong>1. Self-Check</strong> (11 questions)</td>
+            <td><strong>1. Self-Check</strong> (12 questions)</td>
             <td>Always</td>
             <td>Professional of Record (POR)</td>
           </tr>
@@ -2074,12 +2094,12 @@ End</code>
             <td>POR / Direct Supervisor</td>
           </tr>
           <tr>
-            <td><strong>3. Check</strong> (10 questions)</td>
+            <td><strong>3. Check</strong> (11 questions)</td>
             <td>Risk is <strong>Medium</strong> or <strong>High</strong></td>
             <td>Checker, with POR responses</td>
           </tr>
           <tr>
-            <td><strong>4. Peer Review</strong> (9 questions)</td>
+            <td><strong>4. Peer Review</strong> (10 questions)</td>
             <td>Any risk level is set — <strong>optional</strong> unless required</td>
             <td>Team Lead / Peer Reviewer</td>
           </tr>

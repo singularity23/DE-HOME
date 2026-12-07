@@ -11,15 +11,15 @@
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23046a38'/><path d='M8 17l5.5 5.5L24 11' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://www.googletagmanager.com/" crossorigin="anonymous">
+  <link rel="preconnect" href="https://www.googletagmanager.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="anonymous">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net/">
   <!-- Fonts -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
 
 
   <script>
@@ -48,46 +48,52 @@
        1. CSS Custom Properties
        -------------------------------- */
     :root {
-      --color-primary: #323232;
+      --color-primary: #262626;
       --color-secondary: rgb(250, 250, 250);
       --color-tertiary: #b4b4b4;
       --surface-base: rgb(250, 250, 250);
+      --page-bg: #f1f2f3;
       --surface-inverse: #231f20;
       --color-success: #046a38;
       --color-warning: #0074a4;
       --color-medium: #004F6C;
       --color-error: #fa4616;
+      /* #fa4616 is 3.2:1 on white: fine for borders and fills, too light for text. */
+      --color-error-text: #b8330c;
       --color-info: rgb(113, 113, 122);
       --color-link: #0074a4;
 
-      --header-bg: #ececec;
+      --header-bg: #f5f5f6;
       --valid: #f0fafc;
       --surface: #ffffff;
-      --border: #b6b6ba;
+      --border: #c9c9cd;
       --border-hard: var(--color-tertiary);
-      --border-soft: rgb(180, 180, 180);
-      --text: #5a5a5a;
-      --text-muted: #747474;
+      --border-soft: #dedee1;
+      /* Field and control outlines: 3:1 against white (WCAG 1.4.11). */
+      --border-field: #8a8a8f;
+      --text: #3d3d3d;
+      --text-muted: #666666;
+      --placeholder: #767676;
       --muted-bg: var(--color-tertiary);
       --muted-border: var(--color-info);
       --accent: var(--color-primary);
       --warn: var(--color-warning);
       --warn-bg: #e2f2f5;
       --warn-border: var(--color-warning);
-      --error: var(--color-error);
+      --error: var(--color-error-text);
       --error-bg: #fae8e3;
       --error-border: var(--color-error);
       --success: var(--color-success);
       --low: var(--color-success);
       --low-bg: #c7e0d4;
       --low-border: var(--color-success);
-      --high: var(--color-error);
+      --high: var(--color-error-text);
       --high-bg: var(--error-bg);
       --high-border: var(--error-border);
       --medium: var(--color-medium);
       --medium-bg: #ddf1f8;
       --medium-border: var(--color-medium);
-      --danger: var(--color-error);
+      --danger: var(--color-error-text);
       --danger-bg: var(--error-bg);
       --bg: var(--color-secondary);
 
@@ -113,8 +119,8 @@
       --gap-md: var(--space-12);
       --gap-lg: var(--space-12);
       --touch-min: 44px;
-      --font-sans: 'Google Sans Flex', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
       --font-size-base: 18px;
       --font-size-lg: 20px;
       --font-size-xl: 22px;
@@ -132,8 +138,6 @@
        2. Reset & Base
        -------------------------------- */
     *,
-    html,
-    footer,
     *::before,
     *::after {
       box-sizing: border-box;
@@ -154,20 +158,16 @@
       touch-action: manipulation;
     }
 
-    :focus-visible {
-      outline: 2px solid var(--color-medium);
-      outline-offset: 2px;
-    }
-
     body {
       font-family: var(--font-sans);
       font-weight: 400;
       font-size: var(--font-size-base);
       line-height: var(--line-height-base);
       color: var(--text);
+      background: var(--page-bg);
       min-height: 100vh;
-      padding: var(--space-24) 0 var(--space-32);
-      max-width: 1024px;
+      padding: var(--space-24) var(--space-16) var(--space-32);
+      max-width: 1056px;
       margin: 0 auto;
       text-wrap-style: pretty;
       overflow-x: hidden;
@@ -187,8 +187,8 @@
       line-height: var(--line-height-base);
       color: var(--text-muted);
       min-height: 20vh;
-      padding: var(--space-24) 0 var(--space-32);
-      max-width: 1024px;
+      padding: var(--space-24) var(--space-16) var(--space-32);
+      max-width: 1056px;
       margin: 0 auto;
       text-wrap-style: pretty;
       letter-spacing: 0.01em;
@@ -200,7 +200,6 @@
       text-decoration: underline;
     }
 
-    bold,
     b {
       font-weight: 600;
     }
@@ -214,8 +213,8 @@
     }
 
     :focus-visible {
-      outline: 1px solid var(--color-medium);
-      outline-offset: -1px;
+      outline: 2px solid var(--color-link);
+      outline-offset: 2px;
     }
 
     .sr-only {
@@ -314,8 +313,7 @@
     .header {
       background: var(--surface-inverse);
       color: var(--color-secondary);
-      border: 2pt solid var(--border);
-      margin-bottom: var(--gap-lg);
+      margin-bottom: var(--space-24);
       display: flex;
       align-items: center;
       gap: var(--gap-lg);
@@ -329,17 +327,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .header-logo {
       padding: var(--space-12) var(--space-16);
-      box-sizing: border-box;
-    }
-
-    .header-logo svg {
-      display: block;
-      width: 100%;
-      height: auto;
     }
 
     .header-group {
@@ -349,20 +337,16 @@
     }
 
     .header-title {
-      font-size: var(--font-size-xxl);
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: var(--line-height-base);
+      line-height: 1.2;
       text-align: right;
       color: var(--surface);
-      text-transform: uppercase;
-
     }
 
     .header-sub {
       font-size: var(--font-size-base);
       font-weight: 400;
-      letter-spacing: 0.03em;
       text-align: right;
       color: var(--surface);
     }
@@ -370,10 +354,9 @@
     .form-revision {
       font-size: var(--font-size-xs);
       font-weight: 400;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       text-align: right;
-      color: var(--surface);
+      color: #d4d4d4;
     }
 
     /* --------------------------------
@@ -381,9 +364,10 @@
        -------------------------------- */
     .progress-strip {
       background: var(--surface);
-      border: 2pt solid var(--border);
+      border: 1px solid var(--border);
       padding: var(--space-12) var(--space-16);
       margin-bottom: var(--gap-lg);
+      position: relative;
       display: flex;
       align-items: center;
       gap: var(--gap-md);
@@ -396,9 +380,7 @@
 
     .progress-label {
       font-size: var(--font-size-sm);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 700;
       color: var(--color-primary);
       white-space: nowrap;
     }
@@ -409,6 +391,7 @@
       min-width: 24px;
       text-align: right;
       font-size: var(--font-size-sm);
+      font-variant-numeric: tabular-nums;
       min-height: 24px;
     }
 
@@ -424,19 +407,20 @@
       -webkit-appearance: none;
     }
 
+    .progress-track {
+      height: 8px;
+      border: 0;
+      background: var(--header-bg);
+    }
+
     .progress-track::-webkit-progress-bar {
-      background: var(--color-secondary);
+      background: var(--header-bg);
       border: 1px solid var(--border);
     }
 
     .progress-track::-webkit-progress-value {
       background: var(--accent);
       transition: width 0.3s ease;
-    }
-
-    .progress-track::-moz-progress-bar {
-      background: var(--color-secondary);
-      border: 1px solid var(--border);
     }
 
     .progress-track::-moz-progress-bar {
@@ -457,10 +441,10 @@
        6. Cards & Sections
        -------------------------------- */
     .card {
-      border: 2pt solid var(--border);
+      border: 1px solid var(--border);
       margin-bottom: var(--gap-lg);
-      overflow: hidden;
       background: var(--surface);
+      position: relative;
     }
 
     #card-re {
@@ -507,7 +491,8 @@
       transition: all 0.3s ease;
     }
 
-    a:-webkit-any-link {
+    a:-webkit-any-link,
+    a:any-link {
       color: var(--color-link);
       margin-bottom: var(--space-4);
       font-size: var(--font-size-sm);
@@ -561,17 +546,22 @@
       align-items: center;
       justify-content: space-between;
       padding: var(--space-12) var(--space-16);
+      min-height: 68px;
       cursor: pointer;
       border-bottom: 1px solid var(--border-soft);
       user-select: none;
       -webkit-user-select: none;
       gap: var(--gap-md);
-      background: var(--header-bg);
-      transition: background 0.3s ease, transform 0.3s ease;
+      background: var(--surface);
+      transition: background 0.2s ease;
+    }
+
+    .sec-head:not(.open) {
+      border-bottom-color: transparent;
     }
 
     .sec-head:hover {
-      background: var(--bg);
+      background: var(--header-bg);
     }
 
     .sec-head.open .chevron {
@@ -587,9 +577,10 @@
     .sec-num {
       width: var(--touch-min);
       height: var(--touch-min);
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-mono);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: var(--font-size-base);
       font-weight: 700;
       display: flex;
@@ -601,26 +592,24 @@
 
     .sec-num.complete {
       background: var(--success);
-      color: var(--color-secondary);
+      color: var(--surface);
       border-color: var(--success);
     }
 
     .sec-title {
-      font-size: var(--font-size-base);
+      font-size: var(--font-size-lg);
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      line-height: 1.25;
       color: var(--color-primary);
     }
 
     .sec-badge {
       font-size: var(--font-size-sm);
-      padding: var(--space-4) var(--space-12);
-      background: var(--color-secondary);
-      color: var(--color-primary);
+      padding: var(--space-4) var(--space-8);
+      color: var(--text-muted);
       font-weight: 600;
-      border: 1px solid var(--border);
-      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       min-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
@@ -635,10 +624,6 @@
       justify-content: flex-end;
     }
 
-    .sec-right.has-role-selector {
-      justify-content: flex-start;
-    }
-
     .chevron {
       width: 18px;
       height: 18px;
@@ -648,8 +633,6 @@
 
     .sec-body {
       display: none;
-      padding: 0;
-      transition: all 0.3s ease;
     }
 
     .sec-body.open {
@@ -707,10 +690,6 @@
       grid-area: level;
     }
 
-    .review-date-cell {
-      grid-area: date;
-    }
-
     .meta-cell {
       display: flex;
       flex-direction: column;
@@ -719,32 +698,21 @@
       padding: var(--space-4) 0;
     }
 
-    @media (max-width: 580px) {
-      .meta-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .meta-cell.span2 {
-        grid-column: span 1;
-      }
-    }
-
     .field-label {
       min-height: var(--space-24);
       display: block;
       font-size: var(--font-size-sm);
-      font-weight: 600;
-      letter-spacing: 0.03em;
+      font-weight: 700;
       color: var(--color-primary);
     }
 
     .field-input {
       width: 100%;
       padding: var(--gap-xs) var(--space-8) var(--gap-xs) var(--gap-md);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-field);
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
-      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
       font-weight: 400;
       color: var(--text);
       background: var(--surface);
@@ -752,7 +720,6 @@
       appearance: none;
       -webkit-appearance: none;
       min-height: var(--touch-min);
-      box-sizing: border-box;
     }
 
     input:valid,
@@ -761,30 +728,17 @@
       background-color: var(--valid);
     }
 
-    /* .field-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: var(--surface);
-    } */
-
     .field-input::placeholder {
-      color: var(--border-soft);
+      color: var(--placeholder);
       font-weight: 400;
     }
-
-    .field-input[type='date'] {
-      padding: var(--gap-xs) var(--space-8) var(--gap-xs) var(--gap-md);
-      min-height: var(--touch-min);
-    }
-
-
 
     select.field-input option {
       color: var(--text);
     }
 
     select.field-input:invalid {
-      color: var(--color-tertiary);
+      color: var(--placeholder);
     }
 
     select.field-input:disabled:has(option:checked[value='']) {
@@ -812,7 +766,7 @@
     }
 
     input[type='date']:not(:valid)::-webkit-datetime-edit {
-      color: var(--border-soft);
+      color: var(--placeholder);
       /* light gray placeholder look */
     }
 
@@ -827,7 +781,6 @@
       appearance: none;
       /* for Safari */
       -moz-appearance: none;
-      padding-right: var(--space-32);
     }
 
     .date-icon-wrap {
@@ -840,7 +793,9 @@
       flex-direction: column;
     }
 
-    .date-icon-wrap .material-symbols-sharp {
+    /* Trailing icon overlaid on date inputs and selects */
+    .date-icon-wrap .material-symbols-sharp,
+    .select-wrapper .material-symbols-sharp {
       position: absolute;
       right: 9px;
       top: 50%;
@@ -850,19 +805,12 @@
     }
 
     .date-icon-wrap:hover .material-symbols-sharp,
-    .select-wrapper:focus-within .material-symbols-sharp,
-    .btn:hover .material-symbols-sharp,
-    div.close:hover .material-symbols-sharp {
+    .select-wrapper:focus-within .material-symbols-sharp {
       font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
     }
 
-    div.close:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
-      color: var(--color-error);
-    }
-
+    div.close:hover .material-symbols-sharp,
     div.close:active .material-symbols-sharp {
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
       color: var(--color-error);
     }
 
@@ -881,22 +829,13 @@
       position: relative;
     }
 
-    .select-wrapper .material-symbols-sharp {
-      position: absolute;
-      right: 9px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--text-muted);
-    }
-
     .select-wrapper select:disabled+.material-symbols-sharp {
       opacity: 0.5;
     }
 
     .required-field-underline {
       width: 100%;
-      border-bottom: 1px solid var(--color-error);
+      border-bottom: 2px solid var(--color-error);
     }
 
     .field-input:valid+.required-field-underline,
@@ -922,26 +861,21 @@
       min-height: var(--touch-min);
       grid-auto-columns: minmax(35%, 1fr) minmax(65%, 1fr);
       grid-auto-flow: column;
-      box-sizing: border-box;
     }
-
-
 
     .role-selector label {
       font-size: var(--font-size-sm);
       font-weight: 600;
-      letter-spacing: 0.06em;
       cursor: pointer;
-      color: var(--text-muted);
-      transition: all 0.3s ease;
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--header-bg);
-      text-transform: uppercase;
-      border: 1pt solid var(--border-soft);
-      padding: 0 var(--space-8);
+      background-color: var(--surface);
+      border: 1px solid var(--border-field);
+      padding: 0 var(--space-12);
     }
 
     .role-selector input[id='sc_role_eng']:not(:checked)+label {
@@ -953,17 +887,13 @@
     }
 
     .role-selector input[type='radio']:not(:checked)+label:hover {
-      background: var(--color-info);
-      color: var(--color-secondary);
-      border-color: var(--color-info);
+      background: var(--header-bg);
     }
 
     .role-selector input[type='radio']:checked+label {
-      background: var(--color-tertiary);
-      border-color: var(--color-info);
-      color: var(--color-info);
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--surface);
     }
 
     /* --------------------------------
@@ -976,93 +906,62 @@
     .risk-btn {
       flex: 1;
       padding: var(--space-8);
-      background: var(--header-bg);
+      background: var(--surface);
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
       font-weight: 600;
-      letter-spacing: 0.06em;
       cursor: pointer;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--text);
       min-height: 44px;
-      border: 1pt solid var(--border-soft);
-      text-transform: uppercase;
-      transition: background-color 0.3s ease, color 0.3s ease, border 0.01s ease;
+      border: 1px solid var(--border-field);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .risk-btn:hover {
-      border-color: var(--text-muted);
-      color: var(--text);
+      color: var(--color-primary);
     }
 
-    .risk-btn[data-risk='high']:not(.active):has(.risk-btn[data-risk='medium'].active) {
-      border-left: 0;
-    }
-
-    .risk-btn.active {
-      background: var(--risk-bg, var(--header-bg));
-      border-color: var(--risk-border, var(--border-soft));
-      color: var(--risk-color, var(--text-muted));
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
-
-    }
-
-    .risk-btn[data-risk='medium']:not(.active) {
-      border-left: 0;
-    }
-
-    .risk-btn[data-risk='high']:not(.active) {
-      border-left: 0;
-    }
-
-    .risk-btn[data-risk='medium']:not(.active):has(~ .risk-btn[data-risk='high'].active) {
-      border-right: 0;
-    }
-
-    .risk-btn[data-risk='low']:not(.active):has(~ .risk-btn[data-risk='medium'].active) {
-      border-right: 0;
-    }
-
-    .risk-btn[data-risk='low'].active {
+    /* Each level's palette; .active uses it as-is, hover uses it inverted. */
+    .risk-btn[data-risk='low'] {
       --risk-bg: var(--low-bg);
       --risk-border: var(--low-border);
       --risk-color: var(--low);
     }
 
-    .risk-btn[data-risk='medium'].active {
+    .risk-btn[data-risk='medium'] {
       --risk-bg: var(--medium-bg);
       --risk-border: var(--medium-border);
       --risk-color: var(--medium);
     }
 
-    .risk-btn[data-risk='high'].active {
+    .risk-btn[data-risk='high'] {
       --risk-bg: var(--high-bg);
       --risk-border: var(--high-border);
       --risk-color: var(--high);
     }
 
-    .risk-btn[data-risk='low']:not(.active):hover {
-      background: var(--low);
-      border-color: var(--low-border);
-      color: var(--low-bg);
+    .risk-btn.active {
+      background: var(--risk-bg);
+      border-color: var(--risk-border);
+      color: var(--risk-color);
+      font-weight: 700;
+      box-shadow: inset 0 -3px 0 var(--risk-border);
     }
 
-    .risk-btn[data-risk='high']:not(.active):has(~ .risk-btn[data-risk='medium'].active) {
+    .risk-btn:not(.active):hover {
+      background: color-mix(in srgb, var(--risk-bg) 50%, var(--surface));
+    }
+
+    /* Collapse shared borders between adjacent buttons */
+    .risk-btn[data-risk='medium']:not(.active),
+    .risk-btn[data-risk='high']:not(.active) {
       border-left: 0;
     }
 
-    .risk-btn[data-risk='medium']:not(.active):hover {
-      background: var(--medium);
-      border-color: var(--medium-border);
-      color: var(--medium-bg);
-
-    }
-
-    .risk-btn[data-risk='high']:not(.active):hover {
-      background: var(--high);
-      border-color: var(--high-border);
-      color: var(--high-bg);
+    .risk-btn[data-risk='low']:not(.active):has(~ .risk-btn[data-risk='medium'].active),
+    .risk-btn[data-risk='medium']:not(.active):has(~ .risk-btn[data-risk='high'].active) {
+      border-right: 0;
     }
 
     /* --------------------------------
@@ -1072,17 +971,13 @@
     .reference {
       display: flex;
       align-items: center;
-      gap: var(--space-24);
+      gap: var(--gap-sm) var(--space-24);
       flex-wrap: wrap;
       padding: var(--space-4) var(--space-16);
       width: 100%;
       min-width: 0;
-      box-sizing: border-box;
       border-bottom: 1px solid var(--border-soft);
-      transition: background 0.3s ease;
-      row-gap: var(--gap-sm);
-      column-gap: var(--space-24);
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease;
     }
 
     .reference {
@@ -1109,7 +1004,6 @@
       padding: var(--space-cell-y) var(--space-cell-x);
       width: 100%;
       min-width: 0;
-      box-sizing: border-box;
       background: var(--header-bg);
     }
 
@@ -1121,19 +1015,19 @@
       align-self: center;
       color: var(--color-primary);
       line-height: var(--line-height-base);
-      letter-spacing: 0.03em;
     }
 
     .check-comments .check-text {
-      color: var(--color-error);
+      color: var(--color-error-text);
     }
 
     .check-num,
     .reference-bullet {
       font-size: var(--font-size-xs);
-      font-family: var(--font-mono);
-      color: var(--color-primary);
-      min-width: 44px;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      min-width: 36px;
       align-self: center;
     }
 
@@ -1188,14 +1082,12 @@
       font-weight: 600;
       font-family: var(--font-sans);
       cursor: pointer;
-      color: var(--text-muted);
-      transition: background-color 0.3s ease, color 0.3s ease, border 0.01s ease;
-      letter-spacing: 0.03em;
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
       text-align: center;
-      background: var(--bg);
-      min-width: 44px;
+      background: var(--surface);
+      min-width: 48px;
       min-height: 44px;
-      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1204,55 +1096,43 @@
     }
 
     .pill-group input[type='radio']:not(:checked)+label {
-      border-top: 1pt solid var(--border-soft);
-      border-bottom: 1pt solid var(--border-soft);
+      border-top: 1px solid var(--border-field);
+      border-bottom: 1px solid var(--border-field);
     }
 
-    .pill-group input[id$='_yes']:hover+label {
-      background: var(--low);
-      color: var(--low-bg);
+    /* Each answer's palette; :checked uses it as-is, hover uses it inverted. */
+    .pill-group input[id$='_yes']+label {
+      --pill-bg: var(--low-bg);
+      --pill-border: var(--low-border);
+      --pill-color: var(--low);
     }
 
-    .pill-group input[id$='_yes']:checked+label {
-      background: var(--low-bg);
-      border: 1pt solid var(--low-border);
-      color: var(--low);
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
-
+    .pill-group input[id$='_no']+label {
+      --pill-bg: var(--high-bg);
+      --pill-border: var(--high-border);
+      --pill-color: var(--high);
     }
 
-    .pill-group input[id$='_no']:hover+label {
-      background: var(--high);
-      color: var(--high-bg);
+    .pill-group input[id$='_na']+label {
+      --pill-bg: var(--muted-bg);
+      --pill-border: var(--muted-border);
+      --pill-color: var(--muted-border);
     }
 
-    .pill-group input[id$='_no']:checked+label {
-      background: var(--high-bg);
-      border: 1pt solid var(--high-border);
-      color: var(--high);
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
-
+    .pill-group label:hover {
+      background: color-mix(in srgb, var(--pill-bg) 50%, var(--surface));
     }
 
-    .pill-group input[id$='_na']:hover+label {
-      background: var(--muted-border);
-      color: var(--muted-bg);
-    }
-
-    .pill-group input[id$='_na']:checked+label {
-      background: var(--muted-bg);
-      border: 1pt solid var(--muted-border);
-      color: var(--muted-border);
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
-
+    .pill-group input[type='radio']:checked+label {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-color);
+      font-weight: 700;
     }
 
     /* Yes/No only variant (no N/A column) */
     .pill-group--yes-no .pill-slot-empty {
-      width: 44px;
+      width: 48px;
       color: transparent;
       white-space: nowrap;
       pointer-events: none;
@@ -1261,21 +1141,21 @@
     }
 
     .pill-group input[id$='_na']:not(:checked)+label {
-      border-right: 1pt solid var(--border-soft);
+      border-right: 1px solid var(--border-field);
     }
 
     .pill-group input[id$='_no']:not(:checked)+label {
-      border-right: 1pt solid var(--border-soft);
+      border-right: 1px solid var(--border-field);
       border-left: 0px;
     }
 
     .pill-group input[id$='_yes']:not(:checked)+label {
-      border-left: 1pt solid var(--border-soft);
-      border-right: 1pt solid var(--border-soft);
+      border-left: 1px solid var(--border-field);
+      border-right: 1px solid var(--border-field);
     }
 
     .pill-group input[id$='_yes']:not(:checked)+label:has(+ input[id$='_no']:checked) {
-      border-left: 1pt solid var(--border-soft);
+      border-left: 1px solid var(--border-field);
       border-right: 0px;
     }
 
@@ -1295,7 +1175,7 @@
       display: flex;
       gap: var(--gap-md);
       padding: var(--space-8) var(--space-16);
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
       align-items: center;
     }
 
@@ -1326,8 +1206,8 @@
 
     .notice.error {
       background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error);
+      border: 1px solid var(--color-error);
+      color: var(--color-error-text);
     }
 
     .notice-actions {
@@ -1349,14 +1229,6 @@
       min-width: 24px;
       align-items: center;
       justify-content: center;
-    }
-
-    .notice-close:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
-    }
-
-    .notice-close:active .material-symbols-sharp {
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
     }
 
     /* --------------------------------
@@ -1390,18 +1262,7 @@
       margin-top: var(--space-8);
     }
 
-    .sig-cell>.field-label {
-      min-height: var(--space-24);
-      display: flex;
-      align-items: center;
-      line-height: 1;
-    }
-
-    .sig-cell:first-child {
-      padding: var(--space-12) var(--space-16);
-      border-right: 1px solid var(--border-soft);
-    }
-
+    .sig-cell>.field-label,
     .sig-cell-sub .field-label {
       min-height: var(--space-24);
       display: flex;
@@ -1409,11 +1270,14 @@
       line-height: 1;
     }
 
+    .sig-cell:first-child {
+      border-right: 1px solid var(--border-soft);
+    }
+
     .sig-cell-sub .date-icon-wrap,
     .sig-cell-sub>.field-input {
       min-height: var(--touch-min);
     }
-
 
     #card-final .sig-grid {
       border-top: none;
@@ -1471,7 +1335,6 @@
 
     .sig-tooltip,
     .sec-tooltip {
-
       /* Place it above the anchor; shift or flip if it would leave the viewport */
       position: absolute;
       position-try-fallbacks: flip-block, flip-inline;
@@ -1483,20 +1346,17 @@
       max-width: 600px;
       inset: auto;
       margin: var(--space-24) 0;
-
       padding: var(--space-12) var(--space-16);
       background: var(--color-info);
       color: var(--color-secondary);
       font-size: var(--font-size-sm);
       line-height: var(--line-height-base);
       filter: drop-shadow(5px 5px 5px #00000080);
-
       overflow: visible;
     }
 
     .sig-tooltip::after,
     .sec-tooltip::after {
-
       content: " ";
       position: absolute;
       top: 100%;
@@ -1522,6 +1382,63 @@
     }
 
     @media (max-width: 580px) {
+
+      body {
+        padding-left: var(--space-8);
+        padding-right: var(--space-8);
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-12) var(--space-16);
+      }
+
+      .header-group {
+        align-items: flex-start;
+      }
+
+      .header-title,
+      .header-sub,
+      .form-revision {
+        text-align: left;
+      }
+
+      .sec-head {
+        min-height: 60px;
+      }
+
+      .sec-title {
+        font-size: var(--font-size-base);
+      }
+
+      .sec-right {
+        width: auto;
+        gap: var(--space-4);
+      }
+
+      .sec-head .btn-clear {
+        padding-left: var(--space-8);
+        padding-right: var(--space-8);
+      }
+
+      /* Question text takes the full row; the Yes / No / N/A group drops below it. */
+      .check-row {
+        column-gap: var(--space-8);
+      }
+
+      .check-row .check-text {
+        flex-basis: calc(100% - 44px);
+      }
+
+      .check-row .pill-group {
+        margin-left: 44px;
+      }
+
+      .actions,
+      .actions .btn-group {
+        flex-wrap: wrap;
+      }
 
       .sig-grid,
       .meta-grid,
@@ -1552,7 +1469,7 @@
     .signature-pad-container {
       display: flex;
       flex-direction: row;
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-field);
       background: var(--surface);
       overflow: hidden;
       height: calc(var(--sig-content-height) - var(--space-24));
@@ -1639,29 +1556,15 @@
       z-index: 2;
     }
 
-    .sig-upload-area .image-thumbnail-remove {
+    .sig-draw-surface:not(.has-signature) .image-thumbnail-remove,
+    .sig-upload-area:not(.has-signature) .image-thumbnail-remove {
       display: none;
-    }
-
-    .sig-upload-area.has-signature .image-thumbnail-remove {
-      display: flex;
-    }
-
-    .sig-draw-surface.has-signature .image-thumbnail-remove:hover .material-symbols-sharp,
-    .sig-upload-area.has-signature .image-thumbnail-remove:hover .material-symbols-sharp,
-    .sig-inline-preview:hover .image-thumbnail-remove:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
     }
 
     .sig-draw-surface.has-signature:hover .image-thumbnail-remove,
     .sig-upload-area.has-signature:hover .image-thumbnail-remove,
-    .sig-upload-area.has-signature .image-thumbnail-remove:focus-visible,
-    .sig-inline-preview:hover .image-thumbnail-remove {
+    .sig-upload-area.has-signature .image-thumbnail-remove:focus-visible {
       opacity: 1;
-    }
-
-    .sig-draw-surface:not(.has-signature) .image-thumbnail-remove {
-      display: none;
     }
 
     /* Signature Modal */
@@ -1678,7 +1581,6 @@
     }
 
     .sig-modal.open {
-      transition: all 0.3s ease;
       display: flex;
     }
 
@@ -1738,18 +1640,6 @@
       background: var(--header-bg);
     }
 
-    .sig-preview {
-      max-width: 100%;
-      max-height: 150px;
-      margin-top: var(--space-8);
-    }
-
-    .sig-preview img {
-      max-width: 100%;
-      max-height: 150px;
-      border: 1px solid var(--border-soft);
-    }
-
     /* --------------------------------
        13. Comments
        -------------------------------- */
@@ -1758,10 +1648,6 @@
       grid-template-rows: auto auto;
       background: var(--border-soft);
       border-top: 1px solid var(--border-soft);
-    }
-
-    .comments-grid.comments-grid--single {
-      grid-template-rows: auto;
     }
 
     .comments-cell {
@@ -1776,7 +1662,7 @@
     .comments-inline-editor {
       width: 100%;
       min-height: 150px;
-      border: 1px solid var(--border-hard);
+      border: 1px solid var(--border-field);
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
       font-family: var(--font-sans);
@@ -1817,14 +1703,14 @@
 
     /* Quill Rich Text Editor Styles */
     .ql-toolbar {
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-field);
       border-bottom: none;
       background: var(--surface-base);
       border-radius: 0;
     }
 
     .comments-area .ql-container {
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-field);
       border-radius: 0;
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
@@ -1983,22 +1869,21 @@
       justify-content: space-between;
       gap: var(--gap-lg);
       padding: var(--space-12) var(--space-16);
-      background: var(--header-bg);
-      border: 2pt solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       margin-top: var(--gap-lg);
       align-items: center;
+      position: relative;
     }
 
     .btn {
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      padding: var(--gap-sm) var(--gap-md);
+      font-weight: 700;
+      padding: var(--gap-sm) var(--space-16);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
       min-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
@@ -2011,37 +1896,31 @@
       gap: var(--gap-md);
     }
 
-    .btn:hover {
-      transform: scale(1.01) !important;
-    }
-
     .btn:active {
-      transform: scale(0.98) !important;
+      transform: scale(0.98);
     }
 
-    .btn:hover .material-symbols-sharp {
+    /* Icon press feedback shared by every icon button */
+    .btn:hover .material-symbols-sharp,
+    .notice-close:hover .material-symbols-sharp,
+    .image-thumbnail-remove:hover .material-symbols-sharp,
+    div.close:hover .material-symbols-sharp {
       font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
     }
 
-    .btn:active .material-symbols-sharp {
+    .btn:active .material-symbols-sharp,
+    .notice-close:active .material-symbols-sharp,
+    div.close:active .material-symbols-sharp {
       font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
     }
 
+    /* Also .btn: only the differences are listed here */
     .btn-sig-tab {
       flex: 1;
-      font-size: var(--font-size-sm);
-      font-weight: 600;
-      font-family: var(--font-sans);
-      letter-spacing: 0.02em;
-      cursor: pointer;
       color: var(--text-muted);
-      transition: all 0.3s ease;
       white-space: nowrap;
-      align-items: center;
-      justify-content: center;
       background-color: var(--header-bg);
-      text-transform: uppercase;
-      padding: var(--gap-xs) var(--gap-xs);
+      padding: var(--gap-xs);
       height: 50%;
       min-width: var(--touch-min);
     }
@@ -2074,25 +1953,19 @@
     .btn-ghost,
     .btn-sig-upload,
     .btn-open-modal {
-      background: var(--bg);
-      border-color: var(--border);
-      color: var(--text-muted);
-      transition: all 0.3s ease;
-
+      background: var(--surface);
+      border-color: var(--border-field);
+      color: var(--text);
     }
 
     .btn-ghost.complete {
-      background: var(--low-bg);
-      border-color: var(--low-border);
-      color: var(--low);
-      transition: all 0.3s ease;
-
+      background: var(--low);
+      border-color: var(--low);
+      color: var(--surface);
     }
 
     .btn-ghost.complete:hover {
-      border-color: var(--low-border);
-      color: var(--low-bg);
-      background: var(--low);
+      background: color-mix(in srgb, var(--low) 85%, #000);
     }
 
     .btn-sig-upload:hover,
@@ -2109,29 +1982,15 @@
       text-decoration: none;
     }
 
-    .btn-action {
-      background: var(--warn);
-      color: var(--warn-bg);
-      border-color: var(--warn);
-      font-weight: 600;
-    }
-
-    .btn-action:hover:not(:disabled) {
-      background: var(--warn-bg);
-    }
-
-    .btn-action:disabled,
     .btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
 
     .btn-clear {
-
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text-muted);
-
+      border: 1px solid var(--border-field);
+      background: var(--surface);
+      color: var(--text);
     }
 
     .btn-clear:hover {
@@ -2147,8 +2006,8 @@
     }
 
     .btn-primary:hover {
-      background: var(--color-info);
-      border-color: var(--color-info);
+      background: #000;
+      border-color: #000;
       color: var(--color-secondary);
     }
 
@@ -2214,7 +2073,7 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
-    const REVISION = '1.0';
+    const REVISION = '1.1';
     const PDF_FONT_SIZES = Object.freeze({
       xs: 9,
       sm: 10,
@@ -2230,6 +2089,8 @@
       12: 12,
       16: 16,
     });
+    /** pdfmake margin [left, top, right, bottom] with no side margins; values are PDF_SPACE_SIZES keys. */
+    const pdfMarginY = (top, bottom = top) => [0, PDF_SPACE_SIZES[top], 0, PDF_SPACE_SIZES[bottom]];
 
     const CONFIG = Object.freeze({
       SC_ITEMS: [
@@ -2244,6 +2105,7 @@
         'Work is a non-standard structural design.',
         'Work is defined as "High-Risk".',
         'I am a Professional Registrant who is appropriately qualified with current expertise in the discipline and type of work to self-check.',
+        'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
       DS_ITEMS: [
         'I have active involvement, control, and interaction in delegated work.',
@@ -2256,13 +2118,14 @@
         'I have sufficient experience and knowledge in the discipline and type of work to complete a check.',
         'Meets client/user objectives and requirements?',
         'Meets construction/operation requirements?',
-        'Relevant field observations and data used?',
-        'Have appropriate text and grammar been used?',
+        'Uses relevant field observations and data?',
+        'Uses appropriate text and grammar?',
         'Meets BCH format and drawing standards?',
         'Includes standard BCH waivers/disclaimers?',
-        'Completed with correct calculations / up-to-date software?',
+        'Uses correct calculations / up-to-date software?',
         'Meets applicable codes, standards, regulations and bylaws?',
         'Meets inter-disciplinary requirements (DE, DCE, TE, etc.)?',
+        'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
       PR_ITEMS: [
         'Meets client/user objectives and requirements?',
@@ -2274,6 +2137,7 @@
         'Identifies all major risks?',
         'Considers safety by design?',
         'Identifies opportunities for innovation or cost savings?',
+        'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
       IR_ITEMS: [
         'Design code loadings and serviceability limits.',
@@ -2298,8 +2162,9 @@
       }),
       /** Question numbers (1-based) per section that only offer Yes / No (N/A is disabled). */
       BINARY_QUESTIONS: {
-        sc: new Set([8, 9, 10, 11]),
-        ch: new Set([1]),
+        sc: new Set([8, 9, 10, 11, 12]),
+        ch: new Set([1, 11]),
+        pr: new Set([10]),
       },
       /** [hidden field id, editor placeholder] for every rich-text comment box. */
       COMMENT_FIELDS: [
@@ -2865,6 +2730,29 @@
       }
 
       /**
+       * Creates the "?" link that toggles the Reference card.
+       * @returns {HTMLAnchorElement}
+       */
+      static helpLink () {
+        return HtmlBuilder.el(
+          'a',
+          { href: '#', class: 'help-link', 'aria-label': 'Show reference', 'aria-controls': 'card-re', 'aria-expanded': 'false' },
+          HtmlBuilder.icon('contact_support')
+        );
+      }
+
+      /**
+       * Creates a link that opens in a new tab, with bold link text.
+       * @param {string} href Target URL.
+       * @param {string} text Link text.
+       * @returns {HTMLAnchorElement}
+       */
+      static extLink (href, text) {
+        const { el } = HtmlBuilder;
+        return el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, el('strong', { text }));
+      }
+
+      /**
        * Creates a "Clear" button with the history-delete icon.
        * @param {string} id Button id.
        * @param {string} [testid] Value for data-testid.
@@ -2930,14 +2818,22 @@
             el('div', { class: 'sec-num', id: numId }, num),
             el('span', { class: 'sec-title', text: title })
           ),
-          el('div', { class: 'sec-right' }, badgeId && el('span', { class: 'sec-badge', id: badgeId, text: '0 / 0' })
-            , clearId && clearBtn(clearId, testid), !close ? el('div', { class: 'chevron' }, icon('keyboard_arrow_down')) : el('div', { class: 'close', role: 'button', tabindex: '0', 'aria-label': `Close ${title}` }, icon('cancel')))
+          el(
+            'div',
+            { class: 'sec-right' },
+            badgeId && el('span', { class: 'sec-badge', id: badgeId, text: '0 / 0' }),
+            clearId && clearBtn(clearId, testid),
+            close
+              ? el('div', { class: 'close', role: 'button', tabindex: '0', 'aria-label': `Close ${title}` }, icon('cancel'))
+              : el('div', { class: 'chevron' }, icon('keyboard_arrow_down'))
+          )
         );
       }
 
       /**
        * Creates the collapsible body of a section.
        * @param {string} id Body id (matches the header's aria-controls).
+       * @param {string} prefix Value for data-prefix.
        * @param {boolean} open Initial expanded state.
        * @param {...Node} kids Body children.
        * @returns {HTMLDivElement}
@@ -3025,21 +2921,7 @@
         return this.metaCell(
           'role-cell',
           null,
-          el(
-            'div',
-            { class: 'field-label', id: 'roleLabel', text: 'Your Role' },
-            el(
-              'a',
-              {
-                href: '#',
-                class: 'help-link',
-                'aria-label': 'Show reference',
-                'aria-controls': 'card-re',
-                'aria-expanded': 'false',
-              },
-              el('span', { class: 'material-symbols-sharp', text: 'contact_support' })
-            )
-          ),
+          el('div', { class: 'field-label', id: 'roleLabel', text: 'Your Role' }, HtmlBuilder.helpLink()),
           el(
             'div',
             { class: 'role-selector', role: 'radiogroup', 'aria-labelledby': 'roleLabel' },
@@ -3068,21 +2950,7 @@
         return this.metaCell(
           'risk-level-cell',
           null,
-          el(
-            'div',
-            { class: 'field-label', id: 'riskLevelLabel', text: 'Risk Level ' },
-            el(
-              'a',
-              {
-                href: '#',
-                class: 'help-link',
-                'aria-label': 'Show reference',
-                'aria-controls': 'card-re',
-                'aria-expanded': 'false',
-              },
-              el('span', { class: 'material-symbols-sharp', text: 'contact_support' })
-            )
-          ),
+          el('div', { class: 'field-label', id: 'riskLevelLabel', text: 'Risk Level ' }, HtmlBuilder.helpLink()),
           el('div', { class: 'risk-row', id: 'riskButtons' }, btn('low', 'Low'), btn('medium', 'Medium'), btn('high', 'High'))
         );
       }
@@ -3232,18 +3100,19 @@
         const { el, icon, btnText, srOnly } = HtmlBuilder;
 
         /** Creates one tab button ("draw" or "upload"). */
-        const tab = (kind, iconName, title, active) =>
-          el(
+        const tab = (kind, iconName, title, active) => {
+          const Kind = kind === 'draw' ? 'Draw' : 'Upload';
+          return el(
             'button',
             {
               class: 'btn btn-sig-tab' + (active ? ' active' : ''),
               'data-tab': kind,
               type: 'button',
-              id: `${p}Sig${kind === 'draw' ? 'Draw' : 'Upload'}Btn`,
+              id: `${p}Sig${Kind}Btn`,
               role: 'tab',
-              'aria-label': kind === 'draw' ? 'Draw signature' : 'Upload signature image',
+              'aria-label': title,
               'aria-selected': String(active),
-              'aria-controls': `${p}Sig${kind === 'draw' ? 'Draw' : 'Upload'}Tab`,
+              'aria-controls': `${p}Sig${Kind}Tab`,
               tabindex: active ? '0' : '-1',
               'data-testid': `${tid}-sig-${kind}`,
               title,
@@ -3251,6 +3120,7 @@
             },
             icon(iconName)
           );
+        };
 
         const drawPane = el(
           'div',
@@ -3525,40 +3395,21 @@
        * @returns {HTMLDivElement}
        */
       buildReferenceCard () {
-        const { el, icon } = HtmlBuilder;
-        const referenceText_1 = el('span', { class: 'reference-text' }, 'For roles and responsibilities related to the checking and reviewing of DE work, refer to ', el('a', {
-          href: 'https://bchydro.sharepoint.com/sites/Distribution-Engineering-Doc-Hub/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review%2FDE%20Check%20and%20Review%20Practice%2Epdf&parent=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review',
-          target: '_blank',
-          rel: 'noopener noreferrer',
-        }, el('strong', { text: 'DE Check and Review Practice' })));
-        const referenceText_2 = el(
-          'span',
-          { class: 'reference-text' },
+        const { el, icon, extLink } = HtmlBuilder;
+        /** One bulleted reference line. */
+        const reference = (...kids) =>
+          el('div', { class: 'reference' }, el('div', { class: 'reference-bullet', text: '◯' }), el('span', { class: 'reference-text' }, ...kids));
+        const referenceText_1 = reference(
+          'For roles and responsibilities related to the checking and reviewing of DE work, refer to ',
+          extLink('https://bchydro.sharepoint.com/sites/Distribution-Engineering-Doc-Hub/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review%2FDE%20Check%20and%20Review%20Practice%2Epdf&parent=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review', 'DE Check and Review Practice')
+        );
+        const referenceText_2 = reference(
           'Work shall be risk-assessed in accordance with the ',
-          el(
-            'a',
-            {
-              href: 'https://bchydro.sharepoint.com/:x:/r/sites/Distribution-Engineering-Doc-Hub/_layouts/15/Doc.aspx?sourcedoc=%7B9936CBEA-4D26-497C-B9F9-42D27D48B004%7D&file=DE%20Global%20Risk%20Assessment.xlsx&action=default&mobileredirect=true',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            },
-            el('strong', { text: 'DE Global Risk Assessment' })
-          ),
+          extLink('https://bchydro.sharepoint.com/:x:/r/sites/Distribution-Engineering-Doc-Hub/_layouts/15/Doc.aspx?sourcedoc=%7B9936CBEA-4D26-497C-B9F9-42D27D48B004%7D&file=DE%20Global%20Risk%20Assessment.xlsx&action=default&mobileredirect=true', 'DE Global Risk Assessment'),
           ' sheet. For work not listed in the sheet, a ',
-          el(
-            'a',
-            {
-              href: 'https://bchydro.sharepoint.com/:x:/r/sites/engineering/_layouts/15/Doc.aspx?sourcedoc=%7B1DF83BB6-1350-40A3-B01A-2A6F9D66A084%7D&file=Risk%20Assessment%20-%20Project%20Based%20Work.xlsx&action=default&mobileredirect=true',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            },
-            el('strong', { text: 'Risk Assessment - Project Based Work' })
-          ),
+          extLink('https://bchydro.sharepoint.com/:x:/r/sites/engineering/_layouts/15/Doc.aspx?sourcedoc=%7B1DF83BB6-1350-40A3-B01A-2A6F9D66A084%7D&file=Risk%20Assessment%20-%20Project%20Based%20Work.xlsx&action=default&mobileredirect=true', 'Risk Assessment - Project Based Work'),
           ' shall be completed.'
         );
-        const reference = (text) => el('div', { class: 'reference' }, el('div', {
-          class: 'reference-bullet', text: "◯",
-        }), text);
 
         return this.card(
           { id: 'card-re', prefix: 're', hidden: true },
@@ -3571,7 +3422,7 @@
             title: 'Reference',
             close: true,
           }),
-          this.secBody('sec-re-body', 'sec-re', true, el('div', { id: 're-rows', 'data-section': 're' }, reference(referenceText_1), reference(referenceText_2)))
+          this.secBody('sec-re-body', 'sec-re', true, el('div', { id: 're-rows', 'data-section': 're' }, referenceText_1, referenceText_2))
         );
       }
 
@@ -4466,12 +4317,7 @@
             // A delay before hiding lets the pointer travel onto the tooltip
             // itself without it disappearing (WCAG 1.4.13: content must be hoverable)
             hideTimer = setTimeout(() => {
-              if (tooltip?.matches(':popover-open')) {
-                tooltip?.hidePopover();
-              }
-              // if (tooltipArrow?.matches(':popover-open')) {
-              //   tooltipArrow?.hidePopover();
-              // }
+              if (tooltip?.matches(':popover-open')) tooltip.hidePopover();
             }, HIDE_DELAY);
           }
 
@@ -4950,7 +4796,7 @@
        * @returns {{container: (Element|null), getHtml: () => string, setHtml: (html: string) => void}}
        */
       #adapter (fieldId) {
-        const quill = this.#quillEditors?.[fieldId];
+        const quill = this.#quillEditors[fieldId];
         if (quill) {
           return {
             container: getById(`${fieldId}-editor`),
@@ -4958,7 +4804,7 @@
             setHtml: html => this.#setQuillHtml(quill, html),
           };
         }
-        const fallback = this.#fallbackEditors?.[fieldId] ?? null;
+        const fallback = this.#fallbackEditors[fieldId] ?? null;
         return {
           container: fallback,
           getHtml: () => fallback?.innerHTML ?? '',
@@ -4987,8 +4833,7 @@
        * @returns {void}
        */
       setHtml (fieldId, html) {
-        const ad = this.#adapter(fieldId);
-        ad.setHtml(html);
+        this.#adapter(fieldId).setHtml(html);
       }
 
       /**
@@ -5222,7 +5067,7 @@
        */
       async #processImageFile (file, fieldId) {
         if (!file?.type?.startsWith('image/')) return;
-        const editor = this.#fallbackEditors?.[fieldId];
+        const editor = this.#fallbackEditors[fieldId];
         if (!editor) return;
         try {
           this.#insertImage(editor, await readBlobAsDataUrl(file));
@@ -5315,15 +5160,15 @@
        * @returns {void}
        */
       clearContent (root) {
+        const quillEntries = Object.entries(this.#quillEditors);
         root.querySelectorAll('.ql-editor, .comments-inline-editor').forEach(el => {
-          if (this.#quillEditors) {
-            const entry = Object.entries(this.#quillEditors).find(([, q]) => q.root === el);
-            if (entry) {
-              entry[1].setContents([], 'silent');
-              entry[1].history.clear();
-              this.syncHidden(entry[0]);
-              return;
-            }
+          const entry = quillEntries.find(([, q]) => q.root === el);
+          if (entry) {
+            const [fieldId, quill] = entry;
+            quill.setContents([], 'silent');
+            quill.history.clear();
+            this.syncHidden(fieldId);
+            return;
           }
           el.innerHTML = CONFIG.EMPTY_EDITOR_HTML;
           this.updatePlaceholder(el);
@@ -5346,12 +5191,10 @@
        * @returns {void}
        */
       destroy () {
-        if (this.#quillEditors) {
-          Object.values(this.#quillEditors).forEach(q => {
-            q.off('text-change');
-            q.root.innerHTML = '';
-          });
-        }
+        Object.values(this.#quillEditors).forEach(q => {
+          q.off('text-change');
+          q.root.innerHTML = '';
+        });
       }
     }
 
@@ -5406,12 +5249,8 @@
         this.#toast = new Toast(this.elements.globalNotice, this.elements.globalNoticeText);
         this.#clickActions = {
           clearWorkInfoBtn: () => this.clearSection('sec-info-body'),
-          clearSec1Btn: () => this.clearSection('s1'),
-          clearSec2Btn: () => this.clearSection('s2'),
-          clearSec3Btn: () => this.clearSection('s3'),
-          clearSec4Btn: () => this.clearSection('s4'),
-          clearSec5Btn: () => this.clearSection('s5'),
-          clearSec6Btn: () => this.clearSection('s6'),
+          // clearSec1Btn .. clearSec6Btn clear section bodies s1 .. s6.
+          ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => [`clearSec${n}Btn`, () => this.clearSection(`s${n}`)])),
           resetFormBtn: () => this.resetForm(),
           saveSnapshotBtn: () => this.saveSnapshot(),
           exportPdfBtn: () => this.exportPdf(),
@@ -5517,6 +5356,7 @@
           validationAnnouncer: getById('validationMessages'),
           allRequiredFields: queryAll('.required-field-underline'),
           get allOpenRequired () { return queryAll('.open .required-field-underline'); },
+          metaCells: queryAll('.meta-cell'),
         };
       }
 
@@ -5584,7 +5424,7 @@
        * Tells whether any row in a section has the given answer.
        * @param {Element|null} rowsEl Container of the section's rows.
        * @param {'yes'|'no'|'na'} value Answer to look for.
-       * @returns {boolean}
+       * @returns {[boolean, string|null]} Whether one was found, and the radio name of the first match.
        */
       rowHasAnswer (rowsEl, value) {
         const checked = rowsEl?.querySelector(`.check-row input[type="radio"][value="${value}"]:checked`);
@@ -5706,32 +5546,27 @@
        */
       buildRows (container, prefix, items, binarySet = new Set()) {
         if (!container) return;
+        const { el } = HtmlBuilder;
         const fragment = document.createDocumentFragment();
         const sectionNum = SECTION_NUM[prefix];
         items.forEach((text, idx) => {
           const n = idx + 1;
           const isBinary = binarySet.has(n);
           const name = `${prefix}${n}`;
-          const row = document.createElement('div');
-          row.className = 'check-row';
-          const numSpan = document.createElement('span');
-          numSpan.className = 'check-num';
-          numSpan.textContent = `${sectionNum}.${n}`;
-          const textSpan = document.createElement('span');
-          textSpan.className = 'check-text';
-          textSpan.innerHTML = text;
-          textSpan.id = `${name}_text`;
-          const pillGroup = HtmlBuilder.el(
+          const textSpan = el('span', { class: 'check-text', id: `${name}_text` });
+          textSpan.innerHTML = text; // trusted CONFIG text, HTML allowed
+          fragment.appendChild(el(
             'div',
-            { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
-            HtmlBuilder.answerPills(name, { binary: isBinary })
-          );
-          const noticeStack = document.createElement('div');
-          noticeStack.className = 'row-notice-stack hidden';
-          noticeStack.id = `${name}_notice_stack`;
-          noticeStack.setAttribute('aria-live', 'polite');
-          row.append(numSpan, textSpan, pillGroup, noticeStack);
-          fragment.appendChild(row);
+            { class: 'check-row' },
+            el('span', { class: 'check-num', text: `${sectionNum}.${n}` }),
+            textSpan,
+            el(
+              'div',
+              { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
+              HtmlBuilder.answerPills(name, { binary: isBinary })
+            ),
+            el('div', { class: 'row-notice-stack hidden', id: `${name}_notice_stack`, 'aria-live': 'polite' })
+          ));
         });
         container.appendChild(fragment);
       }
@@ -6156,10 +5991,15 @@
       applyVisibilityState (state) {
         const e = this.elements;
         const chNoticeStack = getById(`${state.noticePrefix}_notice_stack`);
-        console.log(!state.showChNotice);
         chNoticeStack?.appendChild(e.chNotice);
         e.chNotice.classList.toggle('hidden', !state.showChNotice);
-        e.chNotice.parentElement.classList.toggle('hidden', !state.showChNotice);
+        // Until a "No" answer moves it into a row's notice stack, the notice sits directly in the
+        // Check section body (#s3). Toggling 'hidden' on that body would make every check field
+        // look hidden to validation, so only toggle real notice stacks.
+        const noticeParent = e.chNotice.parentElement;
+        if (noticeParent?.classList.contains('row-notice-stack')) {
+          noticeParent.classList.toggle('hidden', !state.showChNotice);
+        }
 
         this.setSectionVisibility(e.cardDs, e.s2Head, e.s2Body, state.showDs);
         this.setDirectSuperRequired(state.showDs);
@@ -6462,9 +6302,12 @@
        */
       highlightInvalidFields () {
         for (const el of this.elements.allRequiredFields) {
+          console.log('Checking field:', el);
           if (this.#isUnderlineHidden(el)) continue;
+          console.log('Field is invalid:', el);
           const label = el.parentElement.querySelector('.field-label')
             ?? el.closest('div[class$="-cell"]')?.querySelector('.field-label');
+          console.log('Invalid field:', el);
           if (!label) continue;
           label.style.color = 'var(--color-error)';
           setTimeout(() => label.style.removeProperty('color'), DURATION);
@@ -6541,9 +6384,9 @@
         this.#sig.refreshPreviews();
         if (sectionId === 's1') this.elements.scRoleEng.checked = true;
 
-        if (sectionId === 's3') this.#sig.setEnabled('ch', false);
-        if (sectionId === 's4') this.#sig.setEnabled('pr', false);
-        if (sectionId === 's5') this.#sig.setEnabled('ir', false);
+        // Answers were cleared, so the "comments addressed" gate locks the signature again.
+        const gatedPrefix = { s3: 'ch', s4: 'pr', s5: 'ir' }[sectionId];
+        if (gatedPrefix) this.#sig.setEnabled(gatedPrefix, false);
 
         this.#refreshState({ resetSc11: sec.contains(this.elements.scRoleEng) });
         this.showToast('Section cleared', 'info');
@@ -6614,18 +6457,13 @@
       // ---------- CSS state classes ----------
 
       /**
-       * Mirrors DOM state into CSS classes so stylesheets do not need :has() selectors.
+       * Mirrors control state into CSS classes. `.meta-cell.is-disabled` marks Work Info
+       * fields that are left out of the PDF (see #collectPdfData).
        * @returns {void}
        */
       syncCssStateClasses () {
-        document.querySelectorAll('.sec-right').forEach(el => {
-          el.classList.toggle('has-role-selector', !!el.querySelector('.role-selector'));
-        });
-        document.querySelectorAll('.meta-cell').forEach(el => {
+        this.elements.metaCells.forEach(el => {
           el.classList.toggle('is-disabled', !!el.querySelector('input:disabled, select:disabled, textarea:disabled'));
-        });
-        document.querySelectorAll('.comments-area').forEach(el => {
-          el.classList.toggle('has-fallback-editor', !!el.querySelector('.comments-editor-fallback'));
         });
       }
 
@@ -6747,7 +6585,7 @@
             }
           });
           const definition = await this.#buildPdfDefinition();
-          const title = safeFileBase(getById('workTitle')?.value);
+          const title = safeFileBase(this.elements.workTitle?.value);
           const ts = new Date().toLocaleDateString('en-CA');
           const pdfBytes = await window.pdfMake.createPdf(definition).getBuffer();
 
@@ -6802,9 +6640,7 @@
         } catch {
           throw new Error(`Could not read the ${description} image.`);
         }
-        let wRatio = maxWidth / image.naturalWidth;
-        let hRatio = maxHeight / image.naturalHeight;
-        const scale = Math.min(1, wRatio, hRatio);
+        const scale = Math.min(1, maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
 
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(image.naturalWidth * scale);
@@ -6869,7 +6705,7 @@
               maxWidth: 2000, maxHeight: 2000, type: 'image/jpeg',
             }),
             fit: [...PDF_COMMENT_IMAGE_FIT],
-            margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]],
+            margin: pdfMarginY(4),
           };
         };
 
@@ -6898,7 +6734,7 @@
           /** Emits the collected runs as one paragraph. */
           const flush = () => {
             if (!runs.length) return;
-            blocks.push({ text: runs, style: 'commentValue', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] });
+            blocks.push({ text: runs, style: 'commentValue', margin: pdfMarginY(0, 4) });
             runs = [];
           };
           /** Walks a node, carrying the active text marks down to its children. */
@@ -6989,7 +6825,7 @@
         /** Value of a Work Info field, or null when its cell is disabled (so it is omitted from the PDF). */
         const enabledMetaValue = id => (getById(id)?.closest('.meta-cell.is-disabled') ? null : value(id));
         /** Selected value of a radio group. */
-        const checked = name => query(`input[name="${name}"]:checked`)?.value || '';
+        const checked = name => this.getRadioValue(name) || '';
         /** Display text for a yes / no / na radio group. */
         const answer = name => answerLabel(checked(name));
         /** Question and answer text for every row of a section. */
@@ -7021,6 +6857,18 @@
         for (const [id] of CONFIG.COMMENT_FIELDS) {
           comments[id] = visible[commentSections[id]] ? await this.#commentContent(id) : [];
         }
+        /** Data for a Check / Peer Review / Independent Review section. */
+        const review = (prefix, sectionTitle, commentsId, responseId) => ({
+          sectionTitle,
+          prefix,
+          checklist: checklist(prefix),
+          name: value(`${prefix}-name`),
+          date: value(`${prefix}-date`),
+          signature: sigOf[prefix],
+          comments: comments[commentsId],
+          response: comments[responseId],
+          addressed: answer(`${prefix}_c`),
+        });
 
         return {
           workInfo: {
@@ -7048,39 +6896,9 @@
             checklist: checklist('ds'),
             supervisor: enabledMetaValue('direct-supervisor'),
           },
-          check: {
-            sectionTitle: '3. Check',
-            prefix: 'ch',
-            checklist: checklist('ch'),
-            name: value('ch-name'),
-            date: value('ch-date'),
-            signature: sigOf.ch,
-            comments: comments.checkerComments,
-            response: comments.engineerResponse,
-            addressed: answer('ch_c'),
-          },
-          peerReview: {
-            sectionTitle: '4. Peer Review',
-            prefix: 'pr',
-            checklist: checklist('pr'),
-            name: value('pr-name'),
-            date: value('pr-date'),
-            signature: sigOf.pr,
-            comments: comments.reviewerComments,
-            response: comments.engineerResponse_2,
-            addressed: answer('pr_c'),
-          },
-          independentReview: {
-            sectionTitle: '5. Independent Structural Review',
-            prefix: 'ir',
-            checklist: checklist('ir'),
-            name: value('ir-name'),
-            date: value('ir-date'),
-            signature: sigOf.ir,
-            comments: comments.ind_reviewerComments,
-            response: comments.ind_engineerResponse_2,
-            addressed: answer('ir_c'),
-          },
+          check: review('ch', '3. Check', 'checkerComments', 'engineerResponse'),
+          peerReview: review('pr', '4. Peer Review', 'reviewerComments', 'engineerResponse_2'),
+          independentReview: review('ir', '5. Independent Structural Review', 'ind_reviewerComments', 'ind_engineerResponse_2'),
           tier1Reviewer: {
             date: value('fT1-date'),
             assignedReviewer: value('fT1-name'),
@@ -7113,9 +6931,9 @@
         const content = [this.#buildFormHeader(logo)];
         if (visible.info) content.push(this.#buildWorkInfoSection(data.workInfo));
         if (visible.sc) content.push(this.#buildSelfCheckSection(data.selfCheck, visible.ds ? data.directSupervision : null));
-        if (visible.ch) content.push(this.#buildCheckSection(data.check));
-        if (visible.pr) content.push(this.#buildPeerReviewSection(data.peerReview));
-        if (visible.ir) content.push(this.#buildIndependentReviewSection(data.independentReview));
+        if (visible.ch) content.push(this.#buildReviewSection(data.check, 'Checker'));
+        if (visible.pr) content.push(this.#buildReviewSection(data.peerReview, 'Peer Reviewer'));
+        if (visible.ir) content.push(this.#buildReviewSection(data.independentReview, 'Independent Reviewer'));
         if (visible.fT1) content.push(this.#buildTier1Section(data.tier1Reviewer));
 
         return {
@@ -7146,13 +6964,13 @@
           },
           content,
           styles: {
-            header: { fontSize: PDF_FONT_SIZES.xl, bold: true, color: '#0074a4', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]] },
-            subheader: { fontSize: PDF_FONT_SIZES.lg, bold: true, color: '#046a38', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[16], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] },
-            sectionTitle: { fontSize: PDF_FONT_SIZES.lg, bold: true, fillColor: '#E8F0FE', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] },
+            header: { fontSize: PDF_FONT_SIZES.xl, bold: true, color: '#0074a4', margin: pdfMarginY(0, 8) },
+            subheader: { fontSize: PDF_FONT_SIZES.lg, bold: true, color: '#046a38', margin: pdfMarginY(16, 4) },
+            sectionTitle: { fontSize: PDF_FONT_SIZES.lg, bold: true, fillColor: '#E8F0FE', margin: pdfMarginY(8, 4) },
             label: { bold: true, fontSize: PDF_FONT_SIZES.sm, color: '#333333' },
             value: { fontSize: PDF_FONT_SIZES.base, color: '#000000' },
             commentValue: { fontSize: PDF_FONT_SIZES.base, color: '#000000', lineHeight: 1.3 },
-            warning: { fontSize: PDF_FONT_SIZES.xs, italics: true, color: '#fa4616', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] },
+            warning: { fontSize: PDF_FONT_SIZES.xs, italics: true, color: '#fa4616', margin: pdfMarginY(4) },
             tableHeader: { bold: true, fontSize: PDF_FONT_SIZES.sm, color: '#ffffff', fillColor: '#05a1c6' },
           },
           defaultStyle: { font: 'Roboto', fontSize: PDF_FONT_SIZES.base },
@@ -7209,7 +7027,7 @@
       #signatureField (prefix, label) {
         const name = `${prefix}_digital_signature`;
         this.#sigTooltips[name] = `Digital signature: ${label}`;
-        return { text: ' ', fontSize: PDF_FONT_SIZES.base, id: `sigfield:${name}`, margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0]] };
+        return { text: ' ', fontSize: PDF_FONT_SIZES.base, id: `sigfield:${name}`, margin: pdfMarginY(0) };
       }
 
       /**
@@ -7287,7 +7105,7 @@
             body: [headerCells.map(cell => ({ ...cell, fillColor: '#EDEDED' })), valueCells],
           },
           layout: this.#borderedTableLayout(),
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]],
+          margin: pdfMarginY(4),
           unbreakable: true,
         };
       }
@@ -7315,24 +7133,11 @@
        */
       #lightHorizontalLines () {
         return {
-          hLineWidth: (i, node) => {
-            if (i === 0) {
-              return 0;
-            }
-            return (i === node.table.headerRows) ? 2 : 0.5;
-          },
-          vLineWidth: () => {
-            return 0;
-          },
-          hLineColor: (i) => {
-            return i === 1 ? 'black' : '#BFBFBF';
-          },
-          paddingLeft: (i) => {
-            return i === 0 ? 0 : 8;
-          },
-          paddingRight: (i, node) => {
-            return (i === node.table.widths.length - 1) ? 0 : 8;
-          }
+          hLineWidth: (i, node) => (i === 0 ? 0 : i === node.table.headerRows ? 2 : 0.5),
+          vLineWidth: () => 0,
+          hLineColor: i => (i === 1 ? 'black' : '#BFBFBF'),
+          paddingLeft: i => (i === 0 ? 0 : 8),
+          paddingRight: (i, node) => (i === node.table.widths.length - 1 ? 0 : 8),
         };
       }
 
@@ -7362,10 +7167,10 @@
                 ],
               },
               layout: this.#borderedTableLayout(),
-              margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]],
+              margin: pdfMarginY(0, 4),
             },
           ],
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
+          margin: pdfMarginY(8),
           unbreakable: true,
         };
       }
@@ -7395,7 +7200,7 @@
               ]),
             ],
           },
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
+          margin: pdfMarginY(4, 8),
           unbreakable: true,
         };
       }
@@ -7433,7 +7238,7 @@
               alignment: 'right',
             },
           ],
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
+          margin: pdfMarginY(0, 8),
         };
       }
 
@@ -7519,47 +7324,18 @@
       }
 
       /**
-       * Builds Section 3 (Check).
-       * @param {Object} data Check data.
+       * Builds Section 3 (Check), 4 (Peer Review), or 5 (Independent Structural Review):
+       * checklist, comments and response, then the signature table.
+       * @param {Object} data Section data from #collectPdfData (check, peerReview, or independentReview).
+       * @param {string} roleTitle Signer's role, for example "Checker".
        * @returns {Object} pdfmake node.
        */
-      #buildCheckSection (data) {
-        return {
-          stack: [
-
-            this.#buildListTable(data),
-            this.#buildCommentsBlock(data.comments, data.response),
-            this.#buildSignatureBlock(data.name, data.date, data.signature, 'Checker', 'ch'),
-          ],
-        };
-      }
-
-      /**
-       * Builds Section 4 (Peer Review).
-       * @param {Object} data Peer review data.
-       * @returns {Object} pdfmake node.
-       */
-      #buildPeerReviewSection (data) {
+      #buildReviewSection (data, roleTitle) {
         return {
           stack: [
             this.#buildListTable(data),
             this.#buildCommentsBlock(data.comments, data.response),
-            this.#buildSignatureBlock(data.name, data.date, data.signature, 'Peer Reviewer', 'pr'),
-          ],
-        };
-      }
-
-      /**
-       * Builds Section 5 (Independent Structural Review).
-       * @param {Object} data Independent review data.
-       * @returns {Object} pdfmake node.
-       */
-      #buildIndependentReviewSection (data) {
-        return {
-          stack: [
-            this.#buildListTable(data),
-            this.#buildCommentsBlock(data.comments, data.response),
-            this.#buildSignatureBlock(data.name, data.date, data.signature, 'Independent Reviewer', 'ir'),
+            this.#buildSignatureBlock(data.name, data.date, data.signature, roleTitle, data.prefix),
           ],
         };
       }
