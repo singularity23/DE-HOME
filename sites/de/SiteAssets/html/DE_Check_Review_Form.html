@@ -448,7 +448,7 @@
     }
 
     #card-re {
-      animation: flying-card-in 0.15s ease forwards;
+      animation: flying-card-in 0.3s ease forwards;
       display: block;
     }
 
@@ -458,7 +458,7 @@
 
     #card-re.card.hidden.is-closing {
       display: block;
-      animation: flying-card-out 0.15s ease forwards;
+      animation: flying-card-out 0.3s ease forwards;
       pointer-events: none;
     }
 
@@ -6692,7 +6692,34 @@
         let imageIndex = 0;
         const hasEditorContent = Boolean((source.innerText || source.textContent || '').trim() || source.querySelector('img[src]'));
 
-        /** Converts an embedded image to a page-sized pdfmake image block. */
+        /** Width of an editor's content box (inside its padding), in CSS px; 0 when not rendered. */
+        const editorContentWidth = editor => {
+          if (!editor?.clientWidth) return 0;
+          const style = getComputedStyle(editor);
+          return editor.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+        };
+
+        /**
+         * Share of the comment box width the image occupies on screen (0–1], so the PDF keeps the
+         * same proportion instead of stretching every image to the full cell width. Uses the image's
+         * rendered width when it is visible in its editor; otherwise its natural width against the
+         * widest rendered comment editor (or, with none rendered, CSS px -> pt against the PDF cell).
+         */
+        const imageWidthRatio = image => {
+          const editor = resolveCommentEditor(image);
+          const renderedWidth = image.getBoundingClientRect?.().width || 0;
+          const editorWidth = editorContentWidth(editor);
+          if (editor && renderedWidth && editorWidth) return Math.min(1, renderedWidth / editorWidth);
+
+          const naturalWidth = image.naturalWidth || 0;
+          if (!naturalWidth) return 1;
+          const referenceWidth = Math.max(0, ...[...document.querySelectorAll('.comments-inline-editor, .comments-area .ql-editor')]
+            .map(editorContentWidth));
+          if (referenceWidth) return Math.min(1, naturalWidth / referenceWidth);
+          return Math.min(1, (naturalWidth * 0.75) / PDF_COMMENT_IMAGE_FIT[0]);
+        };
+
+        /** Converts an embedded image to a pdfmake image block sized like it is in the editor. */
         const pdfImage = async image => {
           let src = image.getAttribute('src') || '';
           imageIndex += 1;
@@ -6700,11 +6727,13 @@
             throw new Error(`The ${id} screenshot ${imageIndex} is not an embedded image. Paste it into the editor and
             try again.`);
           }
+          if (!image.naturalWidth) await image.decode?.().catch(() => { });
+          const [maxFitWidth, maxFitHeight] = PDF_COMMENT_IMAGE_FIT;
           return {
             image: await this.#imageForPdf(src, `${id} screenshot ${imageIndex}`, {
               maxWidth: 2000, maxHeight: 2000, type: 'image/jpeg',
             }),
-            fit: [...PDF_COMMENT_IMAGE_FIT],
+            fit: [maxFitWidth * imageWidthRatio(image), maxFitHeight],
             margin: pdfMarginY(4),
           };
         };
