@@ -562,6 +562,7 @@
       display: flex;
       align-items: center;
       gap: var(--space-24);
+      width: 75%;
     }
 
     .sec-num {
@@ -585,7 +586,8 @@
       border-color: var(--success);
     }
 
-    .sec-title {
+    .sec-title,
+    .sig-modal-title {
       font-size: var(--font-size-base);
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -618,7 +620,7 @@
       display: flex;
       align-items: center;
       gap: var(--space-12);
-      width: 50%;
+      width: 25%;
       justify-content: flex-end;
     }
 
@@ -1607,7 +1609,7 @@
     .sig-modal-actions {
       display: flex;
       gap: var(--space-8);
-      justify-content: flex-end;
+      justify-content: space-between;
       padding: var(--space-12) var(--space-16);
       border-top: 1px solid var(--border);
       background: var(--header-bg);
@@ -3745,7 +3747,12 @@
               'div',
               { class: 'sig-modal-head' },
               el('div', { class: 'sig-modal-title', id: 'sigModalTitle', text: 'Draw Signature' }),
-              el('button', { class: 'btn btn-clear', type: 'button', 'data-action': 'close-sig-modal' }, icon('close'), btnText('Close'))
+              el(
+                'button',
+                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
+                icon('clear_all'),
+                btnText('Clear')
+              ),
             ),
             el(
               'div',
@@ -3762,12 +3769,7 @@
             el(
               'div',
               { class: 'sig-modal-actions' },
-              el(
-                'button',
-                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
-                icon('clear_all'),
-                btnText('Clear')
-              ),
+              el('button', { class: 'btn btn-clear', type: 'button', 'data-action': 'close-sig-modal' }, icon('close'), btnText('Close')),
               el('button', { class: 'btn btn-primary', type: 'button', 'data-action': 'save-sig-modal' }, icon('save'), btnText('Save'))
             )
           )
