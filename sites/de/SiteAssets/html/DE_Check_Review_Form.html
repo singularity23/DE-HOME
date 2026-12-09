@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net/">
   <!-- Fonts -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,400..700&family=Google+Sans+Code:wght@400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
 
 
   <script>
@@ -48,7 +48,7 @@
        1. CSS Custom Properties
        -------------------------------- */
     :root {
-      --color-primary: #262626;
+      --color-primary: #323232;
       --color-secondary: rgb(250, 250, 250);
       --color-tertiary: #b4b4b4;
       --surface-base: rgb(250, 250, 250);
@@ -58,42 +58,37 @@
       --color-warning: #0074a4;
       --color-medium: #004F6C;
       --color-error: #fa4616;
-      /* #fa4616 is 3.2:1 on white: fine for borders and fills, too light for text. */
-      --color-error-text: #b8330c;
       --color-info: rgb(113, 113, 122);
       --color-link: #0074a4;
 
-      --header-bg: #f5f5f6;
+      --header-bg: #ececec;
       --valid: #f0fafc;
       --surface: #ffffff;
-      --border: #c9c9cd;
+      --border: #b6b6ba;
       --border-hard: var(--color-tertiary);
-      --border-soft: #dedee1;
-      /* Field and control outlines: 3:1 against white (WCAG 1.4.11). */
-      --border-field: #8a8a8f;
-      --text: #3d3d3d;
-      --text-muted: #666666;
-      --placeholder: #767676;
+      --border-soft: rgb(180, 180, 180);
+      --text: #5a5a5a;
+      --text-muted: #747474;
       --muted-bg: var(--color-tertiary);
       --muted-border: var(--color-info);
       --accent: var(--color-primary);
       --warn: var(--color-warning);
       --warn-bg: #e2f2f5;
       --warn-border: var(--color-warning);
-      --error: var(--color-error-text);
+      --error: var(--color-error);
       --error-bg: #fae8e3;
       --error-border: var(--color-error);
       --success: var(--color-success);
       --low: var(--color-success);
       --low-bg: #c7e0d4;
       --low-border: var(--color-success);
-      --high: var(--color-error-text);
+      --high: var(--color-error);
       --high-bg: var(--error-bg);
       --high-border: var(--error-border);
       --medium: var(--color-medium);
       --medium-bg: #ddf1f8;
       --medium-border: var(--color-medium);
-      --danger: var(--color-error-text);
+      --danger: var(--color-error);
       --danger-bg: var(--error-bg);
       --bg: var(--color-secondary);
 
@@ -120,7 +115,7 @@
       --gap-lg: var(--space-12);
       --touch-min: 44px;
       --font-sans: 'Google Sans Flex', system-ui, sans-serif;
-      --font-mono: 'Google Sans Code', ui-monospace, Consolas, monospace;
+      --font-mono: 'Google Sans Code', ui-monospace, monospace;
       --font-size-base: 18px;
       --font-size-lg: 20px;
       --font-size-xl: 22px;
@@ -145,7 +140,6 @@
       padding: 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      font-feature-settings: "liga" 0, "tnum";
     }
 
     button,
@@ -165,10 +159,10 @@
       font-size: var(--font-size-base);
       line-height: var(--line-height-base);
       color: var(--text);
-      background: var(--page-bg);
+      background-color: var(--page-bg);
       min-height: 100vh;
-      padding: var(--space-24) var(--space-16) var(--space-32);
-      max-width: 1056px;
+      padding: var(--space-24) 0 var(--space-32);
+      max-width: 1024px;
       margin: 0 auto;
       text-wrap-style: pretty;
       overflow-x: hidden;
@@ -188,8 +182,8 @@
       line-height: var(--line-height-base);
       color: var(--text-muted);
       min-height: 20vh;
-      padding: var(--space-24) var(--space-16) var(--space-32);
-      max-width: 1056px;
+      padding: var(--space-24) 0 var(--space-32);
+      max-width: 1024px;
       margin: 0 auto;
       text-wrap-style: pretty;
       letter-spacing: 0.01em;
@@ -214,8 +208,8 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--color-link);
-      outline-offset: 2px;
+      outline: 1px solid var(--color-medium);
+      outline-offset: -1px;
     }
 
     .sr-only {
@@ -314,7 +308,8 @@
     .header {
       background: var(--surface-inverse);
       color: var(--color-secondary);
-      margin-bottom: var(--space-24);
+      border: 2pt solid var(--border);
+      margin-bottom: var(--gap-lg);
       display: flex;
       align-items: center;
       gap: var(--gap-lg);
@@ -338,16 +333,20 @@
     }
 
     .header-title {
-      font-size: 26px;
+      font-size: var(--font-size-xxl);
       font-weight: 700;
-      line-height: 1.2;
+      letter-spacing: 0.01em;
+      line-height: var(--line-height-base);
       text-align: right;
       color: var(--surface);
+      text-transform: uppercase;
+
     }
 
     .header-sub {
       font-size: var(--font-size-base);
       font-weight: 400;
+      letter-spacing: 0.03em;
       text-align: right;
       color: var(--surface);
     }
@@ -355,9 +354,10 @@
     .form-revision {
       font-size: var(--font-size-xs);
       font-weight: 400;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
       text-align: right;
-      color: #d4d4d4;
+      color: var(--surface);
     }
 
     /* --------------------------------
@@ -365,10 +365,9 @@
        -------------------------------- */
     .progress-strip {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2pt solid var(--border);
       padding: var(--space-12) var(--space-16);
       margin-bottom: var(--gap-lg);
-      position: relative;
       display: flex;
       align-items: center;
       gap: var(--gap-md);
@@ -381,7 +380,9 @@
 
     .progress-label {
       font-size: var(--font-size-sm);
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--color-primary);
       white-space: nowrap;
     }
@@ -392,7 +393,6 @@
       min-width: 24px;
       text-align: right;
       font-size: var(--font-size-sm);
-      font-variant-numeric: tabular-nums;
       min-height: 24px;
     }
 
@@ -408,14 +408,8 @@
       -webkit-appearance: none;
     }
 
-    .progress-track {
-      height: 8px;
-      border: 0;
-      background: var(--header-bg);
-    }
-
     .progress-track::-webkit-progress-bar {
-      background: var(--header-bg);
+      background: var(--color-secondary);
       border: 1px solid var(--border);
     }
 
@@ -442,14 +436,14 @@
        6. Cards & Sections
        -------------------------------- */
     .card {
-      border: 1px solid var(--border);
+      border: 2pt solid var(--border);
       margin-bottom: var(--gap-lg);
+      overflow: hidden;
       background: var(--surface);
-      position: relative;
     }
 
     #card-re {
-      animation: flying-card-in 0.3s ease forwards;
+      animation: flying-card-in 0.15s ease forwards;
       display: block;
     }
 
@@ -459,7 +453,7 @@
 
     #card-re.card.hidden.is-closing {
       display: block;
-      animation: flying-card-out 0.3s ease forwards;
+      animation: flying-card-out 0.15s ease forwards;
       pointer-events: none;
     }
 
@@ -547,22 +541,17 @@
       align-items: center;
       justify-content: space-between;
       padding: var(--space-12) var(--space-16);
-      min-height: 68px;
       cursor: pointer;
       border-bottom: 1px solid var(--border-soft);
       user-select: none;
       -webkit-user-select: none;
       gap: var(--gap-md);
-      background: var(--surface);
-      transition: background 0.2s ease;
-    }
-
-    .sec-head:not(.open) {
-      border-bottom-color: transparent;
+      background: var(--header-bg);
+      transition: background 0.3s ease;
     }
 
     .sec-head:hover {
-      background: var(--header-bg);
+      background: var(--bg);
     }
 
     .sec-head.open .chevron {
@@ -578,10 +567,9 @@
     .sec-num {
       width: var(--touch-min);
       height: var(--touch-min);
-      background: var(--surface);
-      color: var(--color-primary);
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
       font-size: var(--font-size-base);
       font-weight: 700;
       display: flex;
@@ -593,29 +581,30 @@
 
     .sec-num.complete {
       background: var(--success);
-      color: var(--surface);
+      color: var(--color-secondary);
       border-color: var(--success);
     }
 
     .sec-title {
-      font-size: var(--font-size-lg);
+      font-size: var(--font-size-base);
       font-weight: 700;
-      line-height: 1.25;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--color-primary);
     }
 
     .sec-badge {
       font-size: var(--font-size-sm);
-      padding: var(--space-4) var(--space-8);
-      color: var(--text-muted);
+      padding: var(--space-4) var(--space-12);
+      background: var(--color-secondary);
+      color: var(--color-primary);
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      min-height: 36px;
+      border: 1px solid var(--border-soft);
+      letter-spacing: 0.06em;
+      max-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--border-soft);
       border-radius: 100px;
     }
 
@@ -711,17 +700,18 @@
       min-height: var(--space-24);
       display: block;
       font-size: var(--font-size-sm);
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       color: var(--color-primary);
     }
 
     .field-input {
       width: 100%;
       padding: var(--gap-xs) var(--space-8) var(--gap-xs) var(--gap-md);
-      border: 1px solid var(--border-field);
+      border: 1px solid var(--border-soft);
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
       font-weight: 400;
       color: var(--text);
       background: var(--surface);
@@ -729,6 +719,7 @@
       appearance: none;
       -webkit-appearance: none;
       min-height: var(--touch-min);
+      max-height: var(--touch-min);
     }
 
     input:valid,
@@ -738,7 +729,7 @@
     }
 
     .field-input::placeholder {
-      color: var(--placeholder);
+      color: var(--border-soft);
       font-weight: 400;
     }
 
@@ -747,7 +738,7 @@
     }
 
     select.field-input:invalid {
-      color: var(--placeholder);
+      color: var(--color-tertiary);
     }
 
     select.field-input:disabled:has(option:checked[value='']) {
@@ -775,21 +766,35 @@
     }
 
     input[type='date']:not(:valid)::-webkit-datetime-edit {
-      color: var(--placeholder);
+      color: var(--border-soft);
       /* light gray placeholder look */
     }
 
     /* ===== Date inputs: hide native icon, overlay custom icon ===== */
     input[type='date']::-webkit-calendar-picker-indicator {
-      opacity: 0;
+      opacity: 1;
       cursor: pointer;
-      z-index: 1;
+      width: 36px;
+      background: var(--header-bg);
+      height: 44px;
+      z-index: 0;
+      border-left: 1px solid var(--border-soft);
+    }
+
+    input[type='date']::-webkit-calendar-picker-indicator:hover {
+      background: var(--color-tertiary);
+    }
+
+    .field-input[type='date'] {
+      padding: 0 0 0 var(--space-12);
+      height: 100%;
     }
 
     input[type='date'] {
       appearance: none;
       /* for Safari */
       -moz-appearance: none;
+
     }
 
     .date-icon-wrap {
@@ -818,6 +823,7 @@
       font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
     }
 
+
     div.close:hover .material-symbols-sharp,
     div.close:active .material-symbols-sharp {
       color: var(--color-error);
@@ -844,7 +850,7 @@
 
     .required-field-underline {
       width: 100%;
-      border-bottom: 2px solid var(--color-error);
+      border-bottom: 1px solid var(--color-error);
     }
 
     .field-input:valid+.required-field-underline,
@@ -875,16 +881,18 @@
     .role-selector label {
       font-size: var(--font-size-sm);
       font-weight: 600;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      color: var(--text);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--surface);
-      border: 1px solid var(--border-field);
-      padding: 0 var(--space-12);
+      background-color: var(--header-bg);
+      text-transform: uppercase;
+      border: 1pt solid var(--border-soft);
+      padding: 0 var(--space-8);
     }
 
     .role-selector input[id='sc_role_eng']:not(:checked)+label {
@@ -896,13 +904,17 @@
     }
 
     .role-selector input[type='radio']:not(:checked)+label:hover {
-      background: var(--header-bg);
+      background: var(--color-info);
+      color: var(--color-secondary);
+      border-color: var(--color-info);
     }
 
     .role-selector input[type='radio']:checked+label {
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-      color: var(--surface);
+      background: var(--color-tertiary);
+      border-color: var(--color-info);
+      color: var(--color-info);
+      box-shadow: var(--shadow) inset;
+      text-shadow: var(--shadow);
     }
 
     /* --------------------------------
@@ -915,20 +927,23 @@
     .risk-btn {
       flex: 1;
       padding: var(--space-8);
-      background: var(--surface);
+      background: var(--header-bg);
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
       font-weight: 600;
+      letter-spacing: 0.06em;
       cursor: pointer;
       text-align: center;
-      color: var(--text);
+      color: var(--text-muted);
       min-height: 44px;
-      border: 1px solid var(--border-field);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      border: 1pt solid var(--border-soft);
+      text-transform: uppercase;
+      transition: background-color 0.3s ease, color 0.3s ease, border 0.01s ease;
     }
 
     .risk-btn:hover {
-      color: var(--color-primary);
+      border-color: var(--text-muted);
+      color: var(--text);
     }
 
     /* Each level's palette; .active uses it as-is, hover uses it inverted. */
@@ -954,12 +969,14 @@
       background: var(--risk-bg);
       border-color: var(--risk-border);
       color: var(--risk-color);
-      font-weight: 700;
-      box-shadow: inset 0 -3px 0 var(--risk-border);
+      box-shadow: var(--shadow) inset;
+      text-shadow: var(--shadow);
     }
 
     .risk-btn:not(.active):hover {
-      background: color-mix(in srgb, var(--risk-bg) 50%, var(--surface));
+      background: var(--risk-color);
+      border-color: var(--risk-border);
+      color: var(--risk-bg);
     }
 
     /* Collapse shared borders between adjacent buttons */
@@ -986,7 +1003,7 @@
       width: 100%;
       min-width: 0;
       border-bottom: 1px solid var(--border-soft);
-      transition: background-color 0.2s ease;
+      transition: all 0.3s ease;
     }
 
     .reference {
@@ -1024,19 +1041,19 @@
       align-self: center;
       color: var(--color-primary);
       line-height: var(--line-height-base);
+      letter-spacing: 0.03em;
     }
 
     .check-comments .check-text {
-      color: var(--color-error-text);
+      color: var(--color-error);
     }
 
     .check-num,
     .reference-bullet {
       font-size: var(--font-size-xs);
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
       color: var(--color-primary);
-      min-width: 36px;
+      min-width: 44px;
       align-self: center;
     }
 
@@ -1091,12 +1108,14 @@
       font-weight: 600;
       font-family: var(--font-sans);
       cursor: pointer;
-      color: var(--text);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      color: var(--text-muted);
+      transition: background-color 0.3s ease, color 0.3s ease, border 0.01s ease;
+      letter-spacing: 0.03em;
       text-align: center;
-      background: var(--surface);
-      min-width: 48px;
+      background: var(--bg);
+      min-width: 44px;
       min-height: 44px;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1105,8 +1124,8 @@
     }
 
     .pill-group input[type='radio']:not(:checked)+label {
-      border-top: 1px solid var(--border-field);
-      border-bottom: 1px solid var(--border-field);
+      border-top: 1pt solid var(--border-soft);
+      border-bottom: 1pt solid var(--border-soft);
     }
 
     /* Each answer's palette; :checked uses it as-is, hover uses it inverted. */
@@ -1128,20 +1147,22 @@
       --pill-color: var(--muted-border);
     }
 
-    .pill-group label:hover {
-      background: color-mix(in srgb, var(--pill-bg) 50%, var(--surface));
+    .pill-group input[type='radio']:hover+label {
+      background: var(--pill-color);
+      color: var(--pill-bg);
     }
 
     .pill-group input[type='radio']:checked+label {
       background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
+      border: 1pt solid var(--pill-border);
       color: var(--pill-color);
-      font-weight: 700;
+      box-shadow: var(--shadow) inset;
+      text-shadow: var(--shadow);
     }
 
     /* Yes/No only variant (no N/A column) */
     .pill-group--yes-no .pill-slot-empty {
-      width: 48px;
+      width: 44px;
       color: transparent;
       white-space: nowrap;
       pointer-events: none;
@@ -1150,21 +1171,21 @@
     }
 
     .pill-group input[id$='_na']:not(:checked)+label {
-      border-right: 1px solid var(--border-field);
+      border-right: 1pt solid var(--border-soft);
     }
 
     .pill-group input[id$='_no']:not(:checked)+label {
-      border-right: 1px solid var(--border-field);
+      border-right: 1pt solid var(--border-soft);
       border-left: 0px;
     }
 
     .pill-group input[id$='_yes']:not(:checked)+label {
-      border-left: 1px solid var(--border-field);
-      border-right: 1px solid var(--border-field);
+      border-left: 1pt solid var(--border-soft);
+      border-right: 1pt solid var(--border-soft);
     }
 
     .pill-group input[id$='_yes']:not(:checked)+label:has(+ input[id$='_no']:checked) {
-      border-left: 1px solid var(--border-field);
+      border-left: 1pt solid var(--border-soft);
       border-right: 0px;
     }
 
@@ -1215,8 +1236,8 @@
 
     .notice.error {
       background: var(--error-bg);
-      border: 1px solid var(--color-error);
-      color: var(--color-error-text);
+      border: 1px solid var(--error-border);
+      color: var(--error);
     }
 
     .notice-actions {
@@ -1392,63 +1413,6 @@
 
     @media (max-width: 580px) {
 
-      body {
-        padding-left: var(--space-8);
-        padding-right: var(--space-8);
-      }
-
-      .header {
-        flex-direction: column;
-        align-items: stretch;
-        padding: var(--space-12) var(--space-16);
-      }
-
-      .header-group {
-        align-items: flex-start;
-      }
-
-      .header-title,
-      .header-sub,
-      .form-revision {
-        text-align: left;
-      }
-
-      .sec-head {
-        min-height: 60px;
-      }
-
-      .sec-title {
-        font-size: var(--font-size-base);
-      }
-
-      .sec-right {
-        width: auto;
-        gap: var(--space-4);
-      }
-
-      .sec-head .btn-clear {
-        padding-left: var(--space-8);
-        padding-right: var(--space-8);
-      }
-
-      /* Question text takes the full row; the Yes / No / N/A group drops below it. */
-      .check-row {
-        column-gap: var(--space-8);
-      }
-
-      .check-row .check-text {
-        flex-basis: calc(100% - 44px);
-      }
-
-      .check-row .pill-group {
-        margin-left: 44px;
-      }
-
-      .actions,
-      .actions .btn-group {
-        flex-wrap: wrap;
-      }
-
       .sig-grid,
       .meta-grid,
       .comments-grid {
@@ -1478,7 +1442,7 @@
     .signature-pad-container {
       display: flex;
       flex-direction: row;
-      border: 1px solid var(--border-field);
+      border: 1px solid var(--border-soft);
       background: var(--surface);
       overflow: hidden;
       height: calc(var(--sig-content-height) - var(--space-24));
@@ -1671,7 +1635,7 @@
     .comments-inline-editor {
       width: 100%;
       min-height: 150px;
-      border: 1px solid var(--border-field);
+      border: 1px solid var(--border-hard);
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
       font-family: var(--font-sans);
@@ -1712,14 +1676,14 @@
 
     /* Quill Rich Text Editor Styles */
     .ql-toolbar {
-      border: 1px solid var(--border-field);
+      border: 1px solid var(--border-soft);
       border-bottom: none;
       background: var(--surface-base);
       border-radius: 0;
     }
 
     .comments-area .ql-container {
-      border: 1px solid var(--border-field);
+      border: 1px solid var(--border-soft);
       border-radius: 0;
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
@@ -1878,21 +1842,22 @@
       justify-content: space-between;
       gap: var(--gap-lg);
       padding: var(--space-12) var(--space-16);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--header-bg);
+      border: 2pt solid var(--border);
       margin-top: var(--gap-lg);
       align-items: center;
-      position: relative;
     }
 
     .btn {
       font-family: var(--font-sans);
       font-size: var(--font-size-sm);
-      font-weight: 700;
-      padding: var(--gap-sm) var(--space-16);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: var(--gap-sm) var(--gap-md);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+      transition: all 0.3s ease;
       min-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
@@ -1905,8 +1870,12 @@
       gap: var(--gap-md);
     }
 
+    .btn:hover {
+      transform: scale(1.01) !important;
+    }
+
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.98) !important;
     }
 
     /* Icon press feedback shared by every icon button */
@@ -1962,19 +1931,20 @@
     .btn-ghost,
     .btn-sig-upload,
     .btn-open-modal {
-      background: var(--surface);
-      border-color: var(--border-field);
-      color: var(--text);
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--text-muted);
     }
 
     .btn-ghost.complete {
-      background: var(--low);
-      border-color: var(--low);
-      color: var(--surface);
+      background: var(--low-bg);
+      border-color: var(--low-border);
+      color: var(--low);
     }
 
     .btn-ghost.complete:hover {
-      background: color-mix(in srgb, var(--low) 85%, #000);
+      color: var(--low-bg);
+      background: var(--low);
     }
 
     .btn-sig-upload:hover,
@@ -1997,9 +1967,9 @@
     }
 
     .btn-clear {
-      border: 1px solid var(--border-field);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
     }
 
     .btn-clear:hover {
@@ -2015,8 +1985,8 @@
     }
 
     .btn-primary:hover {
-      background: #000;
-      border-color: #000;
+      background: var(--color-info);
+      border-color: var(--color-info);
       color: var(--color-secondary);
     }
 
@@ -3068,9 +3038,9 @@
                   'aria-required': 'true',
                   'data-testid': tid + '-date',
                 }),
-                underline()
+                underline(),
+                icon('event')
               ),
-              icon('event')
             )
           ),
           el(
@@ -6002,9 +5972,7 @@
         const chNoticeStack = getById(`${state.noticePrefix}_notice_stack`);
         chNoticeStack?.appendChild(e.chNotice);
         e.chNotice.classList.toggle('hidden', !state.showChNotice);
-        // Until a "No" answer moves it into a row's notice stack, the notice sits directly in the
-        // Check section body (#s3). Toggling 'hidden' on that body would make every check field
-        // look hidden to validation, so only toggle real notice stacks.
+
         const noticeParent = e.chNotice.parentElement;
         if (noticeParent?.classList.contains('row-notice-stack')) {
           noticeParent.classList.toggle('hidden', !state.showChNotice);
@@ -6262,6 +6230,7 @@
           const wasDone = s.num.classList.contains('complete');
           s.num.classList.toggle('complete', done && !this.#inconsistent);
           s.badge.classList.toggle('complete', done && !this.#inconsistent);
+
           if (done && !wasDone) s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
           else if (!done && (wasDone || s.num.textContent !== s.label)) s.num.textContent = s.label;
         }
@@ -6317,7 +6286,6 @@
           console.log('Field is invalid:', el);
           const label = el.parentElement.querySelector('.field-label')
             ?? el.closest('div[class$="-cell"]')?.querySelector('.field-label');
-          console.log('Invalid field:', el);
           if (!label) continue;
           label.style.color = 'var(--color-error)';
           setTimeout(() => label.style.removeProperty('color'), DURATION);
@@ -6332,7 +6300,7 @@
        */
       #isUnderlineHidden (el) {
 
-        if (el.closest('.hidden, [hidden]')) return true;
+        if (el.closest('.sec-body.hidden')) return true;
         const card = el.closest('.card');
         if (card && !this.isSectionActive(card)) return true;
         const ctrl = el.previousElementSibling;
@@ -6701,7 +6669,6 @@
         const content = [];
         let imageIndex = 0;
         const hasEditorContent = Boolean((source.innerText || source.textContent || '').trim() || source.querySelector('img[src]'));
-
         /** Width of an editor's content box (inside its padding), in CSS px; 0 when not rendered. */
         const editorContentWidth = editor => {
           if (!editor?.clientWidth) return 0;
