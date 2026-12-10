@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net/">
   <!-- Fonts -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Google+Sans+Code:wght@400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=check_circle,approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
 
 
   <script>
@@ -573,6 +573,8 @@
       display: flex;
       align-items: center;
       gap: var(--space-24);
+      width: 75%;
+
     }
 
     .sec-num {
@@ -597,7 +599,8 @@
       border-color: var(--success);
     }
 
-    .sec-title {
+    .sec-title,
+    .sig-modal-title {
       font-size: var(--font-size-lg);
       font-weight: 700;
       line-height: 1.25;
@@ -612,11 +615,15 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       min-height: 36px;
+      max-height: var(--touch-min);
+
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: 1px solid var(--border-soft);
       border-radius: 100px;
+      width: 100px;
+
     }
 
     .sec-badge.complete {
@@ -629,7 +636,7 @@
       display: flex;
       align-items: center;
       gap: var(--space-12);
-      width: 50%;
+      width: 25%;
       justify-content: flex-end;
     }
 
@@ -711,7 +718,7 @@
       min-height: var(--space-24);
       display: block;
       font-size: var(--font-size-sm);
-      font-weight: 700;
+      font-weight: 600;
       color: var(--color-primary);
     }
 
@@ -781,9 +788,22 @@
 
     /* ===== Date inputs: hide native icon, overlay custom icon ===== */
     input[type='date']::-webkit-calendar-picker-indicator {
-      opacity: 0;
+      opacity: 1;
       cursor: pointer;
-      z-index: 1;
+      width: 36px;
+      background: var(--header-bg);
+      height: 44px;
+      z-index: 0;
+      border-left: 1px solid var(--border-field);
+    }
+
+    input[type='date']::-webkit-calendar-picker-indicator:hover {
+      background: var(--color-tertiary);
+    }
+
+    .field-input[type='date'] {
+      padding: 0 0 0 var(--space-12);
+      height: 100%;
     }
 
     input[type='date'] {
@@ -1247,7 +1267,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
-      --sig-content-height: 144px;
+      --sig-content-height: 152px;
       border-top: 1px solid var(--border-soft);
       width: 100%;
       background-color: var(--header-bg);
@@ -1643,7 +1663,7 @@
     .sig-modal-actions {
       display: flex;
       gap: var(--space-8);
-      justify-content: flex-end;
+      justify-content: space-between;
       padding: var(--space-12) var(--space-16);
       border-top: 1px solid var(--border);
       background: var(--header-bg);
@@ -2142,9 +2162,9 @@
         'Meets applicable codes, standards, regulations and bylaws?',
         'Meets inter-disciplinary requirements (DE, DCE, TE, etc.)?',
         'Meets health, safety and environmental requirements?',
-        'Meets other stakeholders (e.g. Local Government, First Nations) requirements?',
+        'Meets the requirements of other stakeholders (e.g. Local Government, First Nations)?',
         'Identifies all major risks?',
-        'Considers safety by design?',
+        'Considers "Safety by Design"?',
         'Identifies opportunities for innovation or cost savings?',
         'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
@@ -2157,7 +2177,12 @@
         'Design check of representative structural elements.',
         'Review of representative structural details.',
       ],
-
+      TOAST_ICON_TYPES: Object.freeze({
+        success: 'check_circle',
+        error: 'error',
+        warn: 'warning',
+        info: 'info',
+      }),
 
       /**
        * Expected answers to Self-Check questions 1.8 and 1.10 for each risk level.
@@ -3068,9 +3093,9 @@
                   'aria-required': 'true',
                   'data-testid': tid + '-date',
                 }),
-                underline()
+                underline(),
+                icon('event')
               ),
-              icon('event')
             )
           ),
           el(
@@ -3360,13 +3385,16 @@
                 'deliverable',
                 [
                   'Memo',
+                  'Report',
                   'Standard Form',
                   'Settings Sheet',
                   'Preliminary Design',
                   'Detailed Design',
                   'Final Design',
-                  'In Construction',
-                  'Report',
+                  'Construction',
+                  'Commissioning & Acceptance',
+                  'Completion',
+                  'Other',
                 ],
                 { text: 'Choose an item…' },
               ),
@@ -3772,7 +3800,12 @@
               'div',
               { class: 'sig-modal-head' },
               el('div', { class: 'sig-modal-title', id: 'sigModalTitle', text: 'Draw Signature' }),
-              el('button', { class: 'btn btn-clear', type: 'button', 'data-action': 'close-sig-modal' }, icon('close'), btnText('Close'))
+              el(
+                'button',
+                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
+                icon('clear_all'),
+                btnText('Clear')
+              ),
             ),
             el(
               'div',
@@ -3789,12 +3822,7 @@
             el(
               'div',
               { class: 'sig-modal-actions' },
-              el(
-                'button',
-                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
-                icon('clear_all'),
-                btnText('Clear')
-              ),
+              el('button', { class: 'btn btn-clear', type: 'button', 'data-action': 'close-sig-modal' }, icon('close'), btnText('Close')),
               el('button', { class: 'btn btn-primary', type: 'button', 'data-action': 'save-sig-modal' }, icon('save'), btnText('Save'))
             )
           )
@@ -3947,6 +3975,7 @@
         this.#text.innerHTML = msg;
         this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
         this.#el.classList.add(type);
+        this.#el.querySelector('.material-symbols-sharp').innerText = CONFIG.TOAST_ICON_TYPES[type];
         this.#placeNearTrigger();
         clearTimeout(this.#timer);
         this.#timer = setTimeout(() => this.hide(), duration);
@@ -5885,7 +5914,7 @@
           notices[10].push({
             message: `<b>Action required:</b> Question 1.10 is "Yes". The <b>POR</b> must complete this
           check form and the <a
-            href="https://hydroshare.bchydro.bc.ca/sites/engineering/HydroWeb%20Documents/Engineering%20Check%20%2526%20Review%20Documents/High-Risk%20Work%20Independent%20Review%20Record.docx?d=w510f42b3084f4baf87b203f351d13ca8"
+            href="https://bchydro.sharepoint.com/:w:/r/sites/engineering/_layouts/15/Doc.aspx?sourcedoc=%7BDD95345A-E0B9-4688-AA48-84340AF91339%7D&file=High-Risk%20Work%20Independent%20Review%20Record.docx&action=default&mobileredirect=true"
             target="_blank" rel="noopener noreferrer"><strong>High Risk Work Independent Review Record</strong></a>.`, type: 'warn'
           });
         }
@@ -6312,12 +6341,9 @@
        */
       highlightInvalidFields () {
         for (const el of this.elements.allRequiredFields) {
-          console.log('Checking field:', el);
           if (this.#isUnderlineHidden(el)) continue;
-          console.log('Field is invalid:', el);
           const label = el.parentElement.querySelector('.field-label')
             ?? el.closest('div[class$="-cell"]')?.querySelector('.field-label');
-          console.log('Invalid field:', el);
           if (!label) continue;
           label.style.color = 'var(--color-error)';
           setTimeout(() => label.style.removeProperty('color'), DURATION);
@@ -6460,7 +6486,7 @@
        * @param {'info'|'success'|'error'|'warn'} [type='info'] Style variant.
        * @returns {void}
        */
-      showToast (msg, type = 'info') {
+      showToast (msg, type) {
         this.#toast.show(msg, type);
       }
 
