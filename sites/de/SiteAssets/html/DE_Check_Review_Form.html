@@ -3905,7 +3905,6 @@
       constructor(el, textEl) {
         this.#el = el;
         this.#text = textEl;
-        console.log(this.#el, this.#text);
         // Remember the last control the user interacted with, so the notice can appear next to it.
         const track = (e) => {
           if (e.target instanceof Element && !this.#el?.contains(e.target)) this.#lastTrigger = e.target;
@@ -6292,9 +6291,7 @@
        */
       highlightInvalidFields () {
         for (const el of this.elements.allRequiredFields) {
-          console.log('Checking field:', el);
           if (this.#isUnderlineHidden(el)) continue;
-          console.log('Field is invalid:', el);
           const label = el.parentElement.querySelector('.field-label')
             ?? el.closest('div[class$="-cell"]')?.querySelector('.field-label');
           if (!label) continue;
