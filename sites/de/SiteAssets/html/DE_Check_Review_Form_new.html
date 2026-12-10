@@ -6283,16 +6283,20 @@
         this.#progressTimer = null;
 
         const state = this.getReadinessState();
-
         for (const { s, cnt } of state.sections) {
           if (s.badge) s.badge.textContent = `${cnt} / ${s.count}`;
           if (!s.num) continue;
+          const riskConsistent = s.prefix === 'sc' ? state.riskConsistent : true;
           const done = cnt === s.count;
+
           const wasDone = s.num.classList.contains('complete');
-          s.num.classList.toggle('complete', done && !this.#inconsistent);
-          s.badge.classList.toggle('complete', done && !this.#inconsistent);
-          if (done && !wasDone) s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
-          else if (!done && (wasDone || s.num.textContent !== s.label)) s.num.textContent = s.label;
+          s.num.classList.toggle('complete', done && riskConsistent);
+          s.badge.classList.toggle('complete', done && riskConsistent);
+          if (done && !wasDone) {
+            s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
+          } else if (!done && (wasDone || s.num.textContent !== s.label)) {
+            s.num.textContent = s.label;
+          }
         }
 
         this.elements.progressStrip.classList.toggle('complete', state.complete);

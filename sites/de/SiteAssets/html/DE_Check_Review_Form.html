@@ -580,6 +580,7 @@
       justify-content: center;
       flex-shrink: 0;
       border: 1px solid var(--border);
+      border-radius: 100px;
     }
 
     .sec-num.complete {
@@ -598,7 +599,7 @@
     }
 
     .sec-badge {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
       padding: var(--space-4) var(--space-12);
       background: var(--color-secondary);
       color: var(--text);
@@ -611,7 +612,6 @@
       align-items: center;
       justify-content: center;
       border-radius: 100px;
-      width: 100px;
     }
 
     .sec-badge.complete {
@@ -6232,17 +6232,20 @@
         this.#progressTimer = null;
 
         const state = this.getReadinessState();
-
         for (const { s, cnt } of state.sections) {
           if (s.badge) s.badge.textContent = `${cnt} / ${s.count}`;
           if (!s.num) continue;
+          const riskConsistent = s.prefix === 'sc' ? state.riskConsistent : true;
           const done = cnt === s.count;
-          const wasDone = s.num.classList.contains('complete');
-          s.num.classList.toggle('complete', done && !this.#inconsistent);
-          s.badge.classList.toggle('complete', done && !this.#inconsistent);
 
-          if (done && !wasDone) s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
-          else if (!done && (wasDone || s.num.textContent !== s.label)) s.num.textContent = s.label;
+          const wasDone = s.num.classList.contains('complete');
+          s.num.classList.toggle('complete', done && riskConsistent);
+          s.badge.classList.toggle('complete', done && riskConsistent);
+          if (done && !wasDone) {
+            s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
+          } else if (!done && (wasDone || s.num.textContent !== s.label)) {
+            s.num.textContent = s.label;
+          }
         }
 
         this.elements.progressStrip.classList.toggle('complete', state.complete);
