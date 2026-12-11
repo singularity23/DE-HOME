@@ -496,7 +496,6 @@
     a:any-link {
       color: var(--color-link);
       margin-bottom: var(--space-4);
-      font-size: var(--font-size-sm);
       font-weight: 600;
     }
 
@@ -553,7 +552,7 @@
       user-select: none;
       -webkit-user-select: none;
       gap: var(--gap-md);
-      background: var(--surface);
+      background: var(--header-bg);
       transition: background 0.2s ease;
     }
 
@@ -562,7 +561,7 @@
     }
 
     .sec-head:hover {
-      background: var(--header-bg);
+      background: var(--surface);
     }
 
     .sec-head.open .chevron {
@@ -591,6 +590,7 @@
       justify-content: center;
       flex-shrink: 0;
       border: 1px solid var(--border);
+      border-shape: circle(22px);
     }
 
     .sec-num.complete {
@@ -608,7 +608,7 @@
     }
 
     .sec-badge {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
       padding: var(--space-4) var(--space-8);
       color: var(--text-muted);
       font-weight: 600;
@@ -622,7 +622,6 @@
       justify-content: center;
       border: 1px solid var(--border-soft);
       border-radius: 100px;
-      width: 100px;
 
     }
 

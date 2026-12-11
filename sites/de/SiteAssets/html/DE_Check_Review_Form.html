@@ -492,7 +492,6 @@
     a:any-link {
       color: var(--color-link);
       margin-bottom: var(--space-4);
-      font-size: var(--font-size-sm);
       font-weight: 600;
     }
 
@@ -580,7 +579,7 @@
       justify-content: center;
       flex-shrink: 0;
       border: 1px solid var(--border);
-      border-radius: 100px;
+      border-shape: circle(22px);
     }
 
     .sec-num.complete {
@@ -601,12 +600,12 @@
     .sec-badge {
       font-size: var(--font-size-xs);
       padding: var(--space-4) var(--space-12);
-      background: var(--color-secondary);
       color: var(--text);
       font-weight: 600;
       border: 1px solid var(--border-soft);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      min-height: 36px;
       max-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
