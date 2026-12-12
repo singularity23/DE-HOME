@@ -266,6 +266,7 @@
       -webkit-font-smoothing: antialiased;
       pointer-events: none;
       font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+      transition: all 0.3s ease;
     }
 
     /* --------------------------------
@@ -451,6 +452,7 @@
 
     #card-re.card.hidden {
       display: none;
+      transition: all 0.3s ease;
     }
 
     #card-re.card.hidden.is-closing {
@@ -551,6 +553,18 @@
       transition: background 0.3s ease;
     }
 
+
+    .sec-head:not(.open) {
+      border-bottom-color: transparent;
+    }
+
+    .sec-head.tooltip-trigger:hover~.sec-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0.12s;
+
+    }
+
     .sec-head:hover {
       background: var(--bg);
     }
@@ -571,7 +585,8 @@
       height: var(--touch-min);
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: var(--font-size-base);
       font-weight: 700;
       display: flex;
@@ -1072,11 +1087,12 @@
       flex-direction: column;
       gap: var(--gap-sm);
       margin: var(--gap-sm) 0 0;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity .3s ease in, transform .3s ease in, display .3s allow-discrete;
+
     }
 
-    .row-notice-stack.hidden {
-      display: none !important;
-    }
 
     /* Pill group */
     .pill-group {
@@ -1211,6 +1227,9 @@
       padding: var(--space-8) var(--space-16);
       font-size: var(--font-size-xs);
       align-items: center;
+      transition: opacity .3s ease, transform .3s ease, display .3s allow-discrete;
+      opacity: 1;
+      transform: scale(1);
     }
 
     .notice:first-of-type {
@@ -1263,6 +1282,7 @@
       min-width: 24px;
       align-items: center;
       justify-content: center;
+      transition: all 0.3s ease;
     }
 
     /* --------------------------------
@@ -1365,7 +1385,17 @@
       position-anchor: --card-pr;
     }
 
+    .signature-pad-container.tooltip-trigger:hover~.sig-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0.12s;
 
+    }
+
+    .signature-pad-container.has-signature:hover~.sig-tooltip {
+      opacity: 0;
+      visibility: hidden;
+    }
 
     .sig-tooltip,
     .sec-tooltip {
@@ -1387,6 +1417,10 @@
       line-height: var(--line-height-base);
       filter: drop-shadow(5px 5px 5px #00000080);
       overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 10;
+      transition: opacity 0.3s, visibility 0s linear 0.3s;
     }
 
     .sig-tooltip::after,
@@ -1402,7 +1436,6 @@
       border-color: var(--color-info) transparent transparent transparent;
     }
 
-
     .sig-tooltip ul {
       padding-left: 1em;
       margin: 0;
@@ -1413,6 +1446,21 @@
       gap: var(--gap-md);
       font-size: var(--font-size-sm);
       align-items: center;
+    }
+
+    @starting-style {
+
+      .notice:not(.hidden),
+      .row-notice-stack:not(.hidden) {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      .notice,
+      .row-notice-stack {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     @media (max-width: 580px) {
@@ -1861,7 +1909,7 @@
       padding: var(--gap-sm) var(--gap-md);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
       min-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
@@ -1875,7 +1923,7 @@
     }
 
     .btn:active {
-      transform: scale(0.98) !important;
+      transform: scale(0.98);
     }
 
     /* Icon press feedback shared by every icon button */
@@ -1995,6 +2043,8 @@
        -------------------------------- */
     .hidden {
       display: none;
+      opacity: 0;
+      transform: scale(0);
     }
 
     .seal {
@@ -2020,7 +2070,8 @@
   <div id="app"></div>
   <footer>
 
-    <a href="./CHECKFORM_DOC.html">Check &amp; Review Form Documentation</a>
+    <a href="https://hydroshare.bchydro.bc.ca/sites/de/SiteAssets/html/CHECKFORM_DOC.html">Check &amp; Review Form
+      Documentation</a>
     <p>Please report issues to
       <a href="mailto:kan.tang@bchydro.com" class="contact">Kan Tang</a>
     </p>
@@ -3219,7 +3270,7 @@
           ),
           el(
             'div',
-            { class: 'sig-tooltip', id: p + 'SigTooltip', popover: 'auto' },
+            { class: 'sig-tooltip', id: p + 'SigTooltip' },
             el(
               'ul',
               null,
@@ -3579,7 +3630,7 @@
               })
             )
           ),
-          el('div', { class: 'sec-tooltip', id: 'prTooltip', popover: 'auto' },
+          el('div', { class: 'sec-tooltip', id: 'prTooltip' },
             el('span',
               { class: 'tooltip-text' },
               icon('info'),
@@ -3654,7 +3705,7 @@
                 ),
                 el(
                   'div',
-                  { class: 'sig-tooltip', id: 'irSigTooltip', popover: 'auto' },
+                  { class: 'sig-tooltip', id: 'irSigTooltip' },
                   el(
                     'ul',
                     null,
@@ -3822,14 +3873,14 @@
         // Create the first script element (external gtag.js)
         const script1 = document.createElement('script');
         script1.async = true;
-        script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-MYQM69XE6F';
+        script1.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-5TNR65T5';
 
         // Create the second script element (inline configuration)
         const script2 = document.createElement('script');
         script2.textContent = `window.dataLayer = window.dataLayer || [];
           function gtag() { dataLayer.push(arguments); }
           gtag('js', new Date());
-          gtag('config', 'G-MYQM69XE6F');
+          gtag('config', 'GTM-5TNR65T5');
         `;
 
         // Snapshots must not re-run analytics when opened, so these are marked as runtime assets.
@@ -4024,7 +4075,6 @@
       init () {
         if (this.#canvas) { this.#setupCanvasDrawing(); }
         this.#bindUploadControls();
-        this.#setupTooltip();
       }
 
       // ---------- Tabs ----------
@@ -4163,9 +4213,9 @@
           if (dataUrl) img.src = dataUrl;
           else img.removeAttribute('src');
           area.classList.toggle('has-signature', !!dataUrl);
+          container.classList.toggle('has-signature', !!dataUrl);
+
         });
-        const tooltip = getById(container.getAttribute('aria-describedby'));
-        if (dataUrl && tooltip?.matches(':popover-open')) tooltip.hidePopover();
         const tabBtn = container.querySelector(`.btn-sig-tab[data-tab="${dataUrl ? tab : 'upload'}"]`);
         if (tabBtn) this.setTab(tabBtn);
       }
@@ -4274,53 +4324,6 @@
         return true;
       }
 
-      // ---------- Signature Tooltip ----------
-      /**
-       * Attaches delayed show and hide handlers to tooltip triggers and their popovers.
-       * Signature tooltips are suppressed while their container has a signature.
-       * @returns {void}
-       */
-      #setupTooltip () {
-        const
-          SHOW_DELAY = 150,
-          HIDE_DELAY = 100;
-
-        for (const trigger of document.querySelectorAll('.tooltip-trigger')) {
-
-          const tooltip = document.getElementById(trigger.getAttribute('aria-describedby'));
-
-          let showTimer, hideTimer;
-
-          const show = () => {
-            clearTimeout(hideTimer);
-            clearTimeout(showTimer);
-            showTimer = setTimeout(() => {
-              if (trigger.matches('.signature-pad-container') && trigger.querySelector('.has-signature')) return;
-              tooltip?.showPopover();
-            }, SHOW_DELAY);
-          }
-
-          const hide = () => {
-            clearTimeout(showTimer);
-            // A delay before hiding lets the pointer travel onto the tooltip
-            // itself without it disappearing (WCAG 1.4.13: content must be hoverable)
-            hideTimer = setTimeout(() => {
-              if (tooltip?.matches(':popover-open')) tooltip.hidePopover();
-            }, HIDE_DELAY);
-          }
-
-          trigger.addEventListener('mouseenter', show);
-          trigger.addEventListener('mouseleave', hide);
-          // focusin/focusout bubble, so focusing a control inside the container shows its tooltip.
-          trigger.addEventListener('focusin', show);
-          trigger.addEventListener('focusout', hide);
-
-          // Keep the tooltip open while the pointer is over it
-          tooltip?.addEventListener('mouseenter', () => clearTimeout(hideTimer));
-          tooltip?.addEventListener('mouseleave', hide);
-
-        }
-      }
 
       // ---------- Modal ----------
 
@@ -5934,6 +5937,7 @@
         if (this.#noticeCache.get(stack) === html) return;
         this.#noticeCache.set(stack, html);
         stack.innerHTML = html;
+
         stack.classList.toggle('hidden', !html);
       }
 

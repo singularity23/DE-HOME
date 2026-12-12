@@ -8,7 +8,7 @@
   <meta name="author" content="Kan Tang">
   <title>Distribution Engineering Check Form</title>
   <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23046a38'/><path d='M8 17l5.5 5.5L24 11' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+        href="data:image/png;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/vbeH9S5P6HQtSjW0LUi7M2xI+3PtCjX07k8pfPtwysAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA07k/pda5FP/QsgD/zK4A/82wAP/NsAD/za8A/8+xAP/WuA//0rtCsQAAAAAAAAAAAAAAAAAAAAAAAAAA0rg1ztO1AP/MrgD/0rk//+LSj//KrAD/y60A/93KeP/axWj/y60A/9O0AP/OuDHYAAAAAAAAAAAAAAAA1LxFqdO1AP/MrwD/yqwA/+PUlP/59uf/yaoA/8mrAP/v5sL/7uS//8mrAP/MrwD/0rQA/9O6P7YAAAAA+PHOJde5E//MrwD/zK8A/8mqAP/x6sz//////8ipAP/IqQD/9/Pi//v57//IqQD/zK8A/8yvAP/WuAz/6NucOdG5N6LQswD/zK8A/8yvAP/IqAD//v76///////QtSr/yKgA////////////zbAC/8yuAP/MrwD/0LIA/9C5N6/MsRfZzK0A/8qrAP/IqQD/1b1K////////////2sZr/8+zHP///////////+DPhf/HpwD/yqsA/8usAP/Lrg7k69ef6uvZnP/s3ar/8ufE//////////////////79+f/9+vP/////////////////9OrL/+7fsf/t3qv/7uGy8LPdwemx3cL/t9/I/83o2f/////////////////+////+/39/////////////////9Xs3/+33sf/sNzA/7DcwPFRsnDcOa9d/zitXP8uq1b/ccCJ////////////ismc/1i3df///////////53RrP8oqlL/OK1c/zmvXf9OtGzkX7d8oEa0Z/9FsWX/RbFl/y2qVv/7/f3//////1q4dv8sqlb///////////9Ks2v/Q7Bj/0WxZf9FtGb/YLp8rt748SdOum7/RbFl/0WxZf81rFr/zufW//////8xq1j/MatX/+n07f/t9vD/L6tW/0WxZf9FsWX/Tbtu/6vZwjcAAAAAZbuEpkW3Z/9FsWX/Pa5f/5nQqf/t9vH/MqtY/zatW//O59b/vuDI/zitXP9FsWX/RbZm/2m8g7gAAAAAAAAAAAAAAABiu37QRbdn/0OwY/9VtnL/pdWz/zyuX/8+r2D/ks2j/3bCjP9AsGH/RbZm/1+5e9sAAAAAAAAAAAAAAAAAAAAAAAAAAGm9hqdPu2//RLRk/zuwXv9EsWT/RLFk/z2wYP9As2L/T7tw/2u8hrQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7/f+IWe7g6NdtnjaVLd18Ve0cvBduXnbZ7yCqNTs5ioAAAAAAAAAAAAAAAAAAAAA8A8AAOAHAADAAwAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAMADAADgBwAA8A8AAA==">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://www.googletagmanager.com/">
@@ -270,6 +270,8 @@
       -webkit-font-smoothing: antialiased;
       pointer-events: none;
       font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+      transition: all 0.3s ease;
+
     }
 
     /* --------------------------------
@@ -365,7 +367,7 @@
        -------------------------------- */
     .progress-strip {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2pt solid var(--border);
       padding: var(--space-12) var(--space-16);
       margin-bottom: var(--gap-lg);
       position: relative;
@@ -442,7 +444,7 @@
        6. Cards & Sections
        -------------------------------- */
     .card {
-      border: 1px solid var(--border);
+      border: 2pt solid var(--border);
       margin-bottom: var(--gap-lg);
       background: var(--surface);
       position: relative;
@@ -558,6 +560,13 @@
 
     .sec-head:not(.open) {
       border-bottom-color: transparent;
+    }
+
+    .sec-head.tooltip-trigger:hover~.sec-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0.12s;
+
     }
 
     .sec-head:hover {
@@ -735,6 +744,7 @@
       appearance: none;
       -webkit-appearance: none;
       min-height: var(--touch-min);
+      max-height: var(--touch-min);
     }
 
     input:valid,
@@ -825,7 +835,7 @@
     .date-icon-wrap .material-symbols-sharp,
     .select-wrapper .material-symbols-sharp {
       position: absolute;
-      right: 9px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       pointer-events: none;
@@ -915,7 +925,8 @@
     }
 
     .role-selector input[type='radio']:not(:checked)+label:hover {
-      background: var(--header-bg);
+      background: color-mix(in srgb, var(--color-primary) 80%, var(--surface));
+      color: var(--color-secondary);
     }
 
     .role-selector input[type='radio']:checked+label {
@@ -978,7 +989,9 @@
     }
 
     .risk-btn:not(.active):hover {
-      background: color-mix(in srgb, var(--risk-bg) 50%, var(--surface));
+      background: color-mix(in srgb, var(--risk-bg) 80%, var(--surface));
+      color: var(--risk-color);
+
     }
 
     /* Collapse shared borders between adjacent buttons */
@@ -1006,7 +1019,10 @@
       min-width: 0;
       border-bottom: 1px solid var(--border-soft);
       transition: background-color 0.2s ease;
+
     }
+
+
 
     .reference {
       padding: var(--space-12) var(--space-16);
@@ -1070,11 +1086,12 @@
       flex-direction: column;
       gap: var(--gap-sm);
       margin: var(--gap-sm) 0 0;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity .3s ease in, transform .3s ease in, display .3s allow-discrete;
+
     }
 
-    .row-notice-stack.hidden {
-      display: none !important;
-    }
 
     /* Pill group */
     .pill-group {
@@ -1114,7 +1131,7 @@
       transition: background-color 0.2s ease, color 0.2s ease;
       text-align: center;
       background: var(--surface);
-      min-width: 48px;
+      min-width: 44px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
@@ -1148,7 +1165,7 @@
     }
 
     .pill-group label:hover {
-      background: color-mix(in srgb, var(--pill-bg) 50%, var(--surface));
+      background: color-mix(in srgb, var(--pill-bg) 80%, var(--surface));
     }
 
     .pill-group input[type='radio']:checked+label {
@@ -1160,7 +1177,7 @@
 
     /* Yes/No only variant (no N/A column) */
     .pill-group--yes-no .pill-slot-empty {
-      width: 48px;
+      width: 44px;
       color: transparent;
       white-space: nowrap;
       pointer-events: none;
@@ -1205,6 +1222,9 @@
       padding: var(--space-8) var(--space-16);
       font-size: var(--font-size-xs);
       align-items: center;
+      transition: opacity .3s ease, transform .3s ease, display .3s allow-discrete;
+      opacity: 1;
+      transform: scale(1);
     }
 
     .notice:first-of-type {
@@ -1257,6 +1277,8 @@
       min-width: 24px;
       align-items: center;
       justify-content: center;
+      transition: all 0.3s ease;
+
     }
 
     /* --------------------------------
@@ -1359,7 +1381,17 @@
       position-anchor: --card-pr;
     }
 
+    .signature-pad-container.tooltip-trigger:hover~.sig-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0.12s;
 
+    }
+
+    .signature-pad-container.has-signature:hover~.sig-tooltip {
+      opacity: 0;
+      visibility: hidden;
+    }
 
     .sig-tooltip,
     .sec-tooltip {
@@ -1381,10 +1413,14 @@
       line-height: var(--line-height-base);
       filter: drop-shadow(5px 5px 5px #00000080);
       overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 10;
+      transition: opacity 0.3s, visibility 0s linear 0.3s;
+
     }
 
-    .sig-tooltip::after,
-    .sec-tooltip::after {
+    .sig-tooltip::after {
       content: " ";
       position: absolute;
       top: 100%;
@@ -1394,6 +1430,18 @@
       border-width: 10px;
       border-style: solid;
       border-color: var(--color-info) transparent transparent transparent;
+    }
+
+    .sec-tooltip::after {
+      content: " ";
+      position: absolute;
+      bottom: 100%;
+      /* At the bottom of the tooltip */
+      left: 50%;
+      margin-left: -5px;
+      border-width: 10px;
+      border-style: solid;
+      border-color: transparent transparent var(--color-info) transparent;
     }
 
 
@@ -1407,6 +1455,21 @@
       gap: var(--gap-md);
       font-size: var(--font-size-sm);
       align-items: center;
+    }
+
+    @starting-style {
+
+      .notice:not(.hidden),
+      .row-notice-stack:not(.hidden) {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      .notice,
+      .row-notice-stack {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     @media (max-width: 580px) {
@@ -1898,7 +1961,7 @@
       gap: var(--gap-lg);
       padding: var(--space-12) var(--space-16);
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2pt solid var(--border);
       margin-top: var(--gap-lg);
       align-items: center;
       position: relative;
@@ -2044,6 +2107,8 @@
        -------------------------------- */
     .hidden {
       display: none;
+      opacity: 0;
+      transform: scale(0);
     }
 
     .seal {
@@ -2069,7 +2134,8 @@
   <div id="app"></div>
   <footer>
 
-    <a href="./CHECKFORM_DOC.html">Check &amp; Review Form Documentation</a>
+    <a href="https://hydroshare.bchydro.bc.ca/sites/de/SiteAssets/html/CHECKFORM_DOC.html">Check &amp; Review Form
+      Documentation</a>
     <p>Please report issues to
       <a href="mailto:kan.tang@bchydro.com" class="contact">Kan Tang</a>
     </p>
@@ -3268,7 +3334,7 @@
           ),
           el(
             'div',
-            { class: 'sig-tooltip', id: p + 'SigTooltip', popover: 'auto' },
+            { class: 'sig-tooltip', id: p + 'SigTooltip' },
             el(
               'ul',
               null,
@@ -3628,7 +3694,7 @@
               })
             )
           ),
-          el('div', { class: 'sec-tooltip', id: 'prTooltip', popover: 'auto' },
+          el('div', { class: 'sec-tooltip', id: 'prTooltip' },
             el('span',
               { class: 'tooltip-text' },
               icon('info'),
@@ -3703,7 +3769,7 @@
                 ),
                 el(
                   'div',
-                  { class: 'sig-tooltip', id: 'irSigTooltip', popover: 'auto' },
+                  { class: 'sig-tooltip', id: 'irSigTooltip' },
                   el(
                     'ul',
                     null,
@@ -3871,14 +3937,14 @@
         // Create the first script element (external gtag.js)
         const script1 = document.createElement('script');
         script1.async = true;
-        script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-MYQM69XE6F';
+        script1.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-5TNR65T5';
 
         // Create the second script element (inline configuration)
         const script2 = document.createElement('script');
         script2.textContent = `window.dataLayer = window.dataLayer || [];
           function gtag() { dataLayer.push(arguments); }
           gtag('js', new Date());
-          gtag('config', 'G-MYQM69XE6F');
+          gtag('config', 'GTM-5TNR65T5');
         `;
 
         // Snapshots must not re-run analytics when opened, so these are marked as runtime assets.
@@ -4073,7 +4139,7 @@
       init () {
         if (this.#canvas) { this.#setupCanvasDrawing(); }
         this.#bindUploadControls();
-        this.#setupTooltip();
+        //this.#setupTooltip();
       }
 
       // ---------- Tabs ----------
@@ -4212,9 +4278,8 @@
           if (dataUrl) img.src = dataUrl;
           else img.removeAttribute('src');
           area.classList.toggle('has-signature', !!dataUrl);
+          container.classList.toggle('has-signature', !!dataUrl);
         });
-        const tooltip = getById(container.getAttribute('aria-describedby'));
-        if (dataUrl && tooltip?.matches(':popover-open')) tooltip.hidePopover();
         const tabBtn = container.querySelector(`.btn-sig-tab[data-tab="${dataUrl ? tab : 'upload'}"]`);
         if (tabBtn) this.setTab(tabBtn);
       }
@@ -4321,54 +4386,6 @@
           if (this.#host.isSectionActive(getById(`card-${prefix}`)) && !this.isEnabledByComments(prefix)) return false;
         }
         return true;
-      }
-
-      // ---------- Signature Tooltip ----------
-      /**
-       * Attaches delayed show and hide handlers to tooltip triggers and their popovers.
-       * Signature tooltips are suppressed while their container has a signature.
-       * @returns {void}
-       */
-      #setupTooltip () {
-        const
-          SHOW_DELAY = 150,
-          HIDE_DELAY = 100;
-
-        for (const trigger of document.querySelectorAll('.tooltip-trigger')) {
-
-          const tooltip = document.getElementById(trigger.getAttribute('aria-describedby'));
-
-          let showTimer, hideTimer;
-
-          const show = () => {
-            clearTimeout(hideTimer);
-            clearTimeout(showTimer);
-            showTimer = setTimeout(() => {
-              if (trigger.matches('.signature-pad-container') && trigger.querySelector('.has-signature')) return;
-              tooltip?.showPopover();
-            }, SHOW_DELAY);
-          }
-
-          const hide = () => {
-            clearTimeout(showTimer);
-            // A delay before hiding lets the pointer travel onto the tooltip
-            // itself without it disappearing (WCAG 1.4.13: content must be hoverable)
-            hideTimer = setTimeout(() => {
-              if (tooltip?.matches(':popover-open')) tooltip.hidePopover();
-            }, HIDE_DELAY);
-          }
-
-          trigger.addEventListener('mouseenter', show);
-          trigger.addEventListener('mouseleave', hide);
-          // focusin/focusout bubble, so focusing a control inside the container shows its tooltip.
-          trigger.addEventListener('focusin', show);
-          trigger.addEventListener('focusout', hide);
-
-          // Keep the tooltip open while the pointer is over it
-          tooltip?.addEventListener('mouseenter', () => clearTimeout(hideTimer));
-          tooltip?.addEventListener('mouseleave', hide);
-
-        }
       }
 
       // ---------- Modal ----------
@@ -6361,7 +6378,7 @@
        */
       #isUnderlineHidden (el) {
 
-        if (el.closest('.hidden, [hidden]')) return true;
+        if (el.closest('.sec-body.hidden')) return true;
         const card = el.closest('.card');
         if (card && !this.isSectionActive(card)) return true;
         const ctrl = el.previousElementSibling;
