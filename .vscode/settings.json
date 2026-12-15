@@ -53,5 +53,6 @@
   },
   "[markdown]": {
     "editor.defaultFormatter": "yzhang.markdown-all-in-one"
-  }
+  },
+  "livePreview.defaultPreviewPath": "/sites/de/SiteAssets/html/DE_Check_Review_Form.html"
 }

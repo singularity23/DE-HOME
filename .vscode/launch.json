@@ -1,6 +1,5 @@
 {
   "configurations": [
-  
     {
       "name": "Launch Chrome",
       "request": "launch",
@@ -9,10 +8,16 @@
       "webRoot": "/sites/de/SiteAssets/html/"
     },
     {
+      "type": "msedge",
+      "request": "attach",
+      "name": "Attach to browser",
+      "port": 9222
+    },
+    {
       "type": "chrome",
       "name": "CheckForm",
       "request": "launch",
-      "url": "http://127.0.0.1:5596/sites/de/SiteAssets/html/CheckForm.html"
+      "url": "http://127.0.0.1:9222/sites/de/SiteAssets/html/DE_Check_Review_Form.html"
     }
   ]
 }

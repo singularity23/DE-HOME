@@ -1232,6 +1232,8 @@
       transition: opacity .3s ease, transform .3s ease, display .3s allow-discrete;
       opacity: 1;
       transform: scale(1);
+      border-width: 2pt;
+      border-style: solid;
     }
 
     .notice:first-of-type {
@@ -1305,20 +1307,24 @@
     .notice.warn,
     .notice.info {
       background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
+      border-color: var(--warn-border);
       color: var(--warn);
     }
 
     .notice.success {
       background: var(--low-bg);
-      border: 1px solid var(--color-success);
+      border-color: var(--color-success);
       color: var(--color-success);
     }
 
     .notice.error {
       background: var(--error-bg);
-      border: 1px solid var(--error-border);
+      border-color: var(--error-border);
       color: var(--error);
+    }
+
+    .notice.row-notice {
+      border-width: 1px;
     }
 
     .notice-actions {
@@ -2160,7 +2166,7 @@
       outline-offset: 4px;
     }
 
-    /* 1.8 and 1.10 answered from the risk level */
+    /* 1.2 answered from the risk level */
     .check-row.is-derived .check-text::after {
       content: ' Set by risk level';
       display: block;
@@ -2291,6 +2297,8 @@
 
     const CONFIG = Object.freeze({
       SC_ITEMS: [
+        'I am a Professional Registrant who is appropriately qualified with current expertise in the discipline and type of work to self-check.',
+        'Work is defined as "High-Risk".',
         'Meets client/user objectives and requirements?',
         'Meets construction/operation requirements?',
         'Uses relevant field observations and data?',
@@ -2298,10 +2306,7 @@
         'Meets BCH format and template standards?',
         'Includes standard BCH waivers/disclaimers?',
         'Uses correct calculations / up-to-date software?',
-        'Work is deemed as "Low-Risk".',
         'Work is a non-standard structural design.',
-        'Work is defined as "High-Risk".',
-        'I am a Professional Registrant who is appropriately qualified with current expertise in the discipline and type of work to self-check.',
         'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
       DS_ITEMS: [
@@ -2353,18 +2358,17 @@
       }),
 
       /**
-       * Expected answers to Self-Check questions 1.8 and 1.10 for each risk level.
-       *   1.8  "Work is deemed Low-Risk..."  -> Yes only for low risk
-       *   1.10 "Work is defined as High-Risk" -> Yes only for high risk
+       * Expected answer to Self-Check question 1.2 for each risk level.
+       *   1.2 "Work is defined as High-Risk" -> Yes only for high risk
        */
       RISK_MAP: Object.freeze({
-        low: { sc8: 'yes', sc10: 'no' },
-        medium: { sc8: 'no', sc10: 'no' },
-        high: { sc8: 'no', sc10: 'yes' },
+        low: { sc2: 'no' },
+        medium: { sc2: 'no' },
+        high: { sc2: 'yes' },
       }),
       /** Question numbers (1-based) per section that only offer Yes / No (N/A is disabled). */
       BINARY_QUESTIONS: {
-        sc: new Set([8, 9, 10, 11, 12]),
+        sc: new Set([1, 2, 10, 11]),
         ch: new Set([1, 11]),
         pr: new Set([10]),
       },
@@ -3586,7 +3590,7 @@
                 required: true,
               }),
               this.textCell('ds-cell', 'supervisor', 'Direct Supervisor', 'direct-supervisor', {
-                placeholder: 'Only for an EIT, or when 1.11 is No',
+                placeholder: 'Only for an EIT, or when 1.1 is No',
                 autocomplete: 'name',
                 disabled: true,
               }),
@@ -5548,7 +5552,7 @@
       elements;
       sectionConfig;
       isRestored = false;
-      /** Radio answers by section and question number, for example formState.sc[8] === 'yes'. */
+      /** Radio answers by section and question number, for example formState.sc[2] === 'yes'. */
       formState = { sc: {}, ds: {}, ch: {}, pr: {}, ir: {} };
 
       // Internals
@@ -5689,9 +5693,9 @@
           directSuper: getById('direct-supervisor'),
           minCheckLevel: getById('minCheckLevel'),
           riskBtns: document.querySelectorAll('.risk-btn'),
-          sc11No: null,
-          sc11Yes: null,
-          sc9Yes: null,
+          sc1No: null,
+          sc1Yes: null,
+          sc10Yes: null,
           scRoleEng: getById('sc_role_eng'),
           chCYes: getById('ch_c_yes'),
           chCNa: getById('ch_c_na'),
@@ -5763,23 +5767,23 @@
        * @returns {void}
        */
       cacheRowRadios () {
-        this.elements.sc11No = getById('sc11_no');
-        this.elements.sc11Yes = getById('sc11_yes');
-        this.elements.sc9Yes = getById('sc9_yes');
+        this.elements.sc1No = getById('sc1_no');
+        this.elements.sc1Yes = getById('sc1_yes');
+        this.elements.sc10Yes = getById('sc10_yes');
       }
 
       /**
-       * @returns {boolean} True when Self-Check question 1.11 is answered "No".
+       * @returns {boolean} True when Self-Check question 1.1 is answered "No".
        */
-      isSc11No () {
-        return this.elements.sc11No?.checked ?? false;
+      isSc1No () {
+        return this.elements.sc1No?.checked ?? false;
       }
 
       /**
-       * @returns {boolean} True when Self-Check question 1.9 is answered "Yes".
+       * @returns {boolean} True when Self-Check question 1.10 is answered "Yes".
        */
-      isSc9Yes () {
-        return this.elements.sc9Yes?.checked ?? false;
+      isSc10Yes () {
+        return this.elements.sc10Yes?.checked ?? false;
       }
 
       /**
@@ -5843,19 +5847,19 @@
         this.#sig.refreshPreviews();
         // Lock Check / Peer / Independent signatures and colour their prompts from the start.
         ['ch', 'pr', 'ir'].forEach(prefix => this.#sig.updateGating(prefix));
-        this.#refreshState({ resetSc11: !this.isRestored });
+        this.#refreshState({ resetSc1: !this.isRestored });
         this.#offerDraftRestore();
       }
 
       /**
-       * Answers 1.8 ("Low-Risk") and 1.10 ("High-Risk") from the chosen risk level and locks the
-       * other option, so these answers can never contradict it. With no level they are freed.
+       * Answers 1.2 ("High-Risk") from the chosen risk level and locks the other option,
+       * so the answer can never contradict it. With no level it is freed.
        * @returns {void}
        */
       #applyRiskAnswers () {
         const level = this.getActiveRiskLevel();
         const expected = level ? CONFIG.RISK_MAP[level] : null;
-        for (const n of [8, 10]) {
+        for (const n of [2]) {
           const key = `sc${n}`;
           const radios = queryAll(`input[type="radio"][name="${key}"]`).filter(r => r.value !== 'na');
           const row = radios[0]?.closest('.check-row');
@@ -5880,11 +5884,11 @@
 
       /**
        * Refreshes derived state once after bulk or role mutations.
-       * @param {{resetSc11?: boolean}} [options] Whether to preset the role-dependent answer.
+       * @param {{resetSc1?: boolean}} [options] Whether to preset the role-dependent answer.
        * @returns {void}
        */
-      #refreshState ({ resetSc11 = false } = {}) {
-        this.#applyRoleLabels(resetSc11);
+      #refreshState ({ resetSc1 = false } = {}) {
+        this.#applyRoleLabels(resetSc1);
         this.#applyRiskAnswers();
         this.#syncPorName();
         this.#hydrateFormStateFromDom();
@@ -6145,7 +6149,7 @@
         const target = e.target;
         this.#markDirty(target);
         if (LINKED_NAME_IDS.has(target.id)) {
-          const showDs = this.isSc11No() || this.isEitRole();
+          const showDs = this.isSc1No() || this.isEitRole();
           if ((target.id === 'engineer' || target.id === 'sc-name') && !showDs) {
             this.syncLinkedFields(target, this.elements.scName, this.elements.engineer);
           } else if ((target.id === 'direct-supervisor' || target.id === 'sc-name') && showDs) {
@@ -6197,7 +6201,7 @@
         const m = ROW_NAME_RE.exec(name);
         if (m) this.formState[m[1]][parseInt(m[2], 10)] = radio.value;
 
-        if (name === 'sc11' || name === 'sc_role') {
+        if (name === 'sc1' || name === 'sc_role') {
           this.updateRoleLabels(name === 'sc_role');
           return;
         }
@@ -6258,7 +6262,7 @@
       // ---------- Notices ----------
 
       /**
-       * Calculates the risk notices for rows 1.8 to 1.11. Does not change the DOM or form state.
+       * Calculates the risk notices for rows 1.1, 1.2 and 1.10. Does not change the DOM or form state.
        * @param {{answers: Object<number,string>, level: string|null, isEit: boolean}} input
        * @returns {{noticesByQuestion: Object<number, Array<{message: string, type: 'warn'|'error'}>>, hasErrors: boolean}}
        */
@@ -6275,39 +6279,39 @@
             }]
             : [];
 
-        const notices = { 8: mismatch(8, 'sc8'), 9: [], 10: mismatch(10, 'sc10'), 11: [] };
+        const notices = { 1: [], 2: mismatch(2, 'sc2'), 10: [] };
 
-        if (answers[9] === 'yes') {
-          notices[9].push({
-            message: `<b>Action required:</b> Question 1.9 is "Yes". The <b>POR</b> must complete the
+        if (answers[10] === 'yes') {
+          notices[10].push({
+            message: `<b>Action required:</b> Question 1.10 is "Yes". The <b>POR</b> must complete the
           <b>Section 3 - Check</b> and the <b>Section 5 - Independent Structural Review</b>.`, type: 'warn'
           });
           if (level === 'low') {
-            notices[9].push({
+            notices[10].push({
               message: `<b>Correction required:</b> This is a non-standard application -
           the Risk Level should <b>not</b> be <b>Low</b>.`, type: 'error'
             });
           }
         }
 
-        if (answers[10] === 'yes') {
-          notices[10].push({
-            message: `<b>Action required:</b> Question 1.10 is "Yes". The <b>POR</b> must complete this
+        if (answers[2] === 'yes') {
+          notices[2].push({
+            message: `<b>Action required:</b> Question 1.2 is "Yes". The <b>POR</b> must complete this
           check form and the <a
             href="https://bchydro.sharepoint.com/:w:/r/sites/engineering/_layouts/15/Doc.aspx?sourcedoc=%7BDD95345A-E0B9-4688-AA48-84340AF91339%7D&file=High-Risk%20Work%20Independent%20Review%20Record.docx&action=default&mobileredirect=true"
             target="_blank" rel="noopener noreferrer"><strong>High Risk Work Independent Review Record</strong></a>.`, type: 'warn'
           });
         }
 
-        if (isEit && answers[11] === 'yes') {
-          notices[11].push({
+        if (isEit && answers[1] === 'yes') {
+          notices[1].push({
             message: `<b>Correction Required:</b> As an EIT for this work type, direct supervision from an
           experienced individual is required. Expected <b> "No" </b> for this question.`, type: 'error'
           });
         }
-        if (answers[11] === 'no') {
-          notices[11].push({
-            message: `<b>Action required:</b> Question 1.11 is "No". As an EIT/Unqualified Engineer for
+        if (answers[1] === 'no') {
+          notices[1].push({
+            message: `<b>Action required:</b> Question 1.1 is "No". As an EIT/Unqualified Engineer for
           this work type, direct supervision is required. The <b>POR / Direct Supervisor</b> must also complete the
           <b>Section 2 - Direct Supervision</b>.`, type: 'warn'
           });
@@ -6319,13 +6323,13 @@
         return { noticesByQuestion: notices, hasErrors };
       }
       /**
-       * Compares Self-Check answers with the chosen risk level and shows notices on rows 1.8 to 1.11.
+       * Compares Self-Check answers with the chosen risk level and shows notices on rows 1.1, 1.2 and 1.10.
        * Also sets `#inconsistent`, which blocks PDF export until the answers are corrected.
        * Rules:
-       *   1.8 and 1.10 must match RISK_MAP for the active level (N/A is ignored).
-       *   1.9 = Yes needs a Check and an Independent Structural Review, and cannot be Low risk.
-       *   1.10 = Yes needs the High Risk Work Independent Review Record.
-       *   1.11 = Yes is not allowed for an EIT; 1.11 = No means Direct Supervision is required.
+       *   1.1 = Yes is not allowed for an EIT; 1.1 = No means Direct Supervision is required.
+       *   1.2 must match RISK_MAP for the active level (N/A is ignored).
+       *   1.2 = Yes needs the High Risk Work Independent Review Record.
+       *   1.10 = Yes needs a Check and an Independent Structural Review, and cannot be Low risk.
        * @returns {void}
        */
       showRiskConsistencyNotices () {
@@ -6373,12 +6377,12 @@
       /**
        * Works out which sections to show from the current answers.
        * Rules:
-       *   showDs      Direct Supervision: 1.11 is "No", or the role is EIT.
+       *   showDs      Direct Supervision: 1.1 is "No", or the role is EIT.
        *   showCheck   Check: minimum level is "Check", or risk is High.
        *   showPeer    Peer Review: any "No" in the Check, or a risk level is set, or the minimum
        *               level is Peer Review / Type 1 Independent Review.
        *   openS4      Open Peer Review: any "No" in the Check, or minimum level is Peer Review.
-       *   openS5      Independent Review: 1.9 is "Yes" and risk is not Low.
+       *   openS5      Independent Review: 1.10 is "Yes" and risk is not Low.
        *   finalShown  Section 6: risk is High.
        * @returns {{showDs: boolean, showCheck: boolean, showPeer: boolean, openS4: boolean, openS5: boolean, showChNotice: boolean, finalShown: boolean}}
        */
@@ -6391,11 +6395,11 @@
         const [chHasNo, prefix] = this.rowHasAnswer(this.elements.chRows, 'no');
 
         return {
-          showDs: this.isSc11No() || isEit,
+          showDs: this.isSc1No() || isEit,
           showCheck: minLevel === 'Check' || isHighRisk,
           showPeer: chHasNo || !!risk || minLevel === 'Peer Review' || minLevel === 'Type 1 Independent Review Required',
           openS4: chHasNo || minLevel === 'Peer Review',
-          openS5: !isLowRisk && this.isSc9Yes(),
+          openS5: !isLowRisk && this.isSc10Yes(),
           showChNotice: chHasNo,
           noticePrefix: prefix,
           finalShown: isHighRisk,
@@ -6523,7 +6527,7 @@
       setDirectSuperRequired (required) {
         this.#setEnabledRequired(this.elements.directSuper, required);
         if (this.elements.directSuper) {
-          this.elements.directSuper.placeholder = required ? 'First and last name' : 'Only for an EIT, or when 1.11 is No';
+          this.elements.directSuper.placeholder = required ? 'First and last name' : 'Only for an EIT, or when 1.1 is No';
         }
       }
 
@@ -6567,26 +6571,26 @@
       }
 
       /**
-       * Applies the chosen role and refreshes dependent state, optionally presetting question 1.11.
-       * An EIT always starts with 1.11 = "No" (direct supervision required).
-       * @param {boolean} [resetSc11=true] True to reset the 1.11 answer to match the role.
+       * Applies the chosen role and refreshes dependent state, optionally presetting question 1.1.
+       * An EIT always starts with 1.1 = "No" (direct supervision required).
+       * @param {boolean} [resetSc1=true] True to reset the 1.1 answer to match the role.
        * @returns {void}
        */
-      updateRoleLabels (resetSc11 = true) {
-        this.#refreshState({ resetSc11 });
+      updateRoleLabels (resetSc1 = true) {
+        this.#refreshState({ resetSc1 });
       }
 
       /**
        * Updates role labels and presets without triggering another refresh.
-       * @param {boolean} resetSc11 Whether to preset question 1.11.
+       * @param {boolean} resetSc1 Whether to preset question 1.1.
        * @returns {void}
        */
-      #applyRoleLabels (resetSc11) {
+      #applyRoleLabels (resetSc1) {
         const isEit = this.isEitRole();
-        const { sc11No, sc11Yes, engLabel, engInput } = this.elements;
-        if (resetSc11) {
-          if (sc11No) sc11No.checked = isEit;
-          if (sc11Yes) sc11Yes.checked = false;
+        const { sc1No, sc1Yes, engLabel, engInput } = this.elements;
+        if (resetSc1) {
+          if (sc1No) sc1No.checked = isEit;
+          if (sc1Yes) sc1Yes.checked = false;
         }
         setText(engLabel, isEit ? 'Engineer-in-Training' : 'Engineer');
         if (engInput) engInput.placeholder = 'First and last name';
@@ -6599,7 +6603,7 @@
        * @returns {void}
        */
       #syncPorName () {
-        const showDs = this.isSc11No() || this.isEitRole();
+        const showDs = this.isSc1No() || this.isEitRole();
         if (showDs === this.#lastShowDs) return;
         const first = this.#lastShowDs === null;
         this.#lastShowDs = showDs;
@@ -6950,7 +6954,7 @@
         const gatedPrefix = { s3: 'ch', s4: 'pr', s5: 'ir' }[sectionId];
         if (gatedPrefix) this.#sig.setEnabled(gatedPrefix, false);
 
-        this.#refreshState({ resetSc11: sec.contains(this.elements.scRoleEng) });
+        this.#refreshState({ resetSc1: sec.contains(this.elements.scRoleEng) });
         this.#markDirty();
         const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
         this.showToast(
@@ -7028,14 +7032,14 @@
         }
         this.#sig.refreshPreviews();
         ['ch', 'pr', 'ir'].forEach(prefix => this.#sig.updateGating(prefix));
-        this.#refreshState({ resetSc11: false });
+        this.#refreshState({ resetSc1: false });
       }
 
       // ---------- Unsaved work: leave guard and browser draft ----------
 
       /** @returns {string} localStorage key for this page's draft (one per file path). */
       get #draftKey () {
-        return `de-check-form:draft:${window.location.pathname}`;
+        return `de-check-form:draft:v3:${window.location.pathname}`; // v3: Self-Check rows reordered
       }
 
       /**
@@ -7238,7 +7242,7 @@
         this.restoreDefaults();
         ['ch', 'pr', 'ir'].forEach(p => this.#sig.setEnabled(p, false));
         this.#sig.refreshPreviews();
-        this.#refreshState({ resetSc11: true });
+        this.#refreshState({ resetSc1: true });
         this.#clearDraft();
         this.showToast('Form reset', 'info');
       }
