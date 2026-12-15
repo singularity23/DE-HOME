@@ -55,9 +55,9 @@
       --page-bg: #f1f2f3;
       --surface-inverse: #231f20;
       --color-success: #046a38;
-      --color-warning: #0074a4;
-      --color-medium: #004F6C;
-      --color-error: #fa4616;
+      --color-warning: #0074A4;
+      --color-medium: #eba140;
+      --color-error: #CB2E04;
       --color-info: rgb(113, 113, 122);
       --color-link: #0074a4;
 
@@ -67,26 +67,26 @@
       --border: #b6b6ba;
       --border-hard: var(--color-tertiary);
       --border-soft: rgb(180, 180, 180);
-      --text: #5a5a5a;
-      --text-muted: #747474;
+      --text: #3E3935;
+      --text-muted: #6C6661;
       --muted-bg: var(--color-tertiary);
       --muted-border: var(--color-info);
       --accent: var(--color-primary);
       --warn: var(--color-warning);
-      --warn-bg: #e2f2f5;
+      --warn-bg: #E4F4F9;
       --warn-border: var(--color-warning);
       --error: var(--color-error);
-      --error-bg: #fae8e3;
+      --error-bg: #FDE8E1;
       --error-border: var(--color-error);
       --success: var(--color-success);
       --low: var(--color-success);
-      --low-bg: #c7e0d4;
+      --low-bg: #E7F1EA;
       --low-border: var(--color-success);
       --high: var(--color-error);
       --high-bg: var(--error-bg);
       --high-border: var(--error-border);
       --medium: var(--color-medium);
-      --medium-bg: #ddf1f8;
+      --medium-bg: #FFF2DD;
       --medium-border: var(--color-medium);
       --danger: var(--color-error);
       --danger-bg: var(--error-bg);
@@ -752,7 +752,7 @@
     }
 
     .field-input::placeholder {
-      color: var(--border-soft);
+      color: var(--color-tertiary);
       font-weight: 400;
     }
 
@@ -995,6 +995,8 @@
       color: var(--risk-color);
       box-shadow: var(--shadow) inset;
       text-shadow: var(--shadow);
+      box-shadow: inset 0 -3px 0 var(--risk-border);
+
     }
 
     .risk-btn:not(.active):hover {
@@ -1360,7 +1362,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
       --sig-content-height: 144px;
-      border-top: 1pt solid var(--border-soft);
+      border-top: 1px solid var(--border-soft);
       width: 100%;
       background-color: var(--header-bg);
     }
@@ -2120,19 +2122,122 @@
       width: 100px;
       height: 100px;
       border: 1px dashed var(--border-soft);
-      width: 100px;
-      height: 100px;
-      border: 1pt dashed var(--border-soft);
       border-radius: 50%;
       display: flex;
       margin: auto;
+      justify-content: center;
+      align-items: center;
       font-size: var(--font-size-xs);
       text-align: center;
       background: var(--bg);
-      font-weight: 600;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
+    }
+
+    /* --------------------------------
+       16. Review fixes (sentence case, states, dialog)
+       -------------------------------- */
+    /* Sentence case: words are shown as written (the masthead keeps its brand capitals). */
+    .btn,
+    .sec-title,
+    .sig-modal-title,
+    .progress-label,
+    .role-selector label,
+    .risk-btn {
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    /* Selected role: strongest contrast plus a check mark, never the grey of a locked field */
+    .role-selector input[type='radio']:checked+label {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-secondary);
+      box-shadow: none;
+      text-shadow: none;
+      gap: var(--space-4);
+    }
+
+    .role-selector input[type='radio']:checked+label::before {
+      content: 'check';
+      font-family: 'Material Symbols Sharp';
+      font-size: 1.25em;
+      line-height: 1;
+      font-feature-settings: 'liga';
+    }
+
+    /* Section toggle is the title area; show its keyboard focus */
+    .sec-left[role='button']:focus-visible {
+      outline: 2px solid var(--color-medium);
+      outline-offset: 4px;
+    }
+
+    /* 1.2 answered from the risk level */
+    .check-row.is-derived .check-text::after {
+      content: ' Set by risk level';
+      display: block;
+      font-size: var(--font-size-xs);
+      color: var(--color-tertiary);
+    }
+
+    .check-row.is-derived input[type='radio']:disabled+label {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Locked Work information fields: readable reason in the placeholder */
+    .meta-cell input:disabled {
+      opacity: 1;
+    }
+
+    .meta-cell input:disabled::placeholder {
+      color: transparent;
+      font-style: italic;
+    }
+
+    /* Download draft hint */
+    .actions {
+      flex-wrap: wrap;
+    }
+
+    .actions-hint {
+      flex-basis: 100%;
+      margin: 0;
+      text-align: right;
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
+    }
+
+    /* App modal: the signature modal's look, centred on screen */
+    .app-modal {
+      position: fixed;
+      inset: 0;
+      bottom: 0;
+      position-area: none;
+    }
+
+    .app-modal .app-modal-panel {
+      width: min(480px, calc(100vw - 24px));
+      margin: 0;
+    }
+
+    .app-modal-text {
+      margin: 0 0 var(--space-12);
+      font-size: var(--font-size-sm);
+      color: var(--text);
+    }
+
+    .app-modal-field .field-input {
+      margin-top: var(--space-4);
+    }
+
+    .app-modal .sig-modal-actions {
+      justify-content: flex-end;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: var(--color-secondary);
     }
   </style>
 </head>

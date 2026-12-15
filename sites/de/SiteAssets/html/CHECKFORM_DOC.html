@@ -20,7 +20,7 @@
     body {
       margin: 0;
       background: #ffffff;
-      color: #1c1917;
+      color: rgb(49, 46, 44);
       font-family: var(--font-sans);
       padding: 10mm 10mm 10mm 10mm;
       box-sizing: border-box;
@@ -1981,36 +1981,36 @@
       <h2 id="part-a--user-guide">Part A – User Guide</h2>
       <h2 id="a0-form-workflow-at-a-glance">A0. Form workflow at a glance</h2>
       <pre><code>Start
-  ↓
-[Work Information: title, revision, role, risk level, deliverable]
-  │   risk → Minimum Review Level (Low: Self-Check · Medium: Check · High: Type 1)
-  ↓
-[1. Self-Check: 11 questions + POR name/date/signature]
-  │   1.2 must match the risk level (errors block the PDF)
-  │   1.10 = Yes with Low risk → error
-  │   EIT with 1.1 = Yes → error
-  ↓
-[EIT or 1.1 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
-  ↓
-[Risk Medium or High?] ── yes → [3. Check: 11 questions, comments, "addressed?", checker signature]
-  ↓
-[Any risk set?] ── yes → [4. Peer Review offered (optional)]
-  │                        └─ any "No" in Check → Peer Review required and opened
-  ↓
-[1.10 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
-  │                                    "addressed?", sign &amp; seal in the PDF]
-  ↓
-[Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
-  ↓
-[Download draft (.html) → HTML snapshot]  (any time)
-  ↓
-[Complete (PDF)] requires:
-  100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
-  ├─ not ready → red labels + error toast
-  └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
-  ↓
-End</code>
-</pre>
+          ↓
+          [Work Information: title, revision, role, risk level, deliverable]
+          │ risk → Minimum Review Level (Low: Self-Check · Medium: Check · High: Type 1)
+          ↓
+          [1. Self-Check: 11 questions + POR name/date/signature]
+          │ 1.2 must match the risk level (errors block the PDF)
+          │ 1.10 = Yes with Low risk → error
+          │ EIT with 1.1 = Yes → error
+          ↓
+          [EIT or 1.1 = No?] ── yes → [2. Direct Supervision: 5 statements; Direct Supervisor required]
+          ↓
+          [Risk Medium or High?] ── yes → [3. Check: 11 questions, comments, "addressed?", checker signature]
+          ↓
+          [Any risk set?] ── yes → [4. Peer Review offered (optional)]
+          │ └─ any "No" in Check → Peer Review required and opened
+          ↓
+          [1.10 = Yes and risk ≠ Low?] ── yes → [5. Independent Structural Review: 7 items, comments,
+          │ "addressed?", sign &amp; seal in the PDF]
+          ↓
+          [Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
+          ↓
+          [Download draft (.html) → HTML snapshot] (any time)
+          ↓
+          [Complete (PDF)] requires:
+          100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
+          ├─ not ready → red labels + error toast
+          └─ ready → PDF/A-3b download, unsigned blocks get digital-signature fields
+          ↓
+          End</code>
+      </pre>
       <hr>
 
       <h2 id="a1-what-the-form-does">A1. What the form does</h2>
@@ -2467,26 +2467,47 @@ End</code>
         <li>A console API (<code>window.CheckFormAPI</code>) for inspecting state and for tests</li>
       </ul>
       <h3 id="boot-sequence">Boot sequence</h3>
-      <pre><code class="hljs language-javascript"><span class="hljs-comment">// End of the &lt;script type="module"&gt; block</span>
-<span class="hljs-keyword">function</span> <span class="hljs-title function_">boot</span> (<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">getById</span>(<span class="hljs-string">'check_form'</span>)) {   <span class="hljs-comment">// a snapshot already has the markup</span>
-    <span class="hljs-keyword">const</span> builder = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HtmlBuilder</span>();
-    builder.<span class="hljs-title function_">mount</span>();
-    builder.<span class="hljs-title function_">initializeAnalytics</span>();   <span class="hljs-comment">// not re-run when a snapshot opens</span>
-  }
-  <span class="hljs-title function_">getById</span>(<span class="hljs-string">'formRevision'</span>).<span class="hljs-property">textContent</span> = <span class="hljs-variable constant_">REVISION</span>;
-  <span class="hljs-comment">// restore comment editor HTML from hidden inputs (snapshot case)</span>
-  <span class="hljs-variable language_">window</span>.<span class="hljs-property">__checkFormInstance</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CheckForm</span>();             <span class="hljs-comment">// builds rows, binds events, refreshes state</span>
-  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> readerSummary.<span class="hljs-title function_">init</span>(), <span class="hljs-number">0</span>);
-}
-<span class="hljs-keyword">if</span> (<span class="hljs-variable language_">document</span>.<span class="hljs-property">readyState</span> === <span class="hljs-string">'loading'</span>) <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">'DOMContentLoaded'</span>, boot);
-<span class="hljs-keyword">else</span> <span class="hljs-title function_">boot</span>();</code></pre>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// End of the &lt;script type="module"&gt;
+            block</span>
+          <span class="hljs-keyword">function</span> <span class="hljs-title function_">boot</span> (<span
+                class="hljs-params"></span>) {
+          <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">getById</span>(<span
+                class="hljs-string">'check_form'</span>)) { <span class="hljs-comment">// a snapshot already has the
+            markup</span>
+          <span class="hljs-keyword">const</span> builder = <span class="hljs-keyword">new</span> <span
+                class="hljs-title class_">HtmlBuilder</span>();
+          builder.<span class="hljs-title function_">mount</span>();
+          builder.<span class="hljs-title function_">initializeAnalytics</span>(); <span class="hljs-comment">// not
+            re-run when a snapshot opens</span>
+          }
+          <span class="hljs-title function_">getById</span>(<span class="hljs-string">'formRevision'</span>).<span
+                class="hljs-property">textContent</span> = <span class="hljs-variable constant_">REVISION</span>;
+          <span class="hljs-comment">// restore comment editor HTML from hidden inputs (snapshot case)</span>
+          <span class="hljs-variable language_">window</span>.<span class="hljs-property">__checkFormInstance</span> =
+          <span class="hljs-keyword">new</span> <span class="hljs-title class_">CheckForm</span>(); <span
+                class="hljs-comment">// builds rows, binds events, refreshes state</span>
+          <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> readerSummary.<span
+                class="hljs-title function_">init</span>(), <span class="hljs-number">0</span>);
+          }
+          <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">document</span>.<span
+                class="hljs-property">readyState</span> === <span class="hljs-string">'loading'</span>) <span
+                class="hljs-variable language_">window</span>.<span
+                class="hljs-title function_">addEventListener</span>(<span
+                class="hljs-string">'DOMContentLoaded'</span>, boot);
+          <span class="hljs-keyword">else</span> <span class="hljs-title function_">boot</span>();</code></pre>
       <h3 id="console-access">Console access</h3>
-      <pre><code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">getState</span>();            <span class="hljs-comment">// { sc: {1: 'yes', ...}, ds: {}, ch: {}, pr: {}, ir: {} }</span>
-<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">getReadinessState</span>();   <span class="hljs-comment">// { pct, complete, fieldsValid, signaturesUnlocked, riskConsistent, canSubmit, canExportPdf, ... }</span>
-<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">computeVisibilityState</span>();
-<span class="hljs-keyword">await</span> <span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">collectPdfData</span>();
-<span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);</code></pre>
+      <pre><code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span
+                class="hljs-title function_">getState</span>(); <span class="hljs-comment">// { sc: {1: 'yes', ...}, ds:
+            {}, ch: {}, pr: {}, ir: {} }</span>
+          <span class="hljs-title class_">CheckFormAPI</span>.<span
+                class="hljs-title function_">getReadinessState</span>(); <span class="hljs-comment">// { pct, complete,
+            fieldsValid, signaturesUnlocked, riskConsistent, canSubmit, canExportPdf, ... }</span>
+          <span class="hljs-title class_">CheckFormAPI</span>.<span
+                class="hljs-title function_">computeVisibilityState</span>();
+          <span class="hljs-keyword">await</span> <span class="hljs-title class_">CheckFormAPI</span>.<span
+                class="hljs-title function_">collectPdfData</span>();
+          <span class="hljs-title class_">CheckFormAPI</span>.<span
+                class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);</code></pre>
       <hr>
       <h2 id="b2-architecture">B2. Architecture</h2>
       <p>
@@ -2927,7 +2948,7 @@ End</code>
       </h4>
       <h4 id="static-evaluaterisknotices-answers-level-iseit-noticesbyquestion-haserrors-">
         <code>static evaluateRiskNotices({ answers, level, isEit })</code> → <code>{ noticesByQuestion, hasErrors
-            }</code>
+          }</code>
       </h4>
       <p>Pure function (no DOM access). <code>answers</code> is <code>formState.sc</code>. Returns notices for
         questions 8–11:</p>
@@ -3060,7 +3081,7 @@ End</code>
       <h4
           id="setsectionvisibility-card-head-body-visible-openonshow-true-setsectionopen-head-body-open-togglesection-head-">
         <code>setSectionVisibility(card, head, body, visible, openOnShow = true)</code> / <code>setSectionOpen(head,
-            body, open)</code> /
+          body, open)</code> /
         <code>toggleSection(head)</code>
       </h4>
       <p>
@@ -3078,18 +3099,20 @@ End</code>
       <h4 id="getreadinessstate-object"><code>getReadinessState()</code> → object</h4>
       <p>Read-only. Combines every readiness rule:</p>
       <pre>
-      <code class="hljs language-javascript">
-        {
-          pct,                 <span class="hljs-comment">// 0–100</span>
-          sections,            <span class="hljs-comment">// [{ s: sectionConfig entry, cnt: answered count }]</span>
-          fieldsValid,         <span class="hljs-comment">// allRequiredFieldsValid()</span>
-          complete,            <span class="hljs-comment">// pct === 100</span>
-          signaturesUnlocked,  <span class="hljs-comment">// every active ch / pr / ir section has "comments addressed" = Yes or N/A</span>
-          riskConsistent,      <span class="hljs-comment">// no error notices on 1.1, 1.2 and 1.10</span>
-          canSubmit,           <span class="hljs-comment">// complete &amp;&amp; fieldsValid</span>
-          canExportPdf,        <span class="hljs-comment">// complete &amp;&amp; fieldsValid &amp;&amp; signaturesUnlocked &amp;&amp; riskConsistent</span>
-        }
-      </code>
+        <code class="hljs language-javascript">
+          {
+          pct, <span class="hljs-comment">// 0–100</span>
+          sections, <span class="hljs-comment">// [{ s: sectionConfig entry, cnt: answered count }]</span>
+          fieldsValid, <span class="hljs-comment">// allRequiredFieldsValid()</span>
+          complete, <span class="hljs-comment">// pct === 100</span>
+          signaturesUnlocked, <span class="hljs-comment">// every active ch / pr / ir section has "comments addressed" =
+            Yes or N/A</span>
+          riskConsistent, <span class="hljs-comment">// no error notices on 1.1, 1.2 and 1.10</span>
+          canSubmit, <span class="hljs-comment">// complete &amp;&amp; fieldsValid</span>
+          canExportPdf, <span class="hljs-comment">// complete &amp;&amp; fieldsValid &amp;&amp; signaturesUnlocked
+            &amp;&amp; riskConsistent</span>
+          }
+        </code>
       </pre>
       <p>
         <code>pct</code> counts the questions of every <strong>active</strong> section plus every applicable
@@ -3183,7 +3206,7 @@ End</code>
         </li>
         <li>
           <code>#addSignatureFields</code> loads pdf-lib and adds an empty, clickable signature widget (<code>FT:
-              'Sig'</code>, AcroForm
+            'Sig'</code>, AcroForm
           <code>SigFlags: 1</code>) for every unsigned signature block.
         </li>
         <li>
@@ -3247,7 +3270,7 @@ End</code>
         <code>checked</code>, <code>selected</code>, textarea text), writes the progress value, empties comment editor
         DOM whose HTML is
         in the hidden input, and appends a <code>&lt;script type="application/json"
-            data-snapshot-form-state&gt;</code> block with the
+          data-snapshot-form-state&gt;</code> block with the
         same state (<code>&lt;</code> escaped as <code>&lt;</code>). Downloads
         <code>&lt;Work_Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.html</code>; when the page itself was opened from
         <code>file:</code>, the
@@ -3528,7 +3551,7 @@ End</code>
       <h3 id="appmodal"><code>AppModal</code></h3>
       <p>
         <code>open({ title, body, confirmText, cancelText = 'Cancel', confirmIcon = 'check_circle',
-        cancelIcon = 'cancel', danger = false, input })</code> → <code>Promise&lt;{ confirmed, value }&gt;</code>.
+          cancelIcon = 'cancel', danger = false, input })</code> → <code>Promise&lt;{ confirmed, value }&gt;</code>.
         Builds <code>#appModal</code> once (reusing the signature modal's classes). Buttons show an icon before the
         text. With <code>input: { label, value }</code> it shows a text field (prompt mode).
       </p>
@@ -3739,28 +3762,58 @@ End</code>
       <h3 id="pattern-1-risk-level-drives-both-visibility-and-validation">Pattern 1: Risk level drives both visibility
         and validation</h3>
       <pre>
-          <code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);
-          <span class="hljs-comment">// minCheckLevel → "Type 1 Independent Review Required" (change event dispatched)</span>
+        <code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span
+                class="hljs-title function_">setRiskLevel</span>(<span class="hljs-string">'high'</span>);
+          <span class="hljs-comment">// minCheckLevel → "Type 1 Independent Review Required" (change event
+            dispatched)</span>
           <span class="hljs-comment">// computeVisibilityState(): showCheck, showPeer, finalShown = true</span>
-          <span class="hljs-comment">// → Section 3 Check and Section 6 Tier 1 appear and open; Peer Review appears (optional)</span>
+          <span class="hljs-comment">// → Section 3 Check and Section 6 Tier 1 appear and open; Peer Review appears
+            (optional)</span>
           <span class="hljs-comment">// showRiskConsistencyNotices(): 1.2 must be "Yes"</span>
-          </code>
+        </code>
 
-          <span>
-            <code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-title function_">evaluateRiskNotices</span>({ <span class="hljs-attr">answers</span>: { <span class="hljs-number">2</span>: <span class="hljs-string">'no'</span> }, <span class="hljs-attr">level</span>: <span class="hljs-string">'high'</span>, <span class="hljs-attr">isEit</span>: <span class="hljs-literal">false</span> });<br><span class="hljs-comment">// → { noticesByQuestion: { 1: [], 2: [error], 10: [] }, hasErrors: true }</span><br><span class="hljs-comment">// → PDF export is blocked until the answer is corrected</span>
-            </code>
-          </span>
-        </pre>
+        <span>
+          <code class="hljs language-javascript"><span class="hljs-title class_">CheckFormAPI</span>.<span
+                  class="hljs-title function_">evaluateRiskNotices</span>({ <span class="hljs-attr">answers</span>: {
+            <span class="hljs-number">2</span>: <span class="hljs-string">'no'</span> }, <span
+                  class="hljs-attr">level</span>: <span class="hljs-string">'high'</span>, <span
+                  class="hljs-attr">isEit</span>: <span class="hljs-literal">false</span> });<br><span
+                  class="hljs-comment">// → { noticesByQuestion: { 1: [], 2: [error], 10: [] }, hasErrors: true
+              }</span><br><span class="hljs-comment">// → PDF export is blocked until the answer is corrected</span>
+          </code>
+        </span>
+      </pre>
 
       <h3 id="pattern-2-role-and-direct-supervision">Pattern 2: Role and Direct Supervision</h3>
-      <pre><code class="hljs language-javascript"><span class="hljs-comment">// User selects "Engineer-in-Training"</span><br><span class="hljs-comment">// #onRadioChange → updateRoleLabels(true) → #refreshState({ resetSc1: true })</span><br><span class="hljs-comment">// - 1.1 is preset to "No" (an EIT answering "Yes" gets an error notice)</span><br><span class="hljs-comment">// - Section 2 Direct Supervision appears; Work Info "Direct Supervisor" becomes enabled + required</span><br><span class="hljs-comment">// - Section 1 name now mirrors the Direct Supervisor field instead of the Engineer field</span></code></pre>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// User selects
+            "Engineer-in-Training"</span><br><span class="hljs-comment">// #onRadioChange → updateRoleLabels(true) →
+            #refreshState({ resetSc1: true })</span><br><span class="hljs-comment">// - 1.1 is preset to "No" (an EIT
+            answering "Yes" gets an error notice)</span><br><span class="hljs-comment">// - Section 2 Direct Supervision
+            appears; Work Info "Direct Supervisor" becomes enabled + required</span><br><span class="hljs-comment">// -
+            Section 1 name now mirrors the Direct Supervisor field instead of the Engineer field</span></code></pre>
       <h3 id="pattern-3-optional-vs-required-peer-review">Pattern 3: Optional vs required Peer Review</h3>
-      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Any risk level → Section 4 is visible but collapsed and NOT counted (isSectionActive === false)</span><br><span class="hljs-comment">// User expands it voluntarily → it becomes active and its fields count toward 100 %</span><br><span class="hljs-comment">// Any "No" in Section 3 → openS4: Section 4 is forced open and required,</span><br><span class="hljs-comment">//                         and #chNotice tells the user a Team Lead Peer Review is needed</span></code></pre>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Any risk level → Section 4 is visible
+            but collapsed and NOT counted (isSectionActive === false)</span><br><span class="hljs-comment">// User
+            expands it voluntarily → it becomes active and its fields count toward 100 %</span><br><span
+                class="hljs-comment">// Any "No" in Section 3 → openS4: Section 4 is forced open and
+            required,</span><br><span class="hljs-comment">// and #chNotice tells the user a Team Lead Peer Review is
+            needed</span></code></pre>
       <h3 id="pattern-4-signature-locking-in-review-sections">Pattern 4: Signature locking in review sections</h3>
-      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Section 3/4/5 signatures start locked.</span><br><span class="hljs-comment">// "Are all comments and corrections addressed?" (ch_c / pr_c / ir_c) = Yes or N/A</span><br><span class="hljs-comment">//   → SignatureManager.updateGating(prefix) unlocks the widget</span><br><span class="hljs-comment">// While an active section is locked, getReadinessState().signaturesUnlocked === false</span><br><span class="hljs-comment">//   → canExportPdf === false</span></code></pre>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Section 3/4/5 signatures start
+            locked.</span><br><span class="hljs-comment">// "Are all comments and corrections addressed?" (ch_c / pr_c /
+            ir_c) = Yes or N/A</span><br><span class="hljs-comment">// → SignatureManager.updateGating(prefix) unlocks
+            the widget</span><br><span class="hljs-comment">// While an active section is locked,
+            getReadinessState().signaturesUnlocked === false</span><br><span class="hljs-comment">// → canExportPdf ===
+            false</span></code></pre>
       <h3 id="pattern-5-electronic-vs-digital-signatures-in-the-pdf">Pattern 5: Electronic vs digital signatures in
         the PDF</h3>
-      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Electronic: the user uploads or draws → #&lt;prefix&gt;_sig_data holds a PNG data URL → embedded as an image</span><br><span class="hljs-comment">// Digital: no image → #signatureField() leaves a 'sigfield:&lt;prefix&gt;_digital_signature' marker;</span><br><span class="hljs-comment">//   pdfmake's pageBreakBefore callback records its page and position;</span><br><span class="hljs-comment">//   #addSignatureFields() uses pdf-lib to place a clickable /Sig widget over the cell.</span><br><span class="hljs-comment">//   y is flipped from top-based (pdfmake) to bottom-based (PDF): y = pageHeight − top − height</span></code></pre>
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// Electronic: the user uploads or draws →
+            #&lt;prefix&gt;_sig_data holds a PNG data URL → embedded as an image</span><br><span class="hljs-comment">//
+            Digital: no image → #signatureField() leaves a 'sigfield:&lt;prefix&gt;_digital_signature'
+            marker;</span><br><span class="hljs-comment">// pdfmake's pageBreakBefore callback records its page and
+            position;</span><br><span class="hljs-comment">// #addSignatureFields() uses pdf-lib to place a clickable
+            /Sig widget over the cell.</span><br><span class="hljs-comment">// y is flipped from top-based (pdfmake) to
+            bottom-based (PDF): y = pageHeight − top − height</span></code></pre>
       <hr>
       <p></p>
       <h2 id="b5-gotchas">B5. Gotchas</h2>
@@ -3770,13 +3823,28 @@ End</code>
         <code>change</code> handler or a full
         refresh.
       </p>
-      <pre><code class="hljs language-javascript"><span class="hljs-comment">// ❌ formState and visibility stay stale</span>
-<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">'sc1_no'</span>).<span class="hljs-property">checked</span> = <span class="hljs-literal">true</span>;
+      <pre><code class="hljs language-javascript"><span class="hljs-comment">// ❌ formState and visibility stay
+            stale</span>
+          <span class="hljs-variable language_">document</span>.<span
+                class="hljs-title function_">getElementById</span>(<span class="hljs-string">'sc1_no'</span>).<span
+                class="hljs-property">checked</span> = <span class="hljs-literal">true</span>;
 
-<span><span class="hljs-comment">// ✅ fire the event the form listens for</span><br><span class="hljs-keyword">const</span> r = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">'sc1_no'</span>);<br>r.<span class="hljs-property">checked</span> = <span class="hljs-literal">true</span>;<br>r.<span class="hljs-title function_">dispatchEvent</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Event</span>(<span class="hljs-string">'change'</span>, { <span class="hljs-attr">bubbles</span>: <span class="hljs-literal">true</span> }));</span>
-</code>
+          <span><span class="hljs-comment">// ✅ fire the event the form listens for</span><br><span
+                  class="hljs-keyword">const</span> r = <span class="hljs-variable language_">document</span>.<span
+                  class="hljs-title function_">getElementById</span>(<span
+                  class="hljs-string">'sc1_no'</span>);<br>r.<span class="hljs-property">checked</span> = <span
+                  class="hljs-literal">true</span>;<br>r.<span class="hljs-title function_">dispatchEvent</span>(<span
+                  class="hljs-keyword">new</span> <span class="hljs-title class_">Event</span>(<span
+                  class="hljs-string">'change'</span>, { <span class="hljs-attr">bubbles</span>: <span
+                  class="hljs-literal">true</span> }));</span>
+        </code>
 
-<span><code class="hljs language-javascript"><span class="hljs-comment">// ✅ or, after bulk changes, refresh once</span><br><span class="hljs-title class_">CheckFormAPI</span>.<span class="hljs-property">instance</span>.<span class="hljs-title function_">updateRoleLabels</span>(<span class="hljs-literal">false</span>);   <span class="hljs-comment">// full #refreshState without resetting 1.1</span></code></span></pre>
+        <span><code class="hljs language-javascript"><span class="hljs-comment">// ✅ or, after bulk changes, refresh
+              once</span><br><span class="hljs-title class_">CheckFormAPI</span>.<span
+                  class="hljs-property">instance</span>.<span class="hljs-title function_">updateRoleLabels</span>(<span
+                  class="hljs-literal">false</span>); <span class="hljs-comment">// full #refreshState without resetting
+              1.1</span></code></span>
+      </pre>
       <h3 id="required-field-validation-depends-on-markup-order-not-css">
         2. Required-field validation depends on markup order, not CSS
       </h3>
