@@ -673,7 +673,7 @@ test('PDF comments and responses in the copy are stacked for every review sectio
   try {
     const { document, __checkFormInstance: form } = dom.window;
     document.querySelector('.risk-btn[data-risk="high"]').click();
-    answer(document, 'sc9_yes');
+    answer(document, 'sc10_yes');
     document.getElementById('sec4-head').click();
     const pairs = [
       ['checkerComments', 'engineerResponse'],

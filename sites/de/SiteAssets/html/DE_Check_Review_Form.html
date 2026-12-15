@@ -8,18 +8,18 @@
   <meta name="author" content="Kan Tang">
   <title>Distribution Engineering Check Form</title>
   <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23046a38'/><path d='M8 17l5.5 5.5L24 11' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+        href="data:image/png;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/vbeH9S5P6HQtSjW0LUi7M2xI+3PtCjX07k8pfPtwysAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA07k/pda5FP/QsgD/zK4A/82wAP/NsAD/za8A/8+xAP/WuA//0rtCsQAAAAAAAAAAAAAAAAAAAAAAAAAA0rg1ztO1AP/MrgD/0rk//+LSj//KrAD/y60A/93KeP/axWj/y60A/9O0AP/OuDHYAAAAAAAAAAAAAAAA1LxFqdO1AP/MrwD/yqwA/+PUlP/59uf/yaoA/8mrAP/v5sL/7uS//8mrAP/MrwD/0rQA/9O6P7YAAAAA+PHOJde5E//MrwD/zK8A/8mqAP/x6sz//////8ipAP/IqQD/9/Pi//v57//IqQD/zK8A/8yvAP/WuAz/6NucOdG5N6LQswD/zK8A/8yvAP/IqAD//v76///////QtSr/yKgA////////////zbAC/8yuAP/MrwD/0LIA/9C5N6/MsRfZzK0A/8qrAP/IqQD/1b1K////////////2sZr/8+zHP///////////+DPhf/HpwD/yqsA/8usAP/Lrg7k69ef6uvZnP/s3ar/8ufE//////////////////79+f/9+vP/////////////////9OrL/+7fsf/t3qv/7uGy8LPdwemx3cL/t9/I/83o2f/////////////////+////+/39/////////////////9Xs3/+33sf/sNzA/7DcwPFRsnDcOa9d/zitXP8uq1b/ccCJ////////////ismc/1i3df///////////53RrP8oqlL/OK1c/zmvXf9OtGzkX7d8oEa0Z/9FsWX/RbFl/y2qVv/7/f3//////1q4dv8sqlb///////////9Ks2v/Q7Bj/0WxZf9FtGb/YLp8rt748SdOum7/RbFl/0WxZf81rFr/zufW//////8xq1j/MatX/+n07f/t9vD/L6tW/0WxZf9FsWX/Tbtu/6vZwjcAAAAAZbuEpkW3Z/9FsWX/Pa5f/5nQqf/t9vH/MqtY/zatW//O59b/vuDI/zitXP9FsWX/RbZm/2m8g7gAAAAAAAAAAAAAAABiu37QRbdn/0OwY/9VtnL/pdWz/zyuX/8+r2D/ks2j/3bCjP9AsGH/RbZm/1+5e9sAAAAAAAAAAAAAAAAAAAAAAAAAAGm9hqdPu2//RLRk/zuwXv9EsWT/RLFk/z2wYP9As2L/T7tw/2u8hrQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7/f+IWe7g6NdtnjaVLd18Ve0cvBduXnbZ7yCqNTs5ioAAAAAAAAAAAAAAAAAAAAA8A8AAOAHAADAAwAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAMADAADgBwAA8A8AAA==">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://www.googletagmanager.com/" crossorigin="anonymous">
+  <link rel="preconnect" href="https://www.googletagmanager.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="anonymous">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net/">
   <!-- Fonts -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Google+Sans+Code:wght@400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=circle_check,delete_forever,restore_from_trash,restore,check_circle,approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
 
 
   <script>
@@ -52,6 +52,7 @@
       --color-secondary: rgb(250, 250, 250);
       --color-tertiary: #b4b4b4;
       --surface-base: rgb(250, 250, 250);
+      --page-bg: #f1f2f3;
       --surface-inverse: #231f20;
       --color-success: #046a38;
       --color-warning: #0074a4;
@@ -114,14 +115,15 @@
       --gap-lg: var(--space-12);
       --touch-min: 44px;
       --font-sans: 'Google Sans Flex', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-mono: 'Google Sans Code', ui-monospace, monospace;
       --font-size-base: 18px;
       --font-size-lg: 20px;
       --font-size-xl: 22px;
+      --font-size-xxl: 24px;
       --font-size-sm: 16px;
       --font-size-xs: 14px;
-      --line-height-base: 1.6;
-      --line-height-tight: 1.2;
+      --line-height-base: 1.5;
+      --line-height-tight: 1;
       --shadow: 0 1px 3px #00000033;
 
     }
@@ -131,8 +133,6 @@
        2. Reset & Base
        -------------------------------- */
     *,
-    html,
-    footer,
     *::before,
     *::after {
       box-sizing: border-box;
@@ -140,6 +140,8 @@
       padding: 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: "liga" 0, "tnum";
+
     }
 
     button,
@@ -153,17 +155,13 @@
       touch-action: manipulation;
     }
 
-    :focus-visible {
-      outline: 2px solid var(--color-medium);
-      outline-offset: 2px;
-    }
-
     body {
       font-family: var(--font-sans);
       font-weight: 400;
       font-size: var(--font-size-base);
       line-height: var(--line-height-base);
       color: var(--text);
+      background-color: var(--page-bg);
       min-height: 100vh;
       padding: var(--space-24) 0 var(--space-32);
       max-width: 1024px;
@@ -199,7 +197,6 @@
       text-decoration: underline;
     }
 
-    bold,
     b {
       font-weight: 600;
     }
@@ -259,8 +256,8 @@
       display: inline-block;
       /* Reserve a square box so the ligature text shown before the icon font
          loads (e.g. "expand_more") cannot widen the layout (CLS). */
-      width: 1em;
-      height: 1em;
+      width: var(--size);
+      height: var(--size);
       overflow: hidden;
       flex-shrink: 0;
       white-space: nowrap;
@@ -269,6 +266,10 @@
       -webkit-font-smoothing: antialiased;
       pointer-events: none;
       font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+      transition: all 0.3s ease;
+      --size: 1em;
+      margin-block: calc((1lh - var(--size)) / 2);
+      margin-inline: calc((1lh - var(--size)) / 2);
     }
 
     /* --------------------------------
@@ -328,17 +329,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .header-logo {
       padding: var(--space-12) var(--space-16);
-      box-sizing: border-box;
-    }
-
-    .header-logo svg {
-      display: block;
-      width: 100%;
-      height: auto;
     }
 
     .header-group {
@@ -348,27 +339,28 @@
     }
 
     .header-title {
-      font-size: var(--font-size-xl);
+      font-size: var(--font-size-xxl);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
+      letter-spacing: 0.01em;
+      line-height: var(--line-height-base);
       text-align: right;
       color: var(--surface);
+      text-transform: uppercase;
+
     }
 
     .header-sub {
       font-size: var(--font-size-base);
       font-weight: 400;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       text-align: right;
       color: var(--surface);
     }
 
     .form-revision {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
       font-weight: 400;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
       text-align: right;
       color: var(--surface);
@@ -433,11 +425,6 @@
     }
 
     .progress-track::-moz-progress-bar {
-      background: var(--color-secondary);
-      border: 1px solid var(--border);
-    }
-
-    .progress-track::-moz-progress-bar {
       border: 0;
       background: var(--accent);
       transition: width 0.3s ease;
@@ -468,6 +455,7 @@
 
     #card-re.card.hidden {
       display: none;
+      transition: all 0.3s ease;
     }
 
     #card-re.card.hidden.is-closing {
@@ -505,10 +493,10 @@
       transition: all 0.3s ease;
     }
 
-    a:-webkit-any-link {
+    a:-webkit-any-link,
+    a:any-link {
       color: var(--color-link);
       margin-bottom: var(--space-4);
-      font-size: var(--font-size-sm);
       font-weight: 600;
     }
 
@@ -565,7 +553,19 @@
       -webkit-user-select: none;
       gap: var(--gap-md);
       background: var(--header-bg);
-      transition: background 0.3s ease, transform 0.3s ease;
+      transition: background 0.3s ease;
+    }
+
+
+    .sec-head:not(.open) {
+      border-bottom-color: transparent;
+    }
+
+    .sec-head.tooltip-trigger:hover~.sec-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0.12s;
+
     }
 
     .sec-head:hover {
@@ -580,6 +580,7 @@
       display: flex;
       align-items: center;
       gap: var(--space-24);
+      width: 75%;
     }
 
     .sec-num {
@@ -587,7 +588,8 @@
       height: var(--touch-min);
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: var(--font-size-base);
       font-weight: 700;
       display: flex;
@@ -595,6 +597,7 @@
       justify-content: center;
       flex-shrink: 0;
       border: 1px solid var(--border);
+      border-shape: circle(22px);
     }
 
     .sec-num.complete {
@@ -603,7 +606,8 @@
       border-color: var(--success);
     }
 
-    .sec-title {
+    .sec-title,
+    .sig-modal-title {
       font-size: var(--font-size-base);
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -612,29 +616,33 @@
     }
 
     .sec-badge {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
       padding: var(--space-4) var(--space-12);
-      background: var(--color-secondary);
-      color: var(--color-primary);
+      color: var(--text);
       font-weight: 600;
-      border: 1px solid var(--border);
-      letter-spacing: 0.06em;
-      min-height: var(--touch-min);
+      border: 1px solid var(--border-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      min-height: 36px;
+      max-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border-radius: 100px;
+    }
+
+    .sec-badge.complete {
+      background: var(--low-bg);
+      color: var(--low);
+      border-color: var(--low);
     }
 
     .sec-right {
       display: flex;
       align-items: center;
       gap: var(--space-12);
-      width: 50%;
+      width: 25%;
       justify-content: flex-end;
-    }
-
-    .sec-right.has-role-selector {
-      justify-content: flex-start;
     }
 
     .chevron {
@@ -646,8 +654,6 @@
 
     .sec-body {
       display: none;
-      padding: 0;
-      transition: all 0.3s ease;
     }
 
     .sec-body.open {
@@ -705,26 +711,12 @@
       grid-area: level;
     }
 
-    .review-date-cell {
-      grid-area: date;
-    }
-
     .meta-cell {
       display: flex;
       flex-direction: column;
       background: var(--surface);
       overflow-wrap: break-word;
       padding: var(--space-4) 0;
-    }
-
-    @media (max-width: 580px) {
-      .meta-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .meta-cell.span2 {
-        grid-column: span 1;
-      }
     }
 
     .field-label {
@@ -750,7 +742,7 @@
       appearance: none;
       -webkit-appearance: none;
       min-height: var(--touch-min);
-      box-sizing: border-box;
+      max-height: var(--touch-min);
     }
 
     input:valid,
@@ -759,23 +751,10 @@
       background-color: var(--valid);
     }
 
-    /* .field-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: var(--surface);
-    } */
-
     .field-input::placeholder {
       color: var(--border-soft);
       font-weight: 400;
     }
-
-    .field-input[type='date'] {
-      padding: var(--gap-xs) var(--space-8) var(--gap-xs) var(--gap-md);
-      min-height: var(--touch-min);
-    }
-
-
 
     select.field-input option {
       color: var(--text);
@@ -794,7 +773,7 @@
     textarea.field-input {
       min-height: 64px;
       resize: none;
-      line-height: 1.6;
+      line-height: var(--line-height-base);
       overflow: hidden;
     }
 
@@ -816,16 +795,28 @@
 
     /* ===== Date inputs: hide native icon, overlay custom icon ===== */
     input[type='date']::-webkit-calendar-picker-indicator {
-      opacity: 0;
+      opacity: 1;
       cursor: pointer;
-      z-index: 1;
+      width: 36px;
+      background: var(--header-bg);
+      height: 44px;
+      z-index: 0;
+      border-left: 1px solid var(--border-soft);
+    }
+
+    input[type='date']::-webkit-calendar-picker-indicator:hover {
+      background: var(--color-tertiary);
+    }
+
+    .field-input[type='date'] {
+      padding: 0 0 0 var(--space-12);
+      height: 100%;
     }
 
     input[type='date'] {
       appearance: none;
       /* for Safari */
       -moz-appearance: none;
-      padding-right: var(--space-32);
     }
 
     .date-icon-wrap {
@@ -838,9 +829,11 @@
       flex-direction: column;
     }
 
-    .date-icon-wrap .material-symbols-sharp {
+    /* Trailing icon overlaid on date inputs and selects */
+    .date-icon-wrap .material-symbols-sharp,
+    .select-wrapper .material-symbols-sharp {
       position: absolute;
-      right: 9px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       pointer-events: none;
@@ -848,19 +841,13 @@
     }
 
     .date-icon-wrap:hover .material-symbols-sharp,
-    .select-wrapper:focus-within .material-symbols-sharp,
-    .btn:hover .material-symbols-sharp,
-    div.close:hover .material-symbols-sharp {
+    .select-wrapper:focus-within .material-symbols-sharp {
       font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
     }
 
-    div.close:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
-      color: var(--color-error);
-    }
 
+    div.close:hover .material-symbols-sharp,
     div.close:active .material-symbols-sharp {
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
       color: var(--color-error);
     }
 
@@ -877,15 +864,6 @@
       display: flex;
       align-items: center;
       position: relative;
-    }
-
-    .select-wrapper .material-symbols-sharp {
-      position: absolute;
-      right: 9px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--text-muted);
     }
 
     .select-wrapper select:disabled+.material-symbols-sharp {
@@ -920,10 +898,7 @@
       min-height: var(--touch-min);
       grid-auto-columns: minmax(35%, 1fr) minmax(65%, 1fr);
       grid-auto-flow: column;
-      box-sizing: border-box;
     }
-
-
 
     .role-selector label {
       font-size: var(--font-size-sm);
@@ -964,6 +939,8 @@
       text-shadow: var(--shadow);
     }
 
+
+
     /* --------------------------------
        9. Risk Buttons
        -------------------------------- */
@@ -993,74 +970,48 @@
       color: var(--text);
     }
 
-    .risk-btn[data-risk='high']:not(.active):has(.risk-btn[data-risk='medium'].active) {
-      border-left: 0;
-    }
-
-    .risk-btn.active {
-      background: var(--risk-bg, var(--header-bg));
-      border-color: var(--risk-border, var(--border-soft));
-      color: var(--risk-color, var(--text-muted));
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
-
-    }
-
-    .risk-btn[data-risk='medium']:not(.active) {
-      border-left: 0;
-    }
-
-    .risk-btn[data-risk='high']:not(.active) {
-      border-left: 0;
-    }
-
-    .risk-btn[data-risk='medium']:not(.active):has(~ .risk-btn[data-risk='high'].active) {
-      border-right: 0;
-    }
-
-    .risk-btn[data-risk='low']:not(.active):has(~ .risk-btn[data-risk='medium'].active) {
-      border-right: 0;
-    }
-
-    .risk-btn[data-risk='low'].active {
+    /* Each level's palette; .active uses it as-is, hover uses it inverted. */
+    .risk-btn[data-risk='low'] {
       --risk-bg: var(--low-bg);
       --risk-border: var(--low-border);
       --risk-color: var(--low);
     }
 
-    .risk-btn[data-risk='medium'].active {
+    .risk-btn[data-risk='medium'] {
       --risk-bg: var(--medium-bg);
       --risk-border: var(--medium-border);
       --risk-color: var(--medium);
     }
 
-    .risk-btn[data-risk='high'].active {
+    .risk-btn[data-risk='high'] {
       --risk-bg: var(--high-bg);
       --risk-border: var(--high-border);
       --risk-color: var(--high);
     }
 
-    .risk-btn[data-risk='low']:not(.active):hover {
-      background: var(--low);
-      border-color: var(--low-border);
-      color: var(--low-bg);
+    .risk-btn.active {
+      background: var(--risk-bg);
+      border-color: var(--risk-border);
+      color: var(--risk-color);
+      box-shadow: var(--shadow) inset;
+      text-shadow: var(--shadow);
     }
 
-    .risk-btn[data-risk='high']:not(.active):has(~ .risk-btn[data-risk='medium'].active) {
+    .risk-btn:not(.active):hover {
+      background: var(--risk-color);
+      border-color: var(--risk-border);
+      color: var(--risk-bg);
+    }
+
+    /* Collapse shared borders between adjacent buttons */
+    .risk-btn[data-risk='medium']:not(.active),
+    .risk-btn[data-risk='high']:not(.active) {
       border-left: 0;
     }
 
-    .risk-btn[data-risk='medium']:not(.active):hover {
-      background: var(--medium);
-      border-color: var(--medium-border);
-      color: var(--medium-bg);
-
-    }
-
-    .risk-btn[data-risk='high']:not(.active):hover {
-      background: var(--high);
-      border-color: var(--high-border);
-      color: var(--high-bg);
+    .risk-btn[data-risk='low']:not(.active):has(~ .risk-btn[data-risk='medium'].active),
+    .risk-btn[data-risk='medium']:not(.active):has(~ .risk-btn[data-risk='high'].active) {
+      border-right: 0;
     }
 
     /* --------------------------------
@@ -1070,16 +1021,12 @@
     .reference {
       display: flex;
       align-items: center;
-      gap: var(--space-24);
+      gap: var(--gap-sm) var(--space-24);
       flex-wrap: wrap;
       padding: var(--space-4) var(--space-16);
       width: 100%;
       min-width: 0;
-      box-sizing: border-box;
       border-bottom: 1px solid var(--border-soft);
-      transition: background 0.3s ease;
-      row-gap: var(--gap-sm);
-      column-gap: var(--space-24);
       transition: all 0.3s ease;
     }
 
@@ -1107,7 +1054,6 @@
       padding: var(--space-cell-y) var(--space-cell-x);
       width: 100%;
       min-width: 0;
-      box-sizing: border-box;
       background: var(--header-bg);
     }
 
@@ -1128,9 +1074,10 @@
 
     .check-num,
     .reference-bullet {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
+      font-family: var(--font-mono);
       color: var(--color-primary);
-      min-width: 28px;
+      min-width: 44px;
       align-self: center;
     }
 
@@ -1145,11 +1092,12 @@
       flex-direction: column;
       gap: var(--gap-sm);
       margin: var(--gap-sm) 0 0;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity .3s ease in, transform .3s ease in, display .3s allow-discrete;
+
     }
 
-    .row-notice-stack.hidden {
-      display: none !important;
-    }
 
     /* Pill group */
     .pill-group {
@@ -1205,46 +1153,36 @@
       border-bottom: 1pt solid var(--border-soft);
     }
 
-    .pill-group input[id$='_yes']:hover+label {
-      background: var(--low);
-      color: var(--low-bg);
+    /* Each answer's palette; :checked uses it as-is, hover uses it inverted. */
+    .pill-group input[id$='_yes']+label {
+      --pill-bg: var(--low-bg);
+      --pill-border: var(--low-border);
+      --pill-color: var(--low);
     }
 
-    .pill-group input[id$='_yes']:checked+label {
-      background: var(--low-bg);
-      border: 1pt solid var(--low-border);
-      color: var(--low);
+    .pill-group input[id$='_no']+label {
+      --pill-bg: var(--high-bg);
+      --pill-border: var(--high-border);
+      --pill-color: var(--high);
+    }
+
+    .pill-group input[id$='_na']+label {
+      --pill-bg: var(--muted-bg);
+      --pill-border: var(--muted-border);
+      --pill-color: var(--muted-border);
+    }
+
+    .pill-group input[type='radio']:hover+label {
+      background: var(--pill-color);
+      color: var(--pill-bg);
+    }
+
+    .pill-group input[type='radio']:checked+label {
+      background: var(--pill-bg);
+      border: 1pt solid var(--pill-border);
+      color: var(--pill-color);
       box-shadow: var(--shadow) inset;
       text-shadow: var(--shadow);
-
-    }
-
-    .pill-group input[id$='_no']:hover+label {
-      background: var(--high);
-      color: var(--high-bg);
-    }
-
-    .pill-group input[id$='_no']:checked+label {
-      background: var(--high-bg);
-      border: 1pt solid var(--high-border);
-      color: var(--high);
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
-
-    }
-
-    .pill-group input[id$='_na']:hover+label {
-      background: var(--muted-border);
-      color: var(--muted-bg);
-    }
-
-    .pill-group input[id$='_na']:checked+label {
-      background: var(--muted-bg);
-      border: 1pt solid var(--muted-border);
-      color: var(--muted-border);
-      box-shadow: var(--shadow) inset;
-      text-shadow: var(--shadow);
-
     }
 
     /* Yes/No only variant (no N/A column) */
@@ -1292,8 +1230,13 @@
       display: flex;
       gap: var(--gap-md);
       padding: var(--space-8) var(--space-16);
-      font-size: var(--font-size-sm);
-      align-items: center;
+      font-size: var(--font-size-xs);
+      align-items: start;
+      transition: opacity .3s ease, transform .3s ease, display .3s allow-discrete;
+      opacity: 1;
+      transform: scale(1);
+      border-width: 2pt;
+      border-style: solid;
     }
 
     .notice:first-of-type {
@@ -1304,27 +1247,87 @@
       margin: var(--space-cell-y) var(--space-inset-x) var(--space-inset-y) var(--space-inset-x);
     }
 
-    #main>#globalNotice.notice {
+    #main>#globalNotice.notice,
+    #main>#draftNotice.notice {
       margin: 0 0 var(--gap-lg) 0;
+    }
+
+    #draftNotice {
+      align-items: center;
+    }
+
+    #draftNotice .notice-actions {
+      gap: var(--gap-xs);
+    }
+
+    /* Invalid required field: colour plus text, kept until the field is valid */
+    .field-label.is-invalid {
+      color: var(--color-error);
+    }
+
+    .field-label.is-invalid::after {
+      content: ' (required)';
+      font-weight: 400;
+    }
+
+    /* Labels that already carry a hidden "(required)" show it instead of adding a second one */
+    .field-label.is-invalid:has(> .sr-only)::after {
+      content: none;
+    }
+
+    .field-label.is-invalid>.sr-only {
+      position: static !important;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+      font-weight: 400;
+      margin: 0 0 0 0.25em;
+    }
+
+    .missing-list {
+      margin: var(--space-4) 0 0;
+      padding-left: 1.2em;
+    }
+
+    .notice-link {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-decoration: underline;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .notice-link:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
     }
 
     .notice.warn,
     .notice.info {
       background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
+      border-color: var(--warn-border);
       color: var(--warn);
     }
 
     .notice.success {
       background: var(--low-bg);
-      border: 1px solid var(--color-success);
+      border-color: var(--color-success);
       color: var(--color-success);
     }
 
     .notice.error {
       background: var(--error-bg);
-      border: 1px solid var(--error-border);
+      border-color: var(--error-border);
       color: var(--error);
+    }
+
+    .notice.row-notice {
+      border-width: 1px;
     }
 
     .notice-actions {
@@ -1346,14 +1349,7 @@
       min-width: 24px;
       align-items: center;
       justify-content: center;
-    }
-
-    .notice-close:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
-    }
-
-    .notice-close:active .material-symbols-sharp {
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      transition: all 0.3s ease;
     }
 
     /* --------------------------------
@@ -1387,30 +1383,22 @@
       margin-top: var(--space-8);
     }
 
-    .sig-cell>.field-label {
-      min-height: var(--space-24);
-      display: flex;
-      align-items: center;
-      line-height: var(--line-height-tight);
-    }
-
-    .sig-cell:first-child {
-      padding: var(--space-12) var(--space-16);
-      border-right: 1px solid var(--border-soft);
-    }
-
+    .sig-cell>.field-label,
     .sig-cell-sub .field-label {
       min-height: var(--space-24);
       display: flex;
       align-items: center;
-      line-height: var(--line-height-tight);
+      line-height: 1;
+    }
+
+    .sig-cell:first-child {
+      border-right: 1px solid var(--border-soft);
     }
 
     .sig-cell-sub .date-icon-wrap,
     .sig-cell-sub>.field-input {
       min-height: var(--touch-min);
     }
-
 
     #card-final .sig-grid {
       border-top: none;
@@ -1464,11 +1452,20 @@
       position-anchor: --card-pr;
     }
 
+    .signature-pad-container.tooltip-trigger:hover~.sig-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0.12s;
 
+    }
+
+    .signature-pad-container.has-signature:hover~.sig-tooltip {
+      opacity: 0;
+      visibility: hidden;
+    }
 
     .sig-tooltip,
     .sec-tooltip {
-
       /* Place it above the anchor; shift or flip if it would leave the viewport */
       position: absolute;
       position-try-fallbacks: flip-block, flip-inline;
@@ -1480,20 +1477,21 @@
       max-width: 600px;
       inset: auto;
       margin: var(--space-24) 0;
-
       padding: var(--space-12) var(--space-16);
       background: var(--color-info);
       color: var(--color-secondary);
       font-size: var(--font-size-sm);
       line-height: var(--line-height-base);
       filter: drop-shadow(5px 5px 5px #00000080);
-
       overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 10;
+      transition: opacity 0.3s, visibility 0s linear 0.3s;
     }
 
     .sig-tooltip::after,
     .sec-tooltip::after {
-
       content: " ";
       position: absolute;
       top: 100%;
@@ -1505,7 +1503,6 @@
       border-color: var(--color-info) transparent transparent transparent;
     }
 
-
     .sig-tooltip ul {
       padding-left: 1em;
       margin: 0;
@@ -1516,6 +1513,21 @@
       gap: var(--gap-md);
       font-size: var(--font-size-sm);
       align-items: center;
+    }
+
+    @starting-style {
+
+      .notice:not(.hidden),
+      .row-notice-stack:not(.hidden) {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      .notice,
+      .row-notice-stack {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     @media (max-width: 580px) {
@@ -1636,29 +1648,15 @@
       z-index: 2;
     }
 
-    .sig-upload-area .image-thumbnail-remove {
+    .sig-draw-surface:not(.has-signature) .image-thumbnail-remove,
+    .sig-upload-area:not(.has-signature) .image-thumbnail-remove {
       display: none;
-    }
-
-    .sig-upload-area.has-signature .image-thumbnail-remove {
-      display: flex;
-    }
-
-    .sig-draw-surface.has-signature .image-thumbnail-remove:hover .material-symbols-sharp,
-    .sig-upload-area.has-signature .image-thumbnail-remove:hover .material-symbols-sharp,
-    .sig-inline-preview:hover .image-thumbnail-remove:hover .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
     }
 
     .sig-draw-surface.has-signature:hover .image-thumbnail-remove,
     .sig-upload-area.has-signature:hover .image-thumbnail-remove,
-    .sig-upload-area.has-signature .image-thumbnail-remove:focus-visible,
-    .sig-inline-preview:hover .image-thumbnail-remove {
+    .sig-upload-area.has-signature .image-thumbnail-remove:focus-visible {
       opacity: 1;
-    }
-
-    .sig-draw-surface:not(.has-signature) .image-thumbnail-remove {
-      display: none;
     }
 
     /* Signature Modal */
@@ -1675,7 +1673,6 @@
     }
 
     .sig-modal.open {
-      transition: all 0.3s ease;
       display: flex;
     }
 
@@ -1729,22 +1726,10 @@
     .sig-modal-actions {
       display: flex;
       gap: var(--space-8);
-      justify-content: flex-end;
+      justify-content: space-between;
       padding: var(--space-12) var(--space-16);
       border-top: 1px solid var(--border);
       background: var(--header-bg);
-    }
-
-    .sig-preview {
-      max-width: 100%;
-      max-height: 150px;
-      margin-top: var(--space-8);
-    }
-
-    .sig-preview img {
-      max-width: 100%;
-      max-height: 150px;
-      border: 1px solid var(--border-soft);
     }
 
     /* --------------------------------
@@ -1755,10 +1740,6 @@
       grid-template-rows: auto auto;
       background: var(--border-soft);
       border-top: 1px solid var(--border-soft);
-    }
-
-    .comments-grid.comments-grid--single {
-      grid-template-rows: auto;
     }
 
     .comments-cell {
@@ -1777,7 +1758,7 @@
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: var(--line-height-base);
       resize: none;
       overflow: hidden;
       background: var(--surface);
@@ -1840,7 +1821,7 @@
       padding: var(--space-8) var(--space-12);
       font-size: var(--font-size-sm);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: var(--line-height-base);
       min-height: 0;
       height: auto;
       overflow-y: hidden;
@@ -1984,6 +1965,7 @@
       border: 2pt solid var(--border);
       margin-top: var(--gap-lg);
       align-items: center;
+      margin-bottom: var(--gap-lg);
     }
 
     .btn {
@@ -1995,7 +1977,7 @@
       padding: var(--gap-sm) var(--gap-md);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
       min-height: var(--touch-min);
       display: inline-flex;
       align-items: center;
@@ -2008,37 +1990,31 @@
       gap: var(--gap-md);
     }
 
-    .btn:hover {
-      transform: scale(1.01) !important;
-    }
-
     .btn:active {
-      transform: scale(0.98) !important;
+      transform: scale(0.98);
     }
 
-    .btn:hover .material-symbols-sharp {
+    /* Icon press feedback shared by every icon button */
+    .btn:hover .material-symbols-sharp,
+    .notice-close:hover .material-symbols-sharp,
+    .image-thumbnail-remove:hover .material-symbols-sharp,
+    div.close:hover .material-symbols-sharp {
       font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
     }
 
-    .btn:active .material-symbols-sharp {
+    .btn:active .material-symbols-sharp,
+    .notice-close:active .material-symbols-sharp,
+    div.close:active .material-symbols-sharp {
       font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
     }
 
+    /* Also .btn: only the differences are listed here */
     .btn-sig-tab {
       flex: 1;
-      font-size: var(--font-size-sm);
-      font-weight: 600;
-      font-family: var(--font-sans);
-      letter-spacing: 0.02em;
-      cursor: pointer;
       color: var(--text-muted);
-      transition: all 0.3s ease;
       white-space: nowrap;
-      align-items: center;
-      justify-content: center;
       background-color: var(--header-bg);
-      text-transform: uppercase;
-      padding: var(--gap-xs) var(--gap-xs);
+      padding: var(--gap-xs);
       height: 50%;
       min-width: var(--touch-min);
     }
@@ -2074,20 +2050,15 @@
       background: var(--bg);
       border-color: var(--border);
       color: var(--text-muted);
-      transition: all 0.3s ease;
-
     }
 
     .btn-ghost.complete {
       background: var(--low-bg);
       border-color: var(--low-border);
       color: var(--low);
-      transition: all 0.3s ease;
-
     }
 
     .btn-ghost.complete:hover {
-      border-color: var(--low-border);
       color: var(--low-bg);
       background: var(--low);
     }
@@ -2106,32 +2077,19 @@
       text-decoration: none;
     }
 
-    .btn-action {
-      background: var(--warn);
-      color: var(--warn-bg);
-      border-color: var(--warn);
-      font-weight: 600;
-    }
-
-    .btn-action:hover:not(:disabled) {
-      background: var(--warn-bg);
-    }
-
-    .btn-action:disabled,
     .btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
 
     .btn-clear {
-
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text-muted);
-
     }
 
-    .btn-clear:hover {
+    .btn-clear:hover,
+    .btn-danger:hover {
       border-color: var(--danger);
       color: var(--danger);
       background: var(--danger-bg);
@@ -2154,9 +2112,14 @@
        -------------------------------- */
     .hidden {
       display: none;
+      opacity: 0;
+      transform: scale(0);
     }
 
     .seal {
+      width: 100px;
+      height: 100px;
+      border: 1px dashed var(--border-soft);
       width: 100px;
       height: 100px;
       border: 1pt dashed var(--border-soft);
@@ -2180,7 +2143,8 @@
   <div id="app"></div>
   <footer>
 
-    <a href=".\\CHECKFORM_DOC.html">Check &amp; Review Form Documentation</a>
+    <a href="https://hydroshare.bchydro.bc.ca/sites/de/SiteAssets/html/CHECKFORM_DOC.html">Check &amp; Review Form
+      Documentation</a>
     <p>Please report issues to
       <a href="mailto:kan.tang@bchydro.com" class="contact">Kan Tang</a>
     </p>
@@ -2212,7 +2176,7 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
-    const REVISION = '1.0';
+    const REVISION = '1.2';
     const PDF_FONT_SIZES = Object.freeze({
       xs: 9,
       sm: 10,
@@ -2228,9 +2192,13 @@
       12: 12,
       16: 16,
     });
+    /** pdfmake margin [left, top, right, bottom] with no side margins; values are PDF_SPACE_SIZES keys. */
+    const pdfMarginY = (top, bottom = top) => [0, PDF_SPACE_SIZES[top], 0, PDF_SPACE_SIZES[bottom]];
 
     const CONFIG = Object.freeze({
       SC_ITEMS: [
+        'I am a Professional Registrant who is appropriately qualified with current expertise in the discipline and type of work to self-check.',
+        'Work is defined as "High-Risk".',
         'Meets client/user objectives and requirements?',
         'Meets construction/operation requirements?',
         'Uses relevant field observations and data?',
@@ -2238,10 +2206,8 @@
         'Meets BCH format and template standards?',
         'Includes standard BCH waivers/disclaimers?',
         'Uses correct calculations / up-to-date software?',
-        'Work is deemed as "Low-Risk".',
         'Work is a non-standard structural design.',
-        'Work is defined as "High-Risk".',
-        'I am a Professional Registrant who is appropriately qualified with current expertise in the discipline and type of work to self-check.',
+        'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
       DS_ITEMS: [
         'I have active involvement, control, and interaction in delegated work.',
@@ -2254,13 +2220,14 @@
         'I have sufficient experience and knowledge in the discipline and type of work to complete a check.',
         'Meets client/user objectives and requirements?',
         'Meets construction/operation requirements?',
-        'Relevant field observations and data used?',
-        'Have appropriate text and grammar been used?',
+        'Uses relevant field observations and data?',
+        'Uses appropriate text and grammar?',
         'Meets BCH format and drawing standards?',
         'Includes standard BCH waivers/disclaimers?',
-        'Completed with correct calculations / up-to-date software?',
+        'Uses correct calculations / up-to-date software?',
         'Meets applicable codes, standards, regulations and bylaws?',
         'Meets inter-disciplinary requirements (DE, DCE, TE, etc.)?',
+        'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
       PR_ITEMS: [
         'Meets client/user objectives and requirements?',
@@ -2268,10 +2235,11 @@
         'Meets applicable codes, standards, regulations and bylaws?',
         'Meets inter-disciplinary requirements (DE, DCE, TE, etc.)?',
         'Meets health, safety and environmental requirements?',
-        'Meets other stakeholders (e.g. Local Government, First Nations) requirements?',
+        'Meets the requirements of other stakeholders (e.g. Local Government, First Nations)?',
         'Identifies all major risks?',
-        'Considers safety by design?',
+        'Considers "Safety by Design"?',
         'Identifies opportunities for innovation or cost savings?',
+        'All supporting documents, and relevant engineering deliverables are complete and properly filed.'
       ],
       IR_ITEMS: [
         'Design code loadings and serviceability limits.',
@@ -2282,22 +2250,27 @@
         'Design check of representative structural elements.',
         'Review of representative structural details.',
       ],
-
+      TOAST_ICON_TYPES: Object.freeze({
+        success: 'check_circle',
+        error: 'error',
+        warn: 'warning',
+        info: 'info',
+      }),
 
       /**
-       * Expected answers to Self-Check questions 1.8 and 1.10 for each risk level.
-       *   1.8  "Work is deemed Low-Risk..."  -> Yes only for low risk
-       *   1.10 "Work is defined as High-Risk" -> Yes only for high risk
+       * Expected answer to Self-Check question 1.2 for each risk level.
+       *   1.2 "Work is defined as High-Risk" -> Yes only for high risk
        */
       RISK_MAP: Object.freeze({
-        low: { sc8: 'yes', sc10: 'no' },
-        medium: { sc8: 'no', sc10: 'no' },
-        high: { sc8: 'no', sc10: 'yes' },
+        low: { sc2: 'no' },
+        medium: { sc2: 'no' },
+        high: { sc2: 'yes' },
       }),
       /** Question numbers (1-based) per section that only offer Yes / No (N/A is disabled). */
       BINARY_QUESTIONS: {
-        sc: new Set([8, 9, 10, 11]),
-        ch: new Set([1]),
+        sc: new Set([1, 2, 10, 11]),
+        ch: new Set([1, 11]),
+        pr: new Set([10]),
       },
       /** [hidden field id, editor placeholder] for every rich-text comment box. */
       COMMENT_FIELDS: [
@@ -2412,7 +2385,10 @@
     const CDN_ALT_WITH_PREFIX = Object.freeze(Object.fromEntries(Object.entries(CDN_ALT).map(([key, url]) => [key, URL_PREFIX + url])));
 
 
+    /** Fill used for the logo in the PDF (the page's dark header colour). */
     const BC_HYDRO_LOGO_SVG = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-reverse-rgb.svg';
+    const BC_HYDRO_LOGO_URL = 'https://www.bchydro.com/content/dam/BCHydro/customer-portal/logos/bchydro/bch-logo-colour-rgb.png';
+
 
     const PDF_PAGE_SIZE = Object.freeze({ width: 595.28, height: 841.89 }); // A4 in points
     const PDF_PAGE_MARGINS = Object.freeze([40, 25, 40, 30]);
@@ -2437,7 +2413,27 @@
 
     const DURATION = 5000;
 
-    let pdfMakeFontsLoaded = false;
+    /** True once pdfmake's virtual file system holds the Roboto fonts. */
+    const pdfMakeFontsReady = () => !!window.pdfMake?.sharedVirtualfs?.existsSync?.('Roboto-Regular.ttf');
+    let pdfMakePromise = null;
+
+    /**
+     * Loads pdfmake and its fonts once. A failed load clears the cached promise so the
+     * next export (or prefetch) tries again instead of failing until the page reloads.
+     * @returns {Promise<void>}
+     */
+    function loadPdfMake () {
+      pdfMakePromise ??= (async () => {
+        if (typeof window.pdfMake?.createPdf !== 'function') {
+          await loadCdnAsset('PDFMAKE_JS', 'script', 30000, () => typeof window.pdfMake?.createPdf === 'function');
+        }
+        if (!pdfMakeFontsReady()) await loadCdnAsset('PDFMAKE_FONTS_JS', 'script', 30000, pdfMakeFontsReady);
+      })().catch(err => {
+        pdfMakePromise = null;
+        throw err;
+      });
+      return pdfMakePromise;
+    }
 
     // ============================================================
     // 2. DOM + asset helpers
@@ -2506,6 +2502,8 @@
     function loadAsset (src, kind, timeoutMs, isReady) {
       return new Promise((resolve, reject) => {
         const element = document.createElement(kind === 'script' ? 'script' : 'link');
+        // Runtime assets are stripped from saved snapshots (see #buildSnapshot).
+        element.dataset.runtimeAsset = '';
         if (kind === 'script') element.src = src;
         else {
           element.rel = 'stylesheet';
@@ -2781,7 +2779,7 @@
        * @returns {HTMLSpanElement}
        */
       static icon (name) {
-        return HtmlBuilder.el('span', { class: 'material-symbols-sharp', text: name });
+        return HtmlBuilder.el('span', { class: 'material-symbols-sharp', 'aria-hidden': 'true', text: name });
       }
 
       /**
@@ -2835,6 +2833,29 @@
        */
       static srOnly () {
         return HtmlBuilder.el('span', { class: 'sr-only', text: '(required)' });
+      }
+
+      /**
+       * Creates the "?" link that toggles the Reference card.
+       * @returns {HTMLAnchorElement}
+       */
+      static helpLink () {
+        return HtmlBuilder.el(
+          'a',
+          { href: '#', class: 'help-link', 'aria-label': 'Show reference', 'aria-controls': 'card-re', 'aria-expanded': 'false' },
+          HtmlBuilder.icon('contact_support')
+        );
+      }
+
+      /**
+       * Creates a link that opens in a new tab, with bold link text.
+       * @param {string} href Target URL.
+       * @param {string} text Link text.
+       * @returns {HTMLAnchorElement}
+       */
+      static extLink (href, text) {
+        const { el } = HtmlBuilder;
+        return el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, el('strong', { text }));
       }
 
       /**
@@ -2894,23 +2915,36 @@
             class: ['sec-head', open && 'open', tooltip && 'tooltip-trigger'].filter(Boolean).join(' '),
             id,
             'aria-controls': controls,
-            'aria-expanded': String(!!open),
-            role: 'button', tabindex: '0', 'aria-describedby': tooltip ? 'prTooltip' : undefined,
           },
           el(
             'div',
-            { class: 'sec-left' },
+            {
+              class: 'sec-left',
+              role: 'button',
+              tabindex: '0',
+              'aria-controls': controls,
+              'aria-expanded': String(!!open),
+              'aria-describedby': tooltip ? 'prTooltip' : undefined,
+            },
             el('div', { class: 'sec-num', id: numId }, num),
-            el('span', { class: 'sec-title', text: title })
+            el('span', { class: 'sec-title', text: title }),
+            badgeId && el('span', { class: 'sec-badge', id: badgeId, text: '0 / 0' }),
           ),
-          el('div', { class: 'sec-right' }, badgeId && el('span', { class: 'sec-badge', id: badgeId, text: '0 / 0' })
-            , clearId && clearBtn(clearId, testid), !close ? el('div', { class: 'chevron' }, icon('keyboard_arrow_down')) : el('div', { class: 'close', role: 'button', tabindex: '0', 'aria-label': `Close ${title}` }, icon('cancel')))
+          el(
+            'div',
+            { class: 'sec-right' },
+            clearId && clearBtn(clearId, testid),
+            close
+              ? el('div', { class: 'close', role: 'button', tabindex: '0', 'aria-label': `Close ${title}` }, icon('cancel'))
+              : el('div', { class: 'chevron' }, icon('keyboard_arrow_down'))
+          )
         );
       }
 
       /**
        * Creates the collapsible body of a section.
        * @param {string} id Body id (matches the header's aria-controls).
+       * @param {string} prefix Value for data-prefix.
        * @param {boolean} open Initial expanded state.
        * @param {...Node} kids Body children.
        * @returns {HTMLDivElement}
@@ -2979,7 +3013,7 @@
               ),
               options.map(o => el('option', { text: o }))
             ),
-            el('span', { class: 'material-symbols-sharp', text: locked ? 'do_not_disturb_on' : 'expand_circle_down' })
+            el('span', { class: 'material-symbols-sharp', 'aria-hidden': 'true', text: locked ? 'do_not_disturb_on' : 'expand_circle_down' })
           )
         );
       }
@@ -2998,21 +3032,7 @@
         return this.metaCell(
           'role-cell',
           null,
-          el(
-            'div',
-            { class: 'field-label', id: 'roleLabel', text: 'Your Role' },
-            el(
-              'a',
-              {
-                href: '#',
-                class: 'help-link',
-                'aria-label': 'Show reference',
-                'aria-controls': 'card-re',
-                'aria-expanded': 'false',
-              },
-              el('span', { class: 'material-symbols-sharp', text: 'contact_support' })
-            )
-          ),
+          el('div', { class: 'field-label', id: 'roleLabel', text: 'Your Role' }, HtmlBuilder.helpLink()),
           el(
             'div',
             { class: 'role-selector', role: 'radiogroup', 'aria-labelledby': 'roleLabel' },
@@ -3041,21 +3061,7 @@
         return this.metaCell(
           'risk-level-cell',
           null,
-          el(
-            'div',
-            { class: 'field-label', id: 'riskLevelLabel', text: 'Risk Level ' },
-            el(
-              'a',
-              {
-                href: '#',
-                class: 'help-link',
-                'aria-label': 'Show reference',
-                'aria-controls': 'card-re',
-                'aria-expanded': 'false',
-              },
-              el('span', { class: 'material-symbols-sharp', text: 'contact_support' })
-            )
-          ),
+          el('div', { class: 'field-label', id: 'riskLevelLabel', text: 'Risk Level ' }, HtmlBuilder.helpLink()),
           el('div', { class: 'risk-row', id: 'riskButtons' }, btn('low', 'Low'), btn('medium', 'Medium'), btn('high', 'High'))
         );
       }
@@ -3164,9 +3170,9 @@
                   'aria-required': 'true',
                   'data-testid': tid + '-date',
                 }),
-                underline()
+                underline(),
+                icon('event')
               ),
-              icon('event')
             )
           ),
           el(
@@ -3205,18 +3211,19 @@
         const { el, icon, btnText, srOnly } = HtmlBuilder;
 
         /** Creates one tab button ("draw" or "upload"). */
-        const tab = (kind, iconName, title, active) =>
-          el(
+        const tab = (kind, iconName, title, active) => {
+          const Kind = kind === 'draw' ? 'Draw' : 'Upload';
+          return el(
             'button',
             {
               class: 'btn btn-sig-tab' + (active ? ' active' : ''),
               'data-tab': kind,
               type: 'button',
-              id: `${p}Sig${kind === 'draw' ? 'Draw' : 'Upload'}Btn`,
+              id: `${p}Sig${Kind}Btn`,
               role: 'tab',
-              'aria-label': kind === 'draw' ? 'Draw signature' : 'Upload signature image',
+              'aria-label': title,
               'aria-selected': String(active),
-              'aria-controls': `${p}Sig${kind === 'draw' ? 'Draw' : 'Upload'}Tab`,
+              'aria-controls': `${p}Sig${Kind}Tab`,
               tabindex: active ? '0' : '-1',
               'data-testid': `${tid}-sig-${kind}`,
               title,
@@ -3224,6 +3231,7 @@
             },
             icon(iconName)
           );
+        };
 
         const drawPane = el(
           'div',
@@ -3298,7 +3306,7 @@
                 disabled: lockControl,
               },
               icon('upload_file'),
-              btnText('Choose Signature Image')
+              btnText('Choose signature image')
             ),
             el(
               'div',
@@ -3338,7 +3346,7 @@
           ),
           el(
             'div',
-            { class: 'sig-tooltip', id: p + 'SigTooltip', popover: 'auto' },
+            { class: 'sig-tooltip', id: p + 'SigTooltip' },
             el(
               'ul',
               null,
@@ -3434,7 +3442,7 @@
               { class: 'meta-grid' },
               this.textCell('work-title-cell', null, 'Work Title', 'workTitle', {
                 name: 'workTitle',
-                placeholder: 'Enter work title...',
+                placeholder: 'Project or deliverable title',
                 required: true,
               }),
               this.textCell('revision-cell', null, 'Revision', 'revision', {
@@ -3443,48 +3451,51 @@
                 min: '0',
                 max: '9',
                 value: '0',
-                placeholder: 'Rev. NO...',
+                placeholder: '0–9',
                 required: true,
               }),
               this.roleCell(),
               this.riskCell(),
               this.selectCell(
                 'deliverable-cell',
-                'Check / Review Deliverable or Milestone',
+                'Deliverable or Milestone',
                 'deliverable',
                 [
                   'Memo',
+                  'Report',
                   'Standard Form',
                   'Settings Sheet',
                   'Preliminary Design',
                   'Detailed Design',
                   'Final Design',
-                  'In Construction',
-                  'Report',
+                  'Construction',
+                  'Commissioning & Acceptance',
+                  'Completion',
+                  'Other',
                 ],
                 { text: 'Choose an item…' },
               ),
               this.selectCell(
                 'review-level-cell',
-                'Minimum Check / Review Level',
+                'Minimum Review Level',
                 'minCheckLevel',
                 ['Self-Check', 'Check', 'Peer Review', 'Type 1 Independent Review Required'],
-                { text: 'Select Risk Level above…' },
+                { text: 'Set by risk level' },
                 true,
               ),
               this.textCell('engineer-cell', 'engineer_eit', 'Professional of Record', 'engineer', {
                 name: 'engineer',
-                placeholder: 'POR name...',
+                placeholder: 'First and last name',
                 autocomplete: 'name',
                 required: true,
               }),
               this.textCell('ds-cell', 'supervisor', 'Direct Supervisor', 'direct-supervisor', {
-                placeholder: 'Direct Supervisor name...',
+                placeholder: 'Only for an EIT, or when 1.1 is No',
                 autocomplete: 'name',
                 disabled: true,
               }),
               this.textCell('checker-cell', 'checker_por', 'Checker', 'checker', {
-                placeholder: 'Checker name...',
+                placeholder: 'Needed from a Check level up',
                 autocomplete: 'name',
                 disabled: true,
               })
@@ -3498,40 +3509,21 @@
        * @returns {HTMLDivElement}
        */
       buildReferenceCard () {
-        const { el, icon } = HtmlBuilder;
-        const referenceText_1 = el('span', { class: 'reference-text' }, 'For roles and responsibilities related to the checking and reviewing of DE work, refer to ', el('a', {
-          href: 'https://bchydro.sharepoint.com/sites/Distribution-Engineering-Doc-Hub/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review%2FDE%20Check%20and%20Review%20Practice%2Epdf&parent=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review',
-          target: '_blank',
-          rel: 'noopener noreferrer',
-        }, el('strong', { text: 'DE Check and Review Practice' })));
-        const referenceText_2 = el(
-          'span',
-          { class: 'reference-text' },
+        const { el, icon, extLink } = HtmlBuilder;
+        /** One bulleted reference line. */
+        const reference = (...kids) =>
+          el('div', { class: 'reference' }, el('div', { class: 'reference-bullet', text: '◯' }), el('span', { class: 'reference-text' }, ...kids));
+        const referenceText_1 = reference(
+          'For roles and responsibilities related to the checking and reviewing of DE work, refer to ',
+          extLink('https://bchydro.sharepoint.com/sites/Distribution-Engineering-Doc-Hub/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review%2FDE%20Check%20and%20Review%20Practice%2Epdf&parent=%2Fsites%2FDistribution%2DEngineering%2DDoc%2DHub%2FShared%20Documents%2FEGBC%20Practice%20Documents%2FCheck%20and%20Review', 'DE Check and Review Practice')
+        );
+        const referenceText_2 = reference(
           'Work shall be risk-assessed in accordance with the ',
-          el(
-            'a',
-            {
-              href: 'https://bchydro.sharepoint.com/:x:/r/sites/Distribution-Engineering-Doc-Hub/_layouts/15/Doc.aspx?sourcedoc=%7B9936CBEA-4D26-497C-B9F9-42D27D48B004%7D&file=DE%20Global%20Risk%20Assessment.xlsx&action=default&mobileredirect=true',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            },
-            el('strong', { text: 'DE Global Risk Assessment' })
-          ),
+          extLink('https://bchydro.sharepoint.com/:x:/r/sites/Distribution-Engineering-Doc-Hub/_layouts/15/Doc.aspx?sourcedoc=%7B9936CBEA-4D26-497C-B9F9-42D27D48B004%7D&file=DE%20Global%20Risk%20Assessment.xlsx&action=default&mobileredirect=true', 'DE Global Risk Assessment'),
           ' sheet. For work not listed in the sheet, a ',
-          el(
-            'a',
-            {
-              href: 'https://bchydro.sharepoint.com/:x:/r/sites/engineering/_layouts/15/Doc.aspx?sourcedoc=%7B1DF83BB6-1350-40A3-B01A-2A6F9D66A084%7D&file=Risk%20Assessment%20-%20Project%20Based%20Work.xlsx&action=default&mobileredirect=true',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            },
-            el('strong', { text: 'Risk Assessment - Project Based Work' })
-          ),
+          extLink('https://bchydro.sharepoint.com/:x:/r/sites/engineering/_layouts/15/Doc.aspx?sourcedoc=%7B1DF83BB6-1350-40A3-B01A-2A6F9D66A084%7D&file=Risk%20Assessment%20-%20Project%20Based%20Work.xlsx&action=default&mobileredirect=true', 'Risk Assessment - Project Based Work'),
           ' shall be completed.'
         );
-        const reference = (text) => el('div', { class: 'reference' }, el('div', {
-          class: 'reference-bullet', text: "◯",
-        }), text);
 
         return this.card(
           { id: 'card-re', prefix: 're', hidden: true },
@@ -3544,7 +3536,7 @@
             title: 'Reference',
             close: true,
           }),
-          this.secBody('sec-re-body', 'sec-re', true, el('div', { id: 're-rows', 'data-section': 're' }, reference(referenceText_1), reference(referenceText_2)))
+          this.secBody('sec-re-body', 'sec-re', true, el('div', { id: 're-rows', 'data-section': 're' }, referenceText_1, referenceText_2))
         );
       }
 
@@ -3675,7 +3667,7 @@
        * @returns {HTMLDivElement}
        */
       buildPeerReviewCard () {
-        const { el, icon, bold, tooltip } = HtmlBuilder;
+        const { el, icon, bold } = HtmlBuilder;
         return this.card(
           { id: 'card-pr', prefix: 'pr', hidden: true },
           this.secHead({
@@ -3714,7 +3706,7 @@
               })
             )
           ),
-          el('div', { class: 'sec-tooltip', id: 'prTooltip', popover: 'auto' },
+          el('div', { class: 'sec-tooltip', id: 'prTooltip' },
             el('span',
               { class: 'tooltip-text' },
               icon('info'),
@@ -3783,13 +3775,13 @@
                     'aria-labelledby': 'ir_sig',
                     'aria-describedby': 'irSigTooltip'
                   },
-                  el('div',
-                    { class: 'seal' }, icon('approval'), btnText('S&S after converting to PDF'),
-                  )
+                  el('div', { class: 'seal' },
+                    icon('approval'),
+                    btnText('S&S after converting to PDF'))
                 ),
                 el(
                   'div',
-                  { class: 'sig-tooltip', id: 'irSigTooltip', popover: 'auto' },
+                  { class: 'sig-tooltip', id: 'irSigTooltip' },
                   el(
                     'ul',
                     null,
@@ -3885,7 +3877,12 @@
               'div',
               { class: 'sig-modal-head' },
               el('div', { class: 'sig-modal-title', id: 'sigModalTitle', text: 'Draw Signature' }),
-              el('button', { class: 'btn btn-clear', type: 'button', 'data-action': 'close-sig-modal' }, icon('close'), btnText('Close'))
+              el(
+                'button',
+                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
+                icon('clear_all'),
+                btnText('Clear')
+              ),
             ),
             el(
               'div',
@@ -3902,12 +3899,7 @@
             el(
               'div',
               { class: 'sig-modal-actions' },
-              el(
-                'button',
-                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
-                icon('clear_all'),
-                btnText('Clear')
-              ),
+              el('button', { class: 'btn btn-clear', type: 'button', 'data-action': 'close-sig-modal' }, icon('close'), btnText('Close')),
               el('button', { class: 'btn btn-primary', type: 'button', 'data-action': 'save-sig-modal' }, icon('save'), btnText('Save'))
             )
           )
@@ -3930,7 +3922,7 @@
               'button',
               { class: 'btn btn-clear', type: 'button', id: 'resetFormBtn', 'data-testid': 'reset-form' },
               icon('restore_page'),
-              btnText('Reset Form')
+              btnText('Reset form')
             ),
             el('button', { type: 'submit', style: 'display: none;', text: 'hidden' })
           ),
@@ -3945,11 +3937,16 @@
             ),
             el(
               'button',
-              { class: 'btn btn-primary', type: 'button', id: 'saveSnapshotBtn', 'data-testid': 'save-snapshot' },
+              { class: 'btn btn-primary', type: 'button', id: 'saveSnapshotBtn', 'data-testid': 'save-snapshot', 'aria-describedby': 'draftHint' },
               icon('save'),
-              btnText('Save Progress')
+              btnText('Download draft (.html)')
             )
-          )
+          ),
+          el('p', {
+            class: 'actions-hint',
+            id: 'draftHint',
+            text: 'Download draft saves an .html file. Open that file in your browser to continue later.',
+          })
         );
       }
 
@@ -3957,26 +3954,21 @@
         // Create the first script element (external gtag.js)
         const script1 = document.createElement('script');
         script1.async = true;
-        script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-MYQM69XE6F';
+        script1.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-5TNR65T5';
 
         // Create the second script element (inline configuration)
         const script2 = document.createElement('script');
         script2.textContent = `window.dataLayer = window.dataLayer || [];
           function gtag() { dataLayer.push(arguments); }
           gtag('js', new Date());
-          gtag('config', 'G-MYQM69XE6F');
+          gtag('config', 'GTM-5TNR65T5');
         `;
 
-        // Insert scripts into head using modern DOM manipulation
-        const head = document.head || document.getElementsByTagName('head')[0];
-        [script1, script2].forEach(script => head.appendChild(script));
-      }
-
-      updateRevision () {
-        const revisionElement = document.getElementById('formRevision');
-        if (revisionElement) {
-          revisionElement.textContent = REVISION;
-        }
+        // Snapshots must not re-run analytics when opened, so these are marked as runtime assets.
+        [script1, script2].forEach(script => {
+          script.dataset.runtimeAsset = '';
+          document.head.appendChild(script);
+        });
       }
 
       /* ---------- assemble ---------- */
@@ -3993,7 +3985,8 @@
           this.buildHeader(),
           el(
             'form',
-            { id: 'main' },
+            // Validation is custom (underlines + toasts); native bubbles would fire on Enter.
+            { id: 'main', novalidate: true },
             this.buildProgress(),
             // Reader-mode summary: plain-text mirror of the form, kept in sync by script
             //el('article', { id: 'readerSummary', class: 'sr-only', 'aria-label': 'Form summary (text version)' }),
@@ -4009,8 +4002,6 @@
             this.buildGlobalNotice(),
             this.buildSigModal(),
             this.buildActions(),
-            this.initializeAnalytics(),
-            this.updateRevision(),
           )
         );
       }
@@ -4058,17 +4049,36 @@
        * Shows a message. The message is written with innerHTML, so callers pass trusted markup only.
        * @param {string} msg Message (HTML allowed).
        * @param {'info'|'success'|'error'|'warn'} [type='info'] Style variant.
-       * @param {number} [duration=5000] Milliseconds before it hides itself.
+       * @param {number} [duration] Milliseconds before it hides itself; 0 keeps it until dismissed.
+       *   Errors stay until dismissed by default, so the user can read and act on them (H9).
        * @returns {void}
        */
-      show (msg, type = 'info', duration = DURATION) {
+      show (msg, type = 'info', duration = type === 'error' ? 0 : DURATION) {
         if (!this.#el || !this.#text) return;
+        // Keep the control the user acted on still on screen while the notice appears (no layout shift).
+        const anchor = this.#lastTrigger?.isConnected ? this.#lastTrigger : document.activeElement;
+        const anchorTop = anchor instanceof Element && anchor !== document.body ? anchor.getBoundingClientRect().top : null;
         this.#text.innerHTML = msg;
         this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
         this.#el.classList.add(type);
+        this.#el.querySelector('.material-symbols-sharp').innerText = CONFIG.TOAST_ICON_TYPES[type];
         this.#placeNearTrigger();
+        if (anchorTop !== null) {
+          const shift = anchor.getBoundingClientRect().top - anchorTop;
+          if (shift) window.scrollBy(0, shift);
+        }
+        this.#el.scrollIntoView?.({ block: 'nearest' });
         clearTimeout(this.#timer);
-        this.#timer = setTimeout(() => this.hide(), duration);
+        if (duration > 0) this.#timer = setTimeout(() => this.hide(), duration);
+      }
+
+      /**
+       * Replaces the visible message without moving or re-timing the notice.
+       * @param {string} msg Message (HTML allowed, trusted markup only).
+       * @returns {void}
+       */
+      updateText (msg) {
+        if (this.#text) this.#text.innerHTML = msg;
       }
 
       /**
@@ -4092,6 +4102,13 @@
         const trigger = this.#lastTrigger?.isConnected ? this.#lastTrigger : document.activeElement;
         if (!parent || !(trigger instanceof Element) || trigger === document.body) return;
 
+        // From the action bar, show the notice below it, so the buttons do not move.
+        const actions = trigger.closest('.actions');
+        if (actions?.parentElement === parent) {
+          if (actions.nextElementSibling !== this.#el) actions.after(this.#el);
+          return;
+        }
+
         const blocks = [...parent.children].filter(
           (n) => n !== this.#el && (n.matches('.card, .actions')) && n.getClientRects().length > 0
         );
@@ -4113,13 +4130,157 @@
         }
         if (!best) return;
 
-        if (this.#el.nextElementSibling !== best) {
-          const before = trigger.getBoundingClientRect().top;
-          parent.insertBefore(this.#el, best);
-          const shift = trigger.getBoundingClientRect().top - before;
-          if (shift) window.scrollBy(0, shift);
+        if (this.#el.nextElementSibling !== best) parent.insertBefore(this.#el, best);
+      }
+    }
+
+    // ============================================================
+    // 5b. AppModal — custom confirm / prompt modal (replaces confirm() and prompt())
+    // ============================================================
+
+    /**
+     * One reusable modal in the style of the signature modal: backdrop, header, body, action bar.
+     * The page behind it is inert while it is open; Tab stays inside; Escape and the backdrop
+     * cancel; focus returns to the control that opened it.
+     */
+    class AppModal {
+      #root = null;
+      #resolve = null;
+      #returnFocus = null;
+      #onKeydown = null;
+
+      /** Builds the modal markup once and attaches it to <body>. */
+      #ensure () {
+        if (this.#root?.isConnected) return this.#root;
+        const { el, icon, btnText } = HtmlBuilder;
+        this.#root = el(
+          'div',
+          { class: 'sig-modal app-modal', id: 'appModal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'appModalTitle', 'aria-describedby': 'appModalBody' },
+          el('div', { class: 'sig-modal-backdrop', 'data-modal': 'cancel', 'aria-hidden': 'true' }),
+          el(
+            'form',
+            { class: 'sig-modal-panel app-modal-panel', novalidate: true },
+            el('div', { class: 'sig-modal-head' }, el('h2', { class: 'sig-modal-title', id: 'appModalTitle' })),
+            el(
+              'div',
+              { class: 'sig-modal-body' },
+              el('p', { class: 'app-modal-text', id: 'appModalBody' }),
+              el(
+                'div',
+                { class: 'app-modal-field', hidden: true },
+                el('label', { class: 'field-label', for: 'appModalInput', id: 'appModalLabel' }),
+                el('input', { class: 'field-input', id: 'appModalInput', type: 'text', autocomplete: 'off', spellcheck: 'false' })
+              )
+            ),
+            el(
+              'div',
+              { class: 'sig-modal-actions' },
+              el('button', { class: 'btn btn-clear', type: 'button', 'data-modal': 'cancel', id: 'appModalCancel' }, icon('cancel'), btnText('')),
+              el('button', { class: 'btn btn-primary', type: 'submit', id: 'appModalConfirm' }, icon('check_circle'), btnText(''))
+            )
+          )
+        );
+        this.#root.addEventListener('click', e => {
+          if (e.target.closest('[data-modal="cancel"]')) this.#finish(false);
+        });
+        this.#root.querySelector('form').addEventListener('submit', e => {
+          e.preventDefault();
+          this.#finish(true);
+        });
+        document.body.append(this.#root);
+        return this.#root;
+      }
+
+      /**
+       * Opens the modal and resolves when it closes.
+       * @param {Object} opts Modal settings.
+       * @param {string} opts.title Title (a question or the task).
+       * @param {string} opts.body Plain text explaining the consequence.
+       * @param {string} opts.confirmText Confirm button text: verb + noun, never "OK".
+       * @param {string} [opts.cancelText='Cancel'] Cancel button text.
+       * @param {string} [opts.confirmIcon='check_circle'] Icon before the confirm text.
+       * @param {string} [opts.cancelIcon='cancel'] Icon before the cancel text.
+       * @param {boolean} [opts.danger=false] Style the confirm button as destructive.
+       * @param {{label: string, value?: string}} [opts.input] Show a text field (prompt mode).
+       * @returns {Promise<{confirmed: boolean, value: string}>}
+       */
+      open ({ title, body, confirmText, cancelText = 'Cancel', confirmIcon = 'check_circle', cancelIcon = 'cancel', danger = false, input = null }) {
+        if (this.#resolve) this.#finish(false);
+        const root = this.#ensure();
+        root.querySelector('#appModalTitle').textContent = title;
+        root.querySelector('#appModalBody').textContent = body;
+        const setBtn = (btn, iconName, text) => {
+          btn.querySelector('.material-symbols-sharp').textContent = iconName;
+          btn.querySelector('.button-text').textContent = text;
+        };
+        setBtn(root.querySelector('#appModalCancel'), cancelIcon, cancelText);
+        const confirmBtn = root.querySelector('#appModalConfirm');
+        setBtn(confirmBtn, confirmIcon, confirmText);
+        confirmBtn.classList.toggle('btn-danger', danger);
+        confirmBtn.classList.toggle('btn-primary', !danger);
+        const field = root.querySelector('.app-modal-field');
+        const inputEl = root.querySelector('#appModalInput');
+        field.hidden = !input;
+        if (input) {
+          root.querySelector('#appModalLabel').textContent = input.label;
+          inputEl.value = input.value ?? '';
         }
-        this.#el.scrollIntoView?.({ block: 'nearest' });
+
+        this.#returnFocus = document.activeElement;
+        getById('check_form')?.setAttribute('inert', '');
+        root.classList.add('open');
+
+        this.#onKeydown = e => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            this.#finish(false);
+            return;
+          }
+          if (e.key !== 'Tab') return;
+          const focusables = [...root.querySelectorAll('button, input:not([type="hidden"])')]
+            .filter(el => !el.disabled && el.getClientRects().length);
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        };
+        document.addEventListener('keydown', this.#onKeydown, true);
+
+        // Prompts focus the field; destructive confirms start on the safe choice.
+        if (input) {
+          inputEl.focus();
+          inputEl.select();
+        } else {
+          (danger ? root.querySelector('#appModalCancel') : confirmBtn).focus();
+        }
+        return new Promise(resolve => {
+          this.#resolve = resolve;
+        });
+      }
+
+      /**
+       * Closes the modal and settles the pending promise.
+       * @param {boolean} confirmed Whether the confirm button was used.
+       * @returns {void}
+       */
+      #finish (confirmed) {
+        const resolve = this.#resolve;
+        if (!resolve) return;
+        this.#resolve = null;
+        const value = this.#root.querySelector('#appModalInput').value.trim();
+        this.#root.classList.remove('open');
+        getById('check_form')?.removeAttribute('inert');
+        document.removeEventListener('keydown', this.#onKeydown, true);
+        const back = this.#returnFocus;
+        this.#returnFocus = null;
+        if (back?.isConnected) back.focus?.();
+        resolve({ confirmed, value });
       }
     }
 
@@ -4164,7 +4325,6 @@
       init () {
         if (this.#canvas) { this.#setupCanvasDrawing(); }
         this.#bindUploadControls();
-        this.#setupTooltip();
       }
 
       // ---------- Tabs ----------
@@ -4303,9 +4463,9 @@
           if (dataUrl) img.src = dataUrl;
           else img.removeAttribute('src');
           area.classList.toggle('has-signature', !!dataUrl);
+          container.classList.toggle('has-signature', !!dataUrl);
+
         });
-        const tooltip = getById(container.getAttribute('aria-describedby'));
-        if (dataUrl && tooltip?.matches(':popover-open')) tooltip.hidePopover();
         const tabBtn = container.querySelector(`.btn-sig-tab[data-tab="${dataUrl ? tab : 'upload'}"]`);
         if (tabBtn) this.setTab(tabBtn);
       }
@@ -4414,57 +4574,6 @@
         return true;
       }
 
-      // ---------- Signature Tooltip ----------
-      /**
-       * Attaches delayed show and hide handlers to tooltip triggers and their popovers.
-       * Signature tooltips are suppressed while their container has a signature.
-       * @returns {void}
-       */
-      #setupTooltip () {
-        const
-          SHOW_DELAY = 150,
-          HIDE_DELAY = 100;
-
-        for (const trigger of document.querySelectorAll('.tooltip-trigger')) {
-
-          const tooltip = document.getElementById(trigger.getAttribute('aria-describedby'));
-
-          let showTimer, hideTimer;
-
-          const show = () => {
-            clearTimeout(hideTimer);
-            clearTimeout(showTimer);
-            showTimer = setTimeout(() => {
-              if (trigger.matches('.signature-pad-container') && trigger.querySelector('.has-signature')) return;
-              tooltip?.showPopover();
-            }, SHOW_DELAY);
-          }
-
-          const hide = () => {
-            clearTimeout(showTimer);
-            // A delay before hiding lets the pointer travel onto the tooltip
-            // itself without it disappearing (WCAG 1.4.13: content must be hoverable)
-            hideTimer = setTimeout(() => {
-              if (tooltip?.matches(':popover-open')) {
-                tooltip?.hidePopover();
-              }
-              // if (tooltipArrow?.matches(':popover-open')) {
-              //   tooltipArrow?.hidePopover();
-              // }
-            }, HIDE_DELAY);
-          }
-
-          trigger.addEventListener('mouseenter', show);
-          trigger.addEventListener('mouseleave', hide);
-          trigger.addEventListener('focus', show);
-          trigger.addEventListener('blur', hide);
-
-          // Keep the tooltip open while the pointer is over it
-          tooltip?.addEventListener('mouseenter', () => clearTimeout(hideTimer));
-          tooltip?.addEventListener('mouseleave', hide);
-
-        }
-      }
 
       // ---------- Modal ----------
 
@@ -4485,7 +4594,7 @@
         this.#activePrefix = prefix;
         this.#modal.style.positionAnchor = `--${prefix}-sig-container`;
         this.#returnFocus = document.activeElement;
-        if (this.#title) this.#title.textContent = 'Draw signature';
+        if (this.#title) this.#title.textContent = 'Draw Signature';
         this.#modal.classList.add('open');
         this.#modal.dataset.prefix = prefix;
         this.#resizeCanvas();
@@ -4506,9 +4615,30 @@
         if (save && prefix) {
           const { width, height } = this.#canvas;
           const px = this.#canvas.getContext('2d').getImageData(0, 0, width, height).data;
-          let blank = true;
-          for (let i = 3; i < px.length; i += 4) if (px[i]) { blank = false; break; }
-          this.setSignature(prefix, blank ? '' : this.#canvas.toDataURL());
+          // Bounding box of the ink, so the saved image has no empty margins and fills its PDF cell.
+          let minX = width, minY = height, maxX = -1, maxY = -1;
+          for (let y = 0; y < height; y++) {
+            for (let x = 0, i = y * width * 4 + 3; x < width; x++, i += 4) {
+              if (!px[i]) continue;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+          if (maxX < 0) this.setSignature(prefix, '');
+          else {
+            const pad = Math.round(8 * (window.devicePixelRatio || 1));
+            const sx = Math.max(0, minX - pad);
+            const sy = Math.max(0, minY - pad);
+            const sw = Math.min(width, maxX + pad + 1) - sx;
+            const sh = Math.min(height, maxY + pad + 1) - sy;
+            const out = document.createElement('canvas');
+            out.width = sw;
+            out.height = sh;
+            out.getContext('2d').drawImage(this.#canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            this.setSignature(prefix, out.toDataURL());
+          }
         }
         this.#modal.classList.remove('open');
         this.#activePrefix = null;
@@ -4623,7 +4753,13 @@
         const ctx = canvas.getContext('2d');
         const { width: cssW, height: cssH } = this.#getCssSize(canvas);
         const img = new Image();
-        img.onload = () => ctx.drawImage(img, 0, 0, cssW, cssH);
+        // Fit inside the canvas and center, keeping the aspect ratio (saved signatures are cropped).
+        img.onload = () => {
+          const scale = Math.min(1, cssW / img.naturalWidth, cssH / img.naturalHeight) || 1;
+          const w = img.naturalWidth * scale;
+          const h = img.naturalHeight * scale;
+          ctx.drawImage(img, (cssW - w) / 2, (cssH - h) / 2, w, h);
+        };
         img.src = dataUrl;
       }
 
@@ -4901,7 +5037,7 @@
        * @returns {{container: (Element|null), getHtml: () => string, setHtml: (html: string) => void}}
        */
       #adapter (fieldId) {
-        const quill = this.#quillEditors?.[fieldId];
+        const quill = this.#quillEditors[fieldId];
         if (quill) {
           return {
             container: getById(`${fieldId}-editor`),
@@ -4909,7 +5045,7 @@
             setHtml: html => this.#setQuillHtml(quill, html),
           };
         }
-        const fallback = this.#fallbackEditors?.[fieldId] ?? null;
+        const fallback = this.#fallbackEditors[fieldId] ?? null;
         return {
           container: fallback,
           getHtml: () => fallback?.innerHTML ?? '',
@@ -4938,8 +5074,7 @@
        * @returns {void}
        */
       setHtml (fieldId, html) {
-        const ad = this.#adapter(fieldId);
-        ad.setHtml(html);
+        this.#adapter(fieldId).setHtml(html);
       }
 
       /**
@@ -5173,9 +5308,8 @@
        */
       async #processImageFile (file, fieldId) {
         if (!file?.type?.startsWith('image/')) return;
-        const editor = this.#fallbackEditors?.[fieldId];
+        const editor = this.#fallbackEditors[fieldId];
         if (!editor) return;
-        let dataUrl;
         try {
           this.#insertImage(editor, await readBlobAsDataUrl(file));
           this.syncHidden(fieldId);
@@ -5234,14 +5368,16 @@
         closeBtn.type = 'button';
         closeBtn.className = 'comment-image-modal__close';
         closeBtn.setAttribute('aria-label', 'Close preview');
-        closeBtn.innerHTML = '<span class="material-symbols-sharp">close</span>';
+        closeBtn.innerHTML = '<span class="material-symbols-sharp" aria-hidden="true">close</span>';
         const img = document.createElement('img');
         img.src = dataUrl;
         img.alt = 'Screenshot preview';
         /** Removes the modal and its Escape listener. */
+        const returnFocus = document.activeElement;
         const close = () => {
           document.removeEventListener('keydown', onEsc);
           modal.remove();
+          if (returnFocus?.isConnected) returnFocus.focus?.();
         };
         /** Closes the modal on Escape. */
         const onEsc = e => {
@@ -5254,6 +5390,7 @@
         document.addEventListener('keydown', onEsc);
         modal.append(closeBtn, img);
         document.body.appendChild(modal);
+        closeBtn.focus();
       }
 
       // ---------- Clear / restore ----------
@@ -5264,15 +5401,15 @@
        * @returns {void}
        */
       clearContent (root) {
+        const quillEntries = Object.entries(this.#quillEditors);
         root.querySelectorAll('.ql-editor, .comments-inline-editor').forEach(el => {
-          if (this.#quillEditors) {
-            const entry = Object.entries(this.#quillEditors).find(([, q]) => q.root === el);
-            if (entry) {
-              entry[1].setContents([], 'silent');
-              entry[1].history.clear();
-              this.syncHidden(entry[0]);
-              return;
-            }
+          const entry = quillEntries.find(([, q]) => q.root === el);
+          if (entry) {
+            const [fieldId, quill] = entry;
+            quill.setContents([], 'silent');
+            quill.history.clear();
+            this.syncHidden(fieldId);
+            return;
           }
           el.innerHTML = CONFIG.EMPTY_EDITOR_HTML;
           this.updatePlaceholder(el);
@@ -5295,12 +5432,10 @@
        * @returns {void}
        */
       destroy () {
-        if (this.#quillEditors) {
-          Object.values(this.#quillEditors).forEach(q => {
-            q.off('text-change');
-            q.root.innerHTML = '';
-          });
-        }
+        Object.values(this.#quillEditors).forEach(q => {
+          q.off('text-change');
+          q.root.innerHTML = '';
+        });
       }
     }
 
@@ -5317,13 +5452,14 @@
       elements;
       sectionConfig;
       isRestored = false;
-      /** Radio answers by section and question number, for example formState.sc[8] === 'yes'. */
+      /** Radio answers by section and question number, for example formState.sc[2] === 'yes'. */
       formState = { sc: {}, ds: {}, ch: {}, pr: {}, ir: {} };
 
       // Internals
       #sig;
       #comments;
       #toast;
+      #modal = new AppModal();
       #clickActions;
       #referenceTrigger = null;
       #boundClick;
@@ -5341,6 +5477,22 @@
       #sigFields = [];
       #sigTooltips = {};
       #inconsistent = false;
+      /** Underline -> label pairs marked invalid; cleared as soon as each field becomes valid. */
+      #invalidMarks = new Map();
+      /** Items listed in the "not ready" notice while it is open, or null when it is closed. */
+      #missingItems = null;
+      /** Section state saved by the last Clear, for Undo. */
+      #undoClear = null;
+      /** True when there are changes not yet saved to a file. */
+      #dirty = false;
+      /** True while the "restore unsaved work" banner waits for an answer; autosave pauses meanwhile. */
+      #draftPending = false;
+      #draftTimer = null;
+      #draftQuotaWarned = false;
+      #boundBeforeUnload;
+      #boundPageHide;
+      /** Last applied Direct Supervision state; null until the first refresh. */
+      #lastShowDs = null;
 
       /**
        * Caches elements, creates the helper managers, and starts the form.
@@ -5353,12 +5505,8 @@
         this.#toast = new Toast(this.elements.globalNotice, this.elements.globalNoticeText);
         this.#clickActions = {
           clearWorkInfoBtn: () => this.clearSection('sec-info-body'),
-          clearSec1Btn: () => this.clearSection('s1'),
-          clearSec2Btn: () => this.clearSection('s2'),
-          clearSec3Btn: () => this.clearSection('s3'),
-          clearSec4Btn: () => this.clearSection('s4'),
-          clearSec5Btn: () => this.clearSection('s5'),
-          clearSec6Btn: () => this.clearSection('s6'),
+          // clearSec1Btn .. clearSec6Btn clear section bodies s1 .. s6.
+          ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => [`clearSec${n}Btn`, () => this.clearSection(`s${n}`)])),
           resetFormBtn: () => this.resetForm(),
           saveSnapshotBtn: () => this.saveSnapshot(),
           exportPdfBtn: () => this.exportPdf(),
@@ -5375,6 +5523,17 @@
         this.#boundPointerdown = e => {
           if (e.target.closest?.('.rich-text-wrapper')) this.#comments.ensureInitialized(e.target, true);
         };
+        // Leave guard (MDN pattern): warn only while there are unsaved changes.
+        this.#boundBeforeUnload = e => {
+          if (!this.#dirty) return;
+          this.#saveDraftNow();
+          e.preventDefault();
+          e.returnValue = '';
+        };
+        this.#boundPageHide = () => {
+          if (this.#dirty) this.#saveDraftNow();
+        };
+        // Enter in a text field submits implicitly; ignore it. Validation runs on Complete (PDF).
         this.#boundSubmit = e => {
           e.preventDefault();
           this.handleSubmitAttempt();
@@ -5434,9 +5593,9 @@
           directSuper: getById('direct-supervisor'),
           minCheckLevel: getById('minCheckLevel'),
           riskBtns: document.querySelectorAll('.risk-btn'),
-          sc11No: null,
-          sc11Yes: null,
-          sc9Yes: null,
+          sc1No: null,
+          sc1Yes: null,
+          sc10Yes: null,
           scRoleEng: getById('sc_role_eng'),
           chCYes: getById('ch_c_yes'),
           chCNa: getById('ch_c_na'),
@@ -5463,6 +5622,7 @@
           validationAnnouncer: getById('validationMessages'),
           allRequiredFields: queryAll('.required-field-underline'),
           get allOpenRequired () { return queryAll('.open .required-field-underline'); },
+          metaCells: queryAll('.meta-cell'),
         };
       }
 
@@ -5507,33 +5667,34 @@
        * @returns {void}
        */
       cacheRowRadios () {
-        this.elements.sc11No = getById('sc11_no');
-        this.elements.sc11Yes = getById('sc11_yes');
-        this.elements.sc9Yes = getById('sc9_yes');
+        this.elements.sc1No = getById('sc1_no');
+        this.elements.sc1Yes = getById('sc1_yes');
+        this.elements.sc10Yes = getById('sc10_yes');
       }
 
       /**
-       * @returns {boolean} True when Self-Check question 1.11 is answered "No".
+       * @returns {boolean} True when Self-Check question 1.1 is answered "No".
        */
-      isSc11No () {
-        return this.elements.sc11No?.checked ?? false;
+      isSc1No () {
+        return this.elements.sc1No?.checked ?? false;
       }
 
       /**
-       * @returns {boolean} True when Self-Check question 1.9 is answered "Yes".
+       * @returns {boolean} True when Self-Check question 1.10 is answered "Yes".
        */
-      isSc9Yes () {
-        return this.elements.sc9Yes?.checked ?? false;
+      isSc10Yes () {
+        return this.elements.sc10Yes?.checked ?? false;
       }
 
       /**
        * Tells whether any row in a section has the given answer.
        * @param {Element|null} rowsEl Container of the section's rows.
        * @param {'yes'|'no'|'na'} value Answer to look for.
-       * @returns {boolean}
+       * @returns {[boolean, string|null]} Whether one was found, and the radio name of the first match.
        */
       rowHasAnswer (rowsEl, value) {
-        return !!rowsEl?.querySelector(`.check-row input[type="radio"][value="${value}"]:checked`);
+        const checked = rowsEl?.querySelector(`.check-row input[type="radio"][value="${value}"]:checked`);
+        return checked ? [true, checked.name] : [false, null];
       }
 
       /**
@@ -5584,16 +5745,52 @@
         this.attachEventListeners();
         this.#sig.init();
         this.#sig.refreshPreviews();
-        this.#refreshState({ resetSc11: !this.isRestored });
+        // Lock Check / Peer / Independent signatures and colour their prompts from the start.
+        ['ch', 'pr', 'ir'].forEach(prefix => this.#sig.updateGating(prefix));
+        this.#refreshState({ resetSc1: !this.isRestored });
+        this.#offerDraftRestore();
+      }
+
+      /**
+       * Answers 1.2 ("High-Risk") from the chosen risk level and locks the other option,
+       * so the answer can never contradict it. With no level it is freed.
+       * @returns {void}
+       */
+      #applyRiskAnswers () {
+        const level = this.getActiveRiskLevel();
+        const expected = level ? CONFIG.RISK_MAP[level] : null;
+        for (const n of [2]) {
+          const key = `sc${n}`;
+          const radios = queryAll(`input[type="radio"][name="${key}"]`).filter(r => r.value !== 'na');
+          const row = radios[0]?.closest('.check-row');
+          if (!row) continue;
+          const wasDerived = row.classList.contains('is-derived');
+          for (const r of radios) {
+            if (expected) {
+              r.checked = r.value === expected[key];
+              r.disabled = r.value !== expected[key];
+            } else {
+              r.disabled = false;
+              if (wasDerived) r.checked = false;
+            }
+          }
+          row.classList.toggle('is-derived', !!expected);
+          if (this.formState?.sc) {
+            if (expected) this.formState.sc[n] = expected[key];
+            else if (wasDerived) delete this.formState.sc[n];
+          }
+        }
       }
 
       /**
        * Refreshes derived state once after bulk or role mutations.
-       * @param {{resetSc11?: boolean}} [options] Whether to preset the role-dependent answer.
+       * @param {{resetSc1?: boolean}} [options] Whether to preset the role-dependent answer.
        * @returns {void}
        */
-      #refreshState ({ resetSc11 = false } = {}) {
-        this.#applyRoleLabels(resetSc11);
+      #refreshState ({ resetSc1 = false } = {}) {
+        this.#applyRoleLabels(resetSc1);
+        this.#applyRiskAnswers();
+        this.#syncPorName();
         this.#hydrateFormStateFromDom();
         this.showRiskConsistencyNotices();
         this.applyVisibilityState(this.computeVisibilityState());
@@ -5613,6 +5810,8 @@
         document.addEventListener('focusin', this.#boundFocusin);
         document.addEventListener('pointerdown', this.#boundPointerdown);
         getById('check_form')?.addEventListener('submit', this.#boundSubmit);
+        window.addEventListener('beforeunload', this.#boundBeforeUnload);
+        window.addEventListener('pagehide', this.#boundPageHide);
       }
 
       // ---------- Build rows ----------
@@ -5647,32 +5846,27 @@
        */
       buildRows (container, prefix, items, binarySet = new Set()) {
         if (!container) return;
+        const { el } = HtmlBuilder;
         const fragment = document.createDocumentFragment();
         const sectionNum = SECTION_NUM[prefix];
         items.forEach((text, idx) => {
           const n = idx + 1;
           const isBinary = binarySet.has(n);
           const name = `${prefix}${n}`;
-          const row = document.createElement('div');
-          row.className = 'check-row';
-          const numSpan = document.createElement('span');
-          numSpan.className = 'check-num';
-          numSpan.textContent = `${sectionNum}.${n}`;
-          const textSpan = document.createElement('span');
-          textSpan.className = 'check-text';
-          textSpan.innerHTML = text;
-          textSpan.id = `${name}_text`;
-          const pillGroup = HtmlBuilder.el(
+          const textSpan = el('span', { class: 'check-text', id: `${name}_text` });
+          textSpan.innerHTML = text; // trusted CONFIG text, HTML allowed
+          fragment.appendChild(el(
             'div',
-            { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
-            HtmlBuilder.answerPills(name, { binary: isBinary })
-          );
-          const noticeStack = document.createElement('div');
-          noticeStack.className = 'row-notice-stack hidden';
-          noticeStack.id = `${name}_notice_stack`;
-          noticeStack.setAttribute('aria-live', 'polite');
-          row.append(numSpan, textSpan, pillGroup, noticeStack);
-          fragment.appendChild(row);
+            { class: 'check-row' },
+            el('span', { class: 'check-num', text: `${sectionNum}.${n}` }),
+            textSpan,
+            el(
+              'div',
+              { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
+              HtmlBuilder.answerPills(name, { binary: isBinary })
+            ),
+            el('div', { class: 'row-notice-stack hidden', id: `${name}_notice_stack`, 'aria-live': 'polite' })
+          ));
         });
         container.appendChild(fragment);
       }
@@ -5689,12 +5883,6 @@
         if (!target.matches('input, select')) return;
         this.scheduleUpdateProgress();
       }
-
-      /**
-       * Schedules a progress refresh when an input or select loses focus.
-       * @param {FocusEvent} e Blur event.
-       * @returns {void}
-       */
 
       /**
        * Single click handler for the whole page (event delegation).
@@ -5766,6 +5954,7 @@
           e.preventDefault();
           const prefix = clearInline.dataset.prefix;
           if (prefix) this.#sig.clearInline(prefix);
+          this.#markDirty();
           return;
         }
 
@@ -5779,6 +5968,24 @@
         if (action === 'save-sig-modal') {
           e.preventDefault();
           this.#sig.close(true);
+          this.#markDirty();
+          return;
+        }
+        if (action === 'undo-clear') {
+          e.preventDefault();
+          this.undoClearSection();
+          return;
+        }
+        if (action === 'restore-draft' || action === 'discard-draft') {
+          e.preventDefault();
+          this.#answerDraftPrompt(action === 'restore-draft');
+          return;
+        }
+        const missingLink = target.closest('[data-missing]');
+        if (missingLink) {
+          e.preventDefault();
+          const item = this.#missingItems?.[Number(missingLink.dataset.missing)];
+          if (item) this.#revealAndFocus(item.focusEl);
           return;
         }
         if (action === 'clear-sig-modal') {
@@ -5816,6 +6023,7 @@
        */
       #handleChange (e) {
         const target = e.target;
+        this.#markDirty(target);
         this.#onFieldMaybeValid(target);
 
         if (target.matches('input[type="radio"]')) {
@@ -5839,8 +6047,9 @@
        */
       #handleInput (e) {
         const target = e.target;
+        this.#markDirty(target);
         if (LINKED_NAME_IDS.has(target.id)) {
-          const showDs = this.isSc11No() || this.isEitRole();
+          const showDs = this.isSc1No() || this.isEitRole();
           if ((target.id === 'engineer' || target.id === 'sc-name') && !showDs) {
             this.syncLinkedFields(target, this.elements.scName, this.elements.engineer);
           } else if ((target.id === 'direct-supervisor' || target.id === 'sc-name') && showDs) {
@@ -5892,7 +6101,7 @@
         const m = ROW_NAME_RE.exec(name);
         if (m) this.formState[m[1]][parseInt(m[2], 10)] = radio.value;
 
-        if (name === 'sc11' || name === 'sc_role') {
+        if (name === 'sc1' || name === 'sc_role') {
           this.updateRoleLabels(name === 'sc_role');
           return;
         }
@@ -5940,6 +6149,7 @@
           if (isActive) activeBtn = b;
         });
         activeBtn?.parentElement?.previousElementSibling?.removeAttribute('style');
+        this.#applyRiskAnswers();
         const checkLevel = CONFIG.RISK_TO_CHECK_LEVEL[level];
         if (checkLevel) {
           this.elements.minCheckLevel.value = checkLevel;
@@ -5952,7 +6162,7 @@
       // ---------- Notices ----------
 
       /**
-       * Calculates the risk notices for rows 1.8 to 1.11. Does not change the DOM or form state.
+       * Calculates the risk notices for rows 1.1, 1.2 and 1.10. Does not change the DOM or form state.
        * @param {{answers: Object<number,string>, level: string|null, isEit: boolean}} input
        * @returns {{noticesByQuestion: Object<number, Array<{message: string, type: 'warn'|'error'}>>, hasErrors: boolean}}
        */
@@ -5969,39 +6179,39 @@
             }]
             : [];
 
-        const notices = { 8: mismatch(8, 'sc8'), 9: [], 10: mismatch(10, 'sc10'), 11: [] };
+        const notices = { 1: [], 2: mismatch(2, 'sc2'), 10: [] };
 
-        if (answers[9] === 'yes') {
-          notices[9].push({
-            message: `<b>Action required:</b> Question 1.9 is "Yes". The <b>POR</b> must complete the
+        if (answers[10] === 'yes') {
+          notices[10].push({
+            message: `<b>Action required:</b> Question 1.10 is "Yes". The <b>POR</b> must complete the
           <b>Section 3 - Check</b> and the <b>Section 5 - Independent Structural Review</b>.`, type: 'warn'
           });
           if (level === 'low') {
-            notices[9].push({
+            notices[10].push({
               message: `<b>Correction required:</b> This is a non-standard application -
           the Risk Level should <b>not</b> be <b>Low</b>.`, type: 'error'
             });
           }
         }
 
-        if (answers[10] === 'yes') {
-          notices[10].push({
-            message: `<b>Action required:</b> Question 1.10 is "Yes". The <b>POR</b> must complete this
+        if (answers[2] === 'yes') {
+          notices[2].push({
+            message: `<b>Action required:</b> Question 1.2 is "Yes". The <b>POR</b> must complete this
           check form and the <a
-            href="https://hydroshare.bchydro.bc.ca/sites/engineering/HydroWeb%20Documents/Engineering%20Check%20%2526%20Review%20Documents/High-Risk%20Work%20Independent%20Review%20Record.docx?d=w510f42b3084f4baf87b203f351d13ca8"
+            href="https://bchydro.sharepoint.com/:w:/r/sites/engineering/_layouts/15/Doc.aspx?sourcedoc=%7BDD95345A-E0B9-4688-AA48-84340AF91339%7D&file=High-Risk%20Work%20Independent%20Review%20Record.docx&action=default&mobileredirect=true"
             target="_blank" rel="noopener noreferrer"><strong>High Risk Work Independent Review Record</strong></a>.`, type: 'warn'
           });
         }
 
-        if (isEit && answers[11] === 'yes') {
-          notices[11].push({
+        if (isEit && answers[1] === 'yes') {
+          notices[1].push({
             message: `<b>Correction Required:</b> As an EIT for this work type, direct supervision from an
           experienced individual is required. Expected <b> "No" </b> for this question.`, type: 'error'
           });
         }
-        if (answers[11] === 'no') {
-          notices[11].push({
-            message: `<b>Action required:</b> Question 1.11 is "No". As an EIT/Unqualified Engineer for
+        if (answers[1] === 'no') {
+          notices[1].push({
+            message: `<b>Action required:</b> Question 1.1 is "No". As an EIT/Unqualified Engineer for
           this work type, direct supervision is required. The <b>POR / Direct Supervisor</b> must also complete the
           <b>Section 2 - Direct Supervision</b>.`, type: 'warn'
           });
@@ -6013,13 +6223,13 @@
         return { noticesByQuestion: notices, hasErrors };
       }
       /**
-       * Compares Self-Check answers with the chosen risk level and shows notices on rows 1.8 to 1.11.
+       * Compares Self-Check answers with the chosen risk level and shows notices on rows 1.1, 1.2 and 1.10.
        * Also sets `#inconsistent`, which blocks PDF export until the answers are corrected.
        * Rules:
-       *   1.8 and 1.10 must match RISK_MAP for the active level (N/A is ignored).
-       *   1.9 = Yes needs a Check and an Independent Structural Review, and cannot be Low risk.
-       *   1.10 = Yes needs the High Risk Work Independent Review Record.
-       *   1.11 = Yes is not allowed for an EIT; 1.11 = No means Direct Supervision is required.
+       *   1.1 = Yes is not allowed for an EIT; 1.1 = No means Direct Supervision is required.
+       *   1.2 must match RISK_MAP for the active level (N/A is ignored).
+       *   1.2 = Yes needs the High Risk Work Independent Review Record.
+       *   1.10 = Yes needs a Check and an Independent Structural Review, and cannot be Low risk.
        * @returns {void}
        */
       showRiskConsistencyNotices () {
@@ -6050,7 +6260,7 @@
           .map(
             ({ message, type = 'warn' }) => `
           <div class="notice row-notice ${type}">
-            <span class="material-symbols-sharp">${type === 'error' ? 'error' : 'warning'}</span>
+            <span class="material-symbols-sharp" aria-hidden="true">${type === 'error' ? 'error' : 'warning'}</span>
             <span>${message}</span>
           </div>`
           )
@@ -6058,6 +6268,7 @@
         if (this.#noticeCache.get(stack) === html) return;
         this.#noticeCache.set(stack, html);
         stack.innerHTML = html;
+
         stack.classList.toggle('hidden', !html);
       }
 
@@ -6066,12 +6277,12 @@
       /**
        * Works out which sections to show from the current answers.
        * Rules:
-       *   showDs      Direct Supervision: 1.11 is "No", or the role is EIT.
+       *   showDs      Direct Supervision: 1.1 is "No", or the role is EIT.
        *   showCheck   Check: minimum level is "Check", or risk is High.
        *   showPeer    Peer Review: any "No" in the Check, or a risk level is set, or the minimum
        *               level is Peer Review / Type 1 Independent Review.
        *   openS4      Open Peer Review: any "No" in the Check, or minimum level is Peer Review.
-       *   openS5      Independent Review: 1.9 is "Yes" and risk is not Low.
+       *   openS5      Independent Review: 1.10 is "Yes" and risk is not Low.
        *   finalShown  Section 6: risk is High.
        * @returns {{showDs: boolean, showCheck: boolean, showPeer: boolean, openS4: boolean, openS5: boolean, showChNotice: boolean, finalShown: boolean}}
        */
@@ -6081,15 +6292,16 @@
         const isHighRisk = risk === 'high';
         const isLowRisk = risk === 'low';
         const minLevel = this.elements.minCheckLevel.value;
-        const chHasNo = this.rowHasAnswer(this.elements.chRows, 'no');
+        const [chHasNo, prefix] = this.rowHasAnswer(this.elements.chRows, 'no');
 
         return {
-          showDs: this.isSc11No() || isEit,
+          showDs: this.isSc1No() || isEit,
           showCheck: minLevel === 'Check' || isHighRisk,
           showPeer: chHasNo || !!risk || minLevel === 'Peer Review' || minLevel === 'Type 1 Independent Review Required',
           openS4: chHasNo || minLevel === 'Peer Review',
-          openS5: !isLowRisk && this.isSc9Yes(),
+          openS5: !isLowRisk && this.isSc10Yes(),
           showChNotice: chHasNo,
+          noticePrefix: prefix,
           finalShown: isHighRisk,
         };
       }
@@ -6101,7 +6313,15 @@
        */
       applyVisibilityState (state) {
         const e = this.elements;
+        const chNoticeStack = getById(`${state.noticePrefix}_notice_stack`);
+        chNoticeStack?.appendChild(e.chNotice);
         e.chNotice.classList.toggle('hidden', !state.showChNotice);
+
+        const noticeParent = e.chNotice.parentElement;
+        if (noticeParent?.classList.contains('row-notice-stack')) {
+          noticeParent.classList.toggle('hidden', !state.showChNotice);
+        }
+
         this.setSectionVisibility(e.cardDs, e.s2Head, e.s2Body, state.showDs);
         this.setDirectSuperRequired(state.showDs);
         this.setRequired(e.cardDs, state.showDs);
@@ -6114,7 +6334,10 @@
         this.setSectionVisibility(e.cardPr, e.s4Head, e.s4Body, state.showPeer, state.openS4);
         if (state.showPeer && state.openS4 && this.#peerRequired === false) {
           this.setSectionOpen(e.s4Head, e.s4Body, true);
+        } else if (state.showPeer && !state.openS4 && this.#peerRequired === true) {
+          this.setSectionOpen(e.s4Head, e.s4Body, false);
         }
+
         this.#peerRequired = state.openS4;
         this.setRequired(e.cardPr, this.isSectionActive(e.cardPr));
 
@@ -6174,7 +6397,9 @@
         if (!head || !body) return;
         head.classList.toggle('open', open);
         body.classList.toggle('open', open);
-        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        // The toggle is .sec-left (new markup); older saved snapshots carry the state on the header.
+        const toggle = head.querySelector(':scope > .sec-left[role="button"]') ?? head;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
 
       /**
@@ -6201,6 +6426,9 @@
        */
       setDirectSuperRequired (required) {
         this.#setEnabledRequired(this.elements.directSuper, required);
+        if (this.elements.directSuper) {
+          this.elements.directSuper.placeholder = required ? 'First and last name' : 'Only for an EIT, or when 1.1 is No';
+        }
       }
 
       /**
@@ -6210,6 +6438,9 @@
        */
       setCheckerRequired (required) {
         this.#setEnabledRequired(this.elements.checker, required);
+        if (this.elements.checker) {
+          this.elements.checker.placeholder = required ? 'First and last name' : 'Needed from a Check level up';
+        }
       }
 
       /**
@@ -6234,36 +6465,52 @@
         setText(e.engineerResponseLabel, 'POR Response');
         setLabelText(e.scSigLabel, 'Signature (POR)');
         setText(e.checkerLabel, 'Checker');
-        if (e.checkerInput) e.checkerInput.placeholder = 'Checker name...';
         setLabelText(e.chNameLabel, 'Name (Checker)');
         setLabelText(e.chSigLabel, 'Signature (Checker)');
         setText(e.checkerCommentsLabel, 'Checker Comments & Corrections');
       }
 
       /**
-       * Applies the chosen role and refreshes dependent state, optionally presetting question 1.11.
-       * An EIT always starts with 1.11 = "No" (direct supervision required).
-       * @param {boolean} [resetSc11=true] True to reset the 1.11 answer to match the role.
+       * Applies the chosen role and refreshes dependent state, optionally presetting question 1.1.
+       * An EIT always starts with 1.1 = "No" (direct supervision required).
+       * @param {boolean} [resetSc1=true] True to reset the 1.1 answer to match the role.
        * @returns {void}
        */
-      updateRoleLabels (resetSc11 = true) {
-        this.#refreshState({ resetSc11 });
+      updateRoleLabels (resetSc1 = true) {
+        this.#refreshState({ resetSc1 });
       }
 
       /**
        * Updates role labels and presets without triggering another refresh.
-       * @param {boolean} resetSc11 Whether to preset question 1.11.
+       * @param {boolean} resetSc1 Whether to preset question 1.1.
        * @returns {void}
        */
-      #applyRoleLabels (resetSc11) {
+      #applyRoleLabels (resetSc1) {
         const isEit = this.isEitRole();
-        const { sc11No, sc11Yes, engLabel, engInput } = this.elements;
-        if (resetSc11) {
-          if (sc11No) sc11No.checked = isEit;
-          if (sc11Yes) sc11Yes.checked = false;
+        const { sc1No, sc1Yes, engLabel, engInput } = this.elements;
+        if (resetSc1) {
+          if (sc1No) sc1No.checked = isEit;
+          if (sc1Yes) sc1Yes.checked = false;
         }
         setText(engLabel, isEit ? 'Engineer-in-Training' : 'Engineer');
-        if (engInput) engInput.placeholder = isEit ? 'EIT name...' : 'Engineer name...';
+        if (engInput) engInput.placeholder = 'First and last name';
+      }
+
+      /**
+       * Re-links the Self-Check (POR) name when Direct Supervision starts or stops applying.
+       * Without DS the POR is the Engineer; with DS the POR is the Direct Supervisor.
+       * The first call only records the state, so restored snapshots keep their values.
+       * @returns {void}
+       */
+      #syncPorName () {
+        const showDs = this.isSc1No() || this.isEitRole();
+        if (showDs === this.#lastShowDs) return;
+        const first = this.#lastShowDs === null;
+        this.#lastShowDs = showDs;
+        if (first) return;
+        const { scName, directSuper, engineer } = this.elements;
+        const source = showDs ? directSuper : engineer;
+        if (scName && source) scName.value = source.value;
       }
 
       // ---------- Progress ----------
@@ -6326,21 +6573,31 @@
         this.#progressTimer = null;
 
         const state = this.getReadinessState();
-
         for (const { s, cnt } of state.sections) {
           if (s.badge) s.badge.textContent = `${cnt} / ${s.count}`;
           if (!s.num) continue;
+          const riskConsistent = s.prefix === 'sc' ? state.riskConsistent : true;
           const done = cnt === s.count;
+
           const wasDone = s.num.classList.contains('complete');
-          s.num.classList.toggle('complete', done);
-          if (done && !wasDone) s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
-          else if (!done && (wasDone || s.num.textContent !== s.label)) s.num.textContent = s.label;
+          s.num.classList.toggle('complete', done && riskConsistent);
+          s.badge.classList.toggle('complete', done && riskConsistent);
+          if (done && !wasDone) {
+            s.num.innerHTML = '<span class="material-symbols-sharp" aria-hidden="true"> check </span><span class="sr-only">Complete</span>';
+          } else if (!done && (wasDone || s.num.textContent !== s.label)) {
+            s.num.textContent = s.label;
+          }
         }
 
         this.elements.progressStrip.classList.toggle('complete', state.complete);
         this.elements.progressBar.value = state.pct;
         this.elements.progressPct.textContent = `${state.pct}`;
         this.elements.exportPdf?.classList.toggle('complete', state.canExportPdf);
+        // Prefetch so the first export does not wait ~1 s for pdfmake + fonts; errors retry at export.
+        if (state.canExportPdf) loadPdfMake().catch(() => { });
+        this.#clearResolvedInvalidMarks();
+        this.#refreshMissingNotice(state);
+        readerSummary.render();
 
         return state;
       }
@@ -6377,18 +6634,147 @@
       }
 
       /**
-       * Colours the labels of invalid required fields red for DURATION ms.
+       * Returns the label that belongs to a required-field underline, or null.
+       * @param {Element} underline A .required-field-underline element.
+       * @returns {HTMLElement|null}
+       */
+      #labelForUnderline (underline) {
+        return underline.parentElement.querySelector('.field-label')
+          ?? underline.closest('div[class$="-cell"]')?.querySelector('.field-label')
+          ?? null;
+      }
+
+      /**
+       * Marks the labels (and controls, for screen readers) of invalid required fields.
+       * Marks stay until the field becomes valid; see #clearResolvedInvalidMarks.
        * @returns {void}
        */
       highlightInvalidFields () {
         for (const el of this.elements.allRequiredFields) {
           if (this.#isUnderlineHidden(el)) continue;
-          const label = el.parentElement.querySelector('.field-label')
-            ?? el.closest('div[class$="-cell"]')?.querySelector('.field-label');
+          const label = this.#labelForUnderline(el);
           if (!label) continue;
-          label.style.color = 'var(--color-error)';
-          setTimeout(() => label.style.removeProperty('color'), DURATION);
+          label.classList.add('is-invalid');
+          const control = el.previousElementSibling;
+          if (control?.matches('input, select, textarea')) control.setAttribute('aria-invalid', 'true');
+          this.#invalidMarks.set(el, label);
         }
+      }
+
+      /**
+       * Removes the invalid mark from every field that has since become valid.
+       * @returns {void}
+       */
+      #clearResolvedInvalidMarks () {
+        for (const [underline, label] of this.#invalidMarks) {
+          if (underline.isConnected && !this.#isUnderlineHidden(underline)) continue;
+          label.classList.remove('is-invalid');
+          label.style.removeProperty('color');
+          underline.previousElementSibling?.removeAttribute('aria-invalid');
+          this.#invalidMarks.delete(underline);
+        }
+      }
+
+      // ---------- Missing items ----------
+
+      /**
+       * Lists what still blocks the PDF, in page order, each with a control to focus.
+       * @returns {Array<{text: string, focusEl: Element}>}
+       */
+      #collectMissingItems () {
+        const FOCUS_SEL = 'input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled), [tabindex]:not([tabindex="-1"])';
+        const titleOf = node => node?.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || '';
+        const focusTarget = node => (node?.matches?.(FOCUS_SEL) ? node : node?.querySelector?.(FOCUS_SEL)) || node;
+        const items = [];
+
+        // Required fields
+        for (const underline of this.elements.allRequiredFields) {
+          if (this.#isUnderlineHidden(underline)) continue;
+          const label = this.#labelForUnderline(underline);
+          const name = label?.textContent.replace(/\s+/g, ' ').replace(/\s*\(required\)\s*$/i, '').trim() || 'Required field';
+          items.push({ text: `${titleOf(underline)} — ${name}`, focusEl: focusTarget(underline.previousElementSibling) ?? label });
+        }
+
+        // Unanswered questions, one entry per section
+        for (const s of this.sectionConfig) {
+          if (!this.isSectionActive(s.cardEl)) continue;
+          const open = queryAll('.check-row', s.rowsEl).filter(row => !row.querySelector('input[type="radio"]:checked'));
+          if (!open.length) continue;
+          const nums = open.map(row => row.querySelector('.check-num')?.textContent.trim()).filter(Boolean);
+          const shown = nums.slice(0, 4).join(', ') + (nums.length > 4 ? ', …' : '');
+          const noun = open.length === 1 ? 'question' : 'questions';
+          items.push({ text: `${titleOf(s.cardEl.firstElementChild)} — ${open.length} unanswered ${noun} (${shown})`, focusEl: focusTarget(open[0]) });
+        }
+
+        // "Comments addressed" gates that keep a signature locked
+        for (const prefix of ['ch', 'pr', 'ir']) {
+          const card = getById(`card-${prefix}`);
+          const container = getById(`${prefix}SigContainer`);
+          if (!card || !container?.classList.contains('is-locked') || !this.isSectionActive(card)) continue;
+          const question = card.querySelector('.check-comments');
+          items.push({ text: `${titleOf(card.firstElementChild)} — answer "Are all comments and corrections addressed?" to unlock the signature`, focusEl: focusTarget(question) ?? container });
+        }
+
+        // Self-Check answers that contradict the risk level
+        if (this.#inconsistent) {
+          const notice = query('#card-sc .row-notice-stack:not(.hidden)');
+          const row = notice?.closest('.check-row') ?? notice?.parentElement;
+          items.push({ text: 'Self-Check — answers conflict with the Risk Level', focusEl: focusTarget(row) ?? this.elements.riskBtns[0] });
+        }
+        // Page order, so the list reads top to bottom like the form.
+        return items.sort((a, b) =>
+          a.focusEl.compareDocumentPosition(b.focusEl) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+        );
+      }
+
+      /**
+       * Builds the markup of the "not ready" notice from a list of missing items.
+       * @param {Array<{text: string}>} items Missing items.
+       * @returns {string}
+       */
+      #missingNoticeHtml (items) {
+        const MAX = 8;
+        const links = items.slice(0, MAX).map((item, i) =>
+          `<li><button type="button" class="notice-link" data-missing="${i}">${escapeHtml(item.text)}</button></li>`
+        ).join('');
+        const more = items.length > MAX ? `<li>and ${items.length - MAX} more</li>` : '';
+        const noun = items.length === 1 ? 'item' : 'items';
+        return `<b>The PDF can't be created yet.</b> Finish ${items.length} ${noun}; select one to go there:` +
+          `<ul class="missing-list">${links}${more}</ul>`;
+      }
+
+      /**
+       * Keeps an open "not ready" notice in step with the form: re-lists the items in place
+       * (without moving the notice), and closes it once nothing is missing.
+       * @param {{canExportPdf: boolean}} state Current readiness state.
+       * @returns {void}
+       */
+      #refreshMissingNotice (state) {
+        if (!this.#missingItems) return;
+        const items = this.#collectMissingItems();
+        if (state.canExportPdf || !items.length) {
+          this.showToast('All items are done. You can create the PDF now.', 'success');
+          return;
+        }
+        this.#missingItems = items;
+        this.#toast.updateText(this.#missingNoticeHtml(items));
+      }
+
+      /**
+       * Opens the section that holds an element, scrolls it into view, and focuses it.
+       * @param {Element|null} el Element to reveal.
+       * @returns {void}
+       */
+      #revealAndFocus (el) {
+        if (!el?.isConnected) return;
+        const body = el.closest('.sec-body');
+        if (body && !body.classList.contains('open')) {
+          this.setSectionOpen(query(`[aria-controls="${CSS.escape(body.id)}"]`), body, true);
+          this.syncSectionVisibility();
+        }
+        el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+        if (!el.matches('input, select, textarea, button, a, [tabindex]')) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
       }
 
       /**
@@ -6399,7 +6785,7 @@
        */
       #isUnderlineHidden (el) {
 
-        if (el.closest('.hidden, [hidden]')) return true;
+        if (el.closest('.sec-body.hidden')) return true;
         const card = el.closest('.card');
         if (card && !this.isSectionActive(card)) return true;
         const ctrl = el.previousElementSibling;
@@ -6418,12 +6804,13 @@
        * Announces and toasts the "form not ready" message.
        * @returns {void}
        */
-      #notReadyMessage () {
-        this.showValidationMessage('Not all required fields are filled / Not all check questions are answered or answered correctly.');
-        this.showToast(
-          'Not all <b>required (Red Underlines)</b> fields are filled / Not all check questions are answered or answered correctly.',
-          'error'
-        );
+      #notReadyMessage ({ focusFirst = false } = {}) {
+        const items = this.#collectMissingItems();
+        const noun = items.length === 1 ? 'item' : 'items';
+        this.showValidationMessage(`The PDF can't be created yet. ${items.length} ${noun} to finish: ${items.map(i => i.text).join('; ')}.`);
+        this.showToast(this.#missingNoticeHtml(items), 'error');
+        this.#missingItems = items;
+        if (focusFirst && items[0]) this.#revealAndFocus(items[0].focusEl);
       }
 
       /**
@@ -6443,7 +6830,7 @@
       pdfValidation () {
         if (this.updateProgress().canExportPdf) return true;
         this.highlightInvalidFields();
-        this.#notReadyMessage();
+        this.#notReadyMessage({ focusFirst: true });
         return false;
       }
 
@@ -6456,17 +6843,207 @@
        */
       clearSection (sectionId) {
         const sec = getById(sectionId);
+        if (!sec) return;
+        const saved = this.#collectControls(sec);
         this.clearFormControls(sec);
         this.restoreDefaults(sec);
         this.#sig.refreshPreviews();
-
         if (sectionId === 's1') this.elements.scRoleEng.checked = true;
-        if (sectionId === 's3') this.#sig.setEnabled('ch', false);
-        if (sectionId === 's4') this.#sig.setEnabled('pr', false);
-        if (sectionId === 's5') this.#sig.setEnabled('ir', false);
 
-        this.#refreshState({ resetSc11: sec.contains(this.elements.scRoleEng) });
-        this.showToast('Section cleared', 'info');
+        // Answers were cleared, so the "comments addressed" gate locks the signature again.
+        const gatedPrefix = { s3: 'ch', s4: 'pr', s5: 'ir' }[sectionId];
+        if (gatedPrefix) this.#sig.setEnabled(gatedPrefix, false);
+
+        this.#refreshState({ resetSc1: sec.contains(this.elements.scRoleEng) });
+        this.#markDirty();
+        const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
+        this.showToast(
+          `${escapeHtml(title)} cleared. <button type="button" class="notice-link" data-action="undo-clear">Undo</button>`,
+          'info',
+          10000
+        );
+        this.#undoClear = { sectionId, saved };
+      }
+
+      /**
+       * Puts back what the last Clear removed.
+       * @returns {void}
+       */
+      undoClearSection () {
+        const undo = this.#undoClear;
+        this.#undoClear = null;
+        const sec = undo && getById(undo.sectionId);
+        if (!sec) return;
+        this.#applyControls(undo.saved, sec);
+        this.#markDirty();
+        const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
+        this.showToast(`${escapeHtml(title)} restored`, 'success');
+      }
+
+      // ---------- Control state (Undo and draft) ----------
+
+      /**
+       * Reads the values of every control inside a root, plus risk level, comment images, and
+       * signature previews. Keys follow the snapshot: id first, else radio/checkbox name=value.
+       * @param {ParentNode} root Section or document.
+       * @returns {{values: Object, risk: string|null, galleries: Object}}
+       */
+      #collectControls (root) {
+        this.#comments.syncAllHidden();
+        const values = {};
+        for (const c of root.querySelectorAll('input, select, textarea')) {
+          if (c.type === 'file') continue;
+          const isCheck = c.type === 'radio' || c.type === 'checkbox';
+          const key = c.id || (isCheck && c.name ? `${c.name}=${c.value}` : c.name);
+          if (!key) continue;
+          values[key] = isCheck ? { c: c.checked } : { v: c.value };
+        }
+        const galleries = {};
+        root.querySelectorAll('.comments-image-gallery[id]').forEach(g => {
+          if (g.children.length) galleries[g.id] = g.innerHTML;
+        });
+        const risk = root.contains(this.elements.riskBtns[0]) ? this.getActiveRiskLevel() : null;
+        return { values, risk, galleries };
+      }
+
+      /**
+       * Writes values read by #collectControls back into a root and refreshes derived state.
+       * @param {{values: Object, risk: string|null, galleries?: Object}} saved Saved state.
+       * @param {ParentNode} root Section or document.
+       * @returns {void}
+       */
+      #applyControls (saved, root) {
+        if (saved.risk) this.setRiskLevel(saved.risk);
+        for (const c of root.querySelectorAll('input, select, textarea')) {
+          if (c.type === 'file') continue;
+          const isCheck = c.type === 'radio' || c.type === 'checkbox';
+          const entry = saved.values[c.id] ?? saved.values[isCheck && c.name ? `${c.name}=${c.value}` : c.name];
+          if (!entry) continue;
+          if (isCheck) c.checked = !!entry.c;
+          else c.value = entry.v ?? '';
+        }
+        for (const [id, html] of Object.entries(saved.galleries || {})) {
+          const g = getById(id);
+          if (g && root.contains(g)) g.innerHTML = sanitizeHtml(html);
+        }
+        for (const [fieldId] of CONFIG.COMMENT_FIELDS) {
+          const hidden = getById(fieldId);
+          if (hidden && root.contains(hidden)) this.#comments.setHtml(fieldId, hidden.value);
+        }
+        this.#sig.refreshPreviews();
+        ['ch', 'pr', 'ir'].forEach(prefix => this.#sig.updateGating(prefix));
+        this.#refreshState({ resetSc1: false });
+      }
+
+      // ---------- Unsaved work: leave guard and browser draft ----------
+
+      /** @returns {string} localStorage key for this page's draft (one per file path). */
+      get #draftKey () {
+        return `de-check-form:draft:v3:${window.location.pathname}`; // v3: Self-Check rows reordered
+      }
+
+      /**
+       * Records an unsaved change and schedules a draft save.
+       * @param {EventTarget} [target] Changed element; changes outside the form are ignored.
+       * @returns {void}
+       */
+      #markDirty (target) {
+        if (target instanceof Element && !target.closest('#check_form')) return;
+        if (target instanceof Element && target.closest('#draftNotice, #globalNotice')) return;
+        this.#dirty = true;
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = setTimeout(() => this.#saveDraftNow(), 1000);
+      }
+
+      /**
+       * Writes the current form to localStorage, unless the restore question is still open.
+       * @returns {void}
+       */
+      #saveDraftNow () {
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = null;
+        if (this.#draftPending || !this.#dirty) return;
+        try {
+          const draft = { savedAt: Date.now(), state: this.#collectControls(document) };
+          localStorage.setItem(this.#draftKey, JSON.stringify(draft));
+        } catch (error) {
+          console.warn('Could not keep a draft in this browser:', error);
+          if (!this.#draftQuotaWarned) {
+            this.#draftQuotaWarned = true;
+            this.showToast("This form is too large to keep in the browser. Use Download draft to keep your work.", 'warn', 10000);
+          }
+        }
+      }
+
+      /**
+       * Forgets the browser draft and marks the form as saved.
+       * @returns {void}
+       */
+      #clearDraft () {
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = null;
+        this.#dirty = false;
+        try {
+          localStorage.removeItem(this.#draftKey);
+        } catch { /* storage unavailable */ }
+      }
+
+      /**
+       * Shows a banner at the top of the form when a draft from an earlier visit exists.
+       * @returns {void}
+       */
+      #offerDraftRestore () {
+        let draft = null;
+        try {
+          draft = JSON.parse(localStorage.getItem(this.#draftKey) || 'null');
+        } catch { /* unreadable draft */ }
+        if (!draft?.state?.values) return;
+
+        const when = new Date(draft.savedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        const banner = document.createElement('div');
+        banner.id = 'draftNotice';
+        banner.className = 'notice info';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Unsaved work');
+        banner.innerHTML =
+          '<span class="material-symbols-sharp" aria-hidden="true">restore</span>' +
+          `<div>Unsaved work from <b>${escapeHtml(when)}</b> was found in this browser.</div>` +
+          '<div class="notice-actions">' +
+          '<button type="button" class="btn btn-primary" data-action="restore-draft"><span class="material-symbols-sharp" aria-hidden="true">restore_from_trash</span><span class="button-text">Restore work</span></button>' +
+          '<button type="button" class="btn btn-clear" data-action="discard-draft"><span class="material-symbols-sharp" aria-hidden="true">delete_forever</span><span class="button-text">Discard</span></button>' +
+          '</div>';
+        const main = getById('main');
+        const anchor = this.elements.progressStrip?.closest('#main > *') ?? main?.firstElementChild;
+        if (!main) return;
+        if (anchor) anchor.after(banner);
+        else main.prepend(banner);
+        this.#draftPending = true;
+        this.#pendingDraft = draft;
+        banner.querySelector('[data-action="restore-draft"]').focus({ preventScroll: true });
+      }
+
+      #pendingDraft = null;
+
+      /**
+       * Restores or discards the offered draft, then removes the banner.
+       * @param {boolean} restore True to restore.
+       * @returns {void}
+       */
+      #answerDraftPrompt (restore) {
+        const draft = this.#pendingDraft;
+        this.#pendingDraft = null;
+        this.#draftPending = false;
+        getById('draftNotice')?.remove();
+        if (restore && draft) {
+          this.#applyControls(draft.state, document);
+          this.#dirty = true;
+          this.showToast('Unsaved work restored', 'success');
+        } else {
+          // Changes made while the question was open still count as unsaved.
+          const edited = this.#dirty;
+          this.#clearDraft();
+          if (edited) this.#markDirty();
+        }
       }
 
       /**
@@ -6518,6 +7095,7 @@
        * @returns {void}
        */
       hideToast () {
+        this.#missingItems = null;
         this.#toast.hide();
       }
 
@@ -6527,25 +7105,21 @@
        * @param {'info'|'success'|'error'|'warn'} [type='info'] Style variant.
        * @returns {void}
        */
-      showToast (msg, type = 'info') {
-        this.#toast.show(msg, type);
+      showToast (msg, type, duration) {
+        this.#missingItems = null;
+        this.#toast.show(msg, type, duration);
       }
 
       // ---------- CSS state classes ----------
 
       /**
-       * Mirrors DOM state into CSS classes so stylesheets do not need :has() selectors.
+       * Mirrors control state into CSS classes. `.meta-cell.is-disabled` marks Work Info
+       * fields that are left out of the PDF (see #collectPdfData).
        * @returns {void}
        */
       syncCssStateClasses () {
-        document.querySelectorAll('.sec-right').forEach(el => {
-          el.classList.toggle('has-role-selector', !!el.querySelector('.role-selector'));
-        });
-        document.querySelectorAll('.meta-cell').forEach(el => {
+        this.elements.metaCells.forEach(el => {
           el.classList.toggle('is-disabled', !!el.querySelector('input:disabled, select:disabled, textarea:disabled'));
-        });
-        document.querySelectorAll('.comments-area').forEach(el => {
-          el.classList.toggle('has-fallback-editor', !!el.querySelector('.comments-editor-fallback'));
         });
       }
 
@@ -6555,13 +7129,21 @@
        * Resets the entire form after the user confirms.
        * @returns {void}
        */
-      resetForm () {
-        if (!confirm('Reset entire form? All data will be lost.')) return;
+      async resetForm () {
+        const { confirmed } = await this.#modal.open({
+          title: 'Reset the Whole Form?',
+          body: 'All answers, names, comments and signatures are removed. This cannot be undone. Download a draft first if you may need them.',
+          confirmText: 'Reset form',
+          confirmIcon: 'restore_page',
+          danger: true,
+        });
+        if (!confirmed) return;
         this.clearFormControls(document);
         this.restoreDefaults();
         ['ch', 'pr', 'ir'].forEach(p => this.#sig.setEnabled(p, false));
         this.#sig.refreshPreviews();
-        this.#refreshState({ resetSc11: true });
+        this.#refreshState({ resetSc1: true });
+        this.#clearDraft();
         this.showToast('Form reset', 'info');
       }
 
@@ -6652,15 +7234,12 @@
         const originalText = buttonText?.textContent || 'Save PDF';
         if (buttonText) buttonText.textContent = 'Preparing PDF…';
 
+
         try {
           this.#comments.syncAllHidden();
-          if (!window.pdfMake?.createPdf)
-            await loadCdnAsset('PDFMAKE_JS', 'script', 30000, () => typeof window.pdfMake?.createPdf === 'function');
-          if (!window.pdfMake?.createPdf) throw new Error('PDF library failed to load.');
-          if (!pdfMakeFontsLoaded) {
-            await loadCdnAsset('PDFMAKE_FONTS_JS', 'script', 30000);
-            pdfMakeFontsLoaded = true;
-          }
+
+          await loadPdfMake();
+
           window.pdfMake.addFonts({
             Roboto: {
               normal: 'Roboto-Regular.ttf',
@@ -6669,20 +7248,17 @@
               bolditalics: 'Roboto-MediumItalic.ttf'
             }
           });
-
           const definition = await this.#buildPdfDefinition();
-          const title = safeFileBase(getById('workTitle')?.value);
+          const title = safeFileBase(this.elements.workTitle?.value);
           const ts = new Date().toLocaleDateString('en-CA');
-
           const pdfBytes = await window.pdfMake.createPdf(definition).getBuffer();
 
           const finalBytes = await this.#addSignatureFields(pdfBytes);
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), `${title}_Check_Form_${ts}.pdf`);
+          this.#dirty = false;
           this.showToast('PDF saved successfully', 'success');
-          window.gtag?.('event', 'export_pdf', {
-            title: title,
-            timestamp: ts
-          });
+          // No work title: project names must not leave the organization.
+          window.gtag?.('event', 'export_pdf');
         } catch (error) {
           console.error('PDF export failed:', error);
           const message =
@@ -6729,9 +7305,7 @@
         } catch {
           throw new Error(`Could not read the ${description} image.`);
         }
-        let wRatio = maxWidth / image.naturalWidth;
-        let hRatio = maxHeight / image.naturalHeight;
-        const scale = Math.min(1, wRatio, hRatio);
+        const scale = Math.min(1, maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
 
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(image.naturalWidth * scale);
@@ -6782,21 +7356,49 @@
         const content = [];
         let imageIndex = 0;
         const hasEditorContent = Boolean((source.innerText || source.textContent || '').trim() || source.querySelector('img[src]'));
+        /** Width of an editor's content box (inside its padding), in CSS px; 0 when not rendered. */
+        const editorContentWidth = editor => {
+          if (!editor?.clientWidth) return 0;
+          const style = getComputedStyle(editor);
+          return editor.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+        };
 
-        /** Converts an embedded image to a page-sized pdfmake image block. */
+        /**
+         * Share of the comment box width the image occupies on screen (0–1], so the PDF keeps the
+         * same proportion instead of stretching every image to the full cell width. Uses the image's
+         * rendered width when it is visible in its editor; otherwise its natural width against the
+         * widest rendered comment editor (or, with none rendered, CSS px -> pt against the PDF cell).
+         */
+        const imageWidthRatio = image => {
+          const editor = resolveCommentEditor(image);
+          const renderedWidth = image.getBoundingClientRect?.().width || 0;
+          const editorWidth = editorContentWidth(editor);
+          if (editor && renderedWidth && editorWidth) return Math.min(1, renderedWidth / editorWidth);
+
+          const naturalWidth = image.naturalWidth || 0;
+          if (!naturalWidth) return 1;
+          const referenceWidth = Math.max(0, ...[...document.querySelectorAll('.comments-inline-editor, .comments-area .ql-editor')]
+            .map(editorContentWidth));
+          if (referenceWidth) return Math.min(1, naturalWidth / referenceWidth);
+          return Math.min(1, (naturalWidth * 0.75) / PDF_COMMENT_IMAGE_FIT[0]);
+        };
+
+        /** Converts an embedded image to a pdfmake image block sized like it is in the editor. */
         const pdfImage = async image => {
-          const src = image.getAttribute('src') || '';
+          let src = image.getAttribute('src') || '';
           imageIndex += 1;
           if (!SAFE_DATA_IMAGE.test(src)) {
             throw new Error(`The ${id} screenshot ${imageIndex} is not an embedded image. Paste it into the editor and
             try again.`);
           }
+          if (!image.naturalWidth) await image.decode?.().catch(() => { });
+          const [maxFitWidth, maxFitHeight] = PDF_COMMENT_IMAGE_FIT;
           return {
             image: await this.#imageForPdf(src, `${id} screenshot ${imageIndex}`, {
               maxWidth: 2000, maxHeight: 2000, type: 'image/jpeg',
             }),
-            fit: [...PDF_COMMENT_IMAGE_FIT],
-            margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]],
+            fit: [maxFitWidth * imageWidthRatio(image), maxFitHeight],
+            margin: pdfMarginY(4),
           };
         };
 
@@ -6825,7 +7427,7 @@
           /** Emits the collected runs as one paragraph. */
           const flush = () => {
             if (!runs.length) return;
-            blocks.push({ text: runs, style: 'commentValue', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] });
+            blocks.push({ text: runs, style: 'commentValue', margin: pdfMarginY(0, 4) });
             runs = [];
           };
           /** Walks a node, carrying the active text marks down to its children. */
@@ -6916,7 +7518,7 @@
         /** Value of a Work Info field, or null when its cell is disabled (so it is omitted from the PDF). */
         const enabledMetaValue = id => (getById(id)?.closest('.meta-cell.is-disabled') ? null : value(id));
         /** Selected value of a radio group. */
-        const checked = name => query(`input[name="${name}"]:checked`)?.value || '';
+        const checked = name => this.getRadioValue(name) || '';
         /** Display text for a yes / no / na radio group. */
         const answer = name => answerLabel(checked(name));
         /** Question and answer text for every row of a section. */
@@ -6948,6 +7550,18 @@
         for (const [id] of CONFIG.COMMENT_FIELDS) {
           comments[id] = visible[commentSections[id]] ? await this.#commentContent(id) : [];
         }
+        /** Data for a Check / Peer Review / Independent Review section. */
+        const review = (prefix, sectionTitle, commentsId, responseId) => ({
+          sectionTitle,
+          prefix,
+          checklist: checklist(prefix),
+          name: value(`${prefix}-name`),
+          date: value(`${prefix}-date`),
+          signature: sigOf[prefix],
+          comments: comments[commentsId],
+          response: comments[responseId],
+          addressed: answer(`${prefix}_c`),
+        });
 
         return {
           workInfo: {
@@ -6975,39 +7589,9 @@
             checklist: checklist('ds'),
             supervisor: enabledMetaValue('direct-supervisor'),
           },
-          check: {
-            sectionTitle: '3. Check',
-            prefix: 'ch',
-            checklist: checklist('ch'),
-            name: value('ch-name'),
-            date: value('ch-date'),
-            signature: sigOf.ch,
-            comments: comments.checkerComments,
-            response: comments.engineerResponse,
-            addressed: answer('ch_c'),
-          },
-          peerReview: {
-            sectionTitle: '4. Peer Review',
-            prefix: 'pr',
-            checklist: checklist('pr'),
-            name: value('pr-name'),
-            date: value('pr-date'),
-            signature: sigOf.pr,
-            comments: comments.reviewerComments,
-            response: comments.engineerResponse_2,
-            addressed: answer('pr_c'),
-          },
-          independentReview: {
-            sectionTitle: '5. Independent Structural Review',
-            prefix: 'ir',
-            checklist: checklist('ir'),
-            name: value('ir-name'),
-            date: value('ir-date'),
-            signature: sigOf.ir,
-            comments: comments.ind_reviewerComments,
-            response: comments.ind_engineerResponse_2,
-            addressed: answer('ir_c'),
-          },
+          check: review('ch', '3. Check', 'checkerComments', 'engineerResponse'),
+          peerReview: review('pr', '4. Peer Review', 'reviewerComments', 'engineerResponse_2'),
+          independentReview: review('ir', '5. Independent Structural Review', 'ind_reviewerComments', 'ind_engineerResponse_2'),
           tier1Reviewer: {
             date: value('fT1-date'),
             assignedReviewer: value('fT1-name'),
@@ -7040,12 +7624,10 @@
         const content = [this.#buildFormHeader(logo)];
         if (visible.info) content.push(this.#buildWorkInfoSection(data.workInfo));
         if (visible.sc) content.push(this.#buildSelfCheckSection(data.selfCheck, visible.ds ? data.directSupervision : null));
-        if (visible.ch) content.push(this.#buildCheckSection(data.check));
-        if (visible.pr) content.push(this.#buildPeerReviewSection(data.peerReview));
-        if (visible.ir) content.push(this.#buildIndependentReviewSection(data.independentReview));
+        if (visible.ch) content.push(this.#buildReviewSection(data.check, 'Checker'));
+        if (visible.pr) content.push(this.#buildReviewSection(data.peerReview, 'Peer Reviewer'));
+        if (visible.ir) content.push(this.#buildReviewSection(data.independentReview, 'Independent Reviewer'));
         if (visible.fT1) content.push(this.#buildTier1Section(data.tier1Reviewer));
-
-        console.log(data.engineer);
 
         return {
           version: '1.7',
@@ -7063,22 +7645,25 @@
             documentAssembly: true
           },
           info: {
-            title: 'BC Hydro Distribution Engineering Check & Review Form',
-            author: 'Kan Tang',
-            subject: 'Check & Review Form',
+            title: data.workInfo.title
+              ? `${data.workInfo.title} - DE Check & Review Form`
+              : 'BC Hydro Distribution Engineering Check & Review Form',
+            // The record belongs to the Professional of Record, not to the tool's author.
+            author: data.selfCheck.name || data.workInfo.engineer || 'BC Hydro Distribution Engineering',
+            subject: 'Distribution Engineering Check & Review Form',
             keywords: 'EGBC Compliance',
-            creator: 'Kan Tang',
-            producer: 'Kan Tang',
+            creator: `DE Check & Review Form Rev ${REVISION}`,
+            producer: `DE Check & Review Form Rev ${REVISION}`,
           },
           content,
           styles: {
-            header: { fontSize: PDF_FONT_SIZES.xl, bold: true, color: '#0074a4', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]] },
-            subheader: { fontSize: PDF_FONT_SIZES.lg, bold: true, color: '#046a38', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[16], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] },
-            sectionTitle: { fontSize: PDF_FONT_SIZES.lg, bold: true, fillColor: '#E8F0FE', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] },
+            header: { fontSize: PDF_FONT_SIZES.xl, bold: true, color: '#0074a4', margin: pdfMarginY(0, 8) },
+            subheader: { fontSize: PDF_FONT_SIZES.lg, bold: true, color: '#046a38', margin: pdfMarginY(16, 4) },
+            sectionTitle: { fontSize: PDF_FONT_SIZES.lg, bold: true, fillColor: '#E8F0FE', margin: pdfMarginY(8, 4) },
             label: { bold: true, fontSize: PDF_FONT_SIZES.sm, color: '#333333' },
             value: { fontSize: PDF_FONT_SIZES.base, color: '#000000' },
             commentValue: { fontSize: PDF_FONT_SIZES.base, color: '#000000', lineHeight: 1.3 },
-            warning: { fontSize: PDF_FONT_SIZES.xs, italics: true, color: '#fa4616', margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]] },
+            warning: { fontSize: PDF_FONT_SIZES.xs, italics: true, color: '#fa4616', margin: pdfMarginY(4) },
             tableHeader: { bold: true, fontSize: PDF_FONT_SIZES.sm, color: '#ffffff', fillColor: '#05a1c6' },
           },
           defaultStyle: { font: 'Roboto', fontSize: PDF_FONT_SIZES.base },
@@ -7135,7 +7720,7 @@
       #signatureField (prefix, label) {
         const name = `${prefix}_digital_signature`;
         this.#sigTooltips[name] = `Digital signature: ${label}`;
-        return { text: ' ', fontSize: PDF_FONT_SIZES.base, id: `sigfield:${name}`, margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0]] };
+        return { text: ' ', fontSize: PDF_FONT_SIZES.base, id: `sigfield:${name}`, margin: pdfMarginY(0) };
       }
 
       /**
@@ -7213,7 +7798,7 @@
             body: [headerCells.map(cell => ({ ...cell, fillColor: '#EDEDED' })), valueCells],
           },
           layout: this.#borderedTableLayout(),
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]],
+          margin: pdfMarginY(4),
           unbreakable: true,
         };
       }
@@ -7241,24 +7826,11 @@
        */
       #lightHorizontalLines () {
         return {
-          hLineWidth: (i, node) => {
-            if (i === 0) {
-              return 0;
-            }
-            return (i === node.table.headerRows) ? 2 : 0.5;
-          },
-          vLineWidth: () => {
-            return 0;
-          },
-          hLineColor: (i) => {
-            return i === 1 ? 'black' : '#BFBFBF';
-          },
-          paddingLeft: (i) => {
-            return i === 0 ? 0 : 8;
-          },
-          paddingRight: (i, node) => {
-            return (i === node.table.widths.length - 1) ? 0 : 8;
-          }
+          hLineWidth: (i, node) => (i === 0 ? 0 : i === node.table.headerRows ? 2 : 0.5),
+          vLineWidth: () => 0,
+          hLineColor: i => (i === 1 ? 'black' : '#BFBFBF'),
+          paddingLeft: i => (i === 0 ? 0 : 8),
+          paddingRight: (i, node) => (i === node.table.widths.length - 1 ? 0 : 8),
         };
       }
 
@@ -7288,11 +7860,11 @@
                 ],
               },
               layout: this.#borderedTableLayout(),
-              margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4]],
+              margin: pdfMarginY(0, 4),
             },
           ],
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
-          unbreakable: ![...comments, ...response].some(b => b.image) && comments.length + response.length <= 10,
+          margin: pdfMarginY(8),
+          unbreakable: true,
         };
       }
 
@@ -7321,7 +7893,7 @@
               ]),
             ],
           },
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[4], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
+          margin: pdfMarginY(4, 8),
           unbreakable: true,
         };
       }
@@ -7359,7 +7931,7 @@
               alignment: 'right',
             },
           ],
-          margin: [PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[0], PDF_SPACE_SIZES[8]],
+          margin: pdfMarginY(0, 8),
         };
       }
 
@@ -7445,47 +8017,18 @@
       }
 
       /**
-       * Builds Section 3 (Check).
-       * @param {Object} data Check data.
+       * Builds Section 3 (Check), 4 (Peer Review), or 5 (Independent Structural Review):
+       * checklist, comments and response, then the signature table.
+       * @param {Object} data Section data from #collectPdfData (check, peerReview, or independentReview).
+       * @param {string} roleTitle Signer's role, for example "Checker".
        * @returns {Object} pdfmake node.
        */
-      #buildCheckSection (data) {
-        return {
-          stack: [
-
-            this.#buildListTable(data),
-            this.#buildCommentsBlock(data.comments, data.response),
-            this.#buildSignatureBlock(data.name, data.date, data.signature, 'Checker', 'ch'),
-          ],
-        };
-      }
-
-      /**
-       * Builds Section 4 (Peer Review).
-       * @param {Object} data Peer review data.
-       * @returns {Object} pdfmake node.
-       */
-      #buildPeerReviewSection (data) {
+      #buildReviewSection (data, roleTitle) {
         return {
           stack: [
             this.#buildListTable(data),
             this.#buildCommentsBlock(data.comments, data.response),
-            this.#buildSignatureBlock(data.name, data.date, data.signature, 'Peer Reviewer', 'pr'),
-          ],
-        };
-      }
-
-      /**
-       * Builds Section 5 (Independent Structural Review).
-       * @param {Object} data Independent review data.
-       * @returns {Object} pdfmake node.
-       */
-      #buildIndependentReviewSection (data) {
-        return {
-          stack: [
-            this.#buildListTable(data),
-            this.#buildCommentsBlock(data.comments, data.response),
-            this.#buildSignatureBlock(data.name, data.date, data.signature, 'Independent Reviewer', 'ir'),
+            this.#buildSignatureBlock(data.name, data.date, data.signature, roleTitle, data.prefix),
           ],
         };
       }
@@ -7533,6 +8076,12 @@
         this.#comments.syncAllHidden();
         const clone = document.documentElement.cloneNode(true);
         const formState = {};
+
+        clone.querySelector('#draftNotice')?.remove();
+        clone.querySelector('#appModal')?.remove();
+        clone.querySelector('#check_form')?.removeAttribute('inert');
+        clone.querySelectorAll('.field-label.is-invalid').forEach(l => l.classList.remove('is-invalid'));
+        clone.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
 
         const closingReference = clone.querySelector('#card-re.is-closing');
         if (closingReference) {
@@ -7600,7 +8149,7 @@
           const editor = commentSurface(fieldId, clone);
           if (editor && getById(fieldId)?.value) editor.replaceChildren();
         }
-        clone.querySelectorAll('script[data-snapshot-form-state]').forEach(script => script.remove());
+        clone.querySelectorAll('script[data-snapshot-form-state], [data-runtime-asset]').forEach(node => node.remove());
 
         // Metadata block (checked state also lives in the cloned attributes above).
         // "<" is escaped as \u003c so the JSON can never close its own <script> tag.
@@ -7626,18 +8175,26 @@
        * An in-progress reference-card exit is saved in its closed state.
        * @returns {void}
        */
-      saveSnapshot () {
+      async saveSnapshot () {
         const { clone } = this.#buildSnapshot();
         const blob = new Blob([`<!DOCTYPE html>\n${clone.outerHTML}`], { type: 'text/html;charset=utf-8' });
         const safe = safeFileBase(this.elements.workTitle.value, { underscores: true });
         const ts = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, never contains "/"
         let filename = `${safe}_Check_Form_${ts}.html`;
         if (window.location.protocol === 'file:') {
-          const chosen = prompt('Save snapshot as:', filename);
-          if (!chosen) return;
-          filename = chosen.endsWith('.html') ? chosen : `${chosen}.html`;
+          const { confirmed, value } = await this.#modal.open({
+            title: 'Download Draft',
+            body: 'The draft is saved as an .html file. Open it in your browser to continue later.',
+            confirmText: 'Download draft',
+            confirmIcon: 'save',
+            input: { label: 'File Name', value: filename },
+          });
+          if (!confirmed) return;
+          const fallback = filename.replace(/\.html$/, '');
+          filename = `${safeFileBase(value.replace(/\.html?$/i, ''), { underscores: true, fallback })}.html`;
         }
         downloadBlob(blob, filename);
+        this.#clearDraft();
         this.showToast('Snapshot saved', 'success');
         window.gtag?.('event', 'save_snapshot');
       }
@@ -7657,6 +8214,9 @@
         document.removeEventListener('focusin', this.#boundFocusin);
         document.removeEventListener('pointerdown', this.#boundPointerdown);
         getById('check_form')?.removeEventListener('submit', this.#boundSubmit);
+        window.removeEventListener('beforeunload', this.#boundBeforeUnload);
+        window.removeEventListener('pagehide', this.#boundPageHide);
+        clearTimeout(this.#draftTimer);
         if (this.#progressTimer) {
           clearTimeout(this.#progressTimer);
           this.#progressTimer = null;
@@ -7691,8 +8251,16 @@
         return node;
       };
 
+      /** Text of a node without icon ligature names. */
+      const textOf = node => {
+        if (!node) return '';
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('.material-symbols-sharp').forEach(i => i.remove());
+        return copy.textContent;
+      };
+
       function cellText (cell) {
-        const title = clean(cell.querySelector('.field-label')?.textContent);
+        const title = clean(textOf(cell.querySelector('.field-label')));
         const checked = [...cell.querySelectorAll('input[type=radio]:checked')].map(r => labelOf(r) || r.value);
         const pressed = [...cell.querySelectorAll('[aria-pressed="true"]')].map(b => clean(b.textContent));
         const fields = [...cell.querySelectorAll('input:not([type=radio]):not([type=hidden]), select, textarea')]
@@ -7759,7 +8327,12 @@
      * @returns {void}
      */
     function boot () {
-      if (!getById('check_form')) new HtmlBuilder().mount();
+      if (!getById('check_form')) {
+        const builder = new HtmlBuilder();
+        builder.mount();
+        builder.initializeAnalytics();
+      }
+      getById('formRevision').textContent = REVISION;
       for (const [fieldId] of CONFIG.COMMENT_FIELDS) {
         const hidden = getById(fieldId);
         const editor = commentSurface(fieldId);
