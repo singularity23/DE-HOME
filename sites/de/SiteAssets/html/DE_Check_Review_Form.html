@@ -2079,7 +2079,8 @@
       color: var(--text-muted);
     }
 
-    .btn-clear:hover {
+    .btn-clear:hover,
+    .btn-danger:hover {
       border-color: var(--danger);
       color: var(--danger);
       background: var(--danger-bg);
@@ -6688,6 +6689,8 @@
         this.elements.progressBar.value = state.pct;
         this.elements.progressPct.textContent = `${state.pct}`;
         this.elements.exportPdf?.classList.toggle('complete', state.canExportPdf);
+        // Prefetch so the first export does not wait ~1 s for pdfmake + fonts; errors retry at export.
+        if (state.canExportPdf) loadPdfMake().catch(() => { });
         this.#clearResolvedInvalidMarks();
         this.#refreshMissingNotice(state);
         readerSummary.render();
@@ -8242,7 +8245,7 @@
           const editor = commentSurface(fieldId, clone);
           if (editor && getById(fieldId)?.value) editor.replaceChildren();
         }
-        clone.querySelectorAll('script[data-snapshot-form-state]').forEach(script => script.remove());
+        clone.querySelectorAll('script[data-snapshot-form-state], [data-runtime-asset]').forEach(node => node.remove());
 
         // Metadata block (checked state also lives in the cloned attributes above).
         // "<" is escaped as \u003c so the JSON can never close its own <script> tag.
