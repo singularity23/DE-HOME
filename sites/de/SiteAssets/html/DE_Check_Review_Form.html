@@ -256,8 +256,8 @@
       display: inline-block;
       /* Reserve a square box so the ligature text shown before the icon font
          loads (e.g. "expand_more") cannot widen the layout (CLS). */
-      width: 1em;
-      height: 1em;
+      width: var(--size);
+      height: var(--size);
       overflow: hidden;
       flex-shrink: 0;
       white-space: nowrap;
@@ -267,6 +267,9 @@
       pointer-events: none;
       font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20;
       transition: all 0.3s ease;
+      --size: 1em;
+      margin-block: calc((1lh - var(--size)) / 2);
+      margin-inline: calc((1lh - var(--size)) / 2);
     }
 
     /* --------------------------------
@@ -1228,7 +1231,7 @@
       gap: var(--gap-md);
       padding: var(--space-8) var(--space-16);
       font-size: var(--font-size-xs);
-      align-items: center;
+      align-items: start;
       transition: opacity .3s ease, transform .3s ease, display .3s allow-discrete;
       opacity: 1;
       transform: scale(1);
