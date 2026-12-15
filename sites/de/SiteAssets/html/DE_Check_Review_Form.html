@@ -19,7 +19,7 @@
         href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Google+Sans+Code:wght@400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=check_circle,approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=circle_check,delete_forever,restore_from_trash,restore,check_circle,approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
 
 
   <script>
@@ -936,6 +936,8 @@
       text-shadow: var(--shadow);
     }
 
+
+
     /* --------------------------------
        9. Risk Buttons
        -------------------------------- */
@@ -1240,8 +1242,64 @@
       margin: var(--space-cell-y) var(--space-inset-x) var(--space-inset-y) var(--space-inset-x);
     }
 
-    #main>#globalNotice.notice {
+    #main>#globalNotice.notice,
+    #main>#draftNotice.notice {
       margin: 0 0 var(--gap-lg) 0;
+    }
+
+    #draftNotice {
+      align-items: center;
+    }
+
+    #draftNotice .notice-actions {
+      gap: var(--gap-xs);
+    }
+
+    /* Invalid required field: colour plus text, kept until the field is valid */
+    .field-label.is-invalid {
+      color: var(--color-error);
+    }
+
+    .field-label.is-invalid::after {
+      content: ' (required)';
+      font-weight: 400;
+    }
+
+    /* Labels that already carry a hidden "(required)" show it instead of adding a second one */
+    .field-label.is-invalid:has(> .sr-only)::after {
+      content: none;
+    }
+
+    .field-label.is-invalid>.sr-only {
+      position: static !important;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+      font-weight: 400;
+      margin: 0 0 0 0.25em;
+    }
+
+    .missing-list {
+      margin: var(--space-4) 0 0;
+      padding-left: 1.2em;
+    }
+
+    .notice-link {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-decoration: underline;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .notice-link:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
     }
 
     .notice.warn,
@@ -1898,6 +1956,7 @@
       border: 2pt solid var(--border);
       margin-top: var(--gap-lg);
       align-items: center;
+      margin-bottom: var(--gap-lg);
     }
 
     .btn {
@@ -2061,6 +2120,113 @@
       background: var(--bg);
       flex-direction: column;
     }
+
+    /* --------------------------------
+       16. Review fixes (sentence case, states, dialog)
+       -------------------------------- */
+    /* Sentence case: words are shown as written (the masthead keeps its brand capitals). */
+    .btn,
+    .sec-title,
+    .sig-modal-title,
+    .progress-label,
+    .role-selector label,
+    .risk-btn {
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    /* Selected role: strongest contrast plus a check mark, never the grey of a locked field */
+    .role-selector input[type='radio']:checked+label {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-secondary);
+      box-shadow: none;
+      text-shadow: none;
+      gap: var(--space-4);
+    }
+
+    .role-selector input[type='radio']:checked+label::before {
+      content: 'check';
+      font-family: 'Material Symbols Sharp';
+      font-size: 1.25em;
+      line-height: 1;
+      font-feature-settings: 'liga';
+    }
+
+    /* Section toggle is the title area; show its keyboard focus */
+    .sec-left[role='button']:focus-visible {
+      outline: 2px solid var(--color-medium);
+      outline-offset: 4px;
+    }
+
+    /* 1.8 and 1.10 answered from the risk level */
+    .check-row.is-derived .check-text::after {
+      content: ' Set by risk level';
+      display: block;
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
+    }
+
+    .check-row.is-derived input[type='radio']:disabled+label {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Locked Work information fields: readable reason in the placeholder */
+    .meta-cell input:disabled {
+      opacity: 1;
+    }
+
+    .meta-cell input:disabled::placeholder {
+      color: transparent;
+      font-style: italic;
+    }
+
+    /* Download draft hint */
+    .actions {
+      flex-wrap: wrap;
+    }
+
+    .actions-hint {
+      flex-basis: 100%;
+      margin: 0;
+      text-align: right;
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
+    }
+
+    /* App modal: the signature modal's look, centred on screen */
+    .app-modal {
+      position: fixed;
+      inset: 0;
+      bottom: 0;
+      position-area: none;
+    }
+
+    .app-modal .app-modal-panel {
+      width: min(480px, calc(100vw - 24px));
+      margin: 0;
+    }
+
+    .app-modal-text {
+      margin: 0 0 var(--space-12);
+      font-size: var(--font-size-sm);
+      color: var(--text);
+    }
+
+    .app-modal-field .field-input {
+      margin-top: var(--space-4);
+    }
+
+    .app-modal .sig-modal-actions {
+      justify-content: flex-end;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: var(--color-secondary);
+    }
   </style>
 </head>
 
@@ -2103,7 +2269,7 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
-    const REVISION = '1.1';
+    const REVISION = '1.2';
     const PDF_FONT_SIZES = Object.freeze({
       xs: 9,
       sm: 10,
@@ -2708,7 +2874,7 @@
        * @returns {HTMLSpanElement}
        */
       static icon (name) {
-        return HtmlBuilder.el('span', { class: 'material-symbols-sharp', text: name });
+        return HtmlBuilder.el('span', { class: 'material-symbols-sharp', 'aria-hidden': 'true', text: name });
       }
 
       /**
@@ -2844,12 +3010,17 @@
             class: ['sec-head', open && 'open', tooltip && 'tooltip-trigger'].filter(Boolean).join(' '),
             id,
             'aria-controls': controls,
-            'aria-expanded': String(!!open),
-            role: 'button', tabindex: '0', 'aria-describedby': tooltip ? 'prTooltip' : undefined,
           },
           el(
             'div',
-            { class: 'sec-left' },
+            {
+              class: 'sec-left',
+              role: 'button',
+              tabindex: '0',
+              'aria-controls': controls,
+              'aria-expanded': String(!!open),
+              'aria-describedby': tooltip ? 'prTooltip' : undefined,
+            },
             el('div', { class: 'sec-num', id: numId }, num),
             el('span', { class: 'sec-title', text: title }),
             badgeId && el('span', { class: 'sec-badge', id: badgeId, text: '0 / 0' }),
@@ -2937,7 +3108,7 @@
               ),
               options.map(o => el('option', { text: o }))
             ),
-            el('span', { class: 'material-symbols-sharp', text: locked ? 'do_not_disturb_on' : 'expand_circle_down' })
+            el('span', { class: 'material-symbols-sharp', 'aria-hidden': 'true', text: locked ? 'do_not_disturb_on' : 'expand_circle_down' })
           )
         );
       }
@@ -3230,7 +3401,7 @@
                 disabled: lockControl,
               },
               icon('upload_file'),
-              btnText('Choose Signature Image')
+              btnText('Choose signature image')
             ),
             el(
               'div',
@@ -3366,7 +3537,7 @@
               { class: 'meta-grid' },
               this.textCell('work-title-cell', null, 'Work Title', 'workTitle', {
                 name: 'workTitle',
-                placeholder: 'Enter work title...',
+                placeholder: 'Project or deliverable title',
                 required: true,
               }),
               this.textCell('revision-cell', null, 'Revision', 'revision', {
@@ -3375,14 +3546,14 @@
                 min: '0',
                 max: '9',
                 value: '0',
-                placeholder: 'Rev. NO...',
+                placeholder: '0–9',
                 required: true,
               }),
               this.roleCell(),
               this.riskCell(),
               this.selectCell(
                 'deliverable-cell',
-                'Check / Review Deliverable or Milestone',
+                'Deliverable or Milestone',
                 'deliverable',
                 [
                   'Memo',
@@ -3401,25 +3572,25 @@
               ),
               this.selectCell(
                 'review-level-cell',
-                'Minimum Check / Review Level',
+                'Minimum Review Level',
                 'minCheckLevel',
                 ['Self-Check', 'Check', 'Peer Review', 'Type 1 Independent Review Required'],
-                { text: 'Select Risk Level above…' },
+                { text: 'Set by risk level' },
                 true,
               ),
               this.textCell('engineer-cell', 'engineer_eit', 'Professional of Record', 'engineer', {
                 name: 'engineer',
-                placeholder: 'POR name...',
+                placeholder: 'First and last name',
                 autocomplete: 'name',
                 required: true,
               }),
               this.textCell('ds-cell', 'supervisor', 'Direct Supervisor', 'direct-supervisor', {
-                placeholder: 'Direct Supervisor name...',
+                placeholder: 'Only for an EIT, or when 1.11 is No',
                 autocomplete: 'name',
                 disabled: true,
               }),
               this.textCell('checker-cell', 'checker_por', 'Checker', 'checker', {
-                placeholder: 'Checker name...',
+                placeholder: 'Needed from a Check level up',
                 autocomplete: 'name',
                 disabled: true,
               })
@@ -3846,7 +4017,7 @@
               'button',
               { class: 'btn btn-clear', type: 'button', id: 'resetFormBtn', 'data-testid': 'reset-form' },
               icon('restore_page'),
-              btnText('Reset Form')
+              btnText('Reset form')
             ),
             el('button', { type: 'submit', style: 'display: none;', text: 'hidden' })
           ),
@@ -3861,11 +4032,16 @@
             ),
             el(
               'button',
-              { class: 'btn btn-primary', type: 'button', id: 'saveSnapshotBtn', 'data-testid': 'save-snapshot' },
+              { class: 'btn btn-primary', type: 'button', id: 'saveSnapshotBtn', 'data-testid': 'save-snapshot', 'aria-describedby': 'draftHint' },
               icon('save'),
-              btnText('Save Progress')
+              btnText('Download draft (.html)')
             )
-          )
+          ),
+          el('p', {
+            class: 'actions-hint',
+            id: 'draftHint',
+            text: 'Download draft saves an .html file. Open that file in your browser to continue later.',
+          })
         );
       }
 
@@ -3968,18 +4144,36 @@
        * Shows a message. The message is written with innerHTML, so callers pass trusted markup only.
        * @param {string} msg Message (HTML allowed).
        * @param {'info'|'success'|'error'|'warn'} [type='info'] Style variant.
-       * @param {number} [duration=5000] Milliseconds before it hides itself.
+       * @param {number} [duration] Milliseconds before it hides itself; 0 keeps it until dismissed.
+       *   Errors stay until dismissed by default, so the user can read and act on them (H9).
        * @returns {void}
        */
-      show (msg, type = 'info', duration = DURATION) {
+      show (msg, type = 'info', duration = type === 'error' ? 0 : DURATION) {
         if (!this.#el || !this.#text) return;
+        // Keep the control the user acted on still on screen while the notice appears (no layout shift).
+        const anchor = this.#lastTrigger?.isConnected ? this.#lastTrigger : document.activeElement;
+        const anchorTop = anchor instanceof Element && anchor !== document.body ? anchor.getBoundingClientRect().top : null;
         this.#text.innerHTML = msg;
         this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
         this.#el.classList.add(type);
         this.#el.querySelector('.material-symbols-sharp').innerText = CONFIG.TOAST_ICON_TYPES[type];
         this.#placeNearTrigger();
+        if (anchorTop !== null) {
+          const shift = anchor.getBoundingClientRect().top - anchorTop;
+          if (shift) window.scrollBy(0, shift);
+        }
+        this.#el.scrollIntoView?.({ block: 'nearest' });
         clearTimeout(this.#timer);
-        this.#timer = setTimeout(() => this.hide(), duration);
+        if (duration > 0) this.#timer = setTimeout(() => this.hide(), duration);
+      }
+
+      /**
+       * Replaces the visible message without moving or re-timing the notice.
+       * @param {string} msg Message (HTML allowed, trusted markup only).
+       * @returns {void}
+       */
+      updateText (msg) {
+        if (this.#text) this.#text.innerHTML = msg;
       }
 
       /**
@@ -4003,6 +4197,13 @@
         const trigger = this.#lastTrigger?.isConnected ? this.#lastTrigger : document.activeElement;
         if (!parent || !(trigger instanceof Element) || trigger === document.body) return;
 
+        // From the action bar, show the notice below it, so the buttons do not move.
+        const actions = trigger.closest('.actions');
+        if (actions?.parentElement === parent) {
+          if (actions.nextElementSibling !== this.#el) actions.after(this.#el);
+          return;
+        }
+
         const blocks = [...parent.children].filter(
           (n) => n !== this.#el && (n.matches('.card, .actions')) && n.getClientRects().length > 0
         );
@@ -4024,13 +4225,157 @@
         }
         if (!best) return;
 
-        if (this.#el.nextElementSibling !== best) {
-          const before = trigger.getBoundingClientRect().top;
-          parent.insertBefore(this.#el, best);
-          const shift = trigger.getBoundingClientRect().top - before;
-          if (shift) window.scrollBy(0, shift);
+        if (this.#el.nextElementSibling !== best) parent.insertBefore(this.#el, best);
+      }
+    }
+
+    // ============================================================
+    // 5b. AppModal — custom confirm / prompt modal (replaces confirm() and prompt())
+    // ============================================================
+
+    /**
+     * One reusable modal in the style of the signature modal: backdrop, header, body, action bar.
+     * The page behind it is inert while it is open; Tab stays inside; Escape and the backdrop
+     * cancel; focus returns to the control that opened it.
+     */
+    class AppModal {
+      #root = null;
+      #resolve = null;
+      #returnFocus = null;
+      #onKeydown = null;
+
+      /** Builds the modal markup once and attaches it to <body>. */
+      #ensure () {
+        if (this.#root?.isConnected) return this.#root;
+        const { el, icon, btnText } = HtmlBuilder;
+        this.#root = el(
+          'div',
+          { class: 'sig-modal app-modal', id: 'appModal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'appModalTitle', 'aria-describedby': 'appModalBody' },
+          el('div', { class: 'sig-modal-backdrop', 'data-modal': 'cancel', 'aria-hidden': 'true' }),
+          el(
+            'form',
+            { class: 'sig-modal-panel app-modal-panel', novalidate: true },
+            el('div', { class: 'sig-modal-head' }, el('h2', { class: 'sig-modal-title', id: 'appModalTitle' })),
+            el(
+              'div',
+              { class: 'sig-modal-body' },
+              el('p', { class: 'app-modal-text', id: 'appModalBody' }),
+              el(
+                'div',
+                { class: 'app-modal-field', hidden: true },
+                el('label', { class: 'field-label', for: 'appModalInput', id: 'appModalLabel' }),
+                el('input', { class: 'field-input', id: 'appModalInput', type: 'text', autocomplete: 'off', spellcheck: 'false' })
+              )
+            ),
+            el(
+              'div',
+              { class: 'sig-modal-actions' },
+              el('button', { class: 'btn btn-clear', type: 'button', 'data-modal': 'cancel', id: 'appModalCancel' }, icon('cancel'), btnText('')),
+              el('button', { class: 'btn btn-primary', type: 'submit', id: 'appModalConfirm' }, icon('check_circle'), btnText(''))
+            )
+          )
+        );
+        this.#root.addEventListener('click', e => {
+          if (e.target.closest('[data-modal="cancel"]')) this.#finish(false);
+        });
+        this.#root.querySelector('form').addEventListener('submit', e => {
+          e.preventDefault();
+          this.#finish(true);
+        });
+        document.body.append(this.#root);
+        return this.#root;
+      }
+
+      /**
+       * Opens the modal and resolves when it closes.
+       * @param {Object} opts Modal settings.
+       * @param {string} opts.title Title (a question or the task).
+       * @param {string} opts.body Plain text explaining the consequence.
+       * @param {string} opts.confirmText Confirm button text: verb + noun, never "OK".
+       * @param {string} [opts.cancelText='Cancel'] Cancel button text.
+       * @param {string} [opts.confirmIcon='check_circle'] Icon before the confirm text.
+       * @param {string} [opts.cancelIcon='cancel'] Icon before the cancel text.
+       * @param {boolean} [opts.danger=false] Style the confirm button as destructive.
+       * @param {{label: string, value?: string}} [opts.input] Show a text field (prompt mode).
+       * @returns {Promise<{confirmed: boolean, value: string}>}
+       */
+      open ({ title, body, confirmText, cancelText = 'Cancel', confirmIcon = 'check_circle', cancelIcon = 'cancel', danger = false, input = null }) {
+        if (this.#resolve) this.#finish(false);
+        const root = this.#ensure();
+        root.querySelector('#appModalTitle').textContent = title;
+        root.querySelector('#appModalBody').textContent = body;
+        const setBtn = (btn, iconName, text) => {
+          btn.querySelector('.material-symbols-sharp').textContent = iconName;
+          btn.querySelector('.button-text').textContent = text;
+        };
+        setBtn(root.querySelector('#appModalCancel'), cancelIcon, cancelText);
+        const confirmBtn = root.querySelector('#appModalConfirm');
+        setBtn(confirmBtn, confirmIcon, confirmText);
+        confirmBtn.classList.toggle('btn-danger', danger);
+        confirmBtn.classList.toggle('btn-primary', !danger);
+        const field = root.querySelector('.app-modal-field');
+        const inputEl = root.querySelector('#appModalInput');
+        field.hidden = !input;
+        if (input) {
+          root.querySelector('#appModalLabel').textContent = input.label;
+          inputEl.value = input.value ?? '';
         }
-        this.#el.scrollIntoView?.({ block: 'nearest' });
+
+        this.#returnFocus = document.activeElement;
+        getById('check_form')?.setAttribute('inert', '');
+        root.classList.add('open');
+
+        this.#onKeydown = e => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            this.#finish(false);
+            return;
+          }
+          if (e.key !== 'Tab') return;
+          const focusables = [...root.querySelectorAll('button, input:not([type="hidden"])')]
+            .filter(el => !el.disabled && el.getClientRects().length);
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        };
+        document.addEventListener('keydown', this.#onKeydown, true);
+
+        // Prompts focus the field; destructive confirms start on the safe choice.
+        if (input) {
+          inputEl.focus();
+          inputEl.select();
+        } else {
+          (danger ? root.querySelector('#appModalCancel') : confirmBtn).focus();
+        }
+        return new Promise(resolve => {
+          this.#resolve = resolve;
+        });
+      }
+
+      /**
+       * Closes the modal and settles the pending promise.
+       * @param {boolean} confirmed Whether the confirm button was used.
+       * @returns {void}
+       */
+      #finish (confirmed) {
+        const resolve = this.#resolve;
+        if (!resolve) return;
+        this.#resolve = null;
+        const value = this.#root.querySelector('#appModalInput').value.trim();
+        this.#root.classList.remove('open');
+        getById('check_form')?.removeAttribute('inert');
+        document.removeEventListener('keydown', this.#onKeydown, true);
+        const back = this.#returnFocus;
+        this.#returnFocus = null;
+        if (back?.isConnected) back.focus?.();
+        resolve({ confirmed, value });
       }
     }
 
@@ -4344,7 +4689,7 @@
         this.#activePrefix = prefix;
         this.#modal.style.positionAnchor = `--${prefix}-sig-container`;
         this.#returnFocus = document.activeElement;
-        if (this.#title) this.#title.textContent = 'Draw signature';
+        if (this.#title) this.#title.textContent = 'Draw Signature';
         this.#modal.classList.add('open');
         this.#modal.dataset.prefix = prefix;
         this.#resizeCanvas();
@@ -5118,7 +5463,7 @@
         closeBtn.type = 'button';
         closeBtn.className = 'comment-image-modal__close';
         closeBtn.setAttribute('aria-label', 'Close preview');
-        closeBtn.innerHTML = '<span class="material-symbols-sharp">close</span>';
+        closeBtn.innerHTML = '<span class="material-symbols-sharp" aria-hidden="true">close</span>';
         const img = document.createElement('img');
         img.src = dataUrl;
         img.alt = 'Screenshot preview';
@@ -5209,6 +5554,7 @@
       #sig;
       #comments;
       #toast;
+      #modal = new AppModal();
       #clickActions;
       #referenceTrigger = null;
       #boundClick;
@@ -5226,6 +5572,20 @@
       #sigFields = [];
       #sigTooltips = {};
       #inconsistent = false;
+      /** Underline -> label pairs marked invalid; cleared as soon as each field becomes valid. */
+      #invalidMarks = new Map();
+      /** Items listed in the "not ready" notice while it is open, or null when it is closed. */
+      #missingItems = null;
+      /** Section state saved by the last Clear, for Undo. */
+      #undoClear = null;
+      /** True when there are changes not yet saved to a file. */
+      #dirty = false;
+      /** True while the "restore unsaved work" banner waits for an answer; autosave pauses meanwhile. */
+      #draftPending = false;
+      #draftTimer = null;
+      #draftQuotaWarned = false;
+      #boundBeforeUnload;
+      #boundPageHide;
       /** Last applied Direct Supervision state; null until the first refresh. */
       #lastShowDs = null;
 
@@ -5257,6 +5617,16 @@
         };
         this.#boundPointerdown = e => {
           if (e.target.closest?.('.rich-text-wrapper')) this.#comments.ensureInitialized(e.target, true);
+        };
+        // Leave guard (MDN pattern): warn only while there are unsaved changes.
+        this.#boundBeforeUnload = e => {
+          if (!this.#dirty) return;
+          this.#saveDraftNow();
+          e.preventDefault();
+          e.returnValue = '';
+        };
+        this.#boundPageHide = () => {
+          if (this.#dirty) this.#saveDraftNow();
         };
         // Enter in a text field submits implicitly; ignore it. Validation runs on Complete (PDF).
         this.#boundSubmit = e => {
@@ -5473,6 +5843,38 @@
         // Lock Check / Peer / Independent signatures and colour their prompts from the start.
         ['ch', 'pr', 'ir'].forEach(prefix => this.#sig.updateGating(prefix));
         this.#refreshState({ resetSc11: !this.isRestored });
+        this.#offerDraftRestore();
+      }
+
+      /**
+       * Answers 1.8 ("Low-Risk") and 1.10 ("High-Risk") from the chosen risk level and locks the
+       * other option, so these answers can never contradict it. With no level they are freed.
+       * @returns {void}
+       */
+      #applyRiskAnswers () {
+        const level = this.getActiveRiskLevel();
+        const expected = level ? CONFIG.RISK_MAP[level] : null;
+        for (const n of [8, 10]) {
+          const key = `sc${n}`;
+          const radios = queryAll(`input[type="radio"][name="${key}"]`).filter(r => r.value !== 'na');
+          const row = radios[0]?.closest('.check-row');
+          if (!row) continue;
+          const wasDerived = row.classList.contains('is-derived');
+          for (const r of radios) {
+            if (expected) {
+              r.checked = r.value === expected[key];
+              r.disabled = r.value !== expected[key];
+            } else {
+              r.disabled = false;
+              if (wasDerived) r.checked = false;
+            }
+          }
+          row.classList.toggle('is-derived', !!expected);
+          if (this.formState?.sc) {
+            if (expected) this.formState.sc[n] = expected[key];
+            else if (wasDerived) delete this.formState.sc[n];
+          }
+        }
       }
 
       /**
@@ -5482,6 +5884,7 @@
        */
       #refreshState ({ resetSc11 = false } = {}) {
         this.#applyRoleLabels(resetSc11);
+        this.#applyRiskAnswers();
         this.#syncPorName();
         this.#hydrateFormStateFromDom();
         this.showRiskConsistencyNotices();
@@ -5502,7 +5905,8 @@
         document.addEventListener('focusin', this.#boundFocusin);
         document.addEventListener('pointerdown', this.#boundPointerdown);
         getById('check_form')?.addEventListener('submit', this.#boundSubmit);
-
+        window.addEventListener('beforeunload', this.#boundBeforeUnload);
+        window.addEventListener('pagehide', this.#boundPageHide);
       }
 
       // ---------- Build rows ----------
@@ -5645,6 +6049,7 @@
           e.preventDefault();
           const prefix = clearInline.dataset.prefix;
           if (prefix) this.#sig.clearInline(prefix);
+          this.#markDirty();
           return;
         }
 
@@ -5658,6 +6063,24 @@
         if (action === 'save-sig-modal') {
           e.preventDefault();
           this.#sig.close(true);
+          this.#markDirty();
+          return;
+        }
+        if (action === 'undo-clear') {
+          e.preventDefault();
+          this.undoClearSection();
+          return;
+        }
+        if (action === 'restore-draft' || action === 'discard-draft') {
+          e.preventDefault();
+          this.#answerDraftPrompt(action === 'restore-draft');
+          return;
+        }
+        const missingLink = target.closest('[data-missing]');
+        if (missingLink) {
+          e.preventDefault();
+          const item = this.#missingItems?.[Number(missingLink.dataset.missing)];
+          if (item) this.#revealAndFocus(item.focusEl);
           return;
         }
         if (action === 'clear-sig-modal') {
@@ -5695,6 +6118,7 @@
        */
       #handleChange (e) {
         const target = e.target;
+        this.#markDirty(target);
         this.#onFieldMaybeValid(target);
 
         if (target.matches('input[type="radio"]')) {
@@ -5718,6 +6142,7 @@
        */
       #handleInput (e) {
         const target = e.target;
+        this.#markDirty(target);
         if (LINKED_NAME_IDS.has(target.id)) {
           const showDs = this.isSc11No() || this.isEitRole();
           if ((target.id === 'engineer' || target.id === 'sc-name') && !showDs) {
@@ -5819,6 +6244,7 @@
           if (isActive) activeBtn = b;
         });
         activeBtn?.parentElement?.previousElementSibling?.removeAttribute('style');
+        this.#applyRiskAnswers();
         const checkLevel = CONFIG.RISK_TO_CHECK_LEVEL[level];
         if (checkLevel) {
           this.elements.minCheckLevel.value = checkLevel;
@@ -5929,7 +6355,7 @@
           .map(
             ({ message, type = 'warn' }) => `
           <div class="notice row-notice ${type}">
-            <span class="material-symbols-sharp">${type === 'error' ? 'error' : 'warning'}</span>
+            <span class="material-symbols-sharp" aria-hidden="true">${type === 'error' ? 'error' : 'warning'}</span>
             <span>${message}</span>
           </div>`
           )
@@ -6066,7 +6492,9 @@
         if (!head || !body) return;
         head.classList.toggle('open', open);
         body.classList.toggle('open', open);
-        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        // The toggle is .sec-left (new markup); older saved snapshots carry the state on the header.
+        const toggle = head.querySelector(':scope > .sec-left[role="button"]') ?? head;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
 
       /**
@@ -6093,6 +6521,9 @@
        */
       setDirectSuperRequired (required) {
         this.#setEnabledRequired(this.elements.directSuper, required);
+        if (this.elements.directSuper) {
+          this.elements.directSuper.placeholder = required ? 'First and last name' : 'Only for an EIT, or when 1.11 is No';
+        }
       }
 
       /**
@@ -6102,6 +6533,9 @@
        */
       setCheckerRequired (required) {
         this.#setEnabledRequired(this.elements.checker, required);
+        if (this.elements.checker) {
+          this.elements.checker.placeholder = required ? 'First and last name' : 'Needed from a Check level up';
+        }
       }
 
       /**
@@ -6126,7 +6560,6 @@
         setText(e.engineerResponseLabel, 'POR Response');
         setLabelText(e.scSigLabel, 'Signature (POR)');
         setText(e.checkerLabel, 'Checker');
-        if (e.checkerInput) e.checkerInput.placeholder = 'Checker name...';
         setLabelText(e.chNameLabel, 'Name (Checker)');
         setLabelText(e.chSigLabel, 'Signature (Checker)');
         setText(e.checkerCommentsLabel, 'Checker Comments & Corrections');
@@ -6155,7 +6588,7 @@
           if (sc11Yes) sc11Yes.checked = false;
         }
         setText(engLabel, isEit ? 'Engineer-in-Training' : 'Engineer');
-        if (engInput) engInput.placeholder = isEit ? 'EIT name...' : 'Engineer name...';
+        if (engInput) engInput.placeholder = 'First and last name';
       }
 
       /**
@@ -6245,7 +6678,7 @@
           s.num.classList.toggle('complete', done && riskConsistent);
           s.badge.classList.toggle('complete', done && riskConsistent);
           if (done && !wasDone) {
-            s.num.innerHTML = '<span class="material-symbols-sharp"> check </span>';
+            s.num.innerHTML = '<span class="material-symbols-sharp" aria-hidden="true"> check </span><span class="sr-only">Complete</span>';
           } else if (!done && (wasDone || s.num.textContent !== s.label)) {
             s.num.textContent = s.label;
           }
@@ -6255,6 +6688,8 @@
         this.elements.progressBar.value = state.pct;
         this.elements.progressPct.textContent = `${state.pct}`;
         this.elements.exportPdf?.classList.toggle('complete', state.canExportPdf);
+        this.#clearResolvedInvalidMarks();
+        this.#refreshMissingNotice(state);
         readerSummary.render();
 
         return state;
@@ -6292,18 +6727,147 @@
       }
 
       /**
-       * Colours the labels of invalid required fields red for DURATION ms.
+       * Returns the label that belongs to a required-field underline, or null.
+       * @param {Element} underline A .required-field-underline element.
+       * @returns {HTMLElement|null}
+       */
+      #labelForUnderline (underline) {
+        return underline.parentElement.querySelector('.field-label')
+          ?? underline.closest('div[class$="-cell"]')?.querySelector('.field-label')
+          ?? null;
+      }
+
+      /**
+       * Marks the labels (and controls, for screen readers) of invalid required fields.
+       * Marks stay until the field becomes valid; see #clearResolvedInvalidMarks.
        * @returns {void}
        */
       highlightInvalidFields () {
         for (const el of this.elements.allRequiredFields) {
           if (this.#isUnderlineHidden(el)) continue;
-          const label = el.parentElement.querySelector('.field-label')
-            ?? el.closest('div[class$="-cell"]')?.querySelector('.field-label');
+          const label = this.#labelForUnderline(el);
           if (!label) continue;
-          label.style.color = 'var(--color-error)';
-          setTimeout(() => label.style.removeProperty('color'), DURATION);
+          label.classList.add('is-invalid');
+          const control = el.previousElementSibling;
+          if (control?.matches('input, select, textarea')) control.setAttribute('aria-invalid', 'true');
+          this.#invalidMarks.set(el, label);
         }
+      }
+
+      /**
+       * Removes the invalid mark from every field that has since become valid.
+       * @returns {void}
+       */
+      #clearResolvedInvalidMarks () {
+        for (const [underline, label] of this.#invalidMarks) {
+          if (underline.isConnected && !this.#isUnderlineHidden(underline)) continue;
+          label.classList.remove('is-invalid');
+          label.style.removeProperty('color');
+          underline.previousElementSibling?.removeAttribute('aria-invalid');
+          this.#invalidMarks.delete(underline);
+        }
+      }
+
+      // ---------- Missing items ----------
+
+      /**
+       * Lists what still blocks the PDF, in page order, each with a control to focus.
+       * @returns {Array<{text: string, focusEl: Element}>}
+       */
+      #collectMissingItems () {
+        const FOCUS_SEL = 'input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled), [tabindex]:not([tabindex="-1"])';
+        const titleOf = node => node?.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || '';
+        const focusTarget = node => (node?.matches?.(FOCUS_SEL) ? node : node?.querySelector?.(FOCUS_SEL)) || node;
+        const items = [];
+
+        // Required fields
+        for (const underline of this.elements.allRequiredFields) {
+          if (this.#isUnderlineHidden(underline)) continue;
+          const label = this.#labelForUnderline(underline);
+          const name = label?.textContent.replace(/\s+/g, ' ').replace(/\s*\(required\)\s*$/i, '').trim() || 'Required field';
+          items.push({ text: `${titleOf(underline)} — ${name}`, focusEl: focusTarget(underline.previousElementSibling) ?? label });
+        }
+
+        // Unanswered questions, one entry per section
+        for (const s of this.sectionConfig) {
+          if (!this.isSectionActive(s.cardEl)) continue;
+          const open = queryAll('.check-row', s.rowsEl).filter(row => !row.querySelector('input[type="radio"]:checked'));
+          if (!open.length) continue;
+          const nums = open.map(row => row.querySelector('.check-num')?.textContent.trim()).filter(Boolean);
+          const shown = nums.slice(0, 4).join(', ') + (nums.length > 4 ? ', …' : '');
+          const noun = open.length === 1 ? 'question' : 'questions';
+          items.push({ text: `${titleOf(s.cardEl.firstElementChild)} — ${open.length} unanswered ${noun} (${shown})`, focusEl: focusTarget(open[0]) });
+        }
+
+        // "Comments addressed" gates that keep a signature locked
+        for (const prefix of ['ch', 'pr', 'ir']) {
+          const card = getById(`card-${prefix}`);
+          const container = getById(`${prefix}SigContainer`);
+          if (!card || !container?.classList.contains('is-locked') || !this.isSectionActive(card)) continue;
+          const question = card.querySelector('.check-comments');
+          items.push({ text: `${titleOf(card.firstElementChild)} — answer "Are all comments and corrections addressed?" to unlock the signature`, focusEl: focusTarget(question) ?? container });
+        }
+
+        // Self-Check answers that contradict the risk level
+        if (this.#inconsistent) {
+          const notice = query('#card-sc .row-notice-stack:not(.hidden)');
+          const row = notice?.closest('.check-row') ?? notice?.parentElement;
+          items.push({ text: 'Self-Check — answers conflict with the Risk Level', focusEl: focusTarget(row) ?? this.elements.riskBtns[0] });
+        }
+        // Page order, so the list reads top to bottom like the form.
+        return items.sort((a, b) =>
+          a.focusEl.compareDocumentPosition(b.focusEl) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+        );
+      }
+
+      /**
+       * Builds the markup of the "not ready" notice from a list of missing items.
+       * @param {Array<{text: string}>} items Missing items.
+       * @returns {string}
+       */
+      #missingNoticeHtml (items) {
+        const MAX = 8;
+        const links = items.slice(0, MAX).map((item, i) =>
+          `<li><button type="button" class="notice-link" data-missing="${i}">${escapeHtml(item.text)}</button></li>`
+        ).join('');
+        const more = items.length > MAX ? `<li>and ${items.length - MAX} more</li>` : '';
+        const noun = items.length === 1 ? 'item' : 'items';
+        return `<b>The PDF can't be created yet.</b> Finish ${items.length} ${noun}; select one to go there:` +
+          `<ul class="missing-list">${links}${more}</ul>`;
+      }
+
+      /**
+       * Keeps an open "not ready" notice in step with the form: re-lists the items in place
+       * (without moving the notice), and closes it once nothing is missing.
+       * @param {{canExportPdf: boolean}} state Current readiness state.
+       * @returns {void}
+       */
+      #refreshMissingNotice (state) {
+        if (!this.#missingItems) return;
+        const items = this.#collectMissingItems();
+        if (state.canExportPdf || !items.length) {
+          this.showToast('All items are done. You can create the PDF now.', 'success');
+          return;
+        }
+        this.#missingItems = items;
+        this.#toast.updateText(this.#missingNoticeHtml(items));
+      }
+
+      /**
+       * Opens the section that holds an element, scrolls it into view, and focuses it.
+       * @param {Element|null} el Element to reveal.
+       * @returns {void}
+       */
+      #revealAndFocus (el) {
+        if (!el?.isConnected) return;
+        const body = el.closest('.sec-body');
+        if (body && !body.classList.contains('open')) {
+          this.setSectionOpen(query(`[aria-controls="${CSS.escape(body.id)}"]`), body, true);
+          this.syncSectionVisibility();
+        }
+        el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+        if (!el.matches('input, select, textarea, button, a, [tabindex]')) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
       }
 
       /**
@@ -6333,12 +6897,13 @@
        * Announces and toasts the "form not ready" message.
        * @returns {void}
        */
-      #notReadyMessage () {
-        this.showValidationMessage('Not all required fields are filled / Not all check questions are answered or answered correctly.');
-        this.showToast(
-          'Not all <b>required (Red Underlines)</b> fields are filled / Not all check questions are answered or answered correctly.',
-          'error'
-        );
+      #notReadyMessage ({ focusFirst = false } = {}) {
+        const items = this.#collectMissingItems();
+        const noun = items.length === 1 ? 'item' : 'items';
+        this.showValidationMessage(`The PDF can't be created yet. ${items.length} ${noun} to finish: ${items.map(i => i.text).join('; ')}.`);
+        this.showToast(this.#missingNoticeHtml(items), 'error');
+        this.#missingItems = items;
+        if (focusFirst && items[0]) this.#revealAndFocus(items[0].focusEl);
       }
 
       /**
@@ -6358,7 +6923,7 @@
       pdfValidation () {
         if (this.updateProgress().canExportPdf) return true;
         this.highlightInvalidFields();
-        this.#notReadyMessage();
+        this.#notReadyMessage({ focusFirst: true });
         return false;
       }
 
@@ -6371,6 +6936,8 @@
        */
       clearSection (sectionId) {
         const sec = getById(sectionId);
+        if (!sec) return;
+        const saved = this.#collectControls(sec);
         this.clearFormControls(sec);
         this.restoreDefaults(sec);
         this.#sig.refreshPreviews();
@@ -6381,7 +6948,195 @@
         if (gatedPrefix) this.#sig.setEnabled(gatedPrefix, false);
 
         this.#refreshState({ resetSc11: sec.contains(this.elements.scRoleEng) });
-        this.showToast('Section cleared', 'info');
+        this.#markDirty();
+        const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
+        this.showToast(
+          `${escapeHtml(title)} cleared. <button type="button" class="notice-link" data-action="undo-clear">Undo</button>`,
+          'info',
+          10000
+        );
+        this.#undoClear = { sectionId, saved };
+      }
+
+      /**
+       * Puts back what the last Clear removed.
+       * @returns {void}
+       */
+      undoClearSection () {
+        const undo = this.#undoClear;
+        this.#undoClear = null;
+        const sec = undo && getById(undo.sectionId);
+        if (!sec) return;
+        this.#applyControls(undo.saved, sec);
+        this.#markDirty();
+        const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
+        this.showToast(`${escapeHtml(title)} restored`, 'success');
+      }
+
+      // ---------- Control state (Undo and draft) ----------
+
+      /**
+       * Reads the values of every control inside a root, plus risk level, comment images, and
+       * signature previews. Keys follow the snapshot: id first, else radio/checkbox name=value.
+       * @param {ParentNode} root Section or document.
+       * @returns {{values: Object, risk: string|null, galleries: Object}}
+       */
+      #collectControls (root) {
+        this.#comments.syncAllHidden();
+        const values = {};
+        for (const c of root.querySelectorAll('input, select, textarea')) {
+          if (c.type === 'file') continue;
+          const isCheck = c.type === 'radio' || c.type === 'checkbox';
+          const key = c.id || (isCheck && c.name ? `${c.name}=${c.value}` : c.name);
+          if (!key) continue;
+          values[key] = isCheck ? { c: c.checked } : { v: c.value };
+        }
+        const galleries = {};
+        root.querySelectorAll('.comments-image-gallery[id]').forEach(g => {
+          if (g.children.length) galleries[g.id] = g.innerHTML;
+        });
+        const risk = root.contains(this.elements.riskBtns[0]) ? this.getActiveRiskLevel() : null;
+        return { values, risk, galleries };
+      }
+
+      /**
+       * Writes values read by #collectControls back into a root and refreshes derived state.
+       * @param {{values: Object, risk: string|null, galleries?: Object}} saved Saved state.
+       * @param {ParentNode} root Section or document.
+       * @returns {void}
+       */
+      #applyControls (saved, root) {
+        if (saved.risk) this.setRiskLevel(saved.risk);
+        for (const c of root.querySelectorAll('input, select, textarea')) {
+          if (c.type === 'file') continue;
+          const isCheck = c.type === 'radio' || c.type === 'checkbox';
+          const entry = saved.values[c.id] ?? saved.values[isCheck && c.name ? `${c.name}=${c.value}` : c.name];
+          if (!entry) continue;
+          if (isCheck) c.checked = !!entry.c;
+          else c.value = entry.v ?? '';
+        }
+        for (const [id, html] of Object.entries(saved.galleries || {})) {
+          const g = getById(id);
+          if (g && root.contains(g)) g.innerHTML = sanitizeHtml(html);
+        }
+        for (const [fieldId] of CONFIG.COMMENT_FIELDS) {
+          const hidden = getById(fieldId);
+          if (hidden && root.contains(hidden)) this.#comments.setHtml(fieldId, hidden.value);
+        }
+        this.#sig.refreshPreviews();
+        ['ch', 'pr', 'ir'].forEach(prefix => this.#sig.updateGating(prefix));
+        this.#refreshState({ resetSc11: false });
+      }
+
+      // ---------- Unsaved work: leave guard and browser draft ----------
+
+      /** @returns {string} localStorage key for this page's draft (one per file path). */
+      get #draftKey () {
+        return `de-check-form:draft:${window.location.pathname}`;
+      }
+
+      /**
+       * Records an unsaved change and schedules a draft save.
+       * @param {EventTarget} [target] Changed element; changes outside the form are ignored.
+       * @returns {void}
+       */
+      #markDirty (target) {
+        if (target instanceof Element && !target.closest('#check_form')) return;
+        if (target instanceof Element && target.closest('#draftNotice, #globalNotice')) return;
+        this.#dirty = true;
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = setTimeout(() => this.#saveDraftNow(), 1000);
+      }
+
+      /**
+       * Writes the current form to localStorage, unless the restore question is still open.
+       * @returns {void}
+       */
+      #saveDraftNow () {
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = null;
+        if (this.#draftPending || !this.#dirty) return;
+        try {
+          const draft = { savedAt: Date.now(), state: this.#collectControls(document) };
+          localStorage.setItem(this.#draftKey, JSON.stringify(draft));
+        } catch (error) {
+          console.warn('Could not keep a draft in this browser:', error);
+          if (!this.#draftQuotaWarned) {
+            this.#draftQuotaWarned = true;
+            this.showToast("This form is too large to keep in the browser. Use Download draft to keep your work.", 'warn', 10000);
+          }
+        }
+      }
+
+      /**
+       * Forgets the browser draft and marks the form as saved.
+       * @returns {void}
+       */
+      #clearDraft () {
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = null;
+        this.#dirty = false;
+        try {
+          localStorage.removeItem(this.#draftKey);
+        } catch { /* storage unavailable */ }
+      }
+
+      /**
+       * Shows a banner at the top of the form when a draft from an earlier visit exists.
+       * @returns {void}
+       */
+      #offerDraftRestore () {
+        let draft = null;
+        try {
+          draft = JSON.parse(localStorage.getItem(this.#draftKey) || 'null');
+        } catch { /* unreadable draft */ }
+        if (!draft?.state?.values) return;
+
+        const when = new Date(draft.savedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        const banner = document.createElement('div');
+        banner.id = 'draftNotice';
+        banner.className = 'notice info';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Unsaved work');
+        banner.innerHTML =
+          '<span class="material-symbols-sharp" aria-hidden="true">restore</span>' +
+          `<div>Unsaved work from <b>${escapeHtml(when)}</b> was found in this browser.</div>` +
+          '<div class="notice-actions">' +
+          '<button type="button" class="btn btn-primary" data-action="restore-draft"><span class="material-symbols-sharp" aria-hidden="true">restore_from_trash</span><span class="button-text">Restore work</span></button>' +
+          '<button type="button" class="btn btn-clear" data-action="discard-draft"><span class="material-symbols-sharp" aria-hidden="true">delete_forever</span><span class="button-text">Discard</span></button>' +
+          '</div>';
+        const main = getById('main');
+        const anchor = this.elements.progressStrip?.closest('#main > *') ?? main?.firstElementChild;
+        if (!main) return;
+        if (anchor) anchor.after(banner);
+        else main.prepend(banner);
+        this.#draftPending = true;
+        this.#pendingDraft = draft;
+        banner.querySelector('[data-action="restore-draft"]').focus({ preventScroll: true });
+      }
+
+      #pendingDraft = null;
+
+      /**
+       * Restores or discards the offered draft, then removes the banner.
+       * @param {boolean} restore True to restore.
+       * @returns {void}
+       */
+      #answerDraftPrompt (restore) {
+        const draft = this.#pendingDraft;
+        this.#pendingDraft = null;
+        this.#draftPending = false;
+        getById('draftNotice')?.remove();
+        if (restore && draft) {
+          this.#applyControls(draft.state, document);
+          this.#dirty = true;
+          this.showToast('Unsaved work restored', 'success');
+        } else {
+          // Changes made while the question was open still count as unsaved.
+          const edited = this.#dirty;
+          this.#clearDraft();
+          if (edited) this.#markDirty();
+        }
       }
 
       /**
@@ -6433,6 +7188,7 @@
        * @returns {void}
        */
       hideToast () {
+        this.#missingItems = null;
         this.#toast.hide();
       }
 
@@ -6442,8 +7198,9 @@
        * @param {'info'|'success'|'error'|'warn'} [type='info'] Style variant.
        * @returns {void}
        */
-      showToast (msg, type) {
-        this.#toast.show(msg, type);
+      showToast (msg, type, duration) {
+        this.#missingItems = null;
+        this.#toast.show(msg, type, duration);
       }
 
       // ---------- CSS state classes ----------
@@ -6465,13 +7222,21 @@
        * Resets the entire form after the user confirms.
        * @returns {void}
        */
-      resetForm () {
-        if (!confirm('Reset entire form? All data will be lost.')) return;
+      async resetForm () {
+        const { confirmed } = await this.#modal.open({
+          title: 'Reset the Whole Form?',
+          body: 'All answers, names, comments and signatures are removed. This cannot be undone. Download a draft first if you may need them.',
+          confirmText: 'Reset form',
+          confirmIcon: 'restore_page',
+          danger: true,
+        });
+        if (!confirmed) return;
         this.clearFormControls(document);
         this.restoreDefaults();
         ['ch', 'pr', 'ir'].forEach(p => this.#sig.setEnabled(p, false));
         this.#sig.refreshPreviews();
         this.#refreshState({ resetSc11: true });
+        this.#clearDraft();
         this.showToast('Form reset', 'info');
       }
 
@@ -6583,6 +7348,7 @@
 
           const finalBytes = await this.#addSignatureFields(pdfBytes);
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), `${title}_Check_Form_${ts}.pdf`);
+          this.#dirty = false;
           this.showToast('PDF saved successfully', 'success');
           // No work title: project names must not leave the organization.
           window.gtag?.('event', 'export_pdf');
@@ -7404,6 +8170,12 @@
         const clone = document.documentElement.cloneNode(true);
         const formState = {};
 
+        clone.querySelector('#draftNotice')?.remove();
+        clone.querySelector('#appModal')?.remove();
+        clone.querySelector('#check_form')?.removeAttribute('inert');
+        clone.querySelectorAll('.field-label.is-invalid').forEach(l => l.classList.remove('is-invalid'));
+        clone.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
+
         const closingReference = clone.querySelector('#card-re.is-closing');
         if (closingReference) {
           closingReference.classList.remove('is-closing');
@@ -7496,18 +8268,26 @@
        * An in-progress reference-card exit is saved in its closed state.
        * @returns {void}
        */
-      saveSnapshot () {
+      async saveSnapshot () {
         const { clone } = this.#buildSnapshot();
         const blob = new Blob([`<!DOCTYPE html>\n${clone.outerHTML}`], { type: 'text/html;charset=utf-8' });
         const safe = safeFileBase(this.elements.workTitle.value, { underscores: true });
         const ts = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, never contains "/"
         let filename = `${safe}_Check_Form_${ts}.html`;
         if (window.location.protocol === 'file:') {
-          const chosen = prompt('Save snapshot as:', filename);
-          if (!chosen) return;
-          filename = chosen.endsWith('.html') ? chosen : `${chosen}.html`;
+          const { confirmed, value } = await this.#modal.open({
+            title: 'Download Draft',
+            body: 'The draft is saved as an .html file. Open it in your browser to continue later.',
+            confirmText: 'Download draft',
+            confirmIcon: 'save',
+            input: { label: 'File Name', value: filename },
+          });
+          if (!confirmed) return;
+          const fallback = filename.replace(/\.html$/, '');
+          filename = `${safeFileBase(value.replace(/\.html?$/i, ''), { underscores: true, fallback })}.html`;
         }
         downloadBlob(blob, filename);
+        this.#clearDraft();
         this.showToast('Snapshot saved', 'success');
         window.gtag?.('event', 'save_snapshot');
       }
@@ -7527,6 +8307,9 @@
         document.removeEventListener('focusin', this.#boundFocusin);
         document.removeEventListener('pointerdown', this.#boundPointerdown);
         getById('check_form')?.removeEventListener('submit', this.#boundSubmit);
+        window.removeEventListener('beforeunload', this.#boundBeforeUnload);
+        window.removeEventListener('pagehide', this.#boundPageHide);
+        clearTimeout(this.#draftTimer);
         if (this.#progressTimer) {
           clearTimeout(this.#progressTimer);
           this.#progressTimer = null;
@@ -7561,8 +8344,16 @@
         return node;
       };
 
+      /** Text of a node without icon ligature names. */
+      const textOf = node => {
+        if (!node) return '';
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('.material-symbols-sharp').forEach(i => i.remove());
+        return copy.textContent;
+      };
+
       function cellText (cell) {
-        const title = clean(cell.querySelector('.field-label')?.textContent);
+        const title = clean(textOf(cell.querySelector('.field-label')));
         const checked = [...cell.querySelectorAll('input[type=radio]:checked')].map(r => labelOf(r) || r.value);
         const pressed = [...cell.querySelectorAll('[aria-pressed="true"]')].map(b => clean(b.textContent));
         const fields = [...cell.querySelectorAll('input:not([type=radio]):not([type=hidden]), select, textarea')]

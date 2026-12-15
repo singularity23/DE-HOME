@@ -1897,6 +1897,31 @@
         <tbody>
           <tr>
             <td>
+              <strong>Revision 1.2</strong>
+            </td>
+            <td>
+              <ul>
+                <li>The form saves a copy in your browser as you type.
+                  When you open the form again, a banner asks whether to <strong>Restore work</strong> or
+                  <strong>Discard</strong>. Leaving the page with unsaved changes now asks you first.
+                </li>
+                <li><strong>Complete (PDF)</strong> lists what is still
+                  missing, in page order, and takes you to the first one. Missing fields are marked "(required)" and
+                  the mark goes away once they are filled in.</li>
+                <li>Error messages stay until you close them, and messages appear next to the button you used.</li>
+                <li>Clearing a section shows an <strong>Undo</strong> link for
+                  10 seconds.</li>
+                <li>Picking a risk level sets questions 1.8 and 1.10 for you and
+                  marks them "Set by risk level".</li>
+                <li><strong>Reset form</strong> and the file name prompt in <strong>Download draft</strong> use the
+                  form's own dialog instead of the browser's pop-ups, with an icon before each button's text.</li>
+                <li>The save button is now <strong>Download draft (.html)</strong>, with a hint below it.
+                  Locked name fields say why they are locked.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
               <strong>Revision 1.1</strong>
             </td>
             <td>Added document control related checks</td>
@@ -1916,7 +1941,7 @@
       <p>
         <strong>Source:</strong>
         <a href="./DE_Check_Review_Form.html"><code>./DE_Check_Review_Form.html</code></a>
-        (form revision <code>1.1</code>, see <code>REVISION</code>)
+        (form revision <code>1.2</code>, see <code>REVISION</code>)
       </p>
       <p>
         <strong>CheckForm</strong> is the BC Hydro Distribution Engineering (DE) <strong>Check &amp; Review
@@ -1955,7 +1980,7 @@
       <pre><code>Start
   ↓
 [Work Information: title, revision, role, risk level, deliverable]
-  │   risk → Minimum Check / Review Level (Low: Self-Check · Medium: Check · High: Type 1)
+  │   risk → Minimum Review Level (Low: Self-Check · Medium: Check · High: Type 1)
   ↓
 [1. Self-Check: 12 questions + POR name/date/signature]
   │   1.8 / 1.10 must match the risk level (errors block the PDF)
@@ -1974,7 +1999,7 @@
   ↓
 [Risk High?] ── yes → [6. Team Lead: assigned Type 1 Reviewer + TL signature]
   ↓
-[Save Progress → HTML snapshot]  (any time)
+[Download draft (.html) → HTML snapshot]  (any time)
   ↓
 [Complete (PDF)] requires:
   100 % progress · all required fields valid · ch/pr/ir "addressed" = Yes or N/A · no risk errors
@@ -2030,7 +2055,7 @@ End</code>
             </li>
           </ul>
           <p>
-            <em>Minimum Check / Review Level</em> fills itself in from the risk level — you cannot change it. Not sure
+            <em>Minimum Review Level</em> fills itself in from the risk level — you cannot change it. Not sure
             which role or risk
             level applies? Click the <strong>?</strong> next to <em>Your Role</em> or <em>Risk Level</em> to open the
             reference card.
@@ -2051,7 +2076,7 @@ End</code>
         </li>
         <li>
           <p>
-            <strong>Save Progress</strong> at any time to download a copy you can reopen later (see
+            <strong>Download draft (.html)</strong> at any time to download a copy you can reopen later (see
             <a href="#a7-saving-and-coming-back-later">A7</a>).
           </p>
         </li>
@@ -2124,12 +2149,12 @@ End</code>
           automatically. A notice tells you your Team Lead must complete it.
         </li>
       </ul>
-      <p><strong>Minimum Check / Review Level by risk:</strong></p>
+      <p><strong>Minimum Review Level by risk:</strong></p>
       <table>
         <thead>
           <tr>
             <th>Risk</th>
-            <th>Minimum Check / Review Level</th>
+            <th>Minimum Review Level</th>
           </tr>
         </thead>
         <tbody>
@@ -2151,7 +2176,7 @@ End</code>
 
       <h2 id="a4-red-and-blue-notices-under-questions-1-8-1-11">A4. Red and blue notices under questions
         1.8–1.11</h2>
-      <p>Questions 1.8–1.11 are <strong>Yes / No only</strong> and are checked against your risk level and role.</p>
+      <p>Questions 1.8–1.12 are <strong>Yes / No only</strong>. Questions 1.8–1.11 are checked against your risk level and role.</p>
       <ul>
         <li><strong>Red (error)</strong> — must be fixed. The PDF cannot be created while any red notice shows.</li>
         <li><strong>Blue (warning)</strong> — tells you what else you must complete. Does not block the PDF.</li>
@@ -2313,7 +2338,11 @@ End</code>
       <h2 id="a7-saving-and-coming-back-later">A7. Saving and coming back later</h2>
       <ul>
         <li>
-          Click <strong>Save Progress</strong> to download an <code>.html</code> copy named
+          While you work, the form keeps a copy in this browser. If you close the tab or the browser by mistake,
+          open the form again and click <strong>Restore work</strong> in the banner at the top.
+        </li>
+        <li>
+          Click <strong>Download draft (.html)</strong> to download an <code>.html</code> copy named
           <code>&lt;Work_Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.html</code>. Everything you entered — answers, names,
           signatures,
           comments — is inside.
@@ -2332,7 +2361,9 @@ End</code>
           clears Section 2, which
           sits inside it).
         </li>
-        <li><strong>Reset Form</strong> clears everything after you confirm.</li>
+        <li>After clearing a section, click <strong>Undo</strong> in the message within 10 seconds to bring it back.
+        </li>
+        <li><strong>Reset form</strong> clears everything after you confirm.</li>
       </ul>
       <hr>
 
@@ -2354,8 +2385,9 @@ End</code>
         </li>
         <li>✅ No <strong>red</strong> notices on questions 1.8–1.11</li>
       </ol>
-      <p>If something is missing, a message appears and the labels of empty required fields turn red for a few
-        seconds.</p>
+      <p>If something is missing, a message lists what is left (in page order) and takes you to the first item.
+        Click any item in the list to jump to it. Empty required fields are marked red with "(required)" until you
+        fill them in.</p>
       <p>
         When ready, the PDF downloads as <code>&lt;Work Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.pdf</code>. It
         contains only the sections
@@ -2374,15 +2406,15 @@ End</code>
         <tbody>
           <tr>
             <td><strong>Complete (PDF)</strong> does nothing / shows an error</td>
-            <td>Check the four conditions in <a href="#a8-completing-the-form-pdf">A8</a>; look for red labels and red
-              notices</td>
+            <td>Read the list in the message and click each item to go to it; also check the four conditions in
+              <a href="#a8-completing-the-form-pdf">A8</a></td>
           </tr>
           <tr>
             <td>Can't sign in Section 3, 4, or 5</td>
             <td>Answer <em>"Are all comments and corrections addressed?"</em> with Yes or N/A</td>
           </tr>
           <tr>
-            <td>Can't change <em>Minimum Check / Review Level</em></td>
+            <td>Can't change <em>Minimum Review Level</em></td>
             <td>It's set from the Risk Level — change the risk level instead</td>
           </tr>
           <tr>
@@ -2446,13 +2478,18 @@ End</code>
         <li>Progress bar and per-section "answered / total" badges</li>
         <li>PDF export with pdfmake + pdf-lib (PDF/A-3b, tagged, A4) that adds clickable signature fields for unsigned
           blocks</li>
-        <li>HTML snapshot ("Save Progress") with the form state embedded as JSON</li>
+        <li>HTML snapshot ("Download draft (.html)") with the form state embedded as JSON</li>
         <li>A console API (<code>window.CheckFormAPI</code>) for inspecting state and for tests</li>
       </ul>
       <h3 id="boot-sequence">Boot sequence</h3>
       <pre><code class="hljs language-javascript"><span class="hljs-comment">// End of the &lt;script type="module"&gt; block</span>
 <span class="hljs-keyword">function</span> <span class="hljs-title function_">boot</span> (<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">getById</span>(<span class="hljs-string">'check_form'</span>)) <span class="hljs-keyword">new</span> <span class="hljs-title class_">HtmlBuilder</span>().<span class="hljs-title function_">mount</span>();   <span class="hljs-comment">// a snapshot already has the markup</span>
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">getById</span>(<span class="hljs-string">'check_form'</span>)) {   <span class="hljs-comment">// a snapshot already has the markup</span>
+    <span class="hljs-keyword">const</span> builder = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HtmlBuilder</span>();
+    builder.<span class="hljs-title function_">mount</span>();
+    builder.<span class="hljs-title function_">initializeAnalytics</span>();   <span class="hljs-comment">// not re-run when a snapshot opens</span>
+  }
+  <span class="hljs-title function_">getById</span>(<span class="hljs-string">'formRevision'</span>).<span class="hljs-property">textContent</span> = <span class="hljs-variable constant_">REVISION</span>;
   <span class="hljs-comment">// restore comment editor HTML from hidden inputs (snapshot case)</span>
   <span class="hljs-variable language_">window</span>.<span class="hljs-property">__checkFormInstance</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CheckForm</span>();             <span class="hljs-comment">// builds rows, binds events, refreshes state</span>
   <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> readerSummary.<span class="hljs-title function_">init</span>(), <span class="hljs-number">0</span>);
@@ -2518,6 +2555,12 @@ End</code>
             <td>Global notice banner (<code>#globalNotice</code>)</td>
           </tr>
           <tr>
+            <td>5b</td>
+            <td><code>AppModal</code></td>
+            <td>Custom confirm / prompt dialog (<code>#appModal</code>) used instead of <code>confirm()</code> and
+              <code>prompt()</code></td>
+          </tr>
+          <tr>
             <td>6</td>
             <td><code>SignatureManager</code></td>
             <td>Upload / draw tabs, file validation, draw modal and pen model, previews, locking</td>
@@ -2546,7 +2589,8 @@ End</code>
       </table>
       <p>
         <code>CheckForm</code> owns one <code>SignatureManager</code>, one <code>CommentEditorManager</code>, and one
-        <code>Toast</code> (private fields <code>#sig</code>, <code>#comments</code>, <code>#toast</code>).
+        <code>Toast</code> (private fields <code>#sig</code>, <code>#comments</code>, <code>#toast</code>), plus one
+        <code>AppModal</code> (<code>#modal</code>).
       </p>
       <h3 id="sections-and-element-ids">Sections and element IDs</h3>
       <table>
@@ -2693,7 +2737,7 @@ End</code>
           </tr>
           <tr>
             <td><code>saveSnapshotBtn</code></td>
-            <td><code>saveSnapshot()</code> ("Save Progress")</td>
+            <td><code>saveSnapshot()</code> ("Download draft (.html)")</td>
           </tr>
           <tr>
             <td><code>exportPdfBtn</code></td>
@@ -2734,9 +2778,26 @@ End</code>
         Adds (or removes) delegated <code>click</code>, <code>change</code>, <code>input</code>, <code>keydown</code>,
         <code>focusin</code>, and <code>pointerdown</code> listeners on <code>document</code>, plus a
         <code>submit</code> listener on
-        <code>#check_form</code>. <code>destroy()</code> also clears the progress timer and tears down Quill
+        <code>#check_form</code>, and <code>beforeunload</code> / <code>pagehide</code> on <code>window</code>
+        (see Draft autosave below). <code>destroy()</code> also clears the progress timer and tears down Quill
         listeners.
       </p>
+      <h4 id="draft-autosave">Draft autosave (private)</h4>
+      <ul>
+        <li><code>#markDirty(target)</code> runs on user edits inside <code>#check_form</code> (change, input, signature
+          save/clear, section clear, undo) and saves a draft after 1 s (debounced).</li>
+        <li>The draft is stored in <code>localStorage</code> under
+          <code>de-check-form:draft:&lt;location.pathname&gt;</code> as <code>{ savedAt, state }</code>, where
+          <code>state</code> comes from <code>#collectControls(root)</code> (control values by id, risk level,
+          comment galleries). A full storage quota shows one warning toast.</li>
+        <li>At the end of <code>init()</code>, <code>#offerDraftRestore()</code> shows the <code>#draftNotice</code>
+          banner with <strong>Restore work</strong> / <strong>Discard</strong>; autosave pauses until it is answered.
+          Restore applies the state with <code>#applyControls()</code> and runs a full refresh.</li>
+        <li><code>beforeunload</code> asks before leaving only when there are unsaved edits; <code>pagehide</code>
+          saves the draft.</li>
+        <li>The draft is removed after <strong>Download draft</strong> and <strong>Reset form</strong>; a successful
+          PDF export clears the unsaved flag.</li>
+      </ul>
       <hr>
       <h3 id="checkform-rows"><code>CheckForm</code> — rows</h3>
       <h4 id="buildallrows-"><code>buildAllRows()</code></h4>
@@ -2867,7 +2928,10 @@ End</code>
         (<code>aria-pressed</code>),
         sets <code>#minCheckLevel</code> from <code>CONFIG.RISK_TO_CHECK_LEVEL</code> and dispatches
         <code>change</code> on it (which
-        re-runs section visibility), refreshes risk notices, and schedules a progress update. Risk → level mapping:
+        re-runs section visibility), refreshes risk notices, and schedules a progress update. It also sets
+        1.8 and 1.10 from <code>CONFIG.RISK_MAP</code>, disables the option that does not match, and marks the row
+        <code>.is-derived</code> ("Set by risk level"); clearing the risk level unchecks the answers it set
+        (<code>#applyRiskAnswers()</code>). Risk → level mapping:
         see
         <a href="#a3-which-sections-you-need-to-complete">A3</a>.
       </p>
@@ -3078,18 +3142,18 @@ End</code>
         <li><code>input</code> / <code>select</code> / <code>textarea</code> → <code>validity.valid</code></li>
       </ul>
       <h4 id="highlightinvalidfields-"><code>highlightInvalidFields()</code></h4>
-      <p>Colours the labels of unsatisfied required fields red for 5 s.</p>
+      <p>Marks the labels of unsatisfied required fields <code>.is-invalid</code> (red, with "(required)") and sets
+        <code>aria-invalid</code> on their controls. Marks stay until the field is satisfied; each
+        <code>updateProgress()</code> removes the marks that are resolved and refreshes the missing-items notice.</p>
       <h4 id="handlesubmitattempt-pdfvalidation-boolean">
         <code>handleSubmitAttempt()</code> / <code>pdfValidation()</code> → <code>boolean</code>
       </h4>
       <p>
-        Show the
-        "Not all required (Red Underlines) fields are filled / Not all check questions are answered or answered
-        correctly."
-        toast
-        and screen-reader message when <code>canSubmit</code> / <code>canExportPdf</code> is false.
-        <code>pdfValidation()</code> also
-        highlights invalid fields.
+        When <code>canSubmit</code> / <code>canExportPdf</code> is false, show an error toast listing what is missing
+        (<code>#collectMissingItems()</code>: required fields, unanswered questions per section, locked signatures,
+        risk errors; in page order, up to 8 links plus "and N more") and the same list as a screen-reader message.
+        Clicking a link opens its section and focuses the field. <code>pdfValidation()</code> also highlights invalid
+        fields and focuses the first missing item.
       </p>
       <h4 id="showvalidationmessage-msg-"><code>showValidationMessage(msg)</code></h4>
       <p>Writes <code>msg</code> to the <code>#validationMessages</code> live region.</p>
@@ -3103,13 +3167,16 @@ End</code>
         inside that body;
         restores defaults (revision <code>0</code>, role Engineer) if those fields are inside it; re-locks the ch / pr
         / ir signature for
-        <code>s3</code> / <code>s4</code> / <code>s5</code>; runs a full refresh; shows "Section cleared".
+        <code>s3</code> / <code>s4</code> / <code>s5</code>; runs a full refresh; shows "&lt;Section&gt; cleared." with an
+        <strong>Undo</strong> link for 10 s. <code>undoClearSection()</code> restores the state saved just before
+        the clear.
       </p>
       <p>Clearing <code>s1</code> also clears the nested Direct Supervision rows, because Section 2 lives inside
         Section 1's body.</p>
       <h4 id="resetform-"><code>resetForm()</code></h4>
       <p>
-        After <code>confirm('Reset entire form? All data will be lost.')</code>, clears the whole document, restores
+        Async. After the user confirms in the <code>AppModal</code> ("Reset the Whole Form?", destructive style,
+        focus starts on Cancel), clears the whole document, removes the saved draft, restores
         defaults, locks the
         ch / pr / ir signatures, re-renders previews, refreshes with <code>resetSc11: true</code>, and shows
         "Form reset".
@@ -3200,7 +3267,8 @@ End</code>
         same state (<code>&lt;</code> escaped as <code>&lt;</code>). Downloads
         <code>&lt;Work_Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.html</code>; when the page itself was opened from
         <code>file:</code>, the
-        user is prompted for the filename first. Sends a GA <code>save_snapshot</code>
+        user is asked for the filename in the <code>AppModal</code> (File Name field) first. Async. Removes the
+        saved draft afterwards. Sends a GA <code>save_snapshot</code>
         event.
       </p>
       <p>
@@ -3407,7 +3475,7 @@ End</code>
             <td>Emptiness tests (images count as content)</td>
           </tr>
           <tr>
-            <td><code>syncHeights()</code> / <code>scheduleSyncHeights()</code> / <code>autosize(el)</code></td>
+            <td><code>syncHeights()</code></td>
             <td>Each editor grows to fit its content, minimum 150 px; batched per animation frame</td>
           </tr>
           <tr>
@@ -3456,19 +3524,34 @@ End</code>
           <code>clearBtn</code>.
         </li>
         <li>
-          <code>build()</code> also injects Google Analytics (<code>initializeAnalytics</code>, tag
-          <code>G-MYQM69XE6F</code>) and writes
-          the revision into the footer (<code>updateRevision</code>).
+          <code>initializeAnalytics()</code> injects Google Tag Manager (<code>GTM-5TNR65T5</code>); <code>boot()</code>
+          calls it only when it builds a fresh page, and writes <code>REVISION</code> into
+          <code>#formRevision</code>.
         </li>
       </ul>
       <hr>
       <h3 id="toast"><code>Toast</code></h3>
       <p>
-        <code>show(msg, type = 'info', duration = 5000)</code> writes <code>msg</code> into
+        <code>show(msg, type = 'info', duration)</code> writes <code>msg</code> into
         <code>#globalNoticeText</code> with
-        <strong><code>innerHTML</code></strong> and hides it after <code>duration</code>; a newer message replaces the
-        current one.
-        <code>hide()</code> hides it immediately.
+        <strong><code>innerHTML</code></strong> and hides it after <code>duration</code> (default 5000 ms;
+        <code>error</code> defaults to 0, which keeps it until dismissed); a newer message replaces the
+        current one. The notice is placed next to the control the user last used (after the action bar for its
+        buttons) without moving that control on screen.
+        <code>updateText(msg)</code> changes the text of the open notice; <code>hide()</code> hides it immediately.
+      </p>
+      <hr>
+      <h3 id="appmodal"><code>AppModal</code></h3>
+      <p>
+        <code>open({ title, body, confirmText, cancelText = 'Cancel', confirmIcon = 'check_circle',
+        cancelIcon = 'cancel', danger = false, input })</code> → <code>Promise&lt;{ confirmed, value }&gt;</code>.
+        Builds <code>#appModal</code> once (reusing the signature modal's classes). Buttons show an icon before the
+        text. With <code>input: { label, value }</code> it shows a text field (prompt mode).
+      </p>
+      <p>
+        While open: <code>#check_form</code> is <code>inert</code>, Tab is trapped, Escape or a backdrop click cancels,
+        and focus returns to the opener. Initial focus: the input in prompt mode, Cancel when <code>danger</code>,
+        otherwise the confirm button. Used by <code>resetForm()</code> and <code>saveSnapshot()</code>.
       </p>
       <hr>
       <h3 id="module-level-helpers">Module-level helpers</h3>
@@ -3601,9 +3684,9 @@ End</code>
           <tr>
             <td><code>SC_ITEMS</code></td>
             <td>
-              11 Self-Check questions. 1.8 "Low-Risk", 1.9 "non-standard structural design", 1.10 "High-Risk", 1.11
+              12 Self-Check questions. 1.8 "Low-Risk", 1.9 "non-standard structural design", 1.10 "High-Risk", 1.11
               "qualified
-              Professional Registrant … to self-check"
+              Professional Registrant … to self-check", 1.12 supporting documents filed
             </td>
           </tr>
           <tr>
@@ -3612,11 +3695,11 @@ End</code>
           </tr>
           <tr>
             <td><code>CH_ITEMS</code></td>
-            <td>10 Check questions (3.1 is the checker's own qualification)</td>
+            <td>11 Check questions (3.1 is the checker's own qualification)</td>
           </tr>
           <tr>
             <td><code>PR_ITEMS</code></td>
-            <td>9 Peer Review questions</td>
+            <td>10 Peer Review questions</td>
           </tr>
           <tr>
             <td><code>IR_ITEMS</code></td>
@@ -3629,7 +3712,7 @@ End</code>
           </tr>
           <tr>
             <td><code>BINARY_QUESTIONS</code></td>
-            <td><code>{ sc: Set([8, 9, 10, 11]), ch: Set([1]) }</code> — Yes/No only</td>
+            <td><code>{ sc: Set([8, 9, 10, 11, 12]), ch: Set([1, 11]), pr: Set([10]) }</code> — Yes/No only</td>
           </tr>
           <tr>
             <td><code>RISK_TO_CHECK_LEVEL</code></td>
@@ -3781,7 +3864,7 @@ End</code>
         plain text until its
         name is added to that URL.
       </p>
-      <h3 id="minimum-check-review-level-is-locked">11. Minimum Check / Review Level is locked</h3>
+      <h3 id="minimum-check-review-level-is-locked">11. Minimum Review Level is locked</h3>
       <p>
         <code>#minCheckLevel</code> is a disabled <code>&lt;select&gt;</code> set only by <code>setRiskLevel()</code>.
         The
@@ -3797,7 +3880,7 @@ End</code>
           <code>DE_Check_Review_Form_prefixed.html</code>) are
           separate files; this document covers <code>DE_Check_Review_Form.html</code> only.
         </li>
-        <li>Reference links: see <a href="#a11-reference-links">A11</a>.</li>
+        <li>Reference links: see <a href="#a10-reference-links">A10</a>.</li>
       </ul>
       <h3 id="external-libraries-lazy-loaded-hydroshare-copy-first-then-jsdelivr-">
         External libraries (lazy-loaded; HydroShare copy first, then jsDelivr)
@@ -3840,16 +3923,16 @@ End</code>
       </p>
       <h3 id="analytics">Analytics</h3>
       <p>
-        Google Analytics <code>G-MYQM69XE6F</code> is injected at build; events <code>export_pdf</code> (title, date)
-        and
+        Google Tag Manager <code>GTM-5TNR65T5</code> is injected by <code>initializeAnalytics()</code> when a fresh
+        page is built (not when a snapshot opens); events <code>export_pdf</code> and
         <code>save_snapshot</code>.
       </p>
       <h3 id="accessibility">Accessibility</h3>
       <ul>
         <li>
-          Section headers are <code>role="button"</code> with <code>aria-expanded</code> / <code>aria-controls</code>;
-          Enter/Space toggle
-          them.
+          Each section header's <code>.sec-left</code> is <code>role="button"</code> with <code>aria-expanded</code> /
+          <code>aria-controls</code>; Enter/Space toggle it. Completed section numbers are announced as "Complete";
+          icons are <code>aria-hidden</code>.
         </li>
         <li>
           Answer groups are <code>role="radiogroup"</code> labelled by the question text; signature tabs use
@@ -3857,7 +3940,7 @@ End</code>
           <code>tab</code> / <code>tabpanel</code>.
         </li>
         <li>
-          Signature modal: <code>role="dialog"</code>, <code>aria-modal</code>, focus trap, Escape to close, focus
+          Signature modal and <code>AppModal</code>: <code>role="dialog"</code>, <code>aria-modal</code>, focus trap, Escape to close, focus
           returned to the opener.
         </li>
         <li>
