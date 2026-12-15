@@ -19,7 +19,7 @@
         href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=approval,check,error,percent,info_i,clear_all,keyboard_arrow_down,contact_support,expand_circle_down,do_not_disturb_on,asterisk,cancel,event,signature,image,stylus_note,upload_file,warning,info,close,save,restore_page,picture_as_pdf&display=swap">
 
 
   <script>
@@ -1364,7 +1364,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
       --sig-content-height: 144px;
-      border-top: 1px solid var(--border-soft);
+      border-top: 1pt solid var(--border-soft);
       width: 100%;
       background-color: var(--header-bg);
     }
@@ -2157,17 +2157,19 @@
     }
 
     .seal {
-      width: 80px;
-      height: 80px;
-      border: 1px dashed var(--border-soft);
+      width: 100px;
+      height: 100px;
+      border: 1pt dashed var(--border-soft);
       border-radius: 50%;
       display: flex;
       margin: auto;
-      justify-content: center;
-      align-items: center;
       font-size: var(--font-size-xs);
       text-align: center;
       background: var(--bg);
+      font-weight: 600;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
   </style>
 </head>
@@ -3740,7 +3742,7 @@
        * @returns {HTMLDivElement}
        */
       buildIndependentReviewCard () {
-        const { el, srOnly } = HtmlBuilder;
+        const { el, icon, btnText, srOnly } = HtmlBuilder;
         return this.card(
           { id: 'card-ir', prefix: 'ir', hidden: true },
           this.secHead({
@@ -3781,7 +3783,9 @@
                     'aria-labelledby': 'ir_sig',
                     'aria-describedby': 'irSigTooltip'
                   },
-                  el('div', { class: 'seal', text: 'S&S after converting to PDF' })
+                  el('div',
+                    { class: 'seal' }, icon('approval'), btnText('S&S after converting to PDF'),
+                  )
                 ),
                 el(
                   'div',
