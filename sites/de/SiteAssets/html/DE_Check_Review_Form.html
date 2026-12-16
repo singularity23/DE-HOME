@@ -125,6 +125,7 @@
       --line-height-base: 1.5;
       --line-height-tight: 1;
       --shadow: 0 1px 3px #00000033;
+      --box-shadow: 0 12px 28px -8px rgba(0, 79, 108, 0.22), 0 6px 12px -4px rgba(0, 0, 108, 0.12);
 
     }
 
@@ -210,7 +211,7 @@
     }
 
     :focus-visible {
-      outline: 1px solid var(--color-medium);
+      outline: 1px solid var(--color-link);
       outline-offset: -1px;
     }
 
@@ -745,6 +746,13 @@
       max-height: var(--touch-min);
     }
 
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--color-link);
+      box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
+    }
+
     input:valid,
     select:valid,
     select.field-input:disabled {
@@ -1100,6 +1108,25 @@
 
     }
 
+    .row-notice-stack .notice {
+      border-width: 1px;
+    }
+
+    .notice .notice-actions .btn,
+    .app-modal .btn {
+      padding: var(--gap-xs) var(--gap-sm);
+    }
+
+    .notice .notice-actions .btn .button-text,
+    .app-modal .btn .button-text {
+      font-size: var(--font-size-xs);
+    }
+
+    .notice .notice-actions .btn .material-symbols-sharp,
+    .app-modal .btn .material-symbols-sharp {
+      font-size: var(--font-size-base);
+
+    }
 
     /* Pill group */
     .pill-group {
@@ -1126,7 +1153,7 @@
 
     .pill-group input[type='radio']:focus-visible+label,
     .role-selector input[type='radio']:focus-visible+label {
-      outline: 2px solid var(--color-medium);
+      outline: 2px solid var(--color-link);
       outline-offset: -2px;
     }
 
@@ -1777,6 +1804,8 @@
     .comments-inline-editor:focus {
       outline: 1px solid var(--color-link);
       outline-offset: 1px;
+      border-color: var(--color-link);
+      box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
     }
 
     .comments-inline-editor img {
@@ -1906,8 +1935,10 @@
     }
 
     .ql-container:focus-within {
-      outline: 1px solid var(--color-medium) !important;
+      outline: 1px solid var(--color-link) !important;
       outline-offset: -1px !important;
+      border-color: var(--color-link);
+      box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
     }
 
     .rich-text-wrapper {
@@ -2167,7 +2198,7 @@
 
     /* Section toggle is the title area; show its keyboard focus */
     .sec-left[role='button']:focus-visible {
-      outline: 2px solid var(--color-medium);
+      outline: 2px solid var(--color-link);
       outline-offset: 4px;
     }
 
