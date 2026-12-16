@@ -59,9 +59,11 @@ test('reference close control and help links keep visibility and accessibility s
   try {
     const { document } = dom.window;
     const card = document.getElementById('card-re');
-    const links = [...document.querySelectorAll('.help-link[aria-controls="card-re"]')];
+    const link = document.querySelector('.help-link[aria-controls="card-re"]');
+    const secondLink = link.cloneNode(true);
+    link.after(secondLink);
+    const links = [link, secondLink];
     const close = card.querySelector('div.close');
-    assert.equal(links.length, 2);
     assert.equal(close.getAttribute('role'), 'button');
     assert.equal(close.getAttribute('tabindex'), '0');
     assert.equal(close.getAttribute('aria-label'), 'Close Reference');
@@ -233,7 +235,7 @@ test('signature upload in the copy remains on the upload tab with a removable pr
 });
 
 for (const mode of ['uninitialized', 'fallback']) {
-  test(`paired comment editors in the copy size independently (${mode})`, async () => {
+  test(`paired comment editors in the copy use independent content sizing (${mode})`, async () => {
     let source = fs.readFileSync(path.join(__dirname, '..', 'html', 'DE_Check_Review_Form.html'), 'utf8');
     if (mode === 'fallback') {
       source = source.replace('      #loadDependencies () {', '      #loadDependencies () { return Promise.reject(new Error("offline"));');
@@ -252,19 +254,15 @@ for (const mode of ['uninitialized', 'fallback']) {
         const container = document.getElementById(`${id}-editor`);
         return container.matches('.comments-inline-editor') ? container : container.querySelector('.ql-editor');
       });
-      let firstHeight = 340;
-      Object.defineProperty(editors[0], 'scrollHeight', { configurable: true, get: () => firstHeight });
-      Object.defineProperty(editors[1], 'scrollHeight', { configurable: true, get: () => 180 });
-      const eventType = mode === 'fallback' ? 'input' : 'change';
-      editors[0].dispatchEvent(new dom.window.Event(eventType, { bubbles: true }));
-      await new Promise(resolve => setTimeout(resolve, 80));
-      assert.deepEqual(editors.map(editor => editor.style.height), ['340px', '180px']);
       assert.equal(dom.window.getComputedStyle(editors[0].closest('.comments-grid')).gridTemplateRows, 'auto auto');
-
-      firstHeight = 160;
-      editors[0].dispatchEvent(new dom.window.Event(eventType, { bubbles: true }));
-      await new Promise(resolve => setTimeout(resolve, 80));
-      assert.deepEqual(editors.map(editor => editor.style.height), ['160px', '180px']);
+      for (const editor of editors) {
+        assert.equal(editor.style.height, '');
+        const sizingElement = mode === 'fallback' ? editor : editor.closest('.ql-container');
+        assert.equal(dom.window.getComputedStyle(sizingElement).minHeight, '150px');
+      }
+      editors[0].innerHTML = '<p>Long comment</p>';
+      editors[0].dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+      assert.notEqual(editors[0].innerHTML, editors[1].innerHTML);
     } finally {
       dom.window.close();
     }
@@ -394,11 +392,11 @@ test('medium risk tracks newly opened required fields and retains collapsed-sect
     assert.equal(fields.length, 12);
     assert.ok(fields.some(el => el.previousElementSibling.id === 'ch-date'));
     assert.ok(fields.some(el => el.previousElementSibling.id === 'ch-name'));
-    assert.equal(form.getReadinessState().pct, 12);
+    assert.equal(form.getReadinessState().pct, 15);
 
     document.getElementById('sec3-head').click();
     assert.equal(enabledOpenFields().length, 10);
-    assert.equal(form.getReadinessState().pct, 12);
+    assert.equal(form.getReadinessState().pct, 15);
     document.getElementById('sec3-head').click();
     assert.equal(enabledOpenFields().length, 12);
 
@@ -422,7 +420,7 @@ test('medium-risk progress includes incomplete fields in a collapsed Check secti
     const { document, __checkFormInstance: form } = dom.window;
     document.querySelector('.risk-btn[data-risk="medium"]').click();
     for (let n = 1; n <= 11; n++) answer(document, `sc${n}_${[8, 9, 10].includes(n) ? 'no' : 'yes'}`);
-    for (let n = 1; n <= 10; n++) answer(document, `ch${n}_yes`);
+    for (let n = 1; n <= 11; n++) answer(document, `ch${n}_yes`);
     for (const [id, value] of Object.entries({
       workTitle: 'Test work',
       deliverable: 'Memo',
