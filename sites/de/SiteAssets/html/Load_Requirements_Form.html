@@ -295,7 +295,8 @@
     .editor-inline.req-input {
       padding-left: 48px;
       min-height: 44px;
-      line-height: 20px; /* 20 + 2 x 11 padding + borders = one 44px line, centred */
+      line-height: 20px;
+      /* 20 + 2 x 11 padding + borders = one 44px line, centred */
     }
 
 
@@ -379,7 +380,7 @@
     .card-head-title {
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: var(--font-size-lg);
+      font-size: var(--font-size-base);
       letter-spacing: 0.025em;
       color: var(--bch-spruce);
     }
@@ -397,7 +398,7 @@
       min-height: 44px;
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: var(--font-size-xs);
+      font-size: var(--font-size-sm);
       line-height: 1;
       letter-spacing: 0.01em;
       border-radius: 0;
@@ -594,7 +595,7 @@
       margin-top: 16px;
       padding: 12px 14px;
       background: var(--status-warning-surface);
-      border-left: 4px solid var(--bch-quartz-deep);
+      border-left: 6px solid var(--bch-quartz-deep);
       font-size: var(--font-size-xs);
       color: var(--text-body);
     }
@@ -642,6 +643,11 @@
       font-size: var(--font-size-xs);
       color: var(--text-body);
       cursor: pointer;
+    }
+
+    .switch-field-text {
+      font-size: var(--font-size-sm);
+      color: var(--text-body);
     }
 
     .switch-field input[role="switch"] {
@@ -738,9 +744,6 @@
       background: var(--status-danger-surface);
       color: var(--bch-arbutus);
     }
-
-
-
 
     .page-header {
       border-radius: 0;
@@ -1415,7 +1418,7 @@
         { id: 'feeder', group: 'feeder', label: 'Feeder ID', kind: 'text', icon: 'tag', placeholder: 'e.g. CSQ 12F411', required: true },
         { id: 'in_service_date', group: 'feeder', label: 'Target In-Service Date', kind: 'date', required: true },
         { id: 'feeder_peak_demand', group: 'feeder', label: 'Peak Demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0, hint: 'Demand at the target in-service date', required: true },
-        { id: 'technical_limit', group: 'feeder', label: 'Technical Limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0, required: true },
+        { id: 'technical_limit', group: 'feeder', label: 'Technical Limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0, hint: 'Power Factor = 0.98', required: true },
         { id: 'demand', group: 'customer', label: 'Customer CEC Load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0, required: true },
         { id: 'customer_type', group: 'customer', label: 'Customer Type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES' },
         { id: 'demand_factor', group: 'customer', label: 'Demand Factor', kind: 'number', icon: 'percent', min: 0, max: 1, step: 0.01, placeholder: '0.00' },
@@ -1511,10 +1514,6 @@
       sunken: '#f5f4f3',
       dangerSurface: '#fde8e1',
       link: '#0563C1',
-      jay: '#0074a4',
-      warning: '#A55D00',
-      warningSurface: '#FFF2DD',
-      warningBorder: '#FFB656',
     });
 
     const DURATION = 5000;
@@ -2967,8 +2966,6 @@
           projectName: value('project_name'),
           fields: CONFIG.PROJECT_FIELDS.map(def => ({ def, ...this.#fieldValue(def) })),
           requirements,
-          planning: CONFIG.PLANNING_PANEL.questions.map(({ id, text }) => ({ question: text, answer: getById(id)?.checked ? 'Yes' : 'No' })),
-          planningReasons: this.planningReasons().map(({ text }) => text),
           additional: await this.#richContent('additional_requirements', 'Additional requirements', fullWidth),
           signOff: {
             date: value('completed_date'),
@@ -3079,9 +3076,10 @@
 
       /**
        * A card: optional title row, body rows, thin warm-grey border and a coloured top border.
-       * @param {{title?: string, accent?: string, body: Object|Object[], fill?: string}} opts
+       * `bodyPadTop`: pdfmake repeats this padding after every page break inside the body.
+       * @param {{title?: string, accent?: string, body: Object|Object[], fill?: string, bodyPadTop?: number}} opts
        */
-      #card ({ title, accent = PDF_COLORS.sea, body, fill }) {
+      #card ({ title, accent = PDF_COLORS.sea, body, fill, bodyPadTop = CARD_PAD }) {
         const rows = [];
         if (title) rows.push([{ text: title, style: 'cardTitle', margin: [0, 1, 0, 1] }]);
         rows.push([Array.isArray(body) ? { stack: body } : body]);
@@ -3095,7 +3093,7 @@
             vLineColor: () => PDF_COLORS.borderSubtle,
             paddingLeft: () => CARD_PAD,
             paddingRight: () => CARD_PAD,
-            paddingTop: i => (hasHead && i === 0 ? 7 : CARD_PAD),
+            paddingTop: i => (hasHead && i === 0 ? 7 : bodyPadTop),
             paddingBottom: i => (hasHead && i === 0 ? 7 : CARD_PAD),
             fillColor: () => fill || null,
           },
@@ -3283,33 +3281,7 @@
         };
       }
 
-      /** "Send to Planning for Review" alert: shaded box with a left accent bar, like the screen. */
-      #planningAlert (reasons) {
-        return {
-          table: {
-            widths: ['*'],
-            body: [[{
-              stack: [
-                { text: CONFIG.PLANNING_PANEL.alertTitle, style: 'subPanelTitle', color: PDF_COLORS.warning },
-                { ul: reasons, style: 'body', color: PDF_COLORS.strong, margin: [0, 3, 0, 0] },
-              ],
-            }]],
-          },
-          layout: {
-            hLineWidth: () => 0,
-            vLineWidth: i => (i === 0 ? 3 : 0),
-            vLineColor: () => PDF_COLORS.warningBorder,
-            paddingLeft: () => 8,
-            paddingRight: () => 8,
-            paddingTop: () => 6,
-            paddingBottom: () => 6,
-            fillColor: () => PDF_COLORS.warningSurface,
-          },
-          margin: [0, 8, 0, 0],
-        };
-      }
-
-      /** Project Details card: ungrouped fields (DESRT, Project name), then the sub-panels (Distribution Planning last). */
+      /** Project Details card: ungrouped fields (DESRT, Project name), then the sub-panels. Distribution Planning Involvement is on the form only. */
       #buildProjectCard (data) {
         const fieldsIn = group => data.fields.filter(({ def }) => (def.group ?? null) === group);
         return this.#card({
@@ -3317,17 +3289,6 @@
           body: [
             ...this.#fieldRows(fieldsIn(null), PROJECT_COL_WIDTH).map(row => ({ ...row, margin: [0, 0, 0, 8] })),
             ...CONFIG.PROJECT_GROUPS.map(({ key, title }) => this.#subPanel(title, this.#fieldRows(fieldsIn(key), SUB_PANEL_COL_WIDTH))),
-            this.#subPanel(CONFIG.PLANNING_PANEL.title, [
-              {
-                columns: data.planning.map(({ question, answer }) => ({
-                  text: [`${question} `, { text: answer, bold: true, color: answer === 'Yes' ? PDF_COLORS.jay : PDF_COLORS.muted }],
-                  style: 'body',
-                  width: 'auto',
-                })),
-                columnGap: 24,
-              },
-              ...(data.planningReasons.length ? [this.#planningAlert(data.planningReasons)] : []),
-            ]),
           ],
         });
       }
@@ -3348,11 +3309,14 @@
         });
         return this.#card({
           title: 'High-Level Requirements Assessment',
+          // After a page break the padding would land below the repeated grid header and leave a gap,
+          // so the intro and the additional box bring their own top spacing instead.
+          bodyPadTop: 0,
           body: [
             {
               text: ['Outline the potential scope of each requirement. This assessment ', { text: 'does not reserve circuit capacity.', bold: true, color: PDF_COLORS.strong }],
               style: 'body',
-              margin: [0, 0, 0, 8],
+              margin: [0, CARD_PAD, 0, 8],
             },
             {
               table: { widths: REQ_COL_WIDTHS, headerRows: 1, dontBreakRows: true, body: [header, ...rows] },
@@ -3369,9 +3333,19 @@
                 // would be inherited by the input boxes nested inside it.
                 fillColor: i => (i === 0 || i % 2 === 0 ? PDF_COLORS.sunken : null),
               },
-              margin: [0, 0, 0, 10],
             },
-            this.#richBox('Additional requirements not noted above', data.additional),
+            {
+              // A borderless table, so its top padding is repeated if the box starts or continues on a new page
+              table: { widths: ['*'], body: [[this.#richBox('Additional requirements not noted above', data.additional)]] },
+              layout: {
+                hLineWidth: () => 0,
+                vLineWidth: () => 0,
+                paddingLeft: () => 0,
+                paddingRight: () => 0,
+                paddingTop: () => CARD_PAD,
+                paddingBottom: () => 0,
+              },
+            },
           ],
         });
       }
