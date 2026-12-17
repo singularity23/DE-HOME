@@ -7,32 +7,15 @@
   <title>Load Requirements Form — BC Hydro Distribution Engineering</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://www.googletagmanager.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net/">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <!-- Fonts -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Google+Sans+Code:wght@400..700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
 
+  <!-- One static icon style, only the icons used. display=block hides the ligature text while the font loads. -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,asterisk,badge,bolt,calculate,cancel,category,check,check_circle,checklist,circle_check,clear_all,close,contact_support,delete_forever,description,do_not_disturb_on,download,draw,electric_meter,electrical_services,error,event,event_repeat,expand_circle_down,fact_check,gite,groups,image,info,info_i,keyboard_arrow_down,link,lock,notification_important,percent,person,picture_as_pdf,print,remove_circle,restart_alt,restore,restore_from_trash,restore_page,save,send,signature,speed,stylus_note,tag,upload_file,warning&display=swap">
-
-
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var ready = function () { root.classList.add('icons-ready'); };
-      setTimeout(ready, 3000);
-      if (document.fonts && document.fonts.load) {
-        // Runs after the icon stylesheet, so its @font-face is known and this starts the download.
-        document.fonts.load('20px "Material Symbols Sharp"', 'info').then(function (faces) {
-          if (faces.length) ready(); else document.fonts.ready.then(ready, ready);
-        }, ready);
-      } else {
-        ready();
-      }
-    })();
-  </script>
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20,600,0,0&icon_names=badge,bolt,calculate,cancel,category,check_circle,checklist,close,description,draw,electric_meter,electrical_services,error,event,event_repeat,fact_check,gite,groups,info,link,lock,notification_important,percent,person,picture_as_pdf,remove_circle,restore_page,save,speed,tag,warning&display=block">
 
   <style>
     .material-symbols-sharp {
@@ -55,24 +38,17 @@
       direction: ltr;
       -webkit-font-smoothing: antialiased;
       pointer-events: none;
-      font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20;
-      transition: all 0.3s ease;
       --size: 1em;
       margin-block: calc((1lh - var(--size)) / 2);
       margin-inline: calc((1lh - var(--size)) / 2);
     }
-
-    /* Fonts */
-
 
     :root {
       --bch-jay: #0074a4;
       --bch-sea: rgb(5, 161, 198);
       --bch-spruce: rgb(0, 79, 108);
       --bch-hemlock: #046a38;
-      --bch-grass: #48a739;
       --bch-arbutus: #fa4616;
-      --bch-granite: #3e3935;
       --bch-stone: #9c948d;
       --bch-quartz-deep: #FFB656;
 
@@ -83,43 +59,30 @@
       --text-strong: #3e3935;
       --text-body: #3e3935;
       --text-muted: #6c6661;
-      --text-subtle: #9c948d;
+      --text-subtle: #726b65;
 
       --border-subtle: #e4ded9;
       --border-default: #cbc4bc;
+      --border-input: #8c847d;
 
       --action-primary: #0074a4;
       --action-primary-hover: #004f6c;
-      --action-accent: #fa4616;
-      --action-accent-hover: #d8390f;
-      --action-requirement: var(--bch-hemlock);
-      --action-requirement-hover: var(--bch-grass);
 
       --status-success-surface: #e7f1ea;
       --color-success: #046a38;
       --color-error: #CB2E04;
-      --text-success: var(--bch-hemlock);
       --status-danger-surface: #fde8e1;
-      --text-danger: var(--bch-arbutus);
       --status-warning-surface: #FFF2DD;
       --text-warning: #A55D00;
-      --status-info-surface: #E4F4F9;
-      --text-info: var(--bch-jay);
-
-      --font-display: 'GT Haptik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      --font-body: Arial, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
       --shadow-sm: 0 2px 6px -2px rgba(0, 0, 0, .14), 0 2px 4px -1px rgba(0, 0, 0, .15);
       --duration-base: 0.3s;
       --duration-fast: 0.15s;
       --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
       --form-accent: var(--bch-sea);
-      --form-requirement: var(--bch-hemlock);
       --status-info-surface: #e4f4f9;
-      --bch-sand: #cbc4bc;
 
       --font-sans: 'Google Sans Flex', system-ui, sans-serif;
-      --font-mono: 'Google Sans Code', ui-monospace, monospace;
       --font-size-base: 20px;
       --font-size-lg: 22px;
       --font-size-xl: 24px;
@@ -166,8 +129,6 @@
     }
 
     input[type="date"] {
-      appearance: none;
-      -moz-appearance: none;
       padding-right: 38px;
     }
 
@@ -189,17 +150,9 @@
       font-size: var(--font-size-xs);
       color: var(--text-body);
       background: var(--surface-card);
-      border: 1px solid var(--border-default);
+      border: 1px solid var(--border-input);
       border-radius: 0;
-      outline: none;
-      transition: border-color .3s ease, box-shadow .3s ease;
-      -webkit-appearance: none;
       appearance: none;
-    }
-
-    input[type='date']:invalid::-webkit-datetime-edit {
-      color: var(--text-subtle);
-      /* light gray placeholder look */
     }
 
     .field-icon-wrap {
@@ -215,12 +168,6 @@
       color: var(--text-subtle);
       pointer-events: none;
     }
-
-    .field-icon-wrap a {
-      position: absolute;
-      cursor: pointer;
-    }
-
 
     .field-icon-wrap .field-input {
       padding-left: 48px;
@@ -248,13 +195,16 @@
       resize: vertical;
     }
 
-    .field-input:focus,
-    .field-textarea:focus {
-      border-color: var(--action-primary);
-      box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
+    :focus-visible {
+      outline: 2px solid var(--action-primary);
+      outline-offset: 2px;
     }
 
-
+    .field-input:focus-visible,
+    .field-textarea:focus-visible,
+    .editor-inline:focus-visible {
+      outline-offset: -1px;
+    }
 
     .rich-field {
       position: relative;
@@ -268,17 +218,9 @@
       font-size: var(--font-size-xs);
       color: var(--text-body);
       background: var(--surface-card);
-      border: 1px solid var(--border-default);
-      outline: none;
+      border: 1px solid var(--border-input);
       white-space: pre-wrap;
-      word-break: break-word;
-      transition: border-color .3s ease, box-shadow .3s ease;
       overflow-wrap: anywhere;
-    }
-
-    .editor-inline:focus {
-      border-color: var(--action-primary);
-      box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
     }
 
     .editor-inline.is-empty::before {
@@ -288,17 +230,12 @@
       font-size: var(--font-size-xs);
     }
 
-    input::placeholder {
-      font-size: var(--font-size-xs);
-    }
-
     .editor-inline.req-input {
       padding-left: 48px;
       min-height: 44px;
       line-height: 20px;
       /* 20 + 2 x 11 padding + borders = one 44px line, centred */
     }
-
 
     /* Pasted screenshots keep their clipboard size; a field scrolls sideways when one is wider than it. */
     .editor-inline:has(img) {
@@ -323,14 +260,8 @@
 
     .editor-inline.req-textarea {
       min-height: 150px;
-      white-space: pre-wrap;
     }
 
-    .req-row .editor-inline {
-      box-sizing: border-box;
-    }
-
-    .field-hint-paste,
     .field-hint {
       font-size: var(--font-size-xxs);
       color: var(--text-subtle);
@@ -347,12 +278,8 @@
       border-top: 6px solid var(--form-accent);
     }
 
-    #card-req.card-accent-top {
-      border-top: 6px solid var(--form-requirement);
-    }
-
-    #card-req .material-symbols-sharp {
-      color: var(--form-requirement);
+    #card-req {
+      --form-accent: var(--bch-hemlock);
     }
 
     .card-head {
@@ -366,18 +293,15 @@
     .card-head-icon {
       flex: 0 0 auto;
       font-size: var(--font-size-xxl);
-      color: var(--form-accent, var(--bch-sea));
+      color: var(--form-accent);
     }
 
     .card-head-icon--accent {
       color: var(--bch-arbutus);
     }
 
-    .card-head-icon--grass {
-      color: var(--bch-grass);
-    }
-
     .card-head-title {
+      margin: 0;
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: var(--font-size-base);
@@ -414,24 +338,13 @@
 
     .btn-primary {
       background: var(--action-primary);
-      color: var(--text-on-brand, #fff);
+      color: #fff;
       border: 1.5px solid transparent;
       box-shadow: var(--shadow-sm);
     }
 
     .btn-primary:hover {
       background: var(--action-primary-hover);
-    }
-
-    .btn-accent {
-      background: var(--action-accent);
-      color: #fff;
-      border: 1.5px solid transparent;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-accent:hover {
-      background: var(--action-accent-hover);
     }
 
     .btn-secondary {
@@ -446,7 +359,7 @@
 
     .btn-ghost {
       background: transparent;
-      color: var(--text-link, var(--bch-spruce));
+      color: var(--bch-spruce);
       border: 1.5px solid transparent;
     }
 
@@ -481,21 +394,6 @@
       background: var(--bch-spruce);
       color: #fff;
       font-weight: 700;
-    }
-
-    .alert {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 14px 18px;
-      border-left: 6px solid;
-      font-size: var(--font-size-xs);
-    }
-
-    .alert-success {
-      background: var(--status-success-surface);
-      border-color: var(--bch-hemlock);
-      color: var(--text-body);
     }
 
     .req-grid {
@@ -554,10 +452,6 @@
       font-size: var(--font-size-xxs);
       color: var(--text-subtle);
       margin: 3px 0 10px;
-    }
-
-    .req-textarea {
-      min-height: 150px;
     }
 
     /* Yes/No switch: a native checkbox with role="switch" (web.dev "Building a switch component" pattern). */
@@ -721,13 +615,18 @@
       content: 'Yes';
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
-      .switch-field input[role="switch"],
-      .switch-field input[role="switch"]::before,
-      .switch-field input[role="switch"]::after,
-      .collapsible {
-        transition: none;
+      *,
+      ::before,
+      ::after {
+        transition: none !important;
       }
     }
 
@@ -742,7 +641,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       background: var(--status-danger-surface);
-      color: var(--bch-arbutus);
+      color: var(--color-error);
     }
 
     .page-header {
@@ -757,7 +656,7 @@
     .page-title {
       margin: 0;
       font-family: var(--font-sans);
-      font-weight: 900;
+      font-weight: 700;
       font-size: 32px;
       letter-spacing: -0.01em;
       color: var(--text-strong);
@@ -797,11 +696,6 @@
       color: var(--bch-stone);
     }
 
-    .meta-emphasis {
-      color: var(--bch-arbutus);
-      font-weight: 700;
-    }
-
     .page-body {
       border-top: none;
       border-radius: 0;
@@ -831,6 +725,8 @@
     }
 
     .use-limitations-body {
+      margin: 0;
+      list-style: none;
       padding: 16px 20px;
       display: flex;
       flex-direction: column;
@@ -853,15 +749,6 @@
 
     .use-limitations-strong {
       color: var(--text-strong);
-    }
-
-    .use-limitations-spacer {
-      margin-top: 2px;
-    }
-
-    .saved-alert {
-      display: none;
-      margin-bottom: 22px;
     }
 
     .section-card {
@@ -899,6 +786,7 @@
     }
 
     .sub-panel-title {
+      margin: 0;
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: var(--font-size-sm);
@@ -924,21 +812,6 @@
       color: var(--text-muted);
     }
 
-    .additional-textarea {
-      min-height: 88px;
-    }
-
-    .signoff-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .signoff-confirmed-body {
-      display: none;
-      gap: 16px;
-    }
-
     .signoff-column {
       display: flex;
       flex-direction: column;
@@ -960,7 +833,8 @@
       resize: vertical;
     }
 
-    .actions-bar {
+    .actions-bar,
+    .actions-bar-right {
       display: flex;
       gap: 12px;
       justify-content: space-between;
@@ -1000,61 +874,80 @@
       display: none;
     }
 
-
     /* Four columns are too narrow for the field labels here, so they would wrap and misalign the inputs */
-    @media screen and (max-width: 1080px) {
+    @media print, (max-width: 1080px) {
       .project-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .project-grid-wide {
-        grid-column: span 1;
+        grid-column: auto;
       }
     }
 
-    @media (max-width: 720px) {
-      body {
+    @media print, (max-width: 720px) {
+      body,
+      .page-body {
         padding: 0;
-        margin: 0;
-        width: 100%;
-        max-width: 100%;
       }
 
       .page-body {
-        page-break-inside: avoid;
-        padding: 0px;
-        border: 0px;
+        border: 0;
       }
 
       .page-header {
         padding: 5px;
       }
 
-      .project-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .section-card,
+      .form-block-spaced,
+      .req-row {
+        break-inside: avoid;
       }
 
-      .project-grid-wide {
-        grid-column: span 1;
-      }
-
-      .section-card {
-        page-break-inside: avoid;
+      .section-card,
+      .use-panel {
         margin-bottom: 5px;
       }
 
       .form-block-spaced {
-        page-break-inside: avoid;
         margin-top: 5px;
       }
 
       .req-row {
         grid-template-columns: minmax(0, 1fr);
-        page-break-inside: avoid;
       }
 
-      .use-panel {
-        margin-bottom: 5px;
+      .req-head-row {
+        display: none;
+      }
+
+      .actions-bar,
+      .footer-bar {
+        padding-inline: 12px;
+      }
+    }
+
+    @media screen and (max-width: 520px) {
+      .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .page-header,
+      .page-header-meta {
+        padding: 12px;
+      }
+
+      .page-header-logo {
+        height: 32px;
+      }
+
+      .page-title {
+        font-size: var(--font-size-xxl);
+      }
+
+      .actions-bar .btn {
+        flex: 1 1 auto;
       }
     }
 
@@ -1064,57 +957,12 @@
       }
 
       @page {
-        background: #fff;
-
         size: letter portrait;
         margin: 0.1in;
       }
 
-      body {
-        padding: 0;
-        margin: 0;
-        width: 100%;
-        max-width: 100%;
-      }
-
       .card {
         box-shadow: none;
-      }
-
-      .page-body {
-        padding: 0px;
-        border: 0px;
-      }
-
-      .page-header {
-        padding: 5px;
-      }
-
-      .project-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .project-grid-wide {
-        grid-column: span 1;
-      }
-
-      .section-card {
-        page-break-inside: avoid;
-        margin-bottom: 5px;
-      }
-
-      .form-block-spaced {
-        page-break-inside: avoid;
-        margin-top: 5px;
-      }
-
-      .req-row {
-        grid-template-columns: minmax(0, 1fr);
-        page-break-inside: avoid;
-      }
-
-      .use-panel {
-        margin-bottom: 5px;
       }
     }
 
@@ -1124,7 +972,6 @@
       cursor: pointer;
       width: 36px;
       background: transparent;
-      height: 44px;
       z-index: 0;
       position: absolute;
       right: 0px;
@@ -1147,7 +994,6 @@
       pointer-events: none;
     }
 
-    /* ===== Added for the script-built version ===== */
     .btn:disabled {
       opacity: 0.6;
       cursor: progress;
@@ -1251,6 +1097,10 @@
       margin: 2px 0;
     }
 
+    .toast-body a {
+      color: inherit;
+    }
+
     .toast.hidden {
       display: none;
     }
@@ -1260,9 +1110,10 @@
       font-weight: 600;
     }
 
-
     .toast-close {
       flex: 0 0 auto;
+      min-width: 24px;
+      min-height: 24px;
       display: inline-flex;
       border: 0;
       background: none;
@@ -1271,14 +1122,9 @@
       padding: 0;
     }
 
-    select.field-input:invalid,
-    .field-input::placeholder {
-      color: var(--text-subtle);
-    }
-
-    /* Placeholder colour: a select still on its empty first option, and an empty date input */
+    /* Placeholder colour: a select still on its empty first option, and an empty (required) date input */
     select:has(option[value='']:checked),
-    input[type='date'].is-empty {
+    input[type='date']:invalid {
       color: var(--text-subtle);
     }
 
@@ -1303,10 +1149,26 @@
       color: var(--text-body);
     }
 
-    .field-input.is-invalid,
-    .editor-inline.is-invalid {
-      border-color: var(--bch-arbutus);
-      box-shadow: 0 0 0 3px rgba(250, 70, 22, 0.12);
+    [aria-invalid='true'] {
+      border-color: var(--color-error);
+      box-shadow: 0 0 0 1px var(--color-error);
+    }
+
+    .field-error {
+      margin-top: 4px;
+      font-size: var(--font-size-xxs);
+      font-weight: 600;
+      color: var(--color-error);
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .field-optional {
+      font-weight: 400;
+      letter-spacing: normal;
+      color: var(--text-muted);
     }
 
     .app-modal {
@@ -1336,9 +1198,13 @@
     }
 
     .btn-danger {
-      background: var(--bch-arbutus);
-      border-color: var(--bch-arbutus);
+      background: var(--color-error);
+      border: 1.5px solid transparent;
       color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #9f2403;
     }
   </style>
 </head>
@@ -1373,25 +1239,31 @@
 
     const STAGES = Object.freeze(['Unconfirmed', 'Confirmed']);
 
+    /** Converts the Estimated Peak Demand from kW to kVA (kVA = kW ÷ power factor) before it is compared with the available capacity (Technical Limit − Feeder Peak Demand). */
+    const POWER_FACTOR = 0.98;
+
+    // Use & Limitations items shown in both stages.
+    const NO_RESERVATION_ITEM = ['remove_circle', 'This review and preliminary scope assessment ', { strong: 'does not reserve' }, ' circuit capacity.'];
+    const FORECAST_ITEM = ['link', 'For peak demand of the feeder at the target ISD, and technical limit, please go to ', { link: 'https://app.powerbi.com/groups/me/reports/9beef7a1-c0ac-4eb7-9bf1-c5c64db2ba74/ba5f1b05841bde0c3de6?ctid=8fbb85e8-0cbc-48c3-a2e9-528cef30ec27&experience=power-bi&bookmarkGuid=4ecfef23ea04224e27db', text: 'Feeder Load Forecast' }, '.'];
+
     const CONFIG = Object.freeze({
       /** Use & Limitations items per stage: [icon, ...text parts]; { strong } parts are bold. */
       USE_LIMITATIONS: {
         Unconfirmed: [
-          ['remove_circle', 'This review and preliminary scope assessment ', { strong: 'does not reserve' }, ' circuit capacity.'],
+          NO_RESERVATION_ITEM,
           ['fact_check', 'Once load is confirmed, a ', { strong: 'Confirmed Load' }, ' DESRT request is required for detailed requirements.'],
-          ['link', 'For peak demand of the feeder at the target ISD, and technical limit, please go to ', { link: 'https://app.powerbi.com/groups/me/reports/9beef7a1-c0ac-4eb7-9bf1-c5c64db2ba74/ba5f1b05841bde0c3de6?ctid=8fbb85e8-0cbc-48c3-a2e9-528cef30ec27&experience=power-bi&bookmarkGuid=4ecfef23ea04224e27db', text: 'Feeder Load Forecast' }, '.'],
+          FORECAST_ITEM,
         ],
         Confirmed: [
-          ['remove_circle', 'This review and preliminary scope assessment ', { strong: 'does not reserve' }, ' circuit capacity.'],
+          NO_RESERVATION_ITEM,
           ['event_repeat', 'This confirmed load form is valid for up to ', { strong: '18 months' }, '.'],
           ['fact_check', 'This form is intended for high level load assessment and not for use as baseline for design scope. Design scope might change during detailed design stage.'],
-          ['link', 'For peak demand of the feeder at the target ISD, and technical limit, please go to ', { link: 'https://app.powerbi.com/groups/me/reports/9beef7a1-c0ac-4eb7-9bf1-c5c64db2ba74/ba5f1b05841bde0c3de6?ctid=8fbb85e8-0cbc-48c3-a2e9-528cef30ec27&experience=power-bi&bookmarkGuid=4ecfef23ea04224e27db', text: 'Feeder Load Forecast' }, '.'],
+          FORECAST_ITEM,
         ],
       },
-      /** Converts the Estimated Peak Demand from kW to kVA (kVA = kW ÷ power factor) before it is compared with the available capacity (Technical Limit − Feeder Peak Demand). */
-      POWER_FACTOR: 0.98,
+      POWER_FACTOR,
       CUSTOMER_TYPES: ['Residential', 'Commercial', 'Industrial', 'Mixed Use', 'EV - Rural', 'EV - Urban', 'Other'],
-      /** Demand Factor filled in when a Customer Type is chosen (it can still be edited). */
+      /** Demand Factor filled in, and locked, when one of these Customer Types is chosen. */
       DEMAND_FACTORS: {
         'Residential': 0.4,
         'Commercial': 0.5,
@@ -1408,9 +1280,8 @@
       /**
        * Project Details fields, in grid order. `kind`: desrt | text | number | select | date.
        * `unit` is shown at the right end of the input and appended to the value in the PDF.
-       * `required`: must be filled before the PDF can be created. `required` may be an object:
-       *   `message` replaces the label in the "Fill in:" list; `focus` is the field the cursor goes to
-       *   when this one is the first missing (a read-only field cannot be typed in).
+       * `hint` is shown below the field on screen and in the PDF; `screenHint` on screen only.
+       * `required`: must be filled before the PDF can be created. `min` / `max` are checked then too.
        */
       PROJECT_FIELDS: [
         { id: 'desrt_id', label: 'DESRT Link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here' },
@@ -1418,14 +1289,16 @@
         { id: 'feeder', group: 'feeder', label: 'Feeder ID', kind: 'text', icon: 'tag', placeholder: 'e.g. CSQ 12F411', required: true },
         { id: 'in_service_date', group: 'feeder', label: 'Target In-Service Date', kind: 'date', required: true },
         { id: 'feeder_peak_demand', group: 'feeder', label: 'Peak Demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0, hint: 'Demand at the target in-service date', required: true },
-        { id: 'technical_limit', group: 'feeder', label: 'Technical Limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0, hint: 'Power Factor = 0.98', required: true },
+        { id: 'technical_limit', group: 'feeder', label: 'Technical Limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0, hint: `Power Factor = ${POWER_FACTOR}`, required: true },
         { id: 'demand', group: 'customer', label: 'Customer CEC Load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0, required: true },
         { id: 'customer_type', group: 'customer', label: 'Customer Type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES' },
-        { id: 'demand_factor', group: 'customer', label: 'Demand Factor', kind: 'number', icon: 'percent', min: 0, max: 1, step: 0.01, placeholder: '0.00' },
-        {
-          id: 'estimated_peak_demand', group: 'customer', label: 'Estimated Peak Demand', kind: 'number', icon: 'calculate', unit: 'kW', readonly: true, hint: 'CEC Load × Demand Factor',
-          required: { message: 'Estimated Peak Demand (set Customer Type or Demand Factor)', focus: 'demand_factor' }
-        },
+        { id: 'demand_factor', group: 'customer', label: 'Demand Factor', kind: 'number', icon: 'percent', min: 0, max: 1, step: 0.01, placeholder: '0.00', screenHint: 'Set by Customer Type. Choose Other to enter your own.', required: true },
+        { id: 'estimated_peak_demand', group: 'customer', label: 'Estimated Peak Demand', kind: 'number', icon: 'calculate', unit: 'kW', readonly: true, hint: 'CEC Load × Demand Factor' },
+      ],
+      /** Sign-off fields, same format as PROJECT_FIELDS. */
+      SIGNOFF_FIELDS: [
+        { id: 'completed_date', label: 'Completed date', kind: 'date', required: true },
+        { id: 'completed_by', label: 'Completed by', kind: 'text', icon: 'badge', placeholder: 'Full name', autocomplete: 'name', required: true },
       ],
       /** `showWhen`: id of a PLANNING_PANEL switch; the row is shown, and included in the PDF, only while it is on. */
       REQUIREMENTS: [
@@ -1447,26 +1320,26 @@
         alertTitle: 'Send to Planning for Review',
       },
       TOAST_ICON_TYPES: Object.freeze({ success: 'check_circle', error: 'error', warn: 'warning', info: 'info' }),
-      DESRT_URL_MARK: 'designhub.bchydro.bc.ca/web/app/request',
+      DESRT_URL: Object.freeze({ host: 'designhub.bchydro.bc.ca', path: '/web/app/request' }),
       IMAGE_MAX_SIZE: 5 * 1024 * 1024, // 5 MiB per pasted image
     });
 
+    /** CDN copies, pinned by hash: [URL, SRI integrity]. Update both together. */
     const CDN = Object.freeze({
-      DOMPURIFY_JS: 'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js',
-      PDFMAKE_JS: 'https://cdn.jsdelivr.net/npm/pdfmake@0.3.14/build/pdfmake.min.js',
-      PDFMAKE_FONTS_JS: 'https://cdn.jsdelivr.net/npm/pdfmake@0.3.14/build/vfs_fonts.js',
-      PDFLIB_JS: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+      DOMPURIFY_JS: ['https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js', 'sha256-oTvm2KSoEPQolKMRKyGdZC5AMUYQCv7iLZI6CulHbWQ='],
+      PDFMAKE_JS: ['https://cdn.jsdelivr.net/npm/pdfmake@0.3.14/build/pdfmake.min.js', 'sha256-4JXluZHc4OuE8ZicQqLb99BnL7hRDqP+HJWJINbTdR0='],
+      PDFMAKE_FONTS_JS: ['https://cdn.jsdelivr.net/npm/pdfmake@0.3.14/build/vfs_fonts.js', 'sha256-89taw2zoyaaj9V1dAMKg4ho9dpjbFJ3/IvTmcP/P1cQ='],
+      PDFLIB_JS: ['https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', 'sha256-D5pcrQeUHwgmWGyU4InYm5GMRuXBfPLVo8b2ZuO8aU8='],
     });
 
-    // Same-origin copies. Tried first: a miss returns instantly, a blocked CDN does not.
-    const CDN_ALT = Object.freeze({
-      DOMPURIFY_JS: '/sites/de/SiteAssets/js/purify.min.js',
-      PDFMAKE_JS: '/sites/de/SiteAssets/js/pdfmake.min.js',
-      PDFMAKE_FONTS_JS: '/sites/de/SiteAssets/js/vfs_fonts.js',
-      PDFLIB_JS: '/sites/de/SiteAssets/js/pdf-lib.min.js',
+    // HydroShare copies. Tried first: a miss returns instantly, a blocked CDN does not.
+    const HYDROSHARE_JS = 'https://hydroshare.bchydro.bc.ca/sites/de/SiteAssets/js/';
+    const HYDROSHARE_FILES = Object.freeze({
+      DOMPURIFY_JS: 'purify.min.js',
+      PDFMAKE_JS: 'pdfmake.min.js',
+      PDFMAKE_FONTS_JS: 'vfs_fonts.js',
+      PDFLIB_JS: 'pdf-lib.min.js',
     });
-    const URL_PREFIX = 'https://hydroshare.bchydro.bc.ca';
-    const CDN_ALT_WITH_PREFIX = Object.freeze(Object.fromEntries(Object.entries(CDN_ALT).map(([key, url]) => [key, URL_PREFIX + url])));
 
     /** Header logo (PNG, also used in the PDF) and footer logo (SVG). */
     const HEADER_LOGO = 'data:image/png;base64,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';
@@ -1495,7 +1368,7 @@
     const REQ_CELL_PAD = 8;
     const REQ_COL_WIDTHS = (() => {
       const free = CARD_INNER_WIDTH - 2 * 2 * REQ_CELL_PAD - 3 * PDF_LINE;
-      return [1.1, 2.35].map(fr => (free * fr) / 3.45);
+      return Object.freeze([1.1, 2.35].map(fr => (free * fr) / 3.45));
     })();
     /** Widest content inside a field box of the given outer width. */
     const boxContentWidth = outer => outer - 2 * BOX_PAD_X - 2 * PDF_LINE;
@@ -1505,10 +1378,11 @@
       sea: '#05a1c6',
       spruce: '#004f6c',
       arbutus: '#fa4616',
-      grass: '#48a739',
+      hemlock: '#046a38',
+      error: '#CB2E04',
       strong: '#3e3935',
       muted: '#6c6661',
-      subtle: '#9c948d',
+      subtle: '#726b65',
       borderSubtle: '#e4ded9',
       borderDefault: '#cbc4bc',
       sunken: '#f5f4f3',
@@ -1530,9 +1404,9 @@
     function loadPdfMake () {
       pdfMakePromise ??= (async () => {
         if (typeof window.pdfMake?.createPdf !== 'function') {
-          await loadCdnAsset('PDFMAKE_JS', 'script', 30000, () => typeof window.pdfMake?.createPdf === 'function');
+          await loadCdnAsset('PDFMAKE_JS', 30000, () => typeof window.pdfMake?.createPdf === 'function');
         }
-        if (!pdfMakeFontsReady()) await loadCdnAsset('PDFMAKE_FONTS_JS', 'script', 30000, pdfMakeFontsReady);
+        if (!pdfMakeFontsReady()) await loadCdnAsset('PDFMAKE_FONTS_JS', 30000, pdfMakeFontsReady);
       })().catch(err => {
         pdfMakePromise = null;
         throw err;
@@ -1549,22 +1423,22 @@
 
     /**
      * Loads one script and resolves after it loads and passes the optional readiness check.
-     * @param {string} src Asset URL.
-     * @param {'script'|'stylesheet'} kind Asset type.
+     * @param {string} src Script URL.
+     * @param {string} [integrity] SRI hash; the browser refuses a file that does not match.
      * @param {number} timeoutMs Give up after this many milliseconds.
      * @param {() => boolean} [isReady] Optional check run after load.
      * @returns {Promise<void>}
      */
-    function loadAsset (src, kind, timeoutMs, isReady) {
+    function loadScript (src, integrity, timeoutMs, isReady) {
       return new Promise((resolve, reject) => {
-        const element = document.createElement(kind === 'script' ? 'script' : 'link');
+        const element = document.createElement('script');
         // Runtime assets are stripped from saved snapshots (see #buildSnapshot).
         element.dataset.runtimeAsset = '';
-        if (kind === 'script') element.src = src;
-        else {
-          element.rel = 'stylesheet';
-          element.href = src;
+        if (integrity) {
+          element.integrity = integrity;
+          element.crossOrigin = 'anonymous';
         }
+        element.src = src;
         let settled = false;
         const done = err => {
           if (settled) return;
@@ -1586,15 +1460,14 @@
 
     /**
      * Loads an asset by key, trying the HydroShare copy first and the CDN second.
-     * @param {keyof typeof CDN} key Key into CDN / CDN_ALT.
+     * @param {keyof typeof CDN} key Key into CDN / HYDROSHARE_FILES.
      * @returns {Promise<void>} Rejects with the last error if both sources fail.
      */
-    async function loadCdnAsset (key, kind = 'script', timeoutMs = 10000, isReady) {
+    async function loadCdnAsset (key, timeoutMs, isReady) {
       let lastError;
-      const cdnAltToUse = window.location.href.startsWith(URL_PREFIX) ? CDN_ALT : CDN_ALT_WITH_PREFIX;
-      for (const src of [cdnAltToUse[key], CDN[key]]) {
+      for (const [src, integrity] of [[HYDROSHARE_JS + HYDROSHARE_FILES[key]], CDN[key]]) {
         try {
-          await loadAsset(src, kind, timeoutMs, isReady);
+          await loadScript(src, integrity, timeoutMs, isReady);
           return;
         } catch (error) {
           lastError = error;
@@ -1603,12 +1476,10 @@
       throw lastError;
     }
 
-    /** Turns a title into a safe filename base. */
-    function safeFileBase (title, { fallback = 'Load_Requirements', underscores = false } = {}) {
-      let base = (title || '').trim().replace(/[\\/:*?"<>|]+/g, '-');
-      if (underscores) base = base.replace(/\s+/g, '_');
-      return base.trim().slice(0, 80) || fallback;
-    }
+    /** Turns a title into a safe filename part. */
+    const safeFileBase = (title, maxLength = 80) => (title || '').replace(/[\\/:*?"<>|]+/g, '-').trim().replace(/\s+/g, '_').slice(0, maxLength);
+
+    const formatNumber = n => n.toLocaleString('en-CA');
 
     /** Downloads a Blob through a temporary anchor, then releases its object URL. */
     function downloadBlob (blob, filename, revokeDelay = 1000) {
@@ -1756,7 +1627,7 @@
         return el(
           'div',
           { class: cls, id },
-          el('div', { class: 'card-head' }, HtmlBuilder.icon(icon, `card-head-icon ${iconCls}`), el('span', { class: 'card-head-title', text: title })),
+          el('div', { class: 'card-head' }, HtmlBuilder.icon(icon, `card-head-icon ${iconCls}`), el('h2', { class: 'card-head-title', text: title })),
           ...kids
         );
       }
@@ -1767,7 +1638,7 @@
         return el(
           'div',
           { class: 'sub-panel', id: `sub-${key}`, role: 'group', 'aria-labelledby': `sub-${key}-title` },
-          el('div', { class: 'sub-panel-head' }, icon(iconName, 'sub-panel-icon'), el('span', { class: 'sub-panel-title', id: `sub-${key}-title`, text: title })),
+          el('div', { class: 'sub-panel-head' }, icon(iconName, 'sub-panel-icon'), el('h3', { class: 'sub-panel-title', id: `sub-${key}-title`, text: title })),
           body
         );
       }
@@ -1823,9 +1694,9 @@
        * Creates a rich-text field: hidden textarea (the saved value) + contenteditable editor.
        * @param {string} name Field name and id.
        * @param {string} placeholder Placeholder text.
-       * @param {{ editorCls?: string, label?: string }} [opts]
+       * @param {{ editorCls?: string, label?: string }} [opts] label: accessible name; without it, the visible `${name}_label` element names the editor.
        */
-      static richField (name, placeholder, { editorCls = '', label = null } = {}) {
+      static richField (name, placeholder, { editorCls = '', label } = {}) {
         const { el } = HtmlBuilder;
         return el(
           'div',
@@ -1837,31 +1708,48 @@
             contenteditable: 'true',
             role: 'textbox',
             'aria-multiline': 'true',
-            'aria-label': label || placeholder,
+            'aria-label': label,
+            'aria-labelledby': label ? null : `${name}_label`,
             'data-placeholder': placeholder,
             'data-field-name': name,
-          }),
-          el('div', { class: 'field-hint-paste', text: 'Tip: paste a screenshot or image directly into this field.' })
+          })
         );
       }
 
-      /** Creates the input group for one Project Details field definition. */
+      /** Creates the input group for one field definition (PROJECT_FIELDS, SIGNOFF_FIELDS). */
       static projectField (def) {
         const { el, icon } = HtmlBuilder;
-        const label = el('label', { class: 'field-label', for: def.id, text: def.label });
+        const { id } = def;
+        const isDesrt = def.kind === 'desrt';
+        const hint = def.hint ?? def.screenHint;
+        const label = el(
+          'label',
+          { class: 'field-label', for: isDesrt ? `${id}_editor` : id, id: `${id}_label` },
+          def.label,
+          !def.required && !def.readonly && el('span', { class: 'field-optional', text: ' (optional)' })
+        );
+        const shared = {
+          id,
+          name: id,
+          class: 'field-input',
+          required: def.required,
+          'aria-invalid': 'false', // stops screen readers calling an untouched required field invalid
+          'aria-describedby': hint ? `${id}_hint ${id}_error` : `${id}_error`,
+        };
         let control;
-        if (def.kind === 'desrt') {
+        if (isDesrt) {
           control = el(
             'div',
             { class: 'field-icon-wrap' },
             icon(def.icon),
-            el('input', { type: 'text', class: 'field-input hidden', id: def.id, name: def.id, value: '', tabindex: '-1', 'aria-hidden': 'true' }),
+            el('input', { type: 'hidden', id, name: id }),
             el('div', {
               class: 'editor-inline req-input is-empty',
-              id: `${def.id}_editor`,
+              id: `${id}_editor`,
               contenteditable: 'true',
               role: 'textbox',
-              'aria-label': def.label,
+              'aria-labelledby': `${id}_label`,
+              'aria-describedby': `${id}_error`,
               'data-placeholder': def.placeholder,
             })
           );
@@ -1869,7 +1757,7 @@
           control = el(
             'div',
             { class: 'date-icon-wrap' },
-            el('input', { class: 'field-input', type: 'date', id: def.id, name: def.id }),
+            el('input', { ...shared, type: 'date' }),
             icon('event')
           );
         } else if (def.kind === 'select') {
@@ -1879,7 +1767,7 @@
             icon(def.icon),
             el(
               'select',
-              { class: 'field-input', id: def.id, name: def.id },
+              shared,
               el('option', { value: '', text: 'Choose an item…' }),
               CONFIG[def.options].map(text => el('option', { text }))
             )
@@ -1890,21 +1778,26 @@
             { class: `field-icon-wrap${def.unit ? ' has-unit' : ''}` },
             icon(def.icon),
             el('input', {
-              class: 'field-input',
+              ...shared,
               type: def.kind,
-              id: def.id,
-              name: def.id,
               min: def.min,
               max: def.max,
               step: def.step,
               placeholder: def.placeholder ?? (def.kind === 'number' ? '0' : null),
               readonly: def.readonly,
-              tabindex: def.readonly ? '-1' : null,
+              autocomplete: def.autocomplete,
             }),
             def.unit && el('span', { class: 'field-unit', text: def.unit })
           );
         }
-        return el('div', { class: def.wide ? 'project-grid-wide' : null }, label, control, def.hint && el('div', { class: 'field-hint', text: def.hint }));
+        return el(
+          'div',
+          { class: def.wide ? 'project-grid-wide' : null },
+          label,
+          control,
+          hint && el('div', { class: 'field-hint', id: `${id}_hint`, text: hint }),
+          el('div', { class: 'field-error', id: `${id}_error` })
+        );
       }
 
       /* ---------- page pieces ---------- */
@@ -1912,7 +1805,7 @@
       buildHeader () {
         const { el } = HtmlBuilder;
         return el(
-          'div',
+          'header',
           { class: 'card card-accent-top page-header' },
           el(
             'div',
@@ -1950,10 +1843,10 @@
         const { el, icon, card, richText } = HtmlBuilder;
         const bodies = STAGES.map((stage, i) =>
           el(
-            'div',
+            'ul',
             { class: `use-limitations-body ${stage}${i === 0 ? '' : ' hidden'}`, 'data-stage-body': stage },
             CONFIG.USE_LIMITATIONS[stage].map(([iconName, ...parts]) =>
-              el('div', { class: 'use-limitations-item' }, icon(iconName, 'use-limitations-icon'), el('span', null, richText(parts)))
+              el('li', { class: 'use-limitations-item' }, icon(iconName, 'use-limitations-icon'), el('span', null, richText(parts)))
             )
           )
         );
@@ -1969,17 +1862,22 @@
 
       buildToast () {
         const { el, icon } = HtmlBuilder;
+        // The status element itself is never hidden, so screen readers announce what appears inside it.
         return el(
           'div',
-          { id: 'toast', class: 'toast hidden', role: 'status', 'aria-live': 'polite', 'aria-labelledby': 'toastTitle', 'data-no-print': true },
+          { role: 'status', 'data-no-print': true },
           el(
             'div',
-            { class: 'toast-head' },
-            icon('info', 'toast-icon'),
-            el('div', { class: 'toast-title', id: 'toastTitle' }),
-            el('button', { type: 'button', class: 'toast-close', id: 'toastClose', 'aria-label': 'Dismiss' }, icon('close'))
-          ),
-          el('div', { class: 'toast-body', id: 'toastBody' })
+            { id: 'toast', class: 'toast hidden', role: 'group', tabindex: '-1', 'aria-labelledby': 'toastTitle' },
+            el(
+              'div',
+              { class: 'toast-head' },
+              icon('info', 'toast-icon'),
+              el('div', { class: 'toast-title', id: 'toastTitle' }),
+              el('button', { type: 'button', class: 'toast-close', id: 'toastClose', 'aria-label': 'Dismiss' }, icon('close'))
+            ),
+            el('div', { class: 'toast-body', id: 'toastBody' })
+          )
         );
       }
 
@@ -1992,6 +1890,7 @@
           el(
             'div',
             { class: 'card-body' },
+            el('p', { class: 'req-intro', 'data-no-print': true, text: 'These fields are required for the PDF unless marked optional.' }),
             el('div', { class: 'project-grid' }, fieldsIn(null)),
             CONFIG.PROJECT_GROUPS.map(group => subPanel(group, el('div', { class: 'project-grid sub-panel-body' }, fieldsIn(group.key)))),
             subPanel(planning, el(
@@ -2025,7 +1924,7 @@
           el(
             'div',
             { class: 'req-card-body' },
-            el('p', { class: 'req-intro' }, 'Outline the potential scope of each requirement. This assessment ', el('strong', { text: 'does not reserve circuit capacity.' })),
+            el('p', { class: 'req-intro' }, 'Outline the potential scope of each requirement. This assessment ', el('strong', { text: 'does not reserve circuit capacity.' }), el('span', { 'data-no-print': true, text: ' You can paste screenshots into any of these fields.' })),
             el(
               'div',
               { class: 'req-grid' },
@@ -2039,7 +1938,7 @@
             el(
               'div',
               { class: 'form-block-spaced' },
-              el('label', { class: 'field-label', for: 'additional_requirements_editor', text: 'Additional requirements not noted above' }),
+              el('label', { class: 'field-label', for: 'additional_requirements_editor', id: 'additional_requirements_label', text: 'Additional requirements not noted above' }),
               richField('additional_requirements', 'Describe any additional requirements not captured in the grid above…')
             )
           )
@@ -2047,7 +1946,7 @@
       }
 
       buildSignOffCard () {
-        const { el, icon, card } = HtmlBuilder;
+        const { el, card, projectField } = HtmlBuilder;
         return card(
           { icon: 'draw', title: 'Sign-off', id: 'card-signoff' },
           el(
@@ -2056,23 +1955,7 @@
             el(
               'div',
               { class: 'signoff-column' },
-              el(
-                'div',
-                null,
-                el('label', { class: 'field-label', for: 'completed_date', text: 'Completed date' }),
-                el('div', { class: 'date-icon-wrap' }, el('input', { class: 'field-input', id: 'completed_date', name: 'completed_date', type: 'date' }), icon('event'))
-              ),
-              el(
-                'div',
-                null,
-                el('label', { class: 'field-label', for: 'completed_by', text: 'Completed by' }),
-                el(
-                  'div',
-                  { class: 'field-icon-wrap' },
-                  icon('badge'),
-                  el('input', { class: 'field-input', id: 'completed_by', type: 'text', name: 'completed_by', placeholder: 'Full name' })
-                )
-              )
+              CONFIG.SIGNOFF_FIELDS.map(projectField)
             ),
             el(
               'div',
@@ -2089,12 +1972,7 @@
         return el(
           'div',
           { class: 'actions-bar', 'data-no-print': true },
-          el(
-            'div',
-            { class: 'actions-bar-left' },
-            el('button', { type: 'button', class: 'btn btn-ghost', id: 'resetFormBtn' }, icon('restore_page'), btnText('Reset form')),
-            el('button', { type: 'submit', hidden: true, text: 'hidden' })
-          ),
+          el('button', { type: 'button', class: 'btn btn-ghost', id: 'resetFormBtn' }, icon('restore_page'), btnText('Reset form')),
           el(
             'div',
             { class: 'actions-bar-right' },
@@ -2125,7 +2003,7 @@
           this.buildHeader(),
           this.buildMetaBar(),
           el(
-            'div',
+            'main',
             { class: 'card page-body' },
             el(
               'form',
@@ -2169,14 +2047,23 @@
         this.#title = el?.querySelector('.toast-title');
         this.#body = el?.querySelector('.toast-body');
         el?.querySelector('.toast-close')?.addEventListener('click', () => this.hide());
+        // Same as GOV.UK Frontend's error summary: scroll to the label, not just the input, then focus the field.
+        el?.addEventListener('click', e => {
+          const id = e.target.closest('a[href^="#"]')?.hash.slice(1);
+          if (!id) return;
+          e.preventDefault();
+          query(`label[for="${id}"]`)?.scrollIntoView();
+          getById(id)?.focus({ preventScroll: true });
+        });
       }
 
       /**
        * Shows a toast. Text is set as text, never as markup. Errors stay until dismissed.
-       * @param {{ title: string, body?: string, items?: string[], type?: 'info'|'success'|'warn'|'error', duration?: number }} opts
-       *   title: the head line; body: a sentence of detail; items: a bulleted list below it.
+       * @param {{ title: string, body?: string, items?: {id: string, text: string}[], type?: 'info'|'success'|'warn'|'error', duration?: number }} opts
+       *   title: the head line; body: a sentence of detail; items: fields to fix, each a link to its field.
+       *   With items the toast takes focus and stays until dismissed.
        */
-      show ({ title, body = '', items = [], type = 'info', duration = type === 'error' ? 0 : DURATION }) {
+      show ({ title, body = '', items = [], type = 'info', duration = type === 'error' || items.length ? 0 : DURATION }) {
         if (!this.#el || !this.#title || !this.#body) return;
         const { el } = HtmlBuilder;
         this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
@@ -2185,9 +2072,10 @@
         this.#title.textContent = title;
         this.#body.replaceChildren(
           body ? el('p', { text: body }) : '',
-          items.length ? el('ul', null, items.map(text => el('li', { text }))) : ''
+          items.length ? el('ul', null, items.map(({ id, text }) => el('li', null, el('a', { href: `#${id}`, text })))) : ''
         );
-        this.#el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+        this.#el.scrollIntoView?.({ block: 'nearest' });
+        if (items.length) this.#el.focus({ preventScroll: true });
         clearTimeout(this.#timer);
         if (duration > 0) this.#timer = setTimeout(() => this.hide(), duration);
       }
@@ -2212,10 +2100,10 @@
         const ok = el('button', { type: 'button', class: `btn ${danger ? 'btn-danger' : 'btn-primary'}` }, icon(confirmIcon), btnText(confirmText));
         const dialog = el(
           'dialog',
-          { class: 'app-modal', id: 'appModal', 'aria-label': title },
+          { class: 'app-modal', id: 'appModal', 'aria-label': title, 'aria-describedby': 'appModalText' },
           card(
             { icon: danger ? 'warning' : 'info', title, cls: 'card card-accent-top' },
-            el('div', { class: 'app-modal-body' }, el('p', { text: body, style: 'margin:0' }), input && el('label', { class: 'field-label', text: input.label }, field)),
+            el('div', { class: 'app-modal-body' }, el('p', { id: 'appModalText', text: body, style: 'margin:0' }), input && el('label', { class: 'field-label', text: input.label }, field)),
             el('div', { class: 'app-modal-actions' }, cancel, ok)
           )
         );
@@ -2240,7 +2128,7 @@
             }
           });
           dialog.showModal();
-          (field || ok).focus();
+          (field || (danger ? cancel : ok)).focus(); // Enter must not confirm a destructive action by default
         });
       }
     }
@@ -2256,6 +2144,8 @@
       #syncTimers = {};
       #sigFields = [];
       #sigMeta = {};
+      /** True while there are entries that no draft or PDF holds yet. */
+      #dirty = false;
 
       constructor() {
         this.form = getById('reqForm');
@@ -2272,14 +2162,12 @@
         this.#attachEventListeners();
         this.restoreEditors();
         this.setStage(this.elements.stageInput?.value || STAGES[0]);
-        this.refreshEmptyDates();
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
         this.updateRequirementRows();
-        this.equalizeAllRows();
         // Prefetch so the first export does not wait for pdfmake + fonts; errors retry at export.
         loadPdfMake().catch(() => { });
-        loadCdnAsset('DOMPURIFY_JS', 'script', 10000, () => typeof window.DOMPurify !== 'undefined').catch(() => { });
+        loadCdnAsset('DOMPURIFY_JS', 10000, () => typeof window.DOMPurify !== 'undefined').catch(() => { });
       }
 
       get stage () {
@@ -2295,7 +2183,9 @@
         const { stageToggle, desrtEditor } = this.elements;
         stageToggle?.addEventListener('click', e => {
           const btn = e.target.closest('button[data-stage]');
-          if (btn) this.setStage(btn.dataset.stage);
+          if (!btn) return;
+          this.setStage(btn.dataset.stage);
+          this.#dirty = true;
         });
         getById('resetFormBtn')?.addEventListener('click', () => this.resetForm());
         getById('customer_type')?.addEventListener('change', e => this.applyDemandFactor(e.target.value));
@@ -2307,30 +2197,60 @@
         getById('exportPdfBtn')?.addEventListener('click', () => this.exportPdf());
         getById('saveSnapshotBtn')?.addEventListener('click', () => this.saveSnapshot());
         this.form.addEventListener('submit', e => e.preventDefault());
-        this.form.addEventListener('input', e => e.target.classList?.remove('is-invalid'));
-        this.form.addEventListener('change', () => this.refreshEmptyDates());
-        this.form.addEventListener('input', () => this.refreshEmptyDates());
+        this.form.addEventListener('input', e => {
+          this.#dirty = true;
+          this.#setFieldError(e.target.id, '');
+        });
+        // Leaving a field: only wrong values are reported. Missing ones wait for Complete (PDF).
+        this.form.addEventListener('change', e => {
+          const def = this.#fieldDefs.find(({ id }) => id === e.target.id);
+          if (def && (e.target.value || e.target.validity.badInput)) this.#setFieldError(def.id, this.#fieldProblem(def));
+        });
+        // A <label> does not focus a contenteditable on its own.
+        this.form.addEventListener('click', e => {
+          const id = e.target.closest('label')?.htmlFor;
+          if (id?.endsWith('_editor')) getById(id)?.focus();
+        });
+        window.addEventListener('beforeunload', e => {
+          if (!this.#dirty) return;
+          e.preventDefault();
+          e.returnValue = '';
+        });
 
         for (const editor of this.#richEditors) {
           const name = editor.dataset.fieldName;
           editor.addEventListener('input', () => {
             this.#updateEmptyState(editor);
             this.#queueSync(name);
-            this.#equalizeRowFor(editor);
           });
           editor.addEventListener('paste', e => this.#handlePaste(e, editor));
           editor.addEventListener('blur', () => this.syncHidden(name));
         }
 
         if (desrtEditor) {
-          desrtEditor.addEventListener('paste', () => setTimeout(() => this.#renderDesrt(this.#desrtSource(desrtEditor)), 0));
+          // The field holds one link, so a paste replaces it.
+          desrtEditor.addEventListener('paste', e => {
+            e.preventDefault();
+            const template = document.createElement('template');
+            template.innerHTML = e.clipboardData.getData('text/html');
+            const text = e.clipboardData.getData('text/plain');
+            const href = template.content.querySelector('a[href]')?.getAttribute('href');
+            this.#renderDesrt(this.#desrtUrl(text) || !this.#desrtUrl(href) ? text : href);
+            this.#dirty = true;
+          });
+          desrtEditor.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.target.closest('a')) e.preventDefault();
+          });
           desrtEditor.addEventListener('input', () => {
             this.#updateEmptyState(desrtEditor);
             this.#syncDesrtInput();
+            this.#setFieldError('desrt_id', '');
           });
-          desrtEditor.addEventListener('blur', () => this.#syncDesrtInput());
+          desrtEditor.addEventListener('blur', () => {
+            // An existing link is left in place: replacing it here would lose a click on it.
+            if (!desrtEditor.querySelector('a')) this.#renderDesrt(desrtEditor.textContent);
+          });
         }
-        window.addEventListener('resize', () => this.equalizeAllRows());
       }
 
       /* ---------- stage ---------- */
@@ -2362,10 +2282,9 @@
         if (!input) return;
         const factor = CONFIG.DEMAND_FACTORS[customerType];
         input.value = factor == null ? '' : factor.toFixed(2);
-        input.classList.remove('is-invalid');
+        this.#setFieldError('demand_factor', '');
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
-        if (customerType === 'Other') input.focus();
       }
 
       /** Estimated Peak Demand (kW) = Customer CEC Load (kW) × Demand Factor; blank until both are entered. */
@@ -2376,14 +2295,15 @@
         const factor = getById('demand_factor')?.value;
         const product = Number(load) * Number(factor);
         output.value = load !== '' && factor !== '' && Number.isFinite(product) ? String(Math.round(product * 100) / 100) : '';
-        // Set by script, so the form's input listener never clears its "missing" mark.
-        if (output.value) output.classList.remove('is-invalid');
         const status = this.capacityStatus();
         output.classList.toggle('capacity-over', status?.over === true);
         output.classList.toggle('capacity-within', status?.over === false);
-        output.title = status
-          ? `${status.estimateKva} kVA at ${CONFIG.POWER_FACTOR} power factor. ${status.over ? 'Exceeds' : 'Within'} available capacity: Technical Limit − Feeder Peak Demand = ${status.limit} kVA`
-          : '';
+        const hint = getById('estimated_peak_demand_hint');
+        if (hint) {
+          hint.textContent = status
+            ? `${formatNumber(status.estimateKva)} kVA, ${status.over ? 'over' : 'within'} the available ${formatNumber(status.limit)} kVA`
+            : this.#fieldDefs.find(({ id }) => id === 'estimated_peak_demand').hint;
+        }
         this.updatePlanningAlert();
       }
 
@@ -2392,11 +2312,10 @@
         const reasons = CONFIG.PLANNING_PANEL.questions.filter(({ id }) => getById(id)?.checked).map(({ id, reason }) => ({ id, text: reason }));
         const status = this.capacityStatus();
         if (status?.over) {
-          const num = n => n.toLocaleString('en-CA');
           reasons.unshift({
             id: 'peak_demand',
-            text: `Estimated Peak Demand of ${num(status.estimate)} kW (${num(status.estimateKva)} kVA at ${CONFIG.POWER_FACTOR} power factor) exceeds the available feeder capacity of ${num(status.limit)} kVA: ` +
-              `Technical Limit ${num(status.techLimit)} − Feeder Peak Demand ${num(status.feederPeak)}.`,
+            text: `Estimated Peak Demand of ${formatNumber(status.estimate)} kW (${formatNumber(status.estimateKva)} kVA at ${CONFIG.POWER_FACTOR} power factor) exceeds the available feeder capacity of ${formatNumber(status.limit)} kVA: ` +
+              `Technical Limit ${formatNumber(status.techLimit)} − Feeder Peak Demand ${formatNumber(status.feederPeak)}.`,
           });
         }
         return reasons;
@@ -2456,14 +2375,32 @@
       syncDemandFactorLock () {
         const input = getById('demand_factor');
         if (!input) return;
-        const locked = getById('customer_type')?.value in CONFIG.DEMAND_FACTORS;
-        input.readOnly = locked;
-        input.title = locked ? 'Set by Customer Type. Choose "Other" to enter a value.' : '';
+        input.readOnly = getById('customer_type')?.value in CONFIG.DEMAND_FACTORS;
       }
 
-      /** Marks empty date inputs (.is-empty) so their "yyyy-mm-dd" placeholder shows in the subtle colour. */
-      refreshEmptyDates () {
-        queryAll('input[type="date"]', this.form).forEach(input => input.classList.toggle('is-empty', !input.value));
+      /* ---------- field errors ---------- */
+
+      get #fieldDefs () {
+        return [...CONFIG.PROJECT_FIELDS, ...CONFIG.SIGNOFF_FIELDS];
+      }
+
+      /** Shows `message` under a field and marks the field invalid; '' clears both. */
+      #setFieldError (id, message) {
+        const error = getById(`${id}_error`);
+        if (!error) return;
+        error.textContent = message;
+        (getById(`${id}_editor`) ?? getById(id)).setAttribute('aria-invalid', String(Boolean(message)));
+      }
+
+      /** What stops this field from going into the PDF, or ''. */
+      #fieldProblem ({ id, label, required, min, max }) {
+        const { value, validity } = getById(id);
+        if (validity.badInput) return `${label} must be a number.`;
+        if (required && !value.trim()) return `${label} is required.`;
+        if (validity.rangeUnderflow || validity.rangeOverflow) {
+          return max == null ? `${label} must be ${min} or more.` : `${label} must be between ${min} and ${max}.`;
+        }
+        return '';
       }
 
       /* ---------- rich editors ---------- */
@@ -2471,7 +2408,7 @@
       #isEditorEmpty (editor) {
         if (!editor) return true;
         if (editor.querySelector('img')) return false;
-        return !(editor.textContent || '').replace(/ /g, ' ').trim();
+        return !editor.textContent.trim();
       }
 
       #updateEmptyState (editor) {
@@ -2527,56 +2464,33 @@
             document.execCommand('insertHTML', false, sanitizeHtml(html));
           }
         }
-        setTimeout(() => {
-          this.#updateEmptyState(editor);
-          this.syncHidden(editor.dataset.fieldName);
-          this.#equalizeRowFor(editor);
-        }, 0);
-      }
-
-      #equalizeRow (row) {
-        const editors = queryAll('.req-cell .editor-inline', row);
-        if (editors.length < 2) return;
-        editors.forEach(ed => (ed.style.height = 'auto'));
-        // border-box height = content (scrollHeight) + borders + any horizontal scrollbar (offsetHeight - clientHeight)
-        const max = Math.max(...editors.map(ed => ed.scrollHeight + ed.offsetHeight - ed.clientHeight));
-        editors.forEach(ed => (ed.style.height = `${max}px`));
-      }
-
-      #equalizeRowFor (editor) {
-        const row = editor.closest('.req-row');
-        if (row) this.#equalizeRow(row);
-      }
-
-      equalizeAllRows () {
-        queryAll('.req-row', this.form).forEach(row => this.#equalizeRow(row));
       }
 
       /* ---------- DESRT link ---------- */
 
-      #desrtSource (editor) {
-        const anchor = editor.querySelector('a');
-        if (anchor?.href) return anchor.href;
-        return (editor.textContent || '').replace(/ /g, ' ').trim();
+      /** The DESRT request link inside `text`, or ''. */
+      #desrtUrl (text) {
+        const link = (text || '').match(/https?:\/\/\S+/i)?.[0].replace(/[),.;:"'”’]+$/, '');
+        if (!link || !URL.canParse(link)) return '';
+        const { hostname, pathname } = new URL(link);
+        const { host, path } = CONFIG.DESRT_URL;
+        return hostname === host && pathname.toLowerCase().startsWith(path) ? link : '';
       }
 
-      #isDesrtUrl (url) {
-        return typeof url === 'string' && url.toLowerCase().includes(CONFIG.DESRT_URL_MARK);
-      }
-
-      /** Shows a DESRT request link as "DESRT: 1234567"; anything else is cleared (strict field). */
+      /** Shows a DESRT request link as "DESRT: 1234567". Any other text stays, with an error, so nothing typed is lost. */
       #renderDesrt (source) {
         const editor = this.elements.desrtEditor;
-        const input = getById('desrt_id');
-        const text = (source || '').replace(/ /g, ' ').trim();
-        const match = text.match(/https?:\/\/\S+/i);
-        const url = match ? match[0].replace(/[),.;:"'”’]+$/, '') : '';
-        editor.replaceChildren();
-        if (url && this.#isDesrtUrl(url) && isSafeUrl(url)) {
-          const number = url.match(/\d{7}/)?.[0];
-          editor.append(HtmlBuilder.el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: number ? `DESRT: ${number}` : url }));
-          if (input) input.value = url;
-        } else if (input) input.value = '';
+        const text = (source || '').trim();
+        const url = this.#desrtUrl(text);
+        const number = url.match(/\d{7}/)?.[0];
+        // contenteditable=false makes the link clickable inside the editor; Backspace removes it whole.
+        editor.replaceChildren(
+          url
+            ? HtmlBuilder.el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', contenteditable: 'false', text: number ? `DESRT: ${number}` : url })
+            : text
+        );
+        getById('desrt_id').value = url || text;
+        this.#setFieldError('desrt_id', text && !url ? `Paste a link that starts with https://${CONFIG.DESRT_URL.host}${CONFIG.DESRT_URL.path}` : '');
         this.#updateEmptyState(editor);
       }
 
@@ -2590,7 +2504,7 @@
 
       /* ---------- notices ---------- */
 
-      /** @param {{ title: string, body?: string, items?: string[], type?: string, duration?: number }} opts See Toast.show. */
+      /** @param {{ title: string, body?: string, items?: {id: string, text: string}[], type?: string, duration?: number }} opts See Toast.show. */
       showToast (opts) {
         this.#toast.show(opts);
       }
@@ -2626,23 +2540,22 @@
           this.#updateEmptyState(editor);
         }
         if (this.elements.desrtEditor) this.#renderDesrt('');
-        queryAll('.is-invalid', this.form).forEach(n => n.classList.remove('is-invalid'));
+        this.#fieldDefs.forEach(({ id }) => this.#setFieldError(id, ''));
         this.setStage(STAGES[0]);
-        this.equalizeAllRows();
-        this.refreshEmptyDates();
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
         this.updateRequirementRows();
+        this.#dirty = false;
         this.showToast({ type: 'success', title: 'Form reset', body: 'All fields have been cleared.' });
       }
 
       /* ---------- data ---------- */
 
-      /** Plain values of every named control, plus the stage. */
+      /** Plain values of every named control, plus the stage; switches are true / false. */
       collectData () {
         this.syncAllHidden();
         const data = {};
-        for (const el of this.form.elements) if (el.name) data[el.name] = el.value;
+        for (const el of this.form.elements) if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
         return data;
       }
 
@@ -2650,27 +2563,22 @@
       // PDF export
       // ============================================================
 
-      /**
-       * Checks that the required fields are filled; marks and lists the missing ones.
-       * Required = PROJECT_FIELDS marked `required`, then the two Sign-off fields (not part of PROJECT_FIELDS).
-       */
+      /** Checks every field; marks the ones with a problem and lists them, each linked to its field. */
       pdfValidation () {
-        const required = [
-          ...CONFIG.PROJECT_FIELDS.filter(def => def.required).map(def => [def.id, def.required.message ?? def.label, def.required.focus]),
-          ['completed_date', 'Completed date'],
-          ['completed_by', 'Completed by'],
-        ];
-        const missing = required.filter(([id]) => !getById(id)?.value?.trim());
-        queryAll('.is-invalid', this.form).forEach(n => n.classList.remove('is-invalid'));
-        if (!missing.length) return true;
-        missing.forEach(([id]) => getById(id)?.classList.add('is-invalid'));
-        const [firstId, , focusId] = missing[0];
-        getById(focusId || firstId)?.focus();
+        const problems = [];
+        for (const def of this.#fieldDefs) {
+          // A DESRT link keeps its own error. It is optional, so it never blocks the PDF.
+          if (def.kind === 'desrt') continue;
+          const text = this.#fieldProblem(def);
+          this.#setFieldError(def.id, text);
+          if (text) problems.push({ id: def.id, text });
+        }
+        if (!problems.length) return true;
         this.showToast({
           type: 'warn',
           title: "The PDF can't be created yet",
-          body: `Fill in ${missing.length === 1 ? 'this required field' : `these ${missing.length} required fields`}:`,
-          items: missing.map(([, label]) => label),
+          body: `Fix ${problems.length === 1 ? 'this field' : `these ${problems.length} fields`}:`,
+          items: problems,
         });
         return false;
       }
@@ -2686,7 +2594,7 @@
         if (!this.#sigFields.length) return pdfBytes;
         try {
           if (!window.PDFLib?.PDFDocument) {
-            await loadCdnAsset('PDFLIB_JS', 'script', 30000, () =>
+            await loadCdnAsset('PDFLIB_JS', 30000, () =>
               Boolean(window.PDFLib?.PDFDocument && window.PDFLib?.PDFName && window.PDFLib?.PDFString)
             );
           }
@@ -2734,7 +2642,9 @@
         if (!this.pdfValidation()) return;
         const button = this.elements.exportPdf;
         if (!button || button.disabled) return;
-        button.disabled = true;
+        // The other actions wait too: a draft saved or a reset mid-export would catch the form half done.
+        const actions = queryAll('.actions-bar button', this.form);
+        actions.forEach(btn => (btn.disabled = true));
         const buttonText = query('.button-text', button);
         const originalText = buttonText?.textContent || 'Complete (PDF)';
         if (buttonText) buttonText.textContent = 'Preparing PDF…';
@@ -2750,12 +2660,11 @@
             },
           });
           const definition = await this.#buildPdfDefinition();
-          const title = safeFileBase(this.#fileTitle(), { underscores: true });
-          const ts = new Date().toLocaleDateString('en-CA');
           const pdfBytes = await window.pdfMake.createPdf(definition).getBuffer();
           const finalBytes = await this.#addSignatureFields(pdfBytes);
-          const pdfName = `${title}_${this.stage}_Load_Requirements_${ts}.pdf`;
+          const pdfName = `${this.#fileName()}.pdf`;
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), pdfName);
+          this.#dirty = false;
           this.showToast({ type: 'success', title: 'PDF saved', body: `Saved as ${pdfName}.` });
         } catch (error) {
           console.error('PDF export failed:', error);
@@ -2765,17 +2674,17 @@
               : 'Something went wrong while building the PDF. Please try again.';
           this.showToast({ type: 'error', title: "Couldn't create the PDF", body: message });
         } finally {
-          button.disabled = false;
+          actions.forEach(btn => (btn.disabled = false));
           if (buttonText) buttonText.textContent = originalText;
         }
       }
 
-      /** Project name, else "DESRT-1234567", for file names. */
-      #fileTitle () {
-        const name = getById('project_name')?.value?.trim();
-        if (name) return name;
-        const number = (getById('desrt_id')?.value || '').match(/\d{7}/)?.[0];
-        return number ? `DESRT-${number}` : '';
+      /** File name without extension: project name (else "DESRT-1234567"), stage and today's date. */
+      #fileName () {
+        const number = getById('desrt_id').value.match(/\d{7}/)?.[0];
+        const title = safeFileBase(getById('project_name').value) || (number ? `DESRT-${number}` : '');
+        const date = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+        return [title, this.stage, 'Load_Requirements', date].filter(Boolean).join('_');
       }
 
       /**
@@ -2853,7 +2762,7 @@
           const href = element.getAttribute('href') || '';
           if (element.matches('a[href]') && href && isSafeUrl(href)) {
             marks.link = href;
-            marks.color = '#0563C1';
+            marks.color = PDF_COLORS.link;
             marks.decoration = 'underline';
           }
           return marks;
@@ -2881,6 +2790,12 @@
             }
             if (node.matches('br')) {
               runs.push({ text: '\n', ...marks });
+              return;
+            }
+            // A list inside a <div> (common in pasted text) keeps its bullets.
+            if (node.matches('ol, ul')) {
+              flush();
+              blocks.push(...(await renderBlocks(node)));
               return;
             }
             // Browsers wrap new lines in <div>: each one starts a new line.
@@ -2942,11 +2857,11 @@
         const raw = getById(def.id)?.value?.trim() || '';
         if (raw && def.id === 'estimated_peak_demand') {
           const status = this.capacityStatus();
-          if (status) return { text: raw, bold: true, color: status.over ? '#CB2E04' : '#046a38' };
+          if (status) return { text: raw, bold: true, color: status.over ? PDF_COLORS.error : PDF_COLORS.hemlock };
         }
         if (!raw || def.kind !== 'desrt') return { text: raw };
         const number = raw.match(/\d{7}/)?.[0];
-        return { text: number ? `DESRT: ${number}` : raw, link: raw };
+        return this.#desrtUrl(raw) ? { text: number ? `DESRT: ${number}` : raw, link: raw } : { text: raw };
       }
 
       /** Reads the form into a plain object used to build the PDF. */
@@ -3008,14 +2923,6 @@
           displayTitle: true,
           pageSize: 'A4',
           pageMargins: [...PDF_PAGE_MARGINS],
-          permissions: {
-            modifying: true,
-            copying: true,
-            annotating: true,
-            fillingForms: true,
-            contentAccessibility: true,
-            documentAssembly: true,
-          },
           info: {
             title: data.projectName ? `${data.projectName} - ${title}` : `BC Hydro Distribution Engineering ${title}`,
             author: data.signOff.by || 'BC Hydro Distribution Engineering',
@@ -3167,7 +3074,7 @@
       #buildPageHeader (title) {
         const logo = HEADER_LOGO.startsWith('data:image/')
           ? { width: 90, image: HEADER_LOGO, alignment: 'right' }
-          : { width: 'auto', text: 'BC Hydro', bold: true, color: '#046a38', fontSize: PDF_FONT_SIZES.xl };
+          : { width: 'auto', text: 'BC Hydro', bold: true, color: PDF_COLORS.hemlock, fontSize: PDF_FONT_SIZES.xl };
         const card = this.#card({
           body: {
             columns: [
@@ -3319,7 +3226,8 @@
               margin: [0, CARD_PAD, 0, 8],
             },
             {
-              table: { widths: REQ_COL_WIDTHS, headerRows: 1, dontBreakRows: true, body: [header, ...rows] },
+              // A copy: pdfmake overwrites the widths it is given, which broke image sizes from the second export on.
+              table: { widths: [...REQ_COL_WIDTHS], headerRows: 1, dontBreakRows: true, body: [header, ...rows] },
               layout: {
                 hLineWidth: () => PDF_LINE,
                 vLineWidth: () => PDF_LINE,
@@ -3400,7 +3308,8 @@
 
         clone.querySelector('#appModal')?.remove();
         clone.querySelector('#toast')?.classList.add('hidden');
-        clone.querySelectorAll('.is-invalid').forEach(n => n.classList.remove('is-invalid'));
+        clone.querySelectorAll('[aria-invalid]').forEach(n => n.setAttribute('aria-invalid', 'false'));
+        clone.querySelectorAll('.field-error').forEach(n => n.replaceChildren());
 
         for (const live of this.form.querySelectorAll('input, textarea, select')) {
           const key = live.id || live.name;
@@ -3453,22 +3362,21 @@
       async saveSnapshot () {
         const { clone } = this.#buildSnapshot();
         const blob = new Blob([`<!DOCTYPE html>\n${clone.outerHTML}`], { type: 'text/html;charset=utf-8' });
-        const safe = safeFileBase(this.#fileTitle(), { underscores: true });
-        const ts = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
-        let filename = `${safe}_${this.stage}_Load_Requirements_${ts}.html`;
+        let name = this.#fileName();
         if (window.location.protocol === 'file:') {
           const { confirmed, value } = await this.#modal.open({
-            title: 'Download Draft',
+            title: 'Download draft',
             body: 'The draft is saved as an .html file. Open it in your browser to continue later.',
             confirmText: 'Download draft',
             confirmIcon: 'save',
-            input: { label: 'File Name', value: filename },
+            input: { label: 'File name', value: `${name}.html` },
           });
           if (!confirmed) return;
-          const fallback = filename.replace(/\.html$/, '');
-          filename = `${safeFileBase(value.replace(/\.html?$/i, ''), { underscores: true, fallback })}.html`;
+          name = safeFileBase(value.replace(/\.html?$/i, ''), 150) || name;
         }
+        const filename = `${name}.html`;
         downloadBlob(blob, filename);
+        this.#dirty = false;
         this.showToast({ type: 'success', title: 'Draft saved', body: `Saved as ${filename}. Open it in your browser to continue later.` });
       }
     }
@@ -3483,8 +3391,7 @@
       window.__loadReqFormInstance = new LoadRequirementsForm();
     }
 
-    if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot);
-    else boot();
+    boot(); // module scripts run after the page is parsed
 
     // Console examples: LoadReqFormAPI.collectData(), LoadReqFormAPI.getSnapshotState(), LoadReqFormAPI.collectPdfData()
     window.LoadReqFormAPI = Object.freeze({
