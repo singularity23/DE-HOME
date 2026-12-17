@@ -19,7 +19,6 @@
     "editor.defaultFormatter": "vscode.html-language-features"
   },
   "python-envs.defaultEnvManager": "ms-python.python:venv",
-  "python-envs.pythonProjects": [],
   "console-ninja.installBinToPath": true,
   "console-ninja.featureSet": "Community",
   "console-ninja.allowConsoleLogToTriggerPredictions": true,

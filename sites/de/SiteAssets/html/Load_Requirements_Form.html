@@ -15,7 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Google+Sans+Code:wght@400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,asterisk,badge,bolt,cable,calculate,cancel,category,check,check_circle,checklist,circle_check,clear_all,close,contact_support,delete_forever,description,do_not_disturb_on,download,draw,electric_meter,error,event,event_repeat,expand_circle_down,fact_check,gite,image,info,info_i,keyboard_arrow_down,link,lock,notification_important,percent,picture_as_pdf,print,remove_circle,restart_alt,restore,restore_from_trash,restore_page,save,send,signature,speed,stylus_note,upload_file,warning&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,asterisk,badge,bolt,calculate,cancel,category,check,check_circle,checklist,circle_check,clear_all,close,contact_support,delete_forever,description,do_not_disturb_on,download,draw,electric_meter,electrical_services,error,event,event_repeat,expand_circle_down,fact_check,gite,groups,image,info,info_i,keyboard_arrow_down,link,lock,notification_important,percent,person,picture_as_pdf,print,remove_circle,restart_alt,restore,restore_from_trash,restore_page,save,send,signature,speed,stylus_note,tag,upload_file,warning&display=swap">
 
 
   <script>
@@ -67,8 +67,8 @@
 
     :root {
       --bch-jay: #0074a4;
-      --bch-sea: #05a1c6;
-      --bch-spruce: #004f6c;
+      --bch-sea: rgb(5, 161, 198);
+      --bch-spruce: rgb(0, 79, 108);
       --bch-hemlock: #046a38;
       --bch-grass: #48a739;
       --bch-arbutus: #fa4616;
@@ -92,6 +92,8 @@
       --action-primary-hover: #004f6c;
       --action-accent: #fa4616;
       --action-accent-hover: #d8390f;
+      --action-requirement: var(--bch-hemlock);
+      --action-requirement-hover: var(--bch-grass);
 
       --status-success-surface: #e7f1ea;
       --color-success: #046a38;
@@ -112,18 +114,22 @@
       --duration-fast: 0.15s;
       --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
       --form-accent: var(--bch-sea);
+      --form-requirement: var(--bch-hemlock);
       --status-info-surface: #e4f4f9;
       --bch-sand: #cbc4bc;
 
       --font-sans: 'Google Sans Flex', system-ui, sans-serif;
       --font-mono: 'Google Sans Code', ui-monospace, monospace;
-      --font-size-base: 18px;
-      --font-size-lg: 20px;
-      --font-size-xl: 22px;
-      --font-size-xxl: 24px;
-      --font-size-sm: 16px;
-      --font-size-xs: 14px;
-      --font-size-xxs: 12px;
+      --font-size-base: 20px;
+      --font-size-lg: 22px;
+      --font-size-xl: 24px;
+      --font-size-xxl: 26px;
+      --font-size-sm: 18px;
+      --font-size-xs: 16px;
+      --font-size-xxs: 14px;
+
+      --body-line-height: 1.5;
+      --title-line-height: 1.25;
     }
 
     * {
@@ -175,10 +181,9 @@
     }
 
     .field-input,
-    .field-select,
     .field-textarea {
       width: 100%;
-      height: 40px;
+      height: 44px;
       box-sizing: border-box;
       padding: 10px 12px;
       font-size: var(--font-size-xs);
@@ -219,7 +224,7 @@
 
     .field-icon-wrap .field-input {
       padding-left: 48px;
-      min-height: 40px;
+      min-height: 44px;
     }
 
     .field-icon-wrap .field-input[type="number"] {
@@ -236,13 +241,7 @@
     }
 
     .field-icon-wrap.has-unit .field-input {
-      padding-right: 48px;
-    }
-
-    .field-select {
-      cursor: pointer;
-      height: 40px;
-      padding: 11px 14px;
+      padding-right: 54px;
     }
 
     .field-textarea {
@@ -250,7 +249,6 @@
     }
 
     .field-input:focus,
-    .field-select:focus,
     .field-textarea:focus {
       border-color: var(--action-primary);
       box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
@@ -268,7 +266,6 @@
       min-height: 90px;
       padding: 11px 12px;
       font-size: var(--font-size-xs);
-      line-height: 1.1;
       color: var(--text-body);
       background: var(--surface-card);
       border: 1px solid var(--border-default);
@@ -297,8 +294,8 @@
 
     .editor-inline.req-input {
       padding-left: 48px;
-      min-height: 40px;
-
+      min-height: 44px;
+      line-height: 20px; /* 20 + 2 x 11 padding + borders = one 44px line, centred */
     }
 
 
@@ -347,6 +344,14 @@
 
     .card-accent-top {
       border-top: 6px solid var(--form-accent);
+    }
+
+    #card-req.card-accent-top {
+      border-top: 6px solid var(--form-requirement);
+    }
+
+    #card-req .material-symbols-sharp {
+      color: var(--form-requirement);
     }
 
     .card-head {
@@ -483,7 +488,7 @@
       align-items: flex-start;
       padding: 14px 18px;
       border-left: 6px solid;
-      font-size: 13.5px;
+      font-size: var(--font-size-xs);
     }
 
     .alert-success {
@@ -498,7 +503,7 @@
 
     .req-head-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.35fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
       background: var(--surface-sunken);
     }
 
@@ -506,7 +511,7 @@
       padding: 11px 14px;
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: var(--font-size-xs);
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text-subtle);
@@ -519,7 +524,7 @@
 
     .req-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.35fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -539,13 +544,13 @@
     .req-name {
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 16px;
+      font-size: var(--font-size-sm);
       color: var(--text-strong);
       letter-spacing: 0.08em;
     }
 
     .req-sub {
-      font-size: 12px;
+      font-size: var(--font-size-xxs);
       color: var(--text-subtle);
       margin: 3px 0 10px;
     }
@@ -554,11 +559,177 @@
       min-height: 150px;
     }
 
+    /* Yes/No switch: a native checkbox with role="switch" (web.dev "Building a switch component" pattern). */
+    .switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 40px;
+    }
+
+    /* Slides and fades open when .is-open is added (grid-template-rows 0fr -> 1fr). Closed content is
+       visibility: hidden, so it can't be focused or read. The clip needs to stay free of padding and
+       borders, which would keep it from closing fully. */
+    .collapsible {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: grid-template-rows var(--duration-base) var(--ease-standard),
+        opacity var(--duration-base) var(--ease-standard), visibility var(--duration-base);
+    }
+
+    .collapsible.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .collapsible-clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .planning-alert-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--status-warning-surface);
+      border-left: 4px solid var(--bch-quartz-deep);
+      font-size: var(--font-size-xs);
+      color: var(--text-body);
+    }
+
+    .planning-alert-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .planning-alert-icon {
+      flex: none;
+      font-size: var(--font-size-xl);
+      color: var(--text-warning);
+    }
+
+    .planning-alert-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: var(--font-size-sm);
+      color: var(--text-warning);
+      line-height: var(--title-line-height);
+    }
+
+    .planning-alert-reasons {
+      margin: 4px 0 0;
+      padding: 0;
+      line-height: var(--body-line-height);
+    }
+
+    /* The bullet sits here because the collapsible <li> is a grid, which has no marker. */
+    .planning-alert-reason {
+      display: list-item;
+      margin-left: 50px;
+      /* past the icon, under the title */
+    }
+
+    .switch-field {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      font-size: var(--font-size-xs);
+      color: var(--text-body);
+      cursor: pointer;
+    }
+
+    .switch-field input[role="switch"] {
+      appearance: none;
+      flex: none;
+      position: relative;
+      display: block;
+      width: 2.75em;
+      height: 1.5em;
+      cursor: pointer;
+      border-radius: 0.75em;
+      transition: 350ms;
+      background: linear-gradient(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0)), #ddd;
+      box-shadow: 0 0.07em 0.1em -0.1em rgba(0, 0, 0, 0.4) inset, 0 0.05em 0.08em -0.01em rgba(255, 255, 255, 0.7);
+    }
+
+    .switch-field input[role="switch"]::before {
+      position: absolute;
+      content: '';
+      width: 2em;
+      height: 0.75em;
+      top: 0.375em;
+      left: 0.375em;
+      border-radius: 0.75em;
+      transition: 250ms ease-in-out;
+      background: linear-gradient(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.1)), #d0d0d0;
+      box-shadow: 0 0.08em 0.15em -0.1em rgba(0, 0, 0, 0.5) inset, 0 0.05em 0.08em -0.01em rgba(255, 255, 255, 0.7), 0 0 0 0 rgba(5, 161, 198, 0.7) inset;
+    }
+
+    .switch-field input[role="switch"]::after {
+      position: absolute;
+      content: '';
+      width: 1em;
+      height: 1em;
+      top: 0.25em;
+      left: 0.25em;
+      border-radius: 50%;
+      transition: 250ms ease-in-out;
+      background: linear-gradient(#f5f5f5 10%, #eeeeee);
+      box-shadow: 0 0.1em 0.15em -0.05em rgba(255, 255, 255, 0.9) inset, 0 0.2em 0.2em -0.12em rgba(0, 0, 0, 0.5);
+    }
+
+    .switch-field input[role="switch"]:checked::after {
+      left: 1.5em;
+    }
+
+    .switch-field input[role="switch"]:checked::before {
+      box-shadow: 0 0.08em 0.15em -0.1em rgba(0, 0, 0, 0.5) inset, 0 0.05em 0.08em -0.01em rgba(255, 255, 255, 0.7), 3em 0 0 0 rgba(5, 161, 198, 0.7) inset;
+    }
+
+    .switch-field input[role="switch"]:focus-visible {
+      outline: 2px solid var(--action-primary);
+      outline-offset: 2px;
+    }
+
+    .switch-field-state {
+      min-width: 2em;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .switch-field-state::after {
+      content: 'No';
+    }
+
+    .switch-field input[role="switch"]:checked+.switch-field-state {
+      color: var(--action-primary);
+    }
+
+    .switch-field input[role="switch"]:checked+.switch-field-state::after {
+      content: 'Yes';
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .switch-field input[role="switch"],
+      .switch-field input[role="switch"]::before,
+      .switch-field input[role="switch"]::after,
+      .collapsible {
+        transition: none;
+      }
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12px;
+      font-size: var(--font-size-xxs);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -584,7 +755,7 @@
       margin: 0;
       font-family: var(--font-sans);
       font-weight: 900;
-      font-size: 30px;
+      font-size: 32px;
       letter-spacing: -0.01em;
       color: var(--text-strong);
       line-height: 1.05;
@@ -592,7 +763,7 @@
 
     .page-subtitle {
       margin: 8px 0 0;
-      font-size: 14px;
+      font-size: var(--font-size-xs);
       color: var(--text-muted);
     }
 
@@ -610,7 +781,7 @@
     }
 
     .meta-copy {
-      font-size: 12px;
+      font-size: var(--font-size-xxs);
       color: var(--text-muted);
       letter-spacing: 0.02em;
       display: flex;
@@ -619,7 +790,7 @@
     }
 
     .meta-icon {
-      font-size: 16px;
+      font-size: var(--font-size-sm);
       color: var(--bch-stone);
     }
 
@@ -639,9 +810,10 @@
 
     .use-panel {
       display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 0;
+      flex-wrap: nowrap;
       margin-bottom: 22px;
+
     }
 
     .use-panel-card {
@@ -653,10 +825,6 @@
       flex: 2;
       min-width: 280px;
       border-top: 6px solid var(--bch-arbutus);
-    }
-
-    .use-panel-card--secondary {
-      border-top: 6px solid var(--bch-grass);
     }
 
     .use-limitations-body {
@@ -705,6 +873,38 @@
 
     .project-grid-wide {
       grid-column: span 3;
+    }
+
+    /* Titled sub-panels inside a card (Feeder / Customer Information, Distribution Planning Involvement) */
+    .sub-panel {
+      margin-top: 16px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sub-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--surface-sunken);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sub-panel-icon {
+      font-size: var(--font-size-lg);
+      color: var(--form-accent);
+    }
+
+    .sub-panel-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: var(--font-size-sm);
+      letter-spacing: 0.025em;
+      color: var(--bch-spruce);
+    }
+
+    .sub-panel-body {
+      padding: 16px;
     }
 
     .form-block-spaced {
@@ -765,11 +965,11 @@
     }
 
     .btn .material-symbols-sharp {
-      font-size: 18px;
+      font-size: var(--font-size-base);
     }
 
     .badge .material-symbols-sharp {
-      font-size: 16px;
+      font-size: var(--font-size-sm);
     }
 
     .page-header-logo {
@@ -781,7 +981,7 @@
 
     .footer-bar {
       margin-top: 18px;
-      font-size: 12px;
+      font-size: var(--font-size-xxs);
       color: var(--text-subtle);
       display: flex;
       align-items: center;
@@ -797,6 +997,17 @@
       display: none;
     }
 
+
+    /* Four columns are too narrow for the field labels here, so they would wrap and misalign the inputs */
+    @media screen and (max-width: 1080px) {
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-grid-wide {
+        grid-column: span 1;
+      }
+    }
 
     @media (max-width: 720px) {
       body {
@@ -928,7 +1139,7 @@
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 20px;
+      font-size: var(--font-size-lg);
       color: var(--text-subtle);
       pointer-events: none;
     }
@@ -943,7 +1154,7 @@
       flex-basis: 100%;
       margin: 0;
       text-align: right;
-      font-size: 12px;
+      font-size: var(--font-size-xxs);
       color: var(--text-muted);
     }
 
@@ -964,55 +1175,92 @@
       min-width: 220px;
     }
 
+    /* Toast: head (type icon, title in the icon's colour, close) + body (details, e.g. a list of missing fields) */
     .toast {
+      --toast-color: var(--bch-jay);
       display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 14px 18px;
-      border-left: 6px solid var(--bch-jay);
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 18px 14px;
+      border-left: 6px solid var(--toast-color);
       background: var(--status-info-surface);
-      font-size: 13.5px;
+      font-size: var(--font-size-xs);
       margin-bottom: 22px;
     }
 
     .toast.success {
-      border-color: var(--bch-hemlock);
+      --toast-color: var(--bch-hemlock);
       background: var(--status-success-surface);
     }
 
     .toast.error {
-      border-color: var(--bch-arbutus);
+      --toast-color: var(--color-error);
       background: var(--status-danger-surface);
     }
 
     .toast.warn {
-      border-color: var(--bch-quartz-deep);
+      /* Darker than the quartz border so the title text stays readable */
+      --toast-color: var(--text-warning);
+      border-left-color: var(--bch-quartz-deep);
       background: var(--status-warning-surface);
     }
 
-    .toast.warn .material-symbols-sharp {
-      color: var(--bch-quartz-deep);
+    .toast-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .toast.success .material-symbols-sharp {
-      color: var(--bch-hemlock);
+    .toast-icon {
+      flex: 0 0 auto;
+      font-size: var(--font-size-xl);
+      color: var(--toast-color);
     }
 
-    .toast.info .material-symbols-sharp {
-      color: var(--bch-jay);
+    .toast-title {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      font-size: var(--font-size-xs);
+      color: var(--toast-color);
     }
 
+    .toast-body {
+      padding-left: 32px;
+      color: var(--text-body);
+      line-height: 1.45;
+    }
 
+    .toast-body:empty {
+      display: none;
+    }
+
+    .toast-body p {
+      margin: 0;
+    }
+
+    .toast-body ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .toast-body li {
+      margin: 2px 0;
+    }
 
     .toast.hidden {
       display: none;
     }
 
-    .toast-text {
-      flex: 1;
+    .use-limitations-item a {
+      color: var(--action-primary);
+      font-weight: 600;
     }
 
+
     .toast-close {
+      flex: 0 0 auto;
+      display: inline-flex;
       border: 0;
       background: none;
       cursor: pointer;
@@ -1128,22 +1376,17 @@
         Unconfirmed: [
           ['remove_circle', 'This review and preliminary scope assessment ', { strong: 'does not reserve' }, ' circuit capacity.'],
           ['fact_check', 'Once load is confirmed, a ', { strong: 'Confirmed Load' }, ' DESRT request is required for detailed requirements.'],
+          ['link', 'For peak demand of the feeder at the target ISD, and technical limit, please go to ', { link: 'https://app.powerbi.com/groups/me/reports/9beef7a1-c0ac-4eb7-9bf1-c5c64db2ba74/ba5f1b05841bde0c3de6?ctid=8fbb85e8-0cbc-48c3-a2e9-528cef30ec27&experience=power-bi&bookmarkGuid=4ecfef23ea04224e27db', text: 'Feeder Load Forecast' }, '.'],
         ],
         Confirmed: [
           ['remove_circle', 'This review and preliminary scope assessment ', { strong: 'does not reserve' }, ' circuit capacity.'],
           ['event_repeat', 'This confirmed load form is valid for up to ', { strong: '18 months' }, '.'],
           ['fact_check', 'This form is intended for high level load assessment and not for use as baseline for design scope. Design scope might change during detailed design stage.'],
+          ['link', 'For peak demand of the feeder at the target ISD, and technical limit, please go to ', { link: 'https://app.powerbi.com/groups/me/reports/9beef7a1-c0ac-4eb7-9bf1-c5c64db2ba74/ba5f1b05841bde0c3de6?ctid=8fbb85e8-0cbc-48c3-a2e9-528cef30ec27&experience=power-bi&bookmarkGuid=4ecfef23ea04224e27db', text: 'Feeder Load Forecast' }, '.'],
         ],
       },
-      LIKELIHOOD_KEY: [
-        ['High', 'very likely to be required.'],
-        ['Medium', 'moderate chance of being required.'],
-        ['Low', 'unlikely, but not ruled out.'],
-        ['Required', 'confirmed for this project.'],
-      ],
-      LIKELIHOOD_OPTIONS: ['High likelihood', 'Medium likelihood', 'Low likelihood', 'Required'],
-      /** Estimated Peak Demand is flagged when above (Technical Limit − Feeder Peak Demand) × this margin. */
-      CAPACITY_MARGIN: 0.98,
+      /** Converts the Estimated Peak Demand from kW to kVA (kVA = kW ÷ power factor) before it is compared with the available capacity (Technical Limit − Feeder Peak Demand). */
+      POWER_FACTOR: 0.98,
       CUSTOMER_TYPES: ['Residential', 'Commercial', 'Industrial', 'Mixed Use', 'EV - Rural', 'EV - Urban', 'Other'],
       /** Demand Factor filled in when a Customer Type is chosen (it can still be edited). */
       DEMAND_FACTORS: {
@@ -1154,34 +1397,52 @@
         'EV - Rural': 0.5,
         'EV - Urban': 0.9,
       },
+      /** Sub-panels inside Project Details; a field joins one through its `group`. Ungrouped fields sit above them. */
+      PROJECT_GROUPS: [
+        { key: 'feeder', title: 'Feeder Information', icon: 'electrical_services' },
+        { key: 'customer', title: 'Customer Information', icon: 'person' },
+      ],
       /**
        * Project Details fields, in grid order. `kind`: desrt | text | number | select | date.
        * `unit` is shown at the right end of the input and appended to the value in the PDF.
+       * `required`: must be filled before the PDF can be created. `required` may be an object:
+       *   `message` replaces the label in the "Fill in:" list; `focus` is the field the cursor goes to
+       *   when this one is the first missing (a read-only field cannot be typed in).
        */
       PROJECT_FIELDS: [
         { id: 'desrt_id', label: 'DESRT Link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here' },
-        { id: 'project_name', label: 'Project Name', kind: 'text', icon: 'gite', placeholder: 'Project or customer name', wide: true },
-        { id: 'feeder', label: 'Feeder', kind: 'text', icon: 'cable', placeholder: 'e.g. CSQ 12F411' },
-        { id: 'feeder_peak_demand', label: 'Feeder Peak Demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0 },
-        { id: 'technical_limit', label: 'Technical Limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0 },
-        { id: 'demand', label: 'Customer CEC Load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0 },
-        { id: 'customer_type', label: 'Customer Type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES' },
-        { id: 'demand_factor', label: 'Demand Factor', kind: 'number', icon: 'percent', min: 0, max: 1, step: 0.01, placeholder: '0.00' },
-        { id: 'estimated_peak_demand', label: 'Estimated Peak Demand', kind: 'number', icon: 'calculate', unit: 'kW', readonly: true, hint: 'CEC Load × Demand Factor' },
-        { id: 'in_service_date', label: 'Target in-service date', kind: 'date' },
+        { id: 'project_name', label: 'Project Name', kind: 'text', icon: 'gite', placeholder: 'Project or customer name', wide: true, required: true },
+        { id: 'feeder', group: 'feeder', label: 'Feeder ID', kind: 'text', icon: 'tag', placeholder: 'e.g. CSQ 12F411', required: true },
+        { id: 'in_service_date', group: 'feeder', label: 'Target In-Service Date', kind: 'date', required: true },
+        { id: 'feeder_peak_demand', group: 'feeder', label: 'Peak Demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0, hint: 'Demand at the target in-service date', required: true },
+        { id: 'technical_limit', group: 'feeder', label: 'Technical Limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0, required: true },
+        { id: 'demand', group: 'customer', label: 'Customer CEC Load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0, required: true },
+        { id: 'customer_type', group: 'customer', label: 'Customer Type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES' },
+        { id: 'demand_factor', group: 'customer', label: 'Demand Factor', kind: 'number', icon: 'percent', min: 0, max: 1, step: 0.01, placeholder: '0.00' },
+        {
+          id: 'estimated_peak_demand', group: 'customer', label: 'Estimated Peak Demand', kind: 'number', icon: 'calculate', unit: 'kW', readonly: true, hint: 'CEC Load × Demand Factor',
+          required: { message: 'Estimated Peak Demand (set Customer Type or Demand Factor)', focus: 'demand_factor' }
+        },
       ],
+      /** `showWhen`: id of a PLANNING_PANEL switch; the row is shown, and included in the PDF, only while it is on. */
       REQUIREMENTS: [
         { key: 'lpd', name: 'Local Protection Device', sub: 'e.g. fuse, recloser, vista switch' },
-        { key: 'ftm', name: 'Feeder Topology Modifications', sub: 'e.g. new feeders, load transfers' },
         { key: 'scw', name: 'System Civil Works', sub: 'e.g. feeder ducts, maintenance holes' },
         { key: 'plm', name: 'Primary Line Modifications', sub: 'e.g. voltage regulators, reconductoring, 3-phasing' },
+        { key: 'ftm', name: 'Feeder Topology Modifications', sub: 'e.g. new feeders, load transfers', showWhen: 'feeder_topology_changes' },
       ],
-      /** Fields that must be filled before the PDF can be created: [id, label]. */
-      REQUIRED_FOR_PDF: [
-        ['project_name', 'Project name'],
-        ['completed_date', 'Completed date'],
-        ['completed_by', 'Completed by'],
-      ],
+      /**
+       * Yes/No switches, shown side by side. A "Yes", or an Estimated Peak Demand over the available
+       * capacity, shows the alert; `reason` is the line it adds.
+       */
+      PLANNING_PANEL: {
+        key: 'planning', title: 'Distribution Planning Involvement', icon: 'groups',
+        questions: [
+          { id: 'new_switchgear', text: 'Is a new switchgear required?', reason: 'A new switchgear is required.' },
+          { id: 'feeder_topology_changes', text: 'Are feeder level topology changes required?', reason: 'Feeder level topology changes are required.' },
+        ],
+        alertTitle: 'Send to Planning for Review',
+      },
       TOAST_ICON_TYPES: Object.freeze({ success: 'check_circle', error: 'error', warn: 'warning', info: 'info' }),
       DESRT_URL_MARK: 'designhub.bchydro.bc.ca/web/app/request',
       IMAGE_MAX_SIZE: 5 * 1024 * 1024, // 5 MiB per pasted image
@@ -1224,7 +1485,10 @@
     const CARD_INNER_WIDTH = PDF_CONTENT_WIDTH - 2 * CARD_PAD - 2 * PDF_LINE;
     /** Project Details grid: 4 columns like the screen. */
     const PROJECT_COL_WIDTH = (CARD_INNER_WIDTH - 3 * PDF_GAP) / 4;
-    /** Requirements grid: 1.1fr 2.35fr like the screen. */
+    /** Feeder / Customer Information sub-panels: same 4 columns, inside the sub-panel padding and borders. */
+    const SUB_PANEL_PAD = 8;
+    const SUB_PANEL_COL_WIDTH = (CARD_INNER_WIDTH - 2 * SUB_PANEL_PAD - 2 * PDF_LINE - 3 * PDF_GAP) / 4;
+    /** Requirements grid: 1fr 3fr like the screen. */
     const REQ_CELL_PAD = 8;
     const REQ_COL_WIDTHS = (() => {
       const free = CARD_INNER_WIDTH - 2 * 2 * REQ_CELL_PAD - 3 * PDF_LINE;
@@ -1247,6 +1511,10 @@
       sunken: '#f5f4f3',
       dangerSurface: '#fde8e1',
       link: '#0563C1',
+      jay: '#0074a4',
+      warning: '#A55D00',
+      warningSurface: '#FFF2DD',
+      warningBorder: '#FFB656',
     });
 
     const DURATION = 5000;
@@ -1463,14 +1731,24 @@
         return HtmlBuilder.el('span', { class: `material-symbols-sharp ${cls}`.trim(), 'aria-hidden': 'true', text: name });
       }
 
+      /** Creates a link that opens in a new tab, with bold link text. */
+      static extLink (href, text) {
+        const { el } = HtmlBuilder;
+        return el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, el('strong', { text }));
+      }
+
       /** Creates the text span used inside buttons. */
       static btnText (text) {
         return HtmlBuilder.el('span', { class: 'button-text', text });
       }
 
-      /** Turns [text | {strong}] parts into nodes. */
+      /** Turns [text | {strong} | {link, text}] parts into nodes. */
       static richText (parts) {
-        return parts.map(part => (typeof part === 'string' ? part : HtmlBuilder.el('strong', { class: 'use-limitations-strong', text: part.strong })));
+        return parts.map(part => {
+          if (typeof part === 'string') return part;
+          if (part.link) return HtmlBuilder.extLink(part.link, part.text);
+          return HtmlBuilder.el('strong', { class: 'use-limitations-strong', text: part.strong });
+        });
       }
 
       /** Creates a card with an icon header. */
@@ -1481,6 +1759,64 @@
           { class: cls, id },
           el('div', { class: 'card-head' }, HtmlBuilder.icon(icon, `card-head-icon ${iconCls}`), el('span', { class: 'card-head-title', text: title })),
           ...kids
+        );
+      }
+
+      /** Creates a bordered sub-panel with an icon and title bar around `body`. */
+      static subPanel ({ key, title, icon: iconName }, body) {
+        const { el, icon } = HtmlBuilder;
+        return el(
+          'div',
+          { class: 'sub-panel', id: `sub-${key}`, role: 'group', 'aria-labelledby': `sub-${key}-title` },
+          el('div', { class: 'sub-panel-head' }, icon(iconName, 'sub-panel-icon'), el('span', { class: 'sub-panel-title', id: `sub-${key}-title`, text: title })),
+          body
+        );
+      }
+
+      /** Wraps content that slides open and closed in CSS; toggle .is-open on the returned element. */
+      static collapsible (tag, attrs, ...kids) {
+        const { el } = HtmlBuilder;
+        return el(tag, { ...attrs, class: 'collapsible' }, el('div', { class: 'collapsible-clip' }, ...kids));
+      }
+
+      /** Creates the "Send to Planning for Review" alert, closed, with a line for each possible reason. */
+      static planningAlert ({ alertTitle, questions }) {
+        const { el, icon, collapsible } = HtmlBuilder;
+        // The status element itself is never hidden, so screen readers announce what opens inside it.
+        return el(
+          'div',
+          { class: 'planning-alert', id: 'planningAlert', role: 'status' },
+          collapsible(
+            'div',
+            null,
+            el(
+              'div',
+              { class: 'planning-alert-box' },
+              el(
+                'div',
+                { class: 'planning-alert-head' },
+                icon('warning', 'planning-alert-icon'),
+                el('span', { class: 'planning-alert-title', text: alertTitle })
+              ),
+              el(
+                'ul',
+                { class: 'planning-alert-reasons' },
+                ['peak_demand', ...questions.map(({ id }) => id)].map(id => collapsible('li', { 'data-reason': id }, el('div', { class: 'planning-alert-reason' })))
+              )
+            )
+          )
+        );
+      }
+
+      /** Creates a Yes/No question with a switch (a native checkbox, so it saves and resets like other fields). */
+      static switchField ({ id, text }) {
+        const { el } = HtmlBuilder;
+        return el(
+          'label',
+          { class: 'switch-field', for: id },
+          el('span', { class: 'switch-field-text', text }),
+          el('input', { type: 'checkbox', role: 'switch', id, name: id }),
+          el('span', { class: 'switch-field-state', 'aria-hidden': 'true' })
         );
       }
 
@@ -1628,14 +1964,6 @@
           card(
             { icon: 'notification_important', iconCls: 'card-head-icon--accent', title: 'Use & Limitations', cls: 'card use-panel-card use-panel-card--primary' },
             el('div', { id: 'useLimitationsBody' }, bodies)
-          ),
-          card(
-            { icon: 'asterisk', iconCls: 'card-head-icon--grass', title: 'Likelihood Key', cls: 'card use-panel-card use-panel-card--secondary' },
-            el(
-              'div',
-              { class: 'use-limitations-body' },
-              CONFIG.LIKELIHOOD_KEY.map(([term, text]) => el('div', null, el('strong', { class: 'use-limitations-strong', text: term }), ` — ${text}`))
-            )
           )
         );
       }
@@ -1644,58 +1972,61 @@
         const { el, icon } = HtmlBuilder;
         return el(
           'div',
-          { id: 'toast', class: 'toast hidden', role: 'status', 'aria-live': 'polite', 'data-no-print': true },
-          icon('info'),
-          el('div', { class: 'toast-text', id: 'toastText' }),
-          el('button', { type: 'button', class: 'toast-close', id: 'toastClose', 'aria-label': 'Dismiss' }, icon('close'))
+          { id: 'toast', class: 'toast hidden', role: 'status', 'aria-live': 'polite', 'aria-labelledby': 'toastTitle', 'data-no-print': true },
+          el(
+            'div',
+            { class: 'toast-head' },
+            icon('info', 'toast-icon'),
+            el('div', { class: 'toast-title', id: 'toastTitle' }),
+            el('button', { type: 'button', class: 'toast-close', id: 'toastClose', 'aria-label': 'Dismiss' }, icon('close'))
+          ),
+          el('div', { class: 'toast-body', id: 'toastBody' })
         );
       }
 
       buildProjectCard () {
-        const { el, card } = HtmlBuilder;
+        const { el, card, subPanel, switchField } = HtmlBuilder;
+        const { PLANNING_PANEL: planning } = CONFIG;
+        const fieldsIn = group => CONFIG.PROJECT_FIELDS.filter(def => (def.group ?? null) === group).map(HtmlBuilder.projectField);
         return card(
           { icon: 'description', title: 'Project Details', id: 'card-project' },
           el(
             'div',
             { class: 'card-body' },
-            el('div', { class: 'project-grid' }, CONFIG.PROJECT_FIELDS.map(HtmlBuilder.projectField)),
-            el(
+            el('div', { class: 'project-grid' }, fieldsIn(null)),
+            CONFIG.PROJECT_GROUPS.map(group => subPanel(group, el('div', { class: 'project-grid sub-panel-body' }, fieldsIn(group.key)))),
+            subPanel(planning, el(
               'div',
-              { class: 'form-block-spaced' },
-              el('label', { class: 'field-label', for: 'details_assumptions_editor', text: 'Project details / assumptions' }),
-              HtmlBuilder.richField('details_assumptions', 'Feeder, planning limit, customer CEC load, key assumptions…')
-            )
+              { class: 'sub-panel-body' },
+              el('div', { class: 'switch-row' }, planning.questions.map(switchField)),
+              HtmlBuilder.planningAlert(planning)
+            ))
           )
         );
       }
 
       buildRequirementsCard () {
-        const { el, card, richField } = HtmlBuilder;
-        const rows = CONFIG.REQUIREMENTS.map(({ key, name, sub }, i) =>
-          el(
+        const { el, card, richField, collapsible } = HtmlBuilder;
+        const rows = CONFIG.REQUIREMENTS.map(({ key, name, sub, showWhen }) => {
+          const row = el(
             'div',
-            { class: `req-row${i % 2 ? ' alt' : ''}`, 'data-req': key },
+            { class: 'req-row', 'data-req': key },
             el(
               'div',
               { class: 'req-cell' },
               el('div', { class: 'req-name', text: name }),
-              el('div', { class: 'req-sub', text: sub }),
-              el(
-                'select',
-                { class: 'field-select', id: `likelihood_${key}`, name: `likelihood_${key}`, 'aria-label': `Likelihood — ${name}` },
-                el('option', { value: '', text: '— Select —' }),
-                CONFIG.LIKELIHOOD_OPTIONS.map(text => el('option', { text }))
-              )
+              el('div', { class: 'req-sub', text: sub })
             ),
             el('div', { class: 'req-cell' }, richField(`scope_${key}`, 'Describe potential scope, notes or dependencies…', { editorCls: 'req-textarea', label: `Potential scope, notes or dependencies — ${name}` }))
-          )
-        );
+          );
+          return showWhen ? collapsible('div', null, row) : row;
+        });
         return card(
           { icon: 'checklist', title: 'High-Level Requirements Assessment', id: 'card-req' },
           el(
             'div',
             { class: 'req-card-body' },
-            el('p', { class: 'req-intro' }, 'Rate the likelihood of each requirement and outline potential scope. This assessment ', el('strong', { text: 'does not reserve circuit capacity.' })),
+            el('p', { class: 'req-intro' }, 'Outline the potential scope of each requirement. This assessment ', el('strong', { text: 'does not reserve circuit capacity.' })),
             el(
               'div',
               { class: 'req-grid' },
@@ -1828,22 +2159,35 @@
     /** Shows short messages in the notice banner and hides them after a delay. */
     class Toast {
       #el;
-      #text;
+      #icon;
+      #title;
+      #body;
       #timer = null;
 
-      constructor(el, textEl) {
+      constructor(el) {
         this.#el = el;
-        this.#text = textEl;
-        getById('toastClose')?.addEventListener('click', () => this.hide());
+        this.#icon = el?.querySelector('.toast-icon');
+        this.#title = el?.querySelector('.toast-title');
+        this.#body = el?.querySelector('.toast-body');
+        el?.querySelector('.toast-close')?.addEventListener('click', () => this.hide());
       }
 
-      /** Shows a message (trusted markup only). Errors stay until dismissed. */
-      show (msg, type = 'info', duration = type === 'error' ? 0 : DURATION) {
-        if (!this.#el || !this.#text) return;
-        this.#text.innerHTML = msg;
+      /**
+       * Shows a toast. Text is set as text, never as markup. Errors stay until dismissed.
+       * @param {{ title: string, body?: string, items?: string[], type?: 'info'|'success'|'warn'|'error', duration?: number }} opts
+       *   title: the head line; body: a sentence of detail; items: a bulleted list below it.
+       */
+      show ({ title, body = '', items = [], type = 'info', duration = type === 'error' ? 0 : DURATION }) {
+        if (!this.#el || !this.#title || !this.#body) return;
+        const { el } = HtmlBuilder;
         this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
         this.#el.classList.add(type);
-        this.#el.querySelector('.material-symbols-sharp').textContent = CONFIG.TOAST_ICON_TYPES[type];
+        if (this.#icon) this.#icon.textContent = CONFIG.TOAST_ICON_TYPES[type];
+        this.#title.textContent = title;
+        this.#body.replaceChildren(
+          body ? el('p', { text: body }) : '',
+          items.length ? el('ul', null, items.map(text => el('li', { text }))) : ''
+        );
         this.#el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
         clearTimeout(this.#timer);
         if (duration > 0) this.#timer = setTimeout(() => this.hide(), duration);
@@ -1925,13 +2269,14 @@
           desrtEditor: getById('desrt_id_editor'),
           exportPdf: getById('exportPdfBtn'),
         };
-        this.#toast = new Toast(getById('toast'), getById('toastText'));
+        this.#toast = new Toast(getById('toast'));
         this.#attachEventListeners();
         this.restoreEditors();
         this.setStage(this.elements.stageInput?.value || STAGES[0]);
         this.refreshEmptyDates();
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
+        this.updateRequirementRows();
         this.equalizeAllRows();
         // Prefetch so the first export does not wait for pdfmake + fonts; errors retry at export.
         loadPdfMake().catch(() => { });
@@ -1956,6 +2301,10 @@
         getById('resetFormBtn')?.addEventListener('click', () => this.resetForm());
         getById('customer_type')?.addEventListener('change', e => this.applyDemandFactor(e.target.value));
         ['demand', 'demand_factor', 'technical_limit', 'feeder_peak_demand'].forEach(id => getById(id)?.addEventListener('input', () => this.updateEstimatedPeakDemand()));
+        CONFIG.PLANNING_PANEL.questions.forEach(({ id }) => getById(id)?.addEventListener('change', () => {
+          this.updatePlanningAlert();
+          this.updateRequirementRows();
+        }));
         getById('exportPdfBtn')?.addEventListener('click', () => this.exportPdf());
         getById('saveSnapshotBtn')?.addEventListener('click', () => this.saveSnapshot());
         this.form.addEventListener('submit', e => e.preventDefault());
@@ -2028,18 +2377,67 @@
         const factor = getById('demand_factor')?.value;
         const product = Number(load) * Number(factor);
         output.value = load !== '' && factor !== '' && Number.isFinite(product) ? String(Math.round(product * 100) / 100) : '';
+        // Set by script, so the form's input listener never clears its "missing" mark.
+        if (output.value) output.classList.remove('is-invalid');
         const status = this.capacityStatus();
         output.classList.toggle('capacity-over', status?.over === true);
         output.classList.toggle('capacity-within', status?.over === false);
         output.title = status
-          ? `${status.over ? 'Exceeds' : 'Within'} available capacity: (Technical Limit − Feeder Peak Demand) × ${CONFIG.CAPACITY_MARGIN} = ${status.limit}`
+          ? `${status.estimateKva} kVA at ${CONFIG.POWER_FACTOR} power factor. ${status.over ? 'Exceeds' : 'Within'} available capacity: Technical Limit − Feeder Peak Demand = ${status.limit} kVA`
           : '';
+        this.updatePlanningAlert();
+      }
+
+      /** Reasons this request needs a Distribution Planning review; empty when it does not. */
+      planningReasons () {
+        const reasons = CONFIG.PLANNING_PANEL.questions.filter(({ id }) => getById(id)?.checked).map(({ id, reason }) => ({ id, text: reason }));
+        const status = this.capacityStatus();
+        if (status?.over) {
+          const num = n => n.toLocaleString('en-CA');
+          reasons.unshift({
+            id: 'peak_demand',
+            text: `Estimated Peak Demand of ${num(status.estimate)} kW (${num(status.estimateKva)} kVA at ${CONFIG.POWER_FACTOR} power factor) exceeds the available feeder capacity of ${num(status.limit)} kVA: ` +
+              `Technical Limit ${num(status.techLimit)} − Feeder Peak Demand ${num(status.feederPeak)}.`,
+          });
+        }
+        return reasons;
+      }
+
+      /** Requirements that apply: those without a `showWhen` switch, or whose switch is on. */
+      get #activeRequirements () {
+        return CONFIG.REQUIREMENTS.filter(({ showWhen }) => !showWhen || getById(showWhen)?.checked);
+      }
+
+      /** Opens only the requirement rows that apply (CSS animates them) and re-stripes them. A closed row keeps its text. */
+      updateRequirementRows () {
+        const keys = this.#activeRequirements.map(({ key }) => key);
+        queryAll('.req-row', this.form).forEach(row => {
+          const i = keys.indexOf(row.dataset.req);
+          row.closest('.collapsible')?.classList.toggle('is-open', i >= 0);
+          // A closing row keeps its shade until it is gone.
+          if (i >= 0) row.classList.toggle('alt', i % 2 === 1);
+        });
+      }
+
+      /** Opens or closes the "Send to Planning for Review" alert and its reasons (CSS animates them). */
+      updatePlanningAlert () {
+        const alert = getById('planningAlert');
+        if (!alert) return;
+        const reasons = this.planningReasons();
+        queryAll('[data-reason]', alert).forEach(item => {
+          const reason = reasons.find(({ id }) => id === item.dataset.reason);
+          const line = item.querySelector('.planning-alert-reason');
+          // Only written when it changes, so it is not announced again on every keystroke.
+          if (reason && line.textContent !== reason.text) line.textContent = reason.text;
+          item.classList.toggle('is-open', Boolean(reason));
+        });
+        alert.querySelector('.collapsible').classList.toggle('is-open', reasons.length > 0);
       }
 
       /**
-       * Compares Estimated Peak Demand with the available capacity,
-       * (Technical Limit − Feeder Peak Demand) × CONFIG.CAPACITY_MARGIN.
-       * @returns {{over: boolean, limit: number}|null} null until all three values are present.
+       * Compares Estimated Peak Demand, converted to kVA with CONFIG.POWER_FACTOR, with the available capacity,
+       * Technical Limit − Feeder Peak Demand.
+       * @returns {{over: boolean, limit: number, estimate: number, estimateKva: number, techLimit: number, feederPeak: number}|null} null until all three values are present.
        */
       capacityStatus () {
         const read = id => {
@@ -2050,8 +2448,9 @@
         const techLimit = read('technical_limit');
         const feederPeak = read('feeder_peak_demand');
         if ([estimate, techLimit, feederPeak].some(v => v == null || !Number.isFinite(v))) return null;
-        const limit = Math.round((techLimit - feederPeak) * CONFIG.CAPACITY_MARGIN * 100) / 100;
-        return { over: estimate > limit, limit };
+        const limit = Math.round((techLimit - feederPeak) * 100) / 100;
+        const estimateKva = Math.round((estimate / CONFIG.POWER_FACTOR) * 100) / 100;
+        return { over: estimateKva > limit, limit, estimate, estimateKva, techLimit, feederPeak };
       }
 
       /** Demand Factor is read-only while a listed Customer Type sets it (kept in step after a draft opens or a reset). */
@@ -2116,7 +2515,7 @@
         if (file) {
           e.preventDefault();
           if (file.size > CONFIG.IMAGE_MAX_SIZE) {
-            this.showToast('Image is larger than 5 MB. Paste a smaller screenshot.', 'warn');
+            this.showToast({ type: 'warn', title: 'Image too large', body: 'The image is larger than 5 MB. Paste a smaller screenshot.' });
             return;
           }
           const src = await readBlobAsDataUrl(file);
@@ -2192,8 +2591,9 @@
 
       /* ---------- notices ---------- */
 
-      showToast (msg, type, duration) {
-        this.#toast.show(msg, type, duration);
+      /** @param {{ title: string, body?: string, items?: string[], type?: string, duration?: number }} opts See Toast.show. */
+      showToast (opts) {
+        this.#toast.show(opts);
       }
 
       /* ---------- reset ---------- */
@@ -2213,6 +2613,9 @@
           if (control.tagName === 'SELECT') {
             [...control.options].forEach(o => (o.defaultSelected = false));
             control.selectedIndex = 0;
+          } else if (control.type === 'checkbox') {
+            control.defaultChecked = false;
+            control.checked = false;
           } else {
             control.defaultValue = '';
             control.value = '';
@@ -2230,7 +2633,8 @@
         this.refreshEmptyDates();
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
-        this.showToast('Form reset', 'success');
+        this.updateRequirementRows();
+        this.showToast({ type: 'success', title: 'Form reset', body: 'All fields have been cleared.' });
       }
 
       /* ---------- data ---------- */
@@ -2247,14 +2651,28 @@
       // PDF export
       // ============================================================
 
-      /** Checks that the fields in CONFIG.REQUIRED_FOR_PDF are filled; marks and lists the missing ones. */
+      /**
+       * Checks that the required fields are filled; marks and lists the missing ones.
+       * Required = PROJECT_FIELDS marked `required`, then the two Sign-off fields (not part of PROJECT_FIELDS).
+       */
       pdfValidation () {
-        const missing = CONFIG.REQUIRED_FOR_PDF.filter(([id]) => !getById(id)?.value?.trim());
+        const required = [
+          ...CONFIG.PROJECT_FIELDS.filter(def => def.required).map(def => [def.id, def.required.message ?? def.label, def.required.focus]),
+          ['completed_date', 'Completed date'],
+          ['completed_by', 'Completed by'],
+        ];
+        const missing = required.filter(([id]) => !getById(id)?.value?.trim());
         queryAll('.is-invalid', this.form).forEach(n => n.classList.remove('is-invalid'));
         if (!missing.length) return true;
         missing.forEach(([id]) => getById(id)?.classList.add('is-invalid'));
-        getById(missing[0][0])?.focus();
-        this.showToast(`<b>The PDF can't be created yet.</b> Fill in: ${missing.map(([, label]) => label).join(', ')}.`, 'warn');
+        const [firstId, , focusId] = missing[0];
+        getById(focusId || firstId)?.focus();
+        this.showToast({
+          type: 'warn',
+          title: "The PDF can't be created yet",
+          body: `Fill in ${missing.length === 1 ? 'this required field' : `these ${missing.length} required fields`}:`,
+          items: missing.map(([, label]) => label),
+        });
         return false;
       }
 
@@ -2337,15 +2755,16 @@
           const ts = new Date().toLocaleDateString('en-CA');
           const pdfBytes = await window.pdfMake.createPdf(definition).getBuffer();
           const finalBytes = await this.#addSignatureFields(pdfBytes);
-          downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), `${title}_${this.stage}_Load_Requirements_${ts}.pdf`);
-          this.showToast('PDF saved successfully', 'success');
+          const pdfName = `${title}_${this.stage}_Load_Requirements_${ts}.pdf`;
+          downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), pdfName);
+          this.showToast({ type: 'success', title: 'PDF saved', body: `Saved as ${pdfName}.` });
         } catch (error) {
           console.error('PDF export failed:', error);
           const message =
             error instanceof Error && /screenshot|image|PDF signature fields/.test(error.message)
               ? error.message
-              : 'Could not create the PDF. Please try again.';
-          this.showToast(message, 'error');
+              : 'Something went wrong while building the PDF. Please try again.';
+          this.showToast({ type: 'error', title: "Couldn't create the PDF", body: message });
         } finally {
           button.disabled = false;
           if (buttonText) buttonText.textContent = originalText;
@@ -2535,11 +2954,10 @@
       async #collectPdfData () {
         const value = id => getById(id)?.value?.trim() || '';
         const requirements = [];
-        for (const { key, name, sub } of CONFIG.REQUIREMENTS) {
+        for (const { key, name, sub } of this.#activeRequirements) {
           requirements.push({
             name,
             sub,
-            likelihood: value(`likelihood_${key}`),
             scope: await this.#richContent(`scope_${key}`, `${name} scope`, boxContentWidth(REQ_COL_WIDTHS[1])),
           });
         }
@@ -2548,8 +2966,9 @@
           stage: this.stage,
           projectName: value('project_name'),
           fields: CONFIG.PROJECT_FIELDS.map(def => ({ def, ...this.#fieldValue(def) })),
-          assumptions: await this.#richContent('details_assumptions', 'Project details', fullWidth),
           requirements,
+          planning: CONFIG.PLANNING_PANEL.questions.map(({ id, text }) => ({ question: text, answer: getById(id)?.checked ? 'Yes' : 'No' })),
+          planningReasons: this.planningReasons().map(({ text }) => text),
           additional: await this.#richContent('additional_requirements', 'Additional requirements', fullWidth),
           signOff: {
             date: value('completed_date'),
@@ -2620,6 +3039,7 @@
             pageSubtitle: { fontSize: PDF_FONT_SIZES.sm, color: PDF_COLORS.muted, margin: [0, 4, 0, 0] },
             meta: { fontSize: PDF_FONT_SIZES.xs, color: PDF_COLORS.muted },
             cardTitle: { fontSize: 11, bold: true, color: PDF_COLORS.spruce, characterSpacing: 0.2 },
+            subPanelTitle: { fontSize: PDF_FONT_SIZES.base, bold: true, color: PDF_COLORS.spruce, characterSpacing: 0.2 },
             fieldLabel: { fontSize: PDF_FONT_SIZES.xs, bold: true, color: PDF_COLORS.strong, characterSpacing: 0.5, margin: [0, 0, 0, 3] },
             fieldValue: { fontSize: PDF_FONT_SIZES.base, color: PDF_COLORS.strong },
             fieldUnit: { fontSize: PDF_FONT_SIZES.sm, color: PDF_COLORS.subtle },
@@ -2805,9 +3225,13 @@
         };
       }
 
-      /** Use & Limitations card (orange top border), full width. The Likelihood Key is not reproduced in the PDF. */
+      /** Use & Limitations card (orange top border), full width. */
       #buildUsePanel (stage) {
-        const runs = parts => parts.map(part => (typeof part === 'string' ? { text: part } : { text: part.strong, bold: true, color: PDF_COLORS.strong }));
+        const runs = parts => parts.map(part => {
+          if (typeof part === 'string') return { text: part };
+          if (part.link) return { text: part.text, link: part.link, bold: true, color: PDF_COLORS.link, decoration: 'underline' };
+          return { text: part.strong, bold: true, color: PDF_COLORS.strong };
+        });
         const items = CONFIG.USE_LIMITATIONS[stage].map(([, ...parts]) => ({
           columns: [
             { width: 10, text: '•', color: PDF_COLORS.arbutus, bold: true, fontSize: 11, lineHeight: 0.9 },
@@ -2818,12 +3242,12 @@
         return this.#card({ title: 'Use & Limitations', accent: PDF_COLORS.arbutus, body: items });
       }
 
-      /** Project Details card: the 4-column field grid (Project name spans 3), then the assumptions box. */
-      #buildProjectCard (data) {
+      /** Lays field boxes out in rows of 4 columns (a wide field spans 3), like the screen grid. */
+      #fieldRows (fields, colWidth) {
         const rows = [];
         let row = [];
         let used = 0;
-        for (const { def, text, link, bold, color } of data.fields) {
+        for (const { def, text, link, bold, color } of fields) {
           const span = def.wide ? 3 : 1;
           if (used + span > 4) {
             rows.push(row);
@@ -2831,22 +3255,84 @@
             used = 0;
           }
           row.push({
-            width: span * PROJECT_COL_WIDTH + (span - 1) * PDF_GAP,
+            width: span * colWidth + (span - 1) * PDF_GAP,
             ...this.#fieldBox({ label: def.label, text, link, bold, color, unit: def.unit, alignRight: def.kind === 'number', hint: def.hint }),
           });
           used += span;
         }
         if (row.length) rows.push(row);
+        return rows.map((columns, i) => ({ columns, columnGap: PDF_GAP, margin: [0, 0, 0, i === rows.length - 1 ? 0 : 8] }));
+      }
+
+      /** Bordered sub-panel with a shaded title bar, like Feeder / Customer Information on screen. */
+      #subPanel (title, body) {
+        return {
+          table: { widths: ['*'], body: [[{ text: title, style: 'subPanelTitle' }], [{ stack: body }]] },
+          layout: {
+            hLineWidth: () => PDF_LINE,
+            hLineColor: () => PDF_COLORS.borderSubtle,
+            vLineWidth: () => PDF_LINE,
+            vLineColor: () => PDF_COLORS.borderSubtle,
+            paddingLeft: () => SUB_PANEL_PAD,
+            paddingRight: () => SUB_PANEL_PAD,
+            paddingTop: i => (i === 0 ? 5 : SUB_PANEL_PAD),
+            paddingBottom: i => (i === 0 ? 5 : SUB_PANEL_PAD),
+            fillColor: i => (i === 0 ? PDF_COLORS.sunken : null),
+          },
+          margin: [0, 0, 0, 8],
+        };
+      }
+
+      /** "Send to Planning for Review" alert: shaded box with a left accent bar, like the screen. */
+      #planningAlert (reasons) {
+        return {
+          table: {
+            widths: ['*'],
+            body: [[{
+              stack: [
+                { text: CONFIG.PLANNING_PANEL.alertTitle, style: 'subPanelTitle', color: PDF_COLORS.warning },
+                { ul: reasons, style: 'body', color: PDF_COLORS.strong, margin: [0, 3, 0, 0] },
+              ],
+            }]],
+          },
+          layout: {
+            hLineWidth: () => 0,
+            vLineWidth: i => (i === 0 ? 3 : 0),
+            vLineColor: () => PDF_COLORS.warningBorder,
+            paddingLeft: () => 8,
+            paddingRight: () => 8,
+            paddingTop: () => 6,
+            paddingBottom: () => 6,
+            fillColor: () => PDF_COLORS.warningSurface,
+          },
+          margin: [0, 8, 0, 0],
+        };
+      }
+
+      /** Project Details card: ungrouped fields (DESRT, Project name), then the sub-panels (Distribution Planning last). */
+      #buildProjectCard (data) {
+        const fieldsIn = group => data.fields.filter(({ def }) => (def.group ?? null) === group);
         return this.#card({
           title: 'Project Details',
           body: [
-            ...rows.map(columns => ({ columns, columnGap: PDF_GAP, margin: [0, 0, 0, 8] })),
-            this.#richBox('Project details / assumptions', data.assumptions),
+            ...this.#fieldRows(fieldsIn(null), PROJECT_COL_WIDTH).map(row => ({ ...row, margin: [0, 0, 0, 8] })),
+            ...CONFIG.PROJECT_GROUPS.map(({ key, title }) => this.#subPanel(title, this.#fieldRows(fieldsIn(key), SUB_PANEL_COL_WIDTH))),
+            this.#subPanel(CONFIG.PLANNING_PANEL.title, [
+              {
+                columns: data.planning.map(({ question, answer }) => ({
+                  text: [`${question} `, { text: answer, bold: true, color: answer === 'Yes' ? PDF_COLORS.jay : PDF_COLORS.muted }],
+                  style: 'body',
+                  width: 'auto',
+                })),
+                columnGap: 24,
+              },
+              ...(data.planningReasons.length ? [this.#planningAlert(data.planningReasons)] : []),
+            ]),
           ],
         });
       }
 
-      /** Requirements card: intro, the 2-column grid (likelihood under each requirement), additional box. */
+      /** Requirements card: intro, the 2-column grid (requirement | potential scope), additional box. */
       #buildRequirementsCard (data) {
         const header = ['REQUIREMENT', 'POTENTIAL SCOPE, NOTES OR DEPENDENCIES'].map(text => ({ text, style: 'gridHeader' }));
         const rows = data.requirements.map(req => {
@@ -2855,10 +3341,6 @@
               stack: [
                 { text: req.name, style: 'reqName' },
                 { text: req.sub, style: 'reqSub' },
-                {
-                  table: { widths: ['*'], body: [[req.likelihood ? { text: req.likelihood, style: 'fieldValue' } : { text: 'Not rated', style: 'fieldValue', color: PDF_COLORS.subtle, italics: true }]] },
-                  layout: this.#boxLayout(),
-                },
               ],
             },
             this.#richBox(null, req.scope),
@@ -2868,7 +3350,7 @@
           title: 'High-Level Requirements Assessment',
           body: [
             {
-              text: ['Rate the likelihood of each requirement and outline potential scope. This assessment ', { text: 'does not reserve circuit capacity.', bold: true, color: PDF_COLORS.strong }],
+              text: ['Outline the potential scope of each requirement. This assessment ', { text: 'does not reserve circuit capacity.', bold: true, color: PDF_COLORS.strong }],
               style: 'body',
               margin: [0, 0, 0, 8],
             },
@@ -2962,6 +3444,11 @@
             formState[key] = { value: live.value, selectedIndex: live.selectedIndex };
             continue;
           }
+          if (live.type === 'checkbox') {
+            el.toggleAttribute('checked', live.checked);
+            formState[key] = live.checked;
+            continue;
+          }
           el.setAttribute('value', live.value);
           formState[key] = live.value;
         }
@@ -3008,7 +3495,7 @@
           filename = `${safeFileBase(value.replace(/\.html?$/i, ''), { underscores: true, fallback })}.html`;
         }
         downloadBlob(blob, filename);
-        this.showToast('Snapshot saved', 'success');
+        this.showToast({ type: 'success', title: 'Draft saved', body: `Saved as ${filename}. Open it in your browser to continue later.` });
       }
     }
 

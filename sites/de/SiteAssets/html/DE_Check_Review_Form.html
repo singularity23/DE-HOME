@@ -1095,19 +1095,15 @@
       color: var(--color-info);
     }
 
+    /* Always in the row, empty until a notice opens. The margin cancels the row gap it would add. */
     .row-notice-stack {
       flex-basis: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-sm);
-      margin: var(--gap-sm) 0 0;
-      opacity: 1;
-      transform: scale(1);
-      transition: opacity .3s ease in, transform .3s ease in, display .3s allow-discrete;
-
+      min-width: 0;
+      margin-top: calc(-1 * var(--gap-sm));
     }
 
     .row-notice-stack .notice {
+      margin: var(--space-12) var(--space-inset-x) var(--space-inset-y);
       border-width: 1px;
     }
 
@@ -1263,24 +1259,68 @@
       padding: var(--space-8) var(--space-16);
       font-size: var(--font-size-xs);
       align-items: start;
-      transition: opacity .3s ease, transform .3s ease, display .3s allow-discrete;
-      opacity: 1;
-      transform: scale(1);
       border-width: 2pt;
       border-style: solid;
     }
 
-    .notice:first-of-type {
-      margin: var(--space-inset-y) var(--space-inset-x) var(--space-cell-y) var(--space-inset-x);
+    #globalNotice,
+    #draftNotice {
+      margin-bottom: var(--gap-lg);
     }
 
-    .notice:last-of-type {
-      margin: var(--space-cell-y) var(--space-inset-x) var(--space-inset-y) var(--space-inset-x);
+    /* Slides and fades open when .is-open is added (grid-template-rows 0fr -> 1fr). Closed content is
+       visibility: hidden, so it can't be focused or read. The clip must stay free of padding and
+       borders, which would keep it from closing fully. Same pattern as Load_Requirements_Form.html. */
+    .collapsible {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
     }
 
-    #main>#globalNotice.notice,
-    #main>#draftNotice.notice {
-      margin: 0 0 var(--gap-lg) 0;
+    .collapsible.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      /* Visible at once when opening, so a button inside can take focus */
+      transition-duration: 0.3s, 0.3s, 0s;
+    }
+
+    .collapsible-clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* A new message in an open banner: the box glides to its new height and colour (Toast sets the
+       heights), and the message fades in. */
+    #globalNoticeText {
+      transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .is-open #globalNotice {
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .notice-message {
+      transition: opacity 0.3s ease;
+    }
+
+    @starting-style {
+      .notice-message {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .collapsible,
+      #globalNoticeText,
+      .is-open #globalNotice,
+      .notice-message {
+        transition: none;
+      }
     }
 
     #draftNotice {
@@ -1544,21 +1584,6 @@
       gap: var(--gap-md);
       font-size: var(--font-size-sm);
       align-items: center;
-    }
-
-    @starting-style {
-
-      .notice:not(.hidden),
-      .row-notice-stack:not(.hidden) {
-        opacity: 0;
-        transform: scale(0);
-      }
-
-      .notice,
-      .row-notice-stack {
-        opacity: 1;
-        transform: scale(1);
-      }
     }
 
     @media (max-width: 580px) {
@@ -2940,6 +2965,16 @@
       }
 
       /**
+       * Wraps content that slides open and closed in CSS. Starts closed; use openCollapsible() / closeCollapsible().
+       * @param {...Node} kids Content.
+       * @returns {HTMLDivElement}
+       */
+      static collapsible (...kids) {
+        const { el } = HtmlBuilder;
+        return el('div', { class: 'collapsible' }, el('div', { class: 'collapsible-clip' }, ...kids));
+      }
+
+      /**
        * Creates the text span used inside buttons.
        * @param {string} text Button label.
        * @returns {HTMLSpanElement}
@@ -3742,11 +3777,11 @@
       }
 
       /**
-       * Builds Section 3 (Check): rows, "No" notice, comments, addressed question, checker signature.
+       * Builds Section 3 (Check): rows, comments, addressed question, checker signature.
        * @returns {HTMLDivElement}
        */
       buildCheckCard () {
-        const { el, icon, bold } = HtmlBuilder;
+        const { el } = HtmlBuilder;
         return this.card(
           { id: 'card-ch', prefix: 'ch', hidden: true },
           this.secHead({
@@ -3765,19 +3800,6 @@
             'ch',
             false,
             el('div', { id: 'ch-rows', 'data-section': 'ch' }),
-            el(
-              'div',
-              { class: 'notice warn hidden', id: 'chNotice', role: 'alert', 'aria-live': 'polite' },
-              icon('warning'),
-              el(
-                'span',
-                null,
-                bold('Attention:'),
-                ' A "No" answer requires your ',
-                bold('Team Lead'),
-                ' to complete a Peer Review for acceptance.'
-              )
-            ),
             this.commentsGrid(
               'commentsGrid',
               { cellId: 'commentsCell1', base: 'checkerComments' },
@@ -3974,25 +3996,32 @@
        * @returns {HTMLDivElement}
        */
       buildGlobalNotice () {
-        const { el, icon } = HtmlBuilder;
+        const { el, icon, collapsible } = HtmlBuilder;
+        // The status element itself is never hidden, so screen readers announce what opens inside it.
         return el(
           'div',
-          { class: 'notice info hidden', id: 'globalNotice', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' },
-          icon('info'),
-          el('div', { id: 'globalNoticeText' }),
-          el(
-            'div',
-            { class: 'notice-actions' },
+          { id: 'globalNoticeSlot', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' },
+          collapsible(
             el(
-              'button',
-              {
-                class: 'notice-close',
-                type: 'button',
-                'aria-label': 'Dismiss notice',
-                id: 'dismissNoticeBtn',
-                'data-testid': 'dismiss-notice',
-              },
-              icon('cancel')
+              'div',
+              { class: 'notice info', id: 'globalNotice' },
+              icon('info'),
+              el('div', { id: 'globalNoticeText' }),
+              el(
+                'div',
+                { class: 'notice-actions' },
+                el(
+                  'button',
+                  {
+                    class: 'notice-close',
+                    type: 'button',
+                    'aria-label': 'Dismiss notice',
+                    id: 'dismissNoticeBtn',
+                    'data-testid': 'dismiss-notice',
+                  },
+                  icon('cancel')
+                )
+              )
             )
           )
         );
@@ -4160,19 +4189,51 @@
     // 5. Toast (global notice)
     // ============================================================
 
+    /**
+     * Opens a .collapsible. CSS does the animation.
+     * @param {HTMLElement} node
+     * @returns {void}
+     */
+    function openCollapsible (node) {
+      void node.offsetHeight; // lay out the closed state first, so a newly added element animates too
+      node.classList.add('is-open');
+    }
+
+    /**
+     * Closes a .collapsible, then calls `done` unless it was opened again meanwhile.
+     * @param {HTMLElement} node
+     * @param {() => void} [done] Runs when closed (at once if nothing animates, e.g. reduced motion).
+     * @returns {void}
+     */
+    function closeCollapsible (node, done) {
+      node.classList.remove('is-open');
+      if (!done) return;
+      Promise.allSettled(node.getAnimations().map(a => a.finished)).then(() => {
+        if (!node.classList.contains('is-open')) done();
+      });
+    }
+
     /** Shows short messages in the global notice banner and hides them after a delay. */
     class Toast {
+      /** Status element that is moved around the page; holds the collapsible panel. */
       #el;
+      #panel;
+      #notice;
       #text;
+      #message = '';
       #timer = null;
       #lastTrigger = null;
+      /** Id of the running #follow loop; changing it stops the loop. */
+      #followId = 0;
 
       /**
-       * @param {HTMLElement|null} el Notice container.
+       * @param {HTMLElement|null} noticeEl Notice box.
        * @param {HTMLElement|null} textEl Element that receives the message.
        */
-      constructor(el, textEl) {
-        this.#el = el;
+      constructor(noticeEl, textEl) {
+        this.#notice = noticeEl;
+        this.#panel = noticeEl?.closest('.collapsible') ?? null;
+        this.#el = this.#panel?.parentElement ?? null;
         this.#text = textEl;
         // Remember the last control the user interacted with, so the notice can appear next to it.
         const track = (e) => {
@@ -4196,18 +4257,65 @@
         // Keep the control the user acted on still on screen while the notice appears (no layout shift).
         const anchor = this.#lastTrigger?.isConnected ? this.#lastTrigger : document.activeElement;
         const anchorTop = anchor instanceof Element && anchor !== document.body ? anchor.getBoundingClientRect().top : null;
-        this.#text.innerHTML = msg;
-        this.#el.classList.remove('hidden', 'info', 'success', 'error', 'warn');
-        this.#el.classList.add(type);
-        this.#el.querySelector('.material-symbols-sharp').innerText = CONFIG.TOAST_ICON_TYPES[type];
+        this.#notice.classList.remove('info', 'success', 'error', 'warn');
+        this.#notice.classList.add(type);
+        this.#notice.querySelector('.material-symbols-sharp').textContent = CONFIG.TOAST_ICON_TYPES[type];
+        const previous = this.#el.previousElementSibling;
         this.#placeNearTrigger();
+        // In a new place it opens from scratch; in the same place an open notice glides to its new message.
+        if (this.#el.previousElementSibling !== previous) this.#panel.classList.remove('is-open');
+        this.#message = msg;
+        this.#changeText(() => {
+          const message = document.createElement('div'); // a new element, so CSS fades it in
+          message.className = 'notice-message';
+          message.innerHTML = msg;
+          this.#text.replaceChildren(message);
+        });
         if (anchorTop !== null) {
           const shift = anchor.getBoundingClientRect().top - anchorTop;
           if (shift) window.scrollBy(0, shift);
         }
-        this.#el.scrollIntoView?.({ block: 'nearest' });
+        const heightBefore = this.#el.getBoundingClientRect().height;
+        openCollapsible(this.#panel);
+        this.#follow(anchorTop !== null ? anchor : null, heightBefore);
         clearTimeout(this.#timer);
         if (duration > 0) this.#timer = setTimeout(() => this.hide(), duration);
+      }
+
+      /**
+       * While the notice opens, scrolls along with it: content below it, including the control the user
+       * acted on, stays where it was on screen, and the notice stays in view.
+       * @param {Element|null} anchor Control to hold still.
+       * @param {number} heightBefore Height before it started to open.
+       * @returns {void}
+       */
+      #follow (anchor, heightBefore) {
+        const id = ++this.#followId;
+        const root = document.documentElement;
+        const above = anchor && this.#el.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING;
+        let scrolled = 0;
+        root.style.overflowAnchor = 'none'; // the browser's own scroll anchoring would correct twice
+        const step = () => {
+          if (id !== this.#followId) return;
+          const grown = Math.round(this.#el.getBoundingClientRect().height - heightBefore);
+          if (above && grown !== scrolled) {
+            window.scrollBy(0, grown - scrolled);
+            scrolled = grown;
+          }
+          this.#el.scrollIntoView?.({ block: 'nearest' });
+          if (this.#panel.getAnimations({ subtree: true }).length) requestAnimationFrame(step);
+          else this.stopFollowing();
+        };
+        step();
+      }
+
+      /**
+       * Stops scrolling along with an opening notice, so another scroll can take over.
+       * @returns {void}
+       */
+      stopFollowing () {
+        this.#followId++;
+        document.documentElement.style.removeProperty('overflow-anchor');
       }
 
       /**
@@ -4216,7 +4324,38 @@
        * @returns {void}
        */
       updateText (msg) {
-        if (this.#text) this.#text.innerHTML = msg;
+        const message = this.#text?.firstElementChild;
+        if (!message || msg === this.#message) return;
+        this.#message = msg;
+        this.#changeText(() => { message.innerHTML = msg; });
+      }
+
+      /**
+       * Changes the message and, if the notice is open, lets CSS animate the text area to its new height.
+       * @param {() => void} change Updates the message.
+       * @returns {void}
+       */
+      #changeText (change) {
+        const text = this.#text;
+        const open = this.#panel.classList.contains('is-open');
+        const from = open ? text.getBoundingClientRect().height : 0;
+        text.style.removeProperty('height');
+        text.style.removeProperty('overflow');
+        change();
+        if (!open) return;
+        const to = text.getBoundingClientRect().height;
+        if (to === from) return;
+        text.style.overflow = 'hidden';
+        text.style.height = `${from}px`;
+        void text.offsetHeight; // apply the old height first, so the change to the new one animates
+        text.style.height = `${to}px`;
+        const resizing = text.getAnimations();
+        Promise.allSettled(resizing.map(a => a.finished)).then(results => {
+          // Interrupted by another change: that one cleans up.
+          if (results.some(r => r.status === 'rejected')) return;
+          text.style.removeProperty('height');
+          text.style.removeProperty('overflow');
+        });
       }
 
       /**
@@ -4225,7 +4364,8 @@
        */
       hide () {
         if (!this.#el) return;
-        this.#el.classList.add('hidden');
+        this.stopFollowing();
+        closeCollapsible(this.#panel);
         clearTimeout(this.#timer);
       }
 
@@ -5609,7 +5749,6 @@
       #boundSubmit;
 
       #progressTimer = null;
-      #noticeCache = new WeakMap();
       #peerRequired = null;
       #logoCache = '';
       #sigFields = [];
@@ -5741,7 +5880,6 @@
           prCNa: getById('pr_c_na'),
           irCYes: getById('ir_c_yes'),
           irCNa: getById('ir_c_na'),
-          chNotice: getById('chNotice'),
           globalNotice: getById('globalNotice'),
           globalNoticeText: getById('globalNoticeText'),
           scName: getById('sc-name'),
@@ -6003,7 +6141,7 @@
               { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
               HtmlBuilder.answerPills(name, { binary: isBinary })
             ),
-            el('div', { class: 'row-notice-stack hidden', id: `${name}_notice_stack`, 'aria-live': 'polite' })
+            el('div', { class: 'row-notice-stack', id: `${name}_notice_stack`, 'aria-live': 'polite' })
           ));
         });
         container.appendChild(fragment);
@@ -6385,7 +6523,8 @@
       }
 
       /**
-       * Renders notices under one checklist row. Skips the DOM write when the HTML is unchanged.
+       * Shows the given notices under one checklist row. Notices already there stay as they are, new ones
+       * slide open, and ones no longer listed slide closed and are then removed.
        * @param {string} prefix Section prefix.
        * @param {number} n 1-based question number.
        * @param {Array<{message: string, type?: 'warn'|'error'}>} blocks Notices to show.
@@ -6394,20 +6533,25 @@
       renderNoticeStack (prefix, n, blocks) {
         const stack = getById(`${prefix}${n}_notice_stack`);
         if (!stack) return;
-        const html = (blocks ?? [])
-          .map(
-            ({ message, type = 'warn' }) => `
-          <div class="notice row-notice ${type}">
-            <span class="material-symbols-sharp" aria-hidden="true">${type === 'error' ? 'error' : 'warning'}</span>
-            <span>${message}</span>
-          </div>`
-          )
-          .join('');
-        if (this.#noticeCache.get(stack) === html) return;
-        this.#noticeCache.set(stack, html);
-        stack.innerHTML = html;
-
-        stack.classList.toggle('hidden', !html);
+        const { el, icon, collapsible } = HtmlBuilder;
+        const current = new Map([...stack.children].map(item => [item.dataset.notice, item]));
+        let last = null;
+        for (const { message, type = 'warn' } of blocks ?? []) {
+          const key = `${type}|${message}`;
+          let item = current.get(key);
+          current.delete(key);
+          if (!item) {
+            const text = el('span');
+            text.innerHTML = message; // trusted markup from evaluateRiskNotices / applyVisibilityState
+            item = collapsible(el('div', { class: `notice row-notice ${type}` }, icon(type === 'error' ? 'error' : 'warning'), text));
+            item.dataset.notice = key;
+            if (last) last.after(item);
+            else stack.prepend(item);
+          }
+          if (!item.classList.contains('is-open')) openCollapsible(item);
+          last = item;
+        }
+        current.forEach(item => closeCollapsible(item, () => item.remove()));
       }
 
       // ---------- Section visibility ----------
@@ -6451,14 +6595,13 @@
        */
       applyVisibilityState (state) {
         const e = this.elements;
-        const chNoticeStack = getById(`${state.noticePrefix}_notice_stack`);
-        chNoticeStack?.appendChild(e.chNotice);
-        e.chNotice.classList.toggle('hidden', !state.showChNotice);
-
-        const noticeParent = e.chNotice.parentElement;
-        if (noticeParent?.classList.contains('row-notice-stack')) {
-          noticeParent.classList.toggle('hidden', !state.showChNotice);
-        }
+        // The first Check question answered "No" carries the Peer Review notice.
+        queryAll('.row-notice-stack', e.chRows).forEach((stack, i) => {
+          const show = state.showChNotice && stack.id === `${state.noticePrefix}_notice_stack`;
+          this.renderNoticeStack('ch', i + 1, show
+            ? [{ message: '<b>Attention:</b> A "No" answer requires your <b>Team Lead</b> to complete a Peer Review for acceptance.' }]
+            : []);
+        });
 
         this.setSectionVisibility(e.cardDs, e.s2Head, e.s2Body, state.showDs);
         this.setDirectSuperRequired(state.showDs);
@@ -6855,7 +6998,7 @@
 
         // Self-Check answers that contradict the risk level
         if (this.#inconsistent) {
-          const notice = query('#card-sc .row-notice-stack:not(.hidden)');
+          const notice = query('#card-sc .row-notice-stack > .is-open');
           const row = notice?.closest('.check-row') ?? notice?.parentElement;
           items.push({ text: 'Self-Check — answers conflict with the Risk Level', focusEl: focusTarget(row) ?? this.elements.riskBtns[0] });
         }
@@ -6905,6 +7048,7 @@
        */
       #revealAndFocus (el) {
         if (!el?.isConnected) return;
+        this.#toast.stopFollowing();
         const body = el.closest('.sec-body');
         if (body && !body.classList.contains('open')) {
           this.setSectionOpen(query(`[aria-controls="${CSS.escape(body.id)}"]`), body, true);
@@ -7153,8 +7297,10 @@
         const main = getById('main');
         const anchor = this.elements.progressStrip?.closest('#main > *') ?? main?.firstElementChild;
         if (!main) return;
-        if (anchor) anchor.after(banner);
-        else main.prepend(banner);
+        const panel = HtmlBuilder.collapsible(banner);
+        if (anchor) anchor.after(panel);
+        else main.prepend(panel);
+        openCollapsible(panel);
         this.#draftPending = true;
         this.#pendingDraft = draft;
         banner.querySelector('[data-action="restore-draft"]').focus({ preventScroll: true });
@@ -7171,7 +7317,11 @@
         const draft = this.#pendingDraft;
         this.#pendingDraft = null;
         this.#draftPending = false;
-        getById('draftNotice')?.remove();
+        const panel = getById('draftNotice')?.closest('.collapsible');
+        if (panel) {
+          panel.inert = true; // no second answer while it closes
+          closeCollapsible(panel, () => panel.remove());
+        }
         if (restore && draft) {
           this.#applyControls(draft.state, document);
           this.#dirty = true;
@@ -8215,7 +8365,10 @@
         const clone = document.documentElement.cloneNode(true);
         const formState = {};
 
-        clone.querySelector('#draftNotice')?.remove();
+        clone.querySelector('#draftNotice')?.closest('.collapsible').remove();
+        clone.querySelector('#globalNoticeSlot > .collapsible')?.classList.remove('is-open');
+        clone.querySelector('#globalNoticeText')?.removeAttribute('style');
+        clone.querySelectorAll('.row-notice-stack > :not(.is-open)').forEach(n => n.remove());
         clone.querySelector('#appModal')?.remove();
         clone.querySelector('#check_form')?.removeAttribute('inert');
         clone.querySelectorAll('.field-label.is-invalid').forEach(l => l.classList.remove('is-invalid'));
@@ -8413,7 +8566,7 @@
         const text = clean(row.querySelector('.check-text')?.textContent);
         const r = row.querySelector('input[type=radio]:checked');
         const answer = r ? answerLabel(r.value, r.value) : 'Not answered';
-        const notice = clean(row.querySelector('.row-notice-stack:not(.hidden)')?.textContent);
+        const notice = clean([...row.querySelectorAll('.row-notice-stack > .is-open')].map(n => n.textContent).join(' '));
         return `${num} ${text} — ${answer}${notice ? ` (${notice})` : ''}`;
       }
 
