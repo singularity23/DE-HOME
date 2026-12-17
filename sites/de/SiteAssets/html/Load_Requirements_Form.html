@@ -15,7 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Google+Sans+Code:wght@400..700&display=swap">
 
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,asterisk,badge,bolt,cable,cancel,category,check,check_circle,checklist,circle_check,clear_all,close,contact_support,delete_forever,description,do_not_disturb_on,download,draw,electric_meter,error,event,event_repeat,expand_circle_down,fact_check,gite,image,info,info_i,keyboard_arrow_down,link,lock,notification_important,percent,picture_as_pdf,print,remove_circle,restart_alt,restore,restore_from_trash,restore_page,save,send,signature,speed,stylus_note,upload_file,warning&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=approval,asterisk,badge,bolt,cable,calculate,cancel,category,check,check_circle,checklist,circle_check,clear_all,close,contact_support,delete_forever,description,do_not_disturb_on,download,draw,electric_meter,error,event,event_repeat,expand_circle_down,fact_check,gite,image,info,info_i,keyboard_arrow_down,link,lock,notification_important,percent,picture_as_pdf,print,remove_circle,restart_alt,restore,restore_from_trash,restore_page,save,send,signature,speed,stylus_note,upload_file,warning&display=swap">
 
 
   <script>
@@ -74,6 +74,7 @@
       --bch-arbutus: #fa4616;
       --bch-granite: #3e3935;
       --bch-stone: #9c948d;
+      --bch-quartz-deep: #FFB656;
 
       --surface-page: #f5f3f2;
       --surface-card: #ffffff;
@@ -93,7 +94,15 @@
       --action-accent-hover: #d8390f;
 
       --status-success-surface: #e7f1ea;
+      --color-success: #046a38;
+      --color-error: #CB2E04;
+      --text-success: var(--bch-hemlock);
       --status-danger-surface: #fde8e1;
+      --text-danger: var(--bch-arbutus);
+      --status-warning-surface: #FFF2DD;
+      --text-warning: #A55D00;
+      --status-info-surface: #E4F4F9;
+      --text-info: var(--bch-jay);
 
       --font-display: 'GT Haptik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       --font-body: Arial, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -114,6 +123,7 @@
       --font-size-xxl: 24px;
       --font-size-sm: 16px;
       --font-size-xs: 14px;
+      --font-size-xxs: 12px;
     }
 
     * {
@@ -170,7 +180,7 @@
       width: 100%;
       height: 40px;
       box-sizing: border-box;
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-size: var(--font-size-xs);
       color: var(--text-body);
       background: var(--surface-card);
@@ -178,6 +188,13 @@
       border-radius: 0;
       outline: none;
       transition: border-color .3s ease, box-shadow .3s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type='date']:invalid::-webkit-datetime-edit {
+      color: var(--text-subtle);
+      /* light gray placeholder look */
     }
 
     .field-icon-wrap {
@@ -201,7 +218,7 @@
 
 
     .field-icon-wrap .field-input {
-      padding-left: 40px;
+      padding-left: 48px;
       min-height: 40px;
     }
 
@@ -279,15 +296,27 @@
     }
 
     .editor-inline.req-input {
-      padding-left: 40px;
+      padding-left: 48px;
       min-height: 40px;
 
     }
 
 
+    /* Pasted screenshots keep their clipboard size; a field scrolls sideways when one is wider than it. */
+    .editor-inline:has(img) {
+      overflow-x: auto;
+    }
+
+    .req-cell,
+    .rich-field {
+      min-width: 0;
+    }
+
     .editor-inline img {
-      max-width: 220px;
-      max-height: 220px;
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
       display: inline-block;
       vertical-align: middle;
       margin: 4px 8px 4px 0;
@@ -305,8 +334,7 @@
 
     .field-hint-paste,
     .field-hint {
-      font-size: var(--font-size-xs);
-      font-style: italic;
+      font-size: var(--font-size-xxs);
       color: var(--text-subtle);
       margin-top: 4px;
     }
@@ -470,7 +498,7 @@
 
     .req-head-row {
       display: grid;
-      grid-template-columns: 1.1fr 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.35fr);
       background: var(--surface-sunken);
     }
 
@@ -491,7 +519,7 @@
 
     .req-row {
       display: grid;
-      grid-template-columns: 1.1fr 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.35fr);
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -807,7 +835,7 @@
       }
 
       .req-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         page-break-inside: avoid;
       }
 
@@ -867,7 +895,7 @@
       }
 
       .req-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         page-break-inside: avoid;
       }
 
@@ -887,12 +915,6 @@
       position: absolute;
       right: 0px;
       height: 100%;
-    }
-
-    input[type="date"] {
-      appearance: none;
-      /* for Safari */
-      -moz-appearance: none;
     }
 
     .date-icon-wrap {
@@ -958,11 +980,29 @@
       background: var(--status-success-surface);
     }
 
-    .toast.error,
-    .toast.warn {
+    .toast.error {
       border-color: var(--bch-arbutus);
       background: var(--status-danger-surface);
     }
+
+    .toast.warn {
+      border-color: var(--bch-quartz-deep);
+      background: var(--status-warning-surface);
+    }
+
+    .toast.warn .material-symbols-sharp {
+      color: var(--bch-quartz-deep);
+    }
+
+    .toast.success .material-symbols-sharp {
+      color: var(--bch-hemlock);
+    }
+
+    .toast.info .material-symbols-sharp {
+      color: var(--bch-jay);
+    }
+
+
 
     .toast.hidden {
       display: none;
@@ -978,6 +1018,38 @@
       cursor: pointer;
       color: var(--text-muted);
       padding: 0;
+    }
+
+    select.field-input:invalid,
+    .field-input::placeholder {
+      color: var(--text-subtle);
+    }
+
+    /* Placeholder colour: a select still on its empty first option, and an empty date input */
+    select:has(option[value='']:checked),
+    input[type='date'].is-empty {
+      color: var(--text-subtle);
+    }
+
+    /* Estimated Peak Demand against the available capacity */
+    .field-input.capacity-over {
+      color: var(--color-error);
+      font-weight: 700;
+    }
+
+    .field-input.capacity-within {
+      color: var(--color-success);
+      font-weight: 700;
+    }
+
+    /* Read-only fields (e.g. Demand Factor set by Customer Type) */
+    .field-input[readonly] {
+      background: var(--surface-sunken);
+      cursor: default;
+    }
+
+    select option {
+      color: var(--text-body);
     }
 
     .field-input.is-invalid,
@@ -1070,20 +1142,32 @@
         ['Required', 'confirmed for this project.'],
       ],
       LIKELIHOOD_OPTIONS: ['High likelihood', 'Medium likelihood', 'Low likelihood', 'Required'],
-      CUSTOMER_TYPES: ['Residential', 'Commercial', 'Industrial', 'Mixed Use'],
+      /** Estimated Peak Demand is flagged when above (Technical Limit − Feeder Peak Demand) × this margin. */
+      CAPACITY_MARGIN: 0.98,
+      CUSTOMER_TYPES: ['Residential', 'Commercial', 'Industrial', 'Mixed Use', 'EV - Rural', 'EV - Urban', 'Other'],
+      /** Demand Factor filled in when a Customer Type is chosen (it can still be edited). */
+      DEMAND_FACTORS: {
+        'Residential': 0.4,
+        'Commercial': 0.5,
+        'Industrial': 0.9,
+        'Mixed Use': 0.5,
+        'EV - Rural': 0.5,
+        'EV - Urban': 0.9,
+      },
       /**
        * Project Details fields, in grid order. `kind`: desrt | text | number | select | date.
        * `unit` is shown at the right end of the input and appended to the value in the PDF.
        */
       PROJECT_FIELDS: [
         { id: 'desrt_id', label: 'DESRT Link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here' },
-        { id: 'project_name', label: 'Project name', kind: 'text', icon: 'gite', placeholder: 'Project or customer name', wide: true },
+        { id: 'project_name', label: 'Project Name', kind: 'text', icon: 'gite', placeholder: 'Project or customer name', wide: true },
         { id: 'feeder', label: 'Feeder', kind: 'text', icon: 'cable', placeholder: 'e.g. CSQ 12F411' },
         { id: 'feeder_peak_demand', label: 'Feeder Peak Demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0 },
         { id: 'technical_limit', label: 'Technical Limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0 },
-        { id: 'demand', label: 'Customer CEC Load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0, hint: 'At the point of connection' },
+        { id: 'demand', label: 'Customer CEC Load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0 },
         { id: 'customer_type', label: 'Customer Type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES' },
-        { id: 'demand_factor', label: 'Demand Factor', kind: 'number', icon: 'percent', min: 0, max: 1, step: 0.01, placeholder: '0.00', hint: 'Ratio, 0–1' },
+        { id: 'demand_factor', label: 'Demand Factor', kind: 'number', icon: 'percent', min: 0, max: 1, step: 0.01, placeholder: '0.00' },
+        { id: 'estimated_peak_demand', label: 'Estimated Peak Demand', kind: 'number', icon: 'calculate', unit: 'kW', readonly: true, hint: 'CEC Load × Demand Factor' },
         { id: 'in_service_date', label: 'Target in-service date', kind: 'date' },
       ],
       REQUIREMENTS: [
@@ -1127,18 +1211,43 @@
     const PDF_PAGE_SIZE = Object.freeze({ width: 595.28, height: 841.89 }); // A4 in points
     const PDF_PAGE_MARGINS = Object.freeze([40, 25, 40, 30]);
     const PDF_CONTENT_WIDTH = PDF_PAGE_SIZE.width - PDF_PAGE_MARGINS[0] - PDF_PAGE_MARGINS[2];
-    // PDF signature table geometry, all in PDF points (1 pt = 1/72 in).
-    const SIG_CELL_HEIGHT = 40;
-    const SIG_CELL_PADDING = 3;
-    const SIG_CELL_HORIZONTAL_PADDING = 4;
-    const PDF_TABLE_BORDER_WIDTH = 0.5;
-    /** Widths of the two fixed columns (name, date); the third column is '*' (the rest). */
-    const SIG_TABLE_FIXED_COLUMN_WIDTHS = [150, 150];
-    /** Requirements table: fixed widths of the requirement and likelihood columns; scope and notes share the rest. */
-    const REQ_TABLE_FIXED_COLUMN_WIDTHS = [110, 70];
-    const REQ_TEXT_COLUMN_WIDTH =
-      (PDF_CONTENT_WIDTH - REQ_TABLE_FIXED_COLUMN_WIDTHS[0] - REQ_TABLE_FIXED_COLUMN_WIDTHS[1]) / 2 - 2 * SIG_CELL_HORIZONTAL_PADDING - 2;
+    // PDF layout geometry, all in PDF points (1 pt = 1/72 in). Mirrors the on-screen cards and field boxes.
+    const PDF_LINE = 0.5;
+    const PDF_ACCENT_LINE = 3; // coloured top border of each card (6px on screen)
+    const CARD_PAD = 10; // card body padding
+    const PDF_GAP = 10; // gap between grid columns
+    const BOX_PAD_X = 6; // field box padding
+    const BOX_PAD_Y = 4;
+    const SIG_BOX_HEIGHT = 84; // Signature & Seal box: room for a signature and a professional seal
+    const RICH_BOX_MIN_HEIGHT = 34; // empty rich-text box
+    /** Width inside a full-width card (inside its padding and side borders). */
+    const CARD_INNER_WIDTH = PDF_CONTENT_WIDTH - 2 * CARD_PAD - 2 * PDF_LINE;
+    /** Project Details grid: 4 columns like the screen. */
+    const PROJECT_COL_WIDTH = (CARD_INNER_WIDTH - 3 * PDF_GAP) / 4;
+    /** Requirements grid: 1.1fr 2.35fr like the screen. */
+    const REQ_CELL_PAD = 8;
+    const REQ_COL_WIDTHS = (() => {
+      const free = CARD_INNER_WIDTH - 2 * 2 * REQ_CELL_PAD - 3 * PDF_LINE;
+      return [1.1, 2.35].map(fr => (free * fr) / 3.45);
+    })();
+    /** Widest content inside a field box of the given outer width. */
+    const boxContentWidth = outer => outer - 2 * BOX_PAD_X - 2 * PDF_LINE;
     const PDF_IMAGE_MAX_HEIGHT = 300;
+    /** Screen palette (from the page's CSS variables). */
+    const PDF_COLORS = Object.freeze({
+      sea: '#05a1c6',
+      spruce: '#004f6c',
+      arbutus: '#fa4616',
+      grass: '#48a739',
+      strong: '#3e3935',
+      muted: '#6c6661',
+      subtle: '#9c948d',
+      borderSubtle: '#e4ded9',
+      borderDefault: '#cbc4bc',
+      sunken: '#f5f4f3',
+      dangerSurface: '#fde8e1',
+      link: '#0563C1',
+    });
 
     const DURATION = 5000;
 
@@ -1454,6 +1563,8 @@
               max: def.max,
               step: def.step,
               placeholder: def.placeholder ?? (def.kind === 'number' ? '0' : null),
+              readonly: def.readonly,
+              tabindex: def.readonly ? '-1' : null,
             }),
             def.unit && el('span', { class: 'field-unit', text: def.unit })
           );
@@ -1576,8 +1687,7 @@
                 CONFIG.LIKELIHOOD_OPTIONS.map(text => el('option', { text }))
               )
             ),
-            el('div', { class: 'req-cell' }, richField(`scope_${key}`, 'Describe potential scope…', { editorCls: 'req-textarea', label: `Potential scope — ${name}` })),
-            el('div', { class: 'req-cell' }, richField(`notes_${key}`, 'Notes or dependencies…', { editorCls: 'req-textarea', label: `Notes or dependencies — ${name}` }))
+            el('div', { class: 'req-cell' }, richField(`scope_${key}`, 'Describe potential scope, notes or dependencies…', { editorCls: 'req-textarea', label: `Potential scope, notes or dependencies — ${name}` }))
           )
         );
         return card(
@@ -1592,7 +1702,7 @@
               el(
                 'div',
                 { class: 'req-head-row', 'data-no-print': true },
-                ['Requirement', 'Potential scope', 'Notes or dependencies'].map(text => el('div', { class: 'req-head-cell', text }))
+                ['Requirement', 'Potential scope, notes or dependencies'].map(text => el('div', { class: 'req-head-cell', text }))
               ),
               rows
             ),
@@ -1802,7 +1912,7 @@
       #modal = new AppModal();
       #syncTimers = {};
       #sigFields = [];
-      #sigTooltips = {};
+      #sigMeta = {};
 
       constructor() {
         this.form = getById('reqForm');
@@ -1819,6 +1929,9 @@
         this.#attachEventListeners();
         this.restoreEditors();
         this.setStage(this.elements.stageInput?.value || STAGES[0]);
+        this.refreshEmptyDates();
+        this.syncDemandFactorLock();
+        this.updateEstimatedPeakDemand();
         this.equalizeAllRows();
         // Prefetch so the first export does not wait for pdfmake + fonts; errors retry at export.
         loadPdfMake().catch(() => { });
@@ -1841,10 +1954,14 @@
           if (btn) this.setStage(btn.dataset.stage);
         });
         getById('resetFormBtn')?.addEventListener('click', () => this.resetForm());
+        getById('customer_type')?.addEventListener('change', e => this.applyDemandFactor(e.target.value));
+        ['demand', 'demand_factor', 'technical_limit', 'feeder_peak_demand'].forEach(id => getById(id)?.addEventListener('input', () => this.updateEstimatedPeakDemand()));
         getById('exportPdfBtn')?.addEventListener('click', () => this.exportPdf());
         getById('saveSnapshotBtn')?.addEventListener('click', () => this.saveSnapshot());
         this.form.addEventListener('submit', e => e.preventDefault());
         this.form.addEventListener('input', e => e.target.classList?.remove('is-invalid'));
+        this.form.addEventListener('change', () => this.refreshEmptyDates());
+        this.form.addEventListener('input', () => this.refreshEmptyDates());
 
         for (const editor of this.#richEditors) {
           const name = editor.dataset.fieldName;
@@ -1886,6 +2003,69 @@
         queryAll('[data-stage-body]').forEach(body => body.classList.toggle('hidden', body.dataset.stageBody !== s));
         if (signOffBody) signOffBody.dataset.stage = s;
         signatureColumn?.classList.toggle('hidden', s !== 'Confirmed');
+      }
+
+      /**
+       * Sets Demand Factor from the chosen Customer Type. A listed type fills in its factor and locks
+       * the field; "Other" clears it and opens it for a manual entry; no type clears it.
+       */
+      applyDemandFactor (customerType) {
+        const input = getById('demand_factor');
+        if (!input) return;
+        const factor = CONFIG.DEMAND_FACTORS[customerType];
+        input.value = factor == null ? '' : factor.toFixed(2);
+        input.classList.remove('is-invalid');
+        this.syncDemandFactorLock();
+        this.updateEstimatedPeakDemand();
+        if (customerType === 'Other') input.focus();
+      }
+
+      /** Estimated Peak Demand (kW) = Customer CEC Load (kW) × Demand Factor; blank until both are entered. */
+      updateEstimatedPeakDemand () {
+        const output = getById('estimated_peak_demand');
+        if (!output) return;
+        const load = getById('demand')?.value;
+        const factor = getById('demand_factor')?.value;
+        const product = Number(load) * Number(factor);
+        output.value = load !== '' && factor !== '' && Number.isFinite(product) ? String(Math.round(product * 100) / 100) : '';
+        const status = this.capacityStatus();
+        output.classList.toggle('capacity-over', status?.over === true);
+        output.classList.toggle('capacity-within', status?.over === false);
+        output.title = status
+          ? `${status.over ? 'Exceeds' : 'Within'} available capacity: (Technical Limit − Feeder Peak Demand) × ${CONFIG.CAPACITY_MARGIN} = ${status.limit}`
+          : '';
+      }
+
+      /**
+       * Compares Estimated Peak Demand with the available capacity,
+       * (Technical Limit − Feeder Peak Demand) × CONFIG.CAPACITY_MARGIN.
+       * @returns {{over: boolean, limit: number}|null} null until all three values are present.
+       */
+      capacityStatus () {
+        const read = id => {
+          const raw = getById(id)?.value ?? '';
+          return raw === '' ? null : Number(raw);
+        };
+        const estimate = read('estimated_peak_demand');
+        const techLimit = read('technical_limit');
+        const feederPeak = read('feeder_peak_demand');
+        if ([estimate, techLimit, feederPeak].some(v => v == null || !Number.isFinite(v))) return null;
+        const limit = Math.round((techLimit - feederPeak) * CONFIG.CAPACITY_MARGIN * 100) / 100;
+        return { over: estimate > limit, limit };
+      }
+
+      /** Demand Factor is read-only while a listed Customer Type sets it (kept in step after a draft opens or a reset). */
+      syncDemandFactorLock () {
+        const input = getById('demand_factor');
+        if (!input) return;
+        const locked = getById('customer_type')?.value in CONFIG.DEMAND_FACTORS;
+        input.readOnly = locked;
+        input.title = locked ? 'Set by Customer Type. Choose "Other" to enter a value.' : '';
+      }
+
+      /** Marks empty date inputs (.is-empty) so their "yyyy-mm-dd" placeholder shows in the subtle colour. */
+      refreshEmptyDates () {
+        queryAll('input[type="date"]', this.form).forEach(input => input.classList.toggle('is-empty', !input.value));
       }
 
       /* ---------- rich editors ---------- */
@@ -1960,7 +2140,8 @@
         const editors = queryAll('.req-cell .editor-inline', row);
         if (editors.length < 2) return;
         editors.forEach(ed => (ed.style.height = 'auto'));
-        const max = Math.max(...editors.map(ed => ed.scrollHeight));
+        // border-box height = content (scrollHeight) + borders + any horizontal scrollbar (offsetHeight - clientHeight)
+        const max = Math.max(...editors.map(ed => ed.scrollHeight + ed.offsetHeight - ed.clientHeight));
         editors.forEach(ed => (ed.style.height = `${max}px`));
       }
 
@@ -2046,6 +2227,9 @@
         queryAll('.is-invalid', this.form).forEach(n => n.classList.remove('is-invalid'));
         this.setStage(STAGES[0]);
         this.equalizeAllRows();
+        this.refreshEmptyDates();
+        this.syncDemandFactorLock();
+        this.updateEstimatedPeakDemand();
         this.showToast('Form reset', 'success');
       }
 
@@ -2335,15 +2519,16 @@
         return content;
       }
 
-      /** Display value of a Project Details field: unit appended, DESRT as a link, dates as typed. */
+      /** Display text of a Project Details field ('' when empty); DESRT links show their request number. */
       #fieldValue (def) {
         const raw = getById(def.id)?.value?.trim() || '';
-        if (!raw) return { text: '—', style: 'value', color: '#9c948d' };
-        if (def.kind === 'desrt') {
-          const number = raw.match(/\d{7}/)?.[0];
-          return { text: number ? `DESRT: ${number}` : raw, link: raw, color: '#0563C1', decoration: 'underline', style: 'value' };
+        if (raw && def.id === 'estimated_peak_demand') {
+          const status = this.capacityStatus();
+          if (status) return { text: raw, bold: true, color: status.over ? '#CB2E04' : '#046a38' };
         }
-        return { text: def.unit ? `${raw} ${def.unit}` : raw, style: 'value' };
+        if (!raw || def.kind !== 'desrt') return { text: raw };
+        const number = raw.match(/\d{7}/)?.[0];
+        return { text: number ? `DESRT: ${number}` : raw, link: raw };
       }
 
       /** Reads the form into a plain object used to build the PDF. */
@@ -2355,15 +2540,14 @@
             name,
             sub,
             likelihood: value(`likelihood_${key}`),
-            scope: await this.#richContent(`scope_${key}`, `${name} scope`, REQ_TEXT_COLUMN_WIDTH),
-            notes: await this.#richContent(`notes_${key}`, `${name} notes`, REQ_TEXT_COLUMN_WIDTH),
+            scope: await this.#richContent(`scope_${key}`, `${name} scope`, boxContentWidth(REQ_COL_WIDTHS[1])),
           });
         }
-        const fullWidth = PDF_CONTENT_WIDTH - 2 * SIG_CELL_HORIZONTAL_PADDING - 2;
+        const fullWidth = boxContentWidth(CARD_INNER_WIDTH);
         return {
           stage: this.stage,
           projectName: value('project_name'),
-          fields: CONFIG.PROJECT_FIELDS.map(def => ({ label: def.label, value: this.#fieldValue(def) })),
+          fields: CONFIG.PROJECT_FIELDS.map(def => ({ def, ...this.#fieldValue(def) })),
           assumptions: await this.#richContent('details_assumptions', 'Project details', fullWidth),
           requirements,
           additional: await this.#richContent('additional_requirements', 'Additional requirements', fullWidth),
@@ -2382,21 +2566,23 @@
       }
 
       /**
-       * Builds the pdfmake document definition, with a `pageBreakBefore` callback that records
-       * signature-field positions.
+       * Builds the pdfmake document definition. The layout mirrors the form on screen: header card
+       * and meta bar (no buttons), Use & Limitations, then the Project Details,
+       * Requirements and Sign-off cards. `pageBreakBefore` records signature-field positions.
        */
       async #buildPdfDefinition () {
         const data = await this.#collectPdfData();
         this.#sigFields = [];
-        this.#sigTooltips = {};
+        this.#sigMeta = {};
         const title = `${data.stage} Load Requirements Form`;
 
         const content = [
-          this.#buildFormHeader(title),
-          this.#buildUseSection(data.stage),
-          this.#buildProjectSection(data),
-          this.#buildRequirementsSection(data),
-          this.#buildSignOffSection(data),
+          this.#buildPageHeader(title),
+          this.#buildMetaBar(),
+          this.#buildUsePanel(data.stage),
+          this.#buildProjectCard(data),
+          this.#buildRequirementsCard(data),
+          this.#buildSignOffCard(data),
         ];
 
         return {
@@ -2424,38 +2610,44 @@
           content,
           footer: (currentPage, pageCount) => ({
             columns: [
-              { text: `${title} · Rev ${REVISION}`, style: 'footer' },
+              { text: [{ text: 'BC Hydro', bold: true }, ' · Maintained by Distribution Engineering.'], style: 'footer' },
               { text: `Page ${currentPage} of ${pageCount}`, style: 'footer', alignment: 'right' },
             ],
-            margin: [PDF_PAGE_MARGINS[0], 8, PDF_PAGE_MARGINS[2], 0],
+            margin: [PDF_PAGE_MARGINS[0], 10, PDF_PAGE_MARGINS[2], 0],
           }),
           styles: {
-            header: { fontSize: PDF_FONT_SIZES.xl, bold: true, color: '#0074a4' },
-            sectionTitle: { fontSize: PDF_FONT_SIZES.lg, bold: true, color: '#004f6c', margin: pdfMarginY(12, 4) },
-            label: { bold: true, fontSize: PDF_FONT_SIZES.sm, color: '#333333' },
-            value: { fontSize: PDF_FONT_SIZES.base, color: '#000000' },
-            sub: { fontSize: PDF_FONT_SIZES.xs, color: '#6c6661' },
-            richValue: { fontSize: PDF_FONT_SIZES.base, color: '#000000', lineHeight: 1.25 },
-            note: { fontSize: PDF_FONT_SIZES.sm, color: '#3e3935', lineHeight: 1.25 },
-            tableHeader: { bold: true, fontSize: PDF_FONT_SIZES.sm, color: '#ffffff', fillColor: '#05a1c6' },
-            footer: { fontSize: PDF_FONT_SIZES.xs, color: '#9c948d' },
+            pageTitle: { fontSize: 18, bold: true, color: PDF_COLORS.strong },
+            pageSubtitle: { fontSize: PDF_FONT_SIZES.sm, color: PDF_COLORS.muted, margin: [0, 4, 0, 0] },
+            meta: { fontSize: PDF_FONT_SIZES.xs, color: PDF_COLORS.muted },
+            cardTitle: { fontSize: 11, bold: true, color: PDF_COLORS.spruce, characterSpacing: 0.2 },
+            fieldLabel: { fontSize: PDF_FONT_SIZES.xs, bold: true, color: PDF_COLORS.strong, characterSpacing: 0.5, margin: [0, 0, 0, 3] },
+            fieldValue: { fontSize: PDF_FONT_SIZES.base, color: PDF_COLORS.strong },
+            fieldUnit: { fontSize: PDF_FONT_SIZES.sm, color: PDF_COLORS.subtle },
+            hint: { fontSize: 7.5, italics: true, color: PDF_COLORS.subtle, margin: [0, 2, 0, 0] },
+            body: { fontSize: PDF_FONT_SIZES.sm, color: PDF_COLORS.muted, lineHeight: 1.3 },
+            richValue: { fontSize: PDF_FONT_SIZES.base, color: PDF_COLORS.strong, lineHeight: 1.25 },
+            gridHeader: { fontSize: 7.5, bold: true, color: PDF_COLORS.subtle, characterSpacing: 0.6 },
+            reqName: { fontSize: PDF_FONT_SIZES.base, bold: true, color: PDF_COLORS.strong, characterSpacing: 0.6 },
+            reqSub: { fontSize: 7.5, color: PDF_COLORS.subtle, margin: [0, 2, 0, 6] },
+            footer: { fontSize: PDF_FONT_SIZES.xs, color: PDF_COLORS.subtle },
           },
-          defaultStyle: { font: 'Roboto', fontSize: PDF_FONT_SIZES.base },
+          defaultStyle: { font: 'Roboto', fontSize: PDF_FONT_SIZES.base, color: PDF_COLORS.strong },
           /** Records the position of each "sigfield:*" node during layout; never asks for a page break. */
           pageBreakBefore: node => {
             const id = String(node.id ?? '');
             if (id.startsWith('sigfield:') && node.startPosition) {
               const name = id.slice('sigfield:'.length);
-              const { pageNumber, pageInnerWidth, left, top } = node.startPosition;
-              // Widget spans the whole '*' cell: back out of the padding to the cell border.
+              const meta = this.#sigMeta[name];
+              const { pageNumber, left, top } = node.startPosition;
+              // The node starts inside the box padding; the widget covers the box inside its border.
               this.#sigFields.push({
                 name,
-                tooltip: this.#sigTooltips[name] ?? 'Digital signature',
+                tooltip: meta.tooltip,
                 page: pageNumber,
-                left: left - SIG_CELL_HORIZONTAL_PADDING,
-                top: top - SIG_CELL_PADDING,
-                width: pageInnerWidth - SIG_TABLE_FIXED_COLUMN_WIDTHS[0] - SIG_TABLE_FIXED_COLUMN_WIDTHS[1] - SIG_CELL_HORIZONTAL_PADDING * 4 - 2,
-                height: this.#signatureCellHeight() + SIG_CELL_PADDING * 2,
+                left: left - BOX_PAD_X,
+                top: top - BOX_PAD_Y,
+                width: meta.width,
+                height: meta.height,
               });
             }
             return false;
@@ -2463,153 +2655,278 @@
         };
       }
 
-      /** Signature & Seal cell height: room for a signature and a professional seal. */
-      #signatureCellHeight () {
-        return SIG_CELL_HEIGHT * 2 + SIG_CELL_PADDING * 2;
+      /* ---------- PDF building blocks (mirror the screen components) ---------- */
+
+      /**
+       * A card: optional title row, body rows, thin warm-grey border and a coloured top border.
+       * @param {{title?: string, accent?: string, body: Object|Object[], fill?: string}} opts
+       */
+      #card ({ title, accent = PDF_COLORS.sea, body, fill }) {
+        const rows = [];
+        if (title) rows.push([{ text: title, style: 'cardTitle', margin: [0, 1, 0, 1] }]);
+        rows.push([Array.isArray(body) ? { stack: body } : body]);
+        const hasHead = Boolean(title);
+        return {
+          table: { widths: ['*'], body: rows },
+          layout: {
+            hLineWidth: i => (i === 0 ? PDF_ACCENT_LINE : PDF_LINE),
+            hLineColor: i => (i === 0 ? accent : PDF_COLORS.borderSubtle),
+            vLineWidth: () => PDF_LINE,
+            vLineColor: () => PDF_COLORS.borderSubtle,
+            paddingLeft: () => CARD_PAD,
+            paddingRight: () => CARD_PAD,
+            paddingTop: i => (hasHead && i === 0 ? 7 : CARD_PAD),
+            paddingBottom: i => (hasHead && i === 0 ? 7 : CARD_PAD),
+            fillColor: () => fill || null,
+          },
+          margin: [0, 0, 0, 12],
+        };
+      }
+
+      /** Layout of an input box: default border, box padding, no line between value and unit. */
+      #boxLayout () {
+        return {
+          hLineWidth: () => PDF_LINE,
+          hLineColor: () => PDF_COLORS.borderDefault,
+          vLineWidth: (i, node) => (i === 0 || i === node.table.widths.length ? PDF_LINE : 0),
+          vLineColor: () => PDF_COLORS.borderDefault,
+          paddingLeft: i => (i === 0 ? BOX_PAD_X : 2),
+          paddingRight: (i, node) => (i === node.table.widths.length - 1 ? BOX_PAD_X : 2),
+          paddingTop: () => BOX_PAD_Y,
+          paddingBottom: () => BOX_PAD_Y,
+          fillColor: () => '#ffffff', // input boxes stay white on shaded rows, like the screen
+        };
+      }
+
+      /** Label above a bordered value box, with the unit at the right end and an optional hint below. */
+      #fieldBox ({ label, text, link, unit, alignRight = false, hint, bold, color }) {
+        const valueCell = {
+          text: text || ' ',
+          style: 'fieldValue',
+          alignment: alignRight ? 'right' : 'left',
+          ...(link ? { link, color: PDF_COLORS.link, decoration: 'underline' } : {}),
+          ...(bold ? { bold } : {}),
+          ...(color ? { color } : {}),
+        };
+        return {
+          stack: [
+            { text: label, style: 'fieldLabel' },
+            {
+              table: { widths: unit ? ['*', 'auto'] : ['*'], body: [unit ? [valueCell, { text: unit, style: 'fieldUnit' }] : [valueCell]] },
+              layout: this.#boxLayout(),
+            },
+            hint ? { text: hint, style: 'hint' } : null,
+          ].filter(Boolean),
+        };
+      }
+
+      /** Label above a bordered rich-text box (formatted text, links, screenshots). */
+      #richBox (label, blocks) {
+        return {
+          stack: [
+            label ? { text: label, style: 'fieldLabel' } : null,
+            {
+              table: {
+                widths: ['*'],
+                heights: blocks.length ? undefined : [RICH_BOX_MIN_HEIGHT],
+                body: [[blocks.length ? { stack: blocks } : { text: ' ' }]],
+              },
+              layout: this.#boxLayout(),
+            },
+          ].filter(Boolean),
+        };
       }
 
       /** Empty placeholder node that marks where a PDF signature field goes. */
-      #signatureField (name, label) {
-        this.#sigTooltips[name] = `Digital signature: ${label}`;
+      #signatureField (name, label, width, height) {
+        this.#sigMeta[name] = { tooltip: `Digital signature: ${label}`, width, height };
         return { text: ' ', fontSize: PDF_FONT_SIZES.base, id: `sigfield:${name}`, margin: pdfMarginY(0) };
       }
 
-      #borderedTableLayout () {
-        return {
-          hLineColor: () => '#BFBFBF',
-          vLineColor: () => '#BFBFBF',
-          hLineWidth: () => PDF_TABLE_BORDER_WIDTH,
-          vLineWidth: () => PDF_TABLE_BORDER_WIDTH,
-          paddingLeft: () => SIG_CELL_HORIZONTAL_PADDING,
-          paddingRight: () => SIG_CELL_HORIZONTAL_PADDING,
-          paddingTop: () => SIG_CELL_PADDING,
-          paddingBottom: () => SIG_CELL_PADDING,
-        };
-      }
+      /* ---------- PDF sections ---------- */
 
-      #lightHorizontalLines () {
-        return {
-          hLineWidth: (i, node) => (i === 0 || i === node.table.body.length ? 0 : 0.5),
-          vLineWidth: () => 0,
-          hLineColor: () => '#BFBFBF',
-          paddingLeft: i => (i === 0 ? 0 : 8),
-          paddingRight: (i, node) => (i === node.table.widths.length - 1 ? 0 : 8),
-          paddingTop: () => 3,
-          paddingBottom: () => 3,
-        };
-      }
-
-      /** Rich content, or an em dash when empty. */
-      #cellStack (blocks) {
-        return { stack: blocks.length ? blocks : [{ text: '—', style: 'value', color: '#9c948d' }] };
-      }
-
-      #buildFormHeader (title) {
-        return {
-          columns: [
-            HEADER_LOGO.startsWith('data:image/') ? { width: 100, image: HEADER_LOGO } : { width: 'auto', text: 'BC Hydro', bold: true, color: '#046a38', fontSize: PDF_FONT_SIZES.xl },
-            { width: '*', text: `Distribution Engineering\n${title}`, style: 'header', alignment: 'right' },
-          ],
-          margin: pdfMarginY(0, 8),
-        };
-      }
-
-      #buildUseSection (stage) {
-        const toRuns = parts => parts.map(part => (typeof part === 'string' ? { text: part } : { text: part.strong, bold: true }));
-        return {
-          stack: [
-            { text: 'Use & Limitations', style: 'sectionTitle' },
-            { ul: CONFIG.USE_LIMITATIONS[stage].map(([, ...parts]) => ({ text: toRuns(parts), style: 'note' })), margin: pdfMarginY(0, 4) },
-          ],
-          unbreakable: true,
-        };
-      }
-
-      #buildProjectSection (data) {
-        // Two label / value pairs per row.
-        const cells = data.fields.map(({ label, value }) => [{ text: label, style: 'label' }, value]);
-        const body = [];
-        for (let i = 0; i < cells.length; i += 2) body.push([...cells[i], ...(cells[i + 1] || [{ text: '' }, { text: '' }])]);
-        return {
-          stack: [
-            { text: 'Project Details', style: 'sectionTitle' },
-            { layout: this.#lightHorizontalLines(), table: { widths: [95, '*', 95, '*'], body } },
-            {
-              table: {
-                widths: ['*'],
-                body: [[{ text: 'Project details / assumptions', style: 'label', fillColor: '#EDEDED' }], [this.#cellStack(data.assumptions)]],
-              },
-              layout: this.#borderedTableLayout(),
-              margin: pdfMarginY(8, 0),
-            },
-          ],
-        };
-      }
-
-      #buildRequirementsSection (data) {
-        return {
-          stack: [
-            { text: 'High-Level Requirements Assessment', style: 'sectionTitle' },
-            { text: 'This assessment does not reserve circuit capacity.', style: 'sub', italics: true, margin: pdfMarginY(0, 4) },
-            {
-              table: {
-                widths: [...REQ_TABLE_FIXED_COLUMN_WIDTHS, '*', '*'],
-                headerRows: 1,
-                dontBreakRows: true,
-                body: [
-                  ['Requirement', 'Likelihood', 'Potential scope', 'Notes or dependencies'].map(text => ({ text, style: 'tableHeader' })),
-                  ...data.requirements.map(req => [
-                    { stack: [{ text: req.name, style: 'label' }, { text: req.sub, style: 'sub' }] },
-                    { text: req.likelihood || 'Not rated', style: 'value', italics: !req.likelihood },
-                    this.#cellStack(req.scope),
-                    this.#cellStack(req.notes),
-                  ]),
+      /** Header card: title and subtitle on the left, logo on the right. */
+      #buildPageHeader (title) {
+        const logo = HEADER_LOGO.startsWith('data:image/')
+          ? { width: 90, image: HEADER_LOGO, alignment: 'right' }
+          : { width: 'auto', text: 'BC Hydro', bold: true, color: '#046a38', fontSize: PDF_FONT_SIZES.xl };
+        const card = this.#card({
+          body: {
+            columns: [
+              {
+                width: '*',
+                stack: [
+                  { text: title, style: 'pageTitle' },
+                  { text: 'Distribution Engineering · Document the preliminary system requirements for a connection request.', style: 'pageSubtitle' },
                 ],
               },
-              layout: this.#borderedTableLayout(),
-            },
-            {
-              table: {
-                widths: ['*'],
-                body: [[{ text: 'Additional requirements not noted above', style: 'label', fillColor: '#EDEDED' }], [this.#cellStack(data.additional)]],
-              },
-              layout: this.#borderedTableLayout(),
-              margin: pdfMarginY(8, 0),
-            },
-          ],
+              logo,
+            ],
+            columnGap: 16,
+          },
+        });
+        card.margin = [0, 0, 0, 0];
+        card.layout.paddingTop = () => 14;
+        card.layout.paddingBottom = () => 14;
+        card.layout.paddingLeft = () => 16;
+        card.layout.paddingRight = () => 16;
+        return card;
+      }
+
+      /** Meta bar: published / revision / internal-use badge. The stage toggle is a button, so it is left out (the title names the stage). */
+      #buildMetaBar () {
+        return {
+          table: {
+            widths: ['*'],
+            body: [
+              [
+                {
+                  text: [
+                    `Published ${PUBLISHED} · Revision ${REVISION} · `,
+                    { text: ' INTERNAL USE ONLY ', bold: true, color: PDF_COLORS.arbutus, background: PDF_COLORS.dangerSurface, characterSpacing: 0.4 },
+                  ],
+                  style: 'meta',
+                },
+              ],
+            ],
+          },
+          layout: {
+            hLineWidth: i => (i === 0 ? 0 : PDF_LINE),
+            vLineWidth: () => PDF_LINE,
+            hLineColor: () => PDF_COLORS.borderSubtle,
+            vLineColor: () => PDF_COLORS.borderSubtle,
+            fillColor: () => PDF_COLORS.sunken,
+            paddingLeft: () => 16,
+            paddingRight: () => 16,
+            paddingTop: () => 7,
+            paddingBottom: () => 7,
+          },
+          margin: [0, 0, 0, 14],
         };
       }
 
-      /** Completed by / date; the Confirmed stage adds a Signature & Seal cell (digital field when empty). */
-      #buildSignOffSection (data) {
-        const { by, date, signature } = data.signOff;
-        const confirmed = data.stage === 'Confirmed';
-        const header = [
-          { text: 'Completed by', style: 'label' },
-          { text: 'Completed date', style: 'label' },
-          ...(confirmed ? [{ text: 'Signature & Seal', style: 'label' }] : []),
-        ].map(cell => ({ ...cell, fillColor: '#EDEDED' }));
-        const values = [
-          { text: by || 'N/A', style: 'value' },
-          { text: date || 'N/A', style: 'value' },
-          ...(confirmed ? [signature ? { text: signature, style: 'value' } : this.#signatureField('signoff_digital_signature', by || 'Completed by')] : []),
-        ];
-        return {
-          stack: [
-            { text: 'Sign-off', style: 'sectionTitle' },
-            {
-              table: {
-                widths: confirmed ? [...SIG_TABLE_FIXED_COLUMN_WIDTHS, '*'] : ['*', '*'],
-                // The signing row has a fixed height so the field can match the cell exactly.
-                heights: row => (confirmed && row === 1 ? this.#signatureCellHeight() : undefined),
-                body: [header, values],
-              },
-              layout: this.#borderedTableLayout(),
-              margin: pdfMarginY(4),
-            },
+      /** Use & Limitations card (orange top border), full width. The Likelihood Key is not reproduced in the PDF. */
+      #buildUsePanel (stage) {
+        const runs = parts => parts.map(part => (typeof part === 'string' ? { text: part } : { text: part.strong, bold: true, color: PDF_COLORS.strong }));
+        const items = CONFIG.USE_LIMITATIONS[stage].map(([, ...parts]) => ({
+          columns: [
+            { width: 10, text: '•', color: PDF_COLORS.arbutus, bold: true, fontSize: 11, lineHeight: 0.9 },
+            { width: '*', text: runs(parts), style: 'body' },
           ],
-          unbreakable: true,
-        };
+          margin: [0, 0, 0, 4],
+        }));
+        return this.#card({ title: 'Use & Limitations', accent: PDF_COLORS.arbutus, body: items });
+      }
+
+      /** Project Details card: the 4-column field grid (Project name spans 3), then the assumptions box. */
+      #buildProjectCard (data) {
+        const rows = [];
+        let row = [];
+        let used = 0;
+        for (const { def, text, link, bold, color } of data.fields) {
+          const span = def.wide ? 3 : 1;
+          if (used + span > 4) {
+            rows.push(row);
+            row = [];
+            used = 0;
+          }
+          row.push({
+            width: span * PROJECT_COL_WIDTH + (span - 1) * PDF_GAP,
+            ...this.#fieldBox({ label: def.label, text, link, bold, color, unit: def.unit, alignRight: def.kind === 'number', hint: def.hint }),
+          });
+          used += span;
+        }
+        if (row.length) rows.push(row);
+        return this.#card({
+          title: 'Project Details',
+          body: [
+            ...rows.map(columns => ({ columns, columnGap: PDF_GAP, margin: [0, 0, 0, 8] })),
+            this.#richBox('Project details / assumptions', data.assumptions),
+          ],
+        });
+      }
+
+      /** Requirements card: intro, the 2-column grid (likelihood under each requirement), additional box. */
+      #buildRequirementsCard (data) {
+        const header = ['REQUIREMENT', 'POTENTIAL SCOPE, NOTES OR DEPENDENCIES'].map(text => ({ text, style: 'gridHeader' }));
+        const rows = data.requirements.map(req => {
+          return [
+            {
+              stack: [
+                { text: req.name, style: 'reqName' },
+                { text: req.sub, style: 'reqSub' },
+                {
+                  table: { widths: ['*'], body: [[req.likelihood ? { text: req.likelihood, style: 'fieldValue' } : { text: 'Not rated', style: 'fieldValue', color: PDF_COLORS.subtle, italics: true }]] },
+                  layout: this.#boxLayout(),
+                },
+              ],
+            },
+            this.#richBox(null, req.scope),
+          ];
+        });
+        return this.#card({
+          title: 'High-Level Requirements Assessment',
+          body: [
+            {
+              text: ['Rate the likelihood of each requirement and outline potential scope. This assessment ', { text: 'does not reserve circuit capacity.', bold: true, color: PDF_COLORS.strong }],
+              style: 'body',
+              margin: [0, 0, 0, 8],
+            },
+            {
+              table: { widths: REQ_COL_WIDTHS, headerRows: 1, dontBreakRows: true, body: [header, ...rows] },
+              layout: {
+                hLineWidth: () => PDF_LINE,
+                vLineWidth: () => PDF_LINE,
+                hLineColor: () => PDF_COLORS.borderSubtle,
+                vLineColor: () => PDF_COLORS.borderSubtle,
+                paddingLeft: () => REQ_CELL_PAD,
+                paddingRight: () => REQ_CELL_PAD,
+                paddingTop: i => (i === 0 ? 6 : REQ_CELL_PAD),
+                paddingBottom: i => (i === 0 ? 6 : REQ_CELL_PAD),
+                // Header and every other row shaded. Set on the layout, not the cells: a cell fillColor
+                // would be inherited by the input boxes nested inside it.
+                fillColor: i => (i === 0 || i % 2 === 0 ? PDF_COLORS.sunken : null),
+              },
+              margin: [0, 0, 0, 10],
+            },
+            this.#richBox('Additional requirements not noted above', data.additional),
+          ],
+        });
+      }
+
+      /**
+       * Sign-off card. Unconfirmed: date and name side by side. Confirmed: date and name stacked on the
+       * left, Signature & Seal box on the right (a digital signature field when left empty).
+       */
+      #buildSignOffCard (data) {
+        const { by, date, signature } = data.signOff;
+        const half = (CARD_INNER_WIDTH - PDF_GAP) / 2;
+        const dateBox = this.#fieldBox({ label: 'Completed date', text: date });
+        const byBox = this.#fieldBox({ label: 'Completed by', text: by });
+        let body;
+        if (data.stage !== 'Confirmed') {
+          body = { columns: [{ width: half, ...dateBox }, { width: half, ...byBox }], columnGap: PDF_GAP };
+        } else {
+          const sigContent = signature
+            ? { text: signature, style: 'fieldValue' }
+            : this.#signatureField('signoff_digital_signature', by || 'Completed by', half - 2 * PDF_LINE, SIG_BOX_HEIGHT + 2 * BOX_PAD_Y);
+          body = {
+            columns: [
+              { width: half, stack: [{ ...dateBox, margin: [0, 0, 0, 8] }, byBox] },
+              {
+                width: half,
+                stack: [
+                  { text: 'Signature & Seal', style: 'fieldLabel' },
+                  { table: { widths: ['*'], heights: [SIG_BOX_HEIGHT], body: [[sigContent]] }, layout: this.#boxLayout() },
+                ],
+              },
+            ],
+            columnGap: PDF_GAP,
+          };
+        }
+        const card = this.#card({ title: 'Sign-off', body });
+        card.unbreakable = true;
+        return card;
       }
 
       // ============================================================
