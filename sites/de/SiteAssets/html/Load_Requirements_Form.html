@@ -10,12 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <!-- Fonts -->
-  <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
 
   <!-- One static icon style, only the icons used. display=block hides the ligature text while the font loads. -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20,600,0,0&icon_names=badge,bolt,calculate,cancel,category,check_circle,checklist,close,description,draw,electric_meter,electrical_services,error,event,event_repeat,fact_check,gite,groups,info,link,lock,notification_important,percent,person,picture_as_pdf,remove_circle,restore_page,save,speed,tag,warning&display=block">
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20,600,0,0&icon_names=add,attach_file,badge,bolt,calculate,cancel,category,check_circle,checklist,close,description,draw,electric_meter,electrical_services,error,event,event_repeat,expand_more,fact_check,gite,groups,info,link,lock,notification_important,percent,person,picture_as_pdf,remove_circle,restore_page,save,speed,tag,warning&display=block">
 
   <style>
     .material-symbols-sharp {
@@ -38,6 +37,9 @@
       direction: ltr;
       -webkit-font-smoothing: antialiased;
       pointer-events: none;
+      font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+      transition: all 0.3s ease;
+
       --size: 1em;
       margin-block: calc((1lh - var(--size)) / 2);
       margin-inline: calc((1lh - var(--size)) / 2);
@@ -115,6 +117,70 @@
     .wrap {
       max-width: 1180px;
       margin: 0 auto;
+    }
+
+    /* Appendices: a sibling of .wrap, below the form, same width. Folded until the bar is clicked. */
+    .apendix {
+      max-width: 1180px;
+      margin: 22px auto 0;
+    }
+
+    .apendix-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-sm);
+      font: inherit;
+      text-align: left;
+      color: var(--bch-spruce);
+      cursor: pointer;
+    }
+
+    .apendix-toggle-title {
+      flex: 1;
+      font-weight: 700;
+      font-size: var(--font-size-base);
+      letter-spacing: 0.025em;
+    }
+
+    .apendix-count {
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
+    }
+
+    .apendix-toggle-icon {
+      font-size: var(--font-size-xxl);
+      transition: rotate var(--duration-base) var(--ease-standard);
+    }
+
+    .apendix-toggle[aria-expanded='true'] .apendix-toggle-icon {
+      rotate: 180deg;
+    }
+
+    /* Spacing sits inside the folding part, so nothing is left below the bar when it is closed */
+    .apendix-content,
+    .apendix-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .apendix-content {
+      padding-top: 22px;
+    }
+
+    .apendix-title-input.field-input {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+    }
+
+    .editor-inline.apendix-editor {
+      min-height: 220px;
     }
 
     input,
@@ -196,8 +262,15 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--action-primary);
+      outline: 1px solid var(--action-primary);
       outline-offset: 2px;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--action-primary);
+      box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
     }
 
     .field-input:focus-visible,
@@ -359,8 +432,8 @@
 
     .btn-ghost {
       background: transparent;
-      color: var(--bch-spruce);
-      border: 1.5px solid transparent;
+      color: var(--text-link, var(--bch-spruce));
+      border: 1.5px solid var(--text-link, var(--bch-spruce));
     }
 
     .btn-ghost:hover {
@@ -875,7 +948,8 @@
     }
 
     /* Four columns are too narrow for the field labels here, so they would wrap and misalign the inputs */
-    @media print, (max-width: 1080px) {
+    @media print,
+    (max-width: 1080px) {
       .project-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -885,7 +959,9 @@
       }
     }
 
-    @media print, (max-width: 720px) {
+    @media print,
+    (max-width: 720px) {
+
       body,
       .page-body {
         padding: 0;
@@ -1122,6 +1198,8 @@
       padding: 0;
     }
 
+
+
     /* Placeholder colour: a select still on its empty first option, and an empty (required) date input */
     select:has(option[value='']:checked),
     input[type='date']:invalid {
@@ -1149,9 +1227,10 @@
       color: var(--text-body);
     }
 
-    [aria-invalid='true'] {
-      border-color: var(--color-error);
-      box-shadow: 0 0 0 1px var(--color-error);
+    [aria-invalid='true'],
+    [aria-invalid='true']:focus {
+      border-color: var(--bch-arbutus);
+      box-shadow: 0 0 0 3px rgba(250, 70, 22, 0.12);
     }
 
     .field-error {
@@ -1284,7 +1363,7 @@
        * `required`: must be filled before the PDF can be created. `min` / `max` are checked then too.
        */
       PROJECT_FIELDS: [
-        { id: 'desrt_id', label: 'DESRT Link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here' },
+        { id: 'desrt_id', label: 'DESRT Link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here', required: true },
         { id: 'project_name', label: 'Project Name', kind: 'text', icon: 'gite', placeholder: 'Project or customer name', wide: true, required: true },
         { id: 'feeder', group: 'feeder', label: 'Feeder ID', kind: 'text', icon: 'tag', placeholder: 'e.g. CSQ 12F411', required: true },
         { id: 'in_service_date', group: 'feeder', label: 'Target In-Service Date', kind: 'date', required: true },
@@ -1506,10 +1585,39 @@
       });
     }
 
+    /**
+     * Downloads a web image and returns it as an embedded data URL, or '' when it can't be copied:
+     * the site doesn't allow it (CORS), it's too large, or it isn't an image. Types other than
+     * PNG/JPEG/GIF/WebP (e.g. AVIF) are redrawn as PNG.
+     * @param {string} src Absolute http(s) image URL.
+     * @returns {Promise<string>}
+     */
+    async function embedWebImage (src) {
+      try {
+        const response = await fetch(src, { mode: 'cors', credentials: 'omit', signal: AbortSignal.timeout(10000) });
+        if (!response.ok) return '';
+        let blob = await response.blob();
+        if (!/^image\/(png|jpe?g|gif|webp)$/.test(blob.type)) {
+          if (!blob.type.startsWith('image/')) return '';
+          const bitmap = await createImageBitmap(blob);
+          const canvas = document.createElement('canvas');
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          canvas.getContext('2d').drawImage(bitmap, 0, 0);
+          bitmap.close();
+          blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        }
+        if (!blob || blob.size > CONFIG.IMAGE_MAX_SIZE) return '';
+        return await readBlobAsDataUrl(blob);
+      } catch {
+        return '';
+      }
+    }
+
     // ============================================================
     // 3. Sanitization — DOMPurify when available, allowlist fallback
     // ============================================================
-    const SAFE_URL_PROTOCOLS = /^(https?:|mailto:|tel:|file:)/i;
+    const SAFE_URL_PROTOCOLS = /^(https?:|mailto:|tel:)/i;
     const SAFE_DATA_IMAGE = /^data:image\/(png|jpe?g|gif|webp);/i;
     const ANY_PROTOCOL = /^[a-z][a-z0-9+.-]*:/i;
     // eslint-disable-next-line no-control-regex
@@ -1716,6 +1824,31 @@
         );
       }
 
+      /** Creates appendix section `n`: a card with one rich editor, saved as `appendix_${n}`. */
+      static appendixSection (n) {
+        const { el, icon, richField } = HtmlBuilder;
+        const title = `Appendix ${n}`;
+        return el(
+          'div',
+          { class: 'card card-accent-top section-card apendix-section', id: `appendix-${n}` },
+          el(
+            'div',
+            { class: 'card-head' },
+            icon('attach_file', 'card-head-icon'),
+            el('h2', { class: 'card-head-title', text: title }),
+            el('input', {
+              type: 'text',
+              class: 'field-input apendix-title-input',
+              id: `appendix_${n}_title`,
+              name: `appendix_${n}_title`,
+              placeholder: 'Enter a title for this appendix',
+              'aria-label': `${title} title`,
+            })
+          ),
+          el('div', { class: 'card-body' }, richField(`appendix_${n}`, 'Add notes, references or screenshots…', { editorCls: 'apendix-editor', label: title }))
+        );
+      }
+
       /** Creates the input group for one field definition (PROJECT_FIELDS, SIGNOFF_FIELDS). */
       static projectField (def) {
         const { el, icon } = HtmlBuilder;
@@ -1726,7 +1859,7 @@
           'label',
           { class: 'field-label', for: isDesrt ? `${id}_editor` : id, id: `${id}_label` },
           def.label,
-          !def.required && !def.readonly && el('span', { class: 'field-optional', text: ' (optional)' })
+          !def.required && !def.readonly && el('span', { class: 'field-optional', text: '' })
         );
         const shared = {
           id,
@@ -1734,7 +1867,7 @@
           class: 'field-input',
           required: def.required,
           'aria-invalid': 'false', // stops screen readers calling an untouched required field invalid
-          'aria-describedby': hint ? `${id}_hint ${id}_error` : `${id}_error`,
+          'aria-describedby': hint ? `${id}_hint` : null,
         };
         let control;
         if (isDesrt) {
@@ -1749,7 +1882,6 @@
               contenteditable: 'true',
               role: 'textbox',
               'aria-labelledby': `${id}_label`,
-              'aria-describedby': `${id}_error`,
               'data-placeholder': def.placeholder,
             })
           );
@@ -1795,8 +1927,7 @@
           { class: def.wide ? 'project-grid-wide' : null },
           label,
           control,
-          hint && el('div', { class: 'field-hint', id: `${id}_hint`, text: hint }),
-          el('div', { class: 'field-error', id: `${id}_error` })
+          hint && el('div', { class: 'field-hint', id: `${id}_hint`, text: hint })
         );
       }
 
@@ -1993,6 +2124,36 @@
         );
       }
 
+      /** Appendices, outside the form: Appendix 1, then any added with the button. Not part of the PDF. */
+      buildAppendix () {
+        const { el, icon, btnText } = HtmlBuilder;
+        return el(
+          'div',
+          { class: 'apendix', id: 'appendix', 'data-no-print': true },
+          el(
+            'button',
+            { type: 'button', class: 'apendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody' },
+            icon('attach_file', 'card-head-icon'),
+            el('span', { class: 'apendix-toggle-title' }, 'Appendices ', el('span', { class: 'apendix-count', id: 'appendixCount', text: '(1)' })),
+            icon('expand_more', 'apendix-toggle-icon')
+          ),
+          HtmlBuilder.collapsible(
+            'div',
+            { id: 'appendixBody' },
+            el(
+              'div',
+              { class: 'apendix-content' },
+              el('div', { class: 'apendix-list', id: 'appendixList' }, HtmlBuilder.appendixSection(1)),
+              el(
+                'div',
+                { class: 'actions-bar', 'data-no-print': true },
+                el('button', { type: 'button', class: 'btn btn-secondary', id: 'addAppendixBtn' }, icon('add'), btnText('Add appendix'))
+              )
+            )
+          )
+        );
+      }
+
       /* ---------- assemble ---------- */
 
       build () {
@@ -2024,7 +2185,7 @@
       mount () {
         const host = typeof this.host === 'string' ? document.querySelector(this.host) : this.host;
         const root = this.build();
-        (host || document.body).append(root);
+        (host || document.body).append(root, this.buildAppendix());
         return root;
       }
     }
@@ -2174,9 +2335,53 @@
         return this.elements.stageInput?.value || STAGES[0];
       }
 
-      /** All rich editors (hidden textarea + contenteditable pairs). */
+      /** All rich editors (hidden textarea + contenteditable pairs), the appendices' included. */
       get #richEditors () {
-        return queryAll('.editor-inline[data-field-name]', this.form);
+        return queryAll('.editor-inline[data-field-name]');
+      }
+
+      /** Form controls plus the appendices' hidden values, which sit outside the form. */
+      get #controls () {
+        const selector = 'input, textarea, select';
+        const list = getById('appendixList');
+        return [...this.form.querySelectorAll(selector), ...(list ? queryAll(selector, list) : [])];
+      }
+
+      #wireRichEditor (editor) {
+        const name = editor.dataset.fieldName;
+        editor.addEventListener('input', () => {
+          this.#updateEmptyState(editor);
+          this.#queueSync(name);
+        });
+        editor.addEventListener('paste', e => this.#handlePaste(e, editor));
+        editor.addEventListener('blur', () => this.syncHidden(name));
+      }
+
+      /** Adds the next appendix section, the same as Appendix 1, and puts the cursor in it. */
+      addAppendix () {
+        const list = getById('appendixList');
+        if (!list) return;
+        const section = HtmlBuilder.appendixSection(list.children.length + 1);
+        list.append(section);
+        this.#wireRichEditor(query('.editor-inline', section));
+        this.#updateAppendixCount();
+        this.#dirty = true;
+        query('.apendix-title-input', section).focus();
+      }
+
+      #updateAppendixCount () {
+        const count = getById('appendixCount');
+        if (count) count.textContent = `(${queryAll('.apendix-section').length})`;
+      }
+
+      /** Folds or unfolds the whole appendix area. */
+      toggleAppendix (open) {
+        const toggle = getById('appendixToggle');
+        const body = getById('appendixBody');
+        if (!toggle || !body) return;
+        const isOpen = open ?? toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        body.classList.toggle('is-open', isOpen);
       }
 
       #attachEventListeners () {
@@ -2204,7 +2409,10 @@
         // Leaving a field: only wrong values are reported. Missing ones wait for Complete (PDF).
         this.form.addEventListener('change', e => {
           const def = this.#fieldDefs.find(({ id }) => id === e.target.id);
-          if (def && (e.target.value || e.target.validity.badInput)) this.#setFieldError(def.id, this.#fieldProblem(def));
+          if (!def || !(e.target.value || e.target.validity.badInput)) return;
+          const problem = this.#fieldProblem(def);
+          this.#setFieldError(def.id, problem);
+          this.#warnField(problem);
         });
         // A <label> does not focus a contenteditable on its own.
         this.form.addEventListener('click', e => {
@@ -2217,15 +2425,13 @@
           e.returnValue = '';
         });
 
-        for (const editor of this.#richEditors) {
-          const name = editor.dataset.fieldName;
-          editor.addEventListener('input', () => {
-            this.#updateEmptyState(editor);
-            this.#queueSync(name);
-          });
-          editor.addEventListener('paste', e => this.#handlePaste(e, editor));
-          editor.addEventListener('blur', () => this.syncHidden(name));
-        }
+        this.#richEditors.forEach(editor => this.#wireRichEditor(editor));
+        getById('addAppendixBtn')?.addEventListener('click', () => this.addAppendix());
+        getById('appendixToggle')?.addEventListener('click', () => this.toggleAppendix());
+        // The appendices are outside the form, so its input listener misses them
+        getById('appendix')?.addEventListener('input', () => {
+          this.#dirty = true;
+        });
 
         if (desrtEditor) {
           // The field holds one link, so a paste replaces it.
@@ -2235,7 +2441,7 @@
             template.innerHTML = e.clipboardData.getData('text/html');
             const text = e.clipboardData.getData('text/plain');
             const href = template.content.querySelector('a[href]')?.getAttribute('href');
-            this.#renderDesrt(this.#desrtUrl(text) || !this.#desrtUrl(href) ? text : href);
+            this.#warnField(this.#renderDesrt(this.#desrtUrl(text) || !this.#desrtUrl(href) ? text : href));
             this.#dirty = true;
           });
           desrtEditor.addEventListener('keydown', e => {
@@ -2248,7 +2454,7 @@
           });
           desrtEditor.addEventListener('blur', () => {
             // An existing link is left in place: replacing it here would lose a click on it.
-            if (!desrtEditor.querySelector('a')) this.#renderDesrt(desrtEditor.textContent);
+            if (!desrtEditor.querySelector('a')) this.#warnField(this.#renderDesrt(desrtEditor.textContent));
           });
         }
       }
@@ -2384,19 +2590,32 @@
         return [...CONFIG.PROJECT_FIELDS, ...CONFIG.SIGNOFF_FIELDS];
       }
 
-      /** Shows `message` under a field and marks the field invalid; '' clears both. */
+      /** Marks a field invalid when there is a `message` ('' clears it), and shows the message if the field has an error element. */
       #setFieldError (id, message) {
+        if (!this.#fieldDefs.some(def => def.id === id)) return;
+        const target = getById(`${id}_editor`) ?? getById(id);
+        if (!target) return;
         const error = getById(`${id}_error`);
-        if (!error) return;
-        error.textContent = message;
-        (getById(`${id}_editor`) ?? getById(id)).setAttribute('aria-invalid', String(Boolean(message)));
+        if (error) error.textContent = message;
+        target.setAttribute('aria-invalid', String(Boolean(message)));
+      }
+
+      /** Explains a wrong value in the notice banner. It doesn't take focus, so moving on through the form isn't interrupted. */
+      #warnField (problem) {
+        if (problem) this.showToast({ type: 'warn', title: 'Check this value', body: problem });
+      }
+
+      #desrtProblem (value) {
+        const { host, path } = CONFIG.DESRT_URL;
+        return value && !this.#desrtUrl(value) ? `Paste a DESRT link that starts with https://${host}${path}` : '';
       }
 
       /** What stops this field from going into the PDF, or ''. */
-      #fieldProblem ({ id, label, required, min, max }) {
+      #fieldProblem ({ id, label, kind, required, min, max }) {
         const { value, validity } = getById(id);
         if (validity.badInput) return `${label} must be a number.`;
         if (required && !value.trim()) return `${label} is required.`;
+        if (kind === 'desrt') return this.#desrtProblem(value.trim());
         if (validity.rangeUnderflow || validity.rangeOverflow) {
           return max == null ? `${label} must be ${min} or more.` : `${label} must be between ${min} and ${max}.`;
         }
@@ -2461,7 +2680,31 @@
           const html = data.getData('text/html');
           if (html) {
             e.preventDefault();
-            document.execCommand('insertHTML', false, sanitizeHtml(html));
+            const tpl = document.createElement('template');
+            tpl.innerHTML = sanitizeHtml(html);
+            // Web images become embedded copies, so they still show offline and can go into the PDF.
+            let dropped = 0;
+            await Promise.all(
+              [...tpl.content.querySelectorAll('img')].map(async img => {
+                const src = img.getAttribute('src') || '';
+                if (SAFE_DATA_IMAGE.test(src)) return;
+                const embedded = /^https?:\/\//i.test(src) ? await embedWebImage(src) : '';
+                if (embedded) img.setAttribute('src', embedded);
+                else {
+                  img.remove();
+                  dropped += 1;
+                }
+              })
+            );
+            editor.focus();
+            document.execCommand('insertHTML', false, tpl.innerHTML);
+            if (dropped) {
+              this.showToast({
+                type: 'warn',
+                title: dropped === 1 ? "An image wasn't pasted" : `${dropped} images weren't pasted`,
+                body: "They couldn't be copied from the page. Save each image or take a screenshot, then paste it.",
+              });
+            }
           }
         }
       }
@@ -2477,7 +2720,7 @@
         return hostname === host && pathname.toLowerCase().startsWith(path) ? link : '';
       }
 
-      /** Shows a DESRT request link as "DESRT: 1234567". Any other text stays, with an error, so nothing typed is lost. */
+      /** Shows a DESRT request link as "DESRT: 1234567". Any other text stays, marked invalid, so nothing typed is lost. Returns the problem, or ''. */
       #renderDesrt (source) {
         const editor = this.elements.desrtEditor;
         const text = (source || '').trim();
@@ -2490,8 +2733,10 @@
             : text
         );
         getById('desrt_id').value = url || text;
-        this.#setFieldError('desrt_id', text && !url ? `Paste a link that starts with https://${CONFIG.DESRT_URL.host}${CONFIG.DESRT_URL.path}` : '');
+        const problem = this.#desrtProblem(text);
+        this.#setFieldError('desrt_id', problem);
         this.#updateEmptyState(editor);
+        return problem;
       }
 
       #syncDesrtInput () {
@@ -2521,7 +2766,9 @@
         });
         if (!confirmed) return;
         // form.reset() would bring back a snapshot's saved values (they are the defaults there), so clear explicitly.
-        for (const control of this.form.querySelectorAll('input, textarea, select')) {
+        queryAll('.apendix-section').slice(1).forEach(section => section.remove()); // back to Appendix 1 only
+        this.#updateAppendixCount();
+        for (const control of this.#controls) {
           if (control.type === 'hidden' || control.type === 'submit') continue;
           if (control.tagName === 'SELECT') {
             [...control.options].forEach(o => (o.defaultSelected = false));
@@ -2567,11 +2814,10 @@
       pdfValidation () {
         const problems = [];
         for (const def of this.#fieldDefs) {
-          // A DESRT link keeps its own error. It is optional, so it never blocks the PDF.
-          if (def.kind === 'desrt') continue;
           const text = this.#fieldProblem(def);
           this.#setFieldError(def.id, text);
-          if (text) problems.push({ id: def.id, text });
+          // The DESRT link is edited in its editor; the hidden input can't take focus.
+          if (text) problems.push({ id: def.kind === 'desrt' ? `${def.id}_editor` : def.id, text });
         }
         if (!problems.length) return true;
         this.showToast({
@@ -3311,7 +3557,7 @@
         clone.querySelectorAll('[aria-invalid]').forEach(n => n.setAttribute('aria-invalid', 'false'));
         clone.querySelectorAll('.field-error').forEach(n => n.replaceChildren());
 
-        for (const live of this.form.querySelectorAll('input, textarea, select')) {
+        for (const live of this.#controls) {
           const key = live.id || live.name;
           if (!key) continue;
           const el = clone.querySelector(`#${CSS.escape(key)}`) || clone.querySelector(`[name="${CSS.escape(key)}"]`);
