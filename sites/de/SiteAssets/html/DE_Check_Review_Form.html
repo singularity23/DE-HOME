@@ -437,7 +437,7 @@
     }
 
     #card-re {
-      animation: flying-card-in 0.15s ease forwards;
+      animation: flying-card-in 0.3s ease forwards;
       display: block;
     }
 
@@ -448,7 +448,7 @@
 
     #card-re.card.hidden.is-closing {
       display: block;
-      animation: flying-card-out 0.15s ease forwards;
+      animation: flying-card-out 0.3s ease forwards;
       pointer-events: none;
     }
 
@@ -1522,7 +1522,7 @@
       color: var(--color-secondary);
       font-size: var(--font-size-xs);
       line-height: var(--line-height-base);
-      filter: drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.33));
+      filter: drop-shadow(0px 10px 6px rgba(0, 0, 0, 0.45));
       overflow: visible;
       opacity: 0;
       visibility: hidden;
@@ -2186,7 +2186,7 @@
     }
 
     .role-selector input[type='radio']:checked+label::before {
-      content: 'check';
+      content: 'check' / '';
       font-family: 'Material Symbols Sharp';
       font-size: 1.25em;
       line-height: 1;
@@ -3492,7 +3492,7 @@
             el(
               'ul',
               null,
-              el('li', null, HtmlBuilder.bold('Electronic Signature: '), 'Before clicking the "COMPLETE (PDF)" button, upload an image of your signature, or draw your signature here - switch using the tab buttons on the left side of the signature box. '),
+              el('li', null, HtmlBuilder.bold('Electronic Signature: '), 'Before clicking the "Complete (PDF)" button, upload an image of your signature, or draw your signature here - switch using the tab buttons on the left side of the signature box. '),
               el('li', null, HtmlBuilder.bold('Digital Signature: '), 'If no electronic signature is provided, once the PDF is generated, a signable field is added automatically for you to sign.'),
               el('li', null, 'Both methods comply to EGBC requirements.')
             )

@@ -62,6 +62,7 @@
       --text-body: #3e3935;
       --text-muted: #6c6661;
       --text-subtle: #726b65;
+      --text-placeholder: #a8a19b;
 
       --border-subtle: #e4ded9;
       --border-default: #cbc4bc;
@@ -120,17 +121,17 @@
     }
 
     /* Appendices: a sibling of .wrap, below the form, same width. Folded until the bar is clicked. */
-    .apendix {
+    .appendix {
       max-width: 1180px;
       margin: 22px auto 0;
     }
 
-    .apendix-heading {
+    .appendix-heading {
       margin: 0;
       font: inherit;
     }
 
-    .apendix-toggle {
+    .appendix-toggle {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -145,19 +146,19 @@
       cursor: pointer;
     }
 
-    .apendix-toggle-title {
+    .appendix-toggle-title {
       flex: 1;
       font-weight: 700;
       font-size: var(--font-size-base);
       letter-spacing: 0.025em;
     }
 
-    .apendix-count {
+    .appendix-count {
       font-size: var(--font-size-xs);
       color: var(--text-muted);
     }
 
-    .apendix-toggle-icon {
+    .appendix-toggle-icon {
       font-size: var(--font-size-xxl);
     }
 
@@ -171,35 +172,42 @@
     }
 
     /* Spacing sits inside the folding part, so nothing is left below the bar when it is closed */
-    .apendix-content,
-    .apendix-list {
+    .appendix-content,
+    .appendix-list {
       display: flex;
       flex-direction: column;
       gap: 22px;
     }
 
-    .apendix-content {
+    .appendix-content {
       padding-top: 22px;
     }
 
-    .apendix-title-input.field-input {
-      flex: 1;
+    /* Wraps on narrow screens so the title box gets its own line (WCAG 1.4.10). */
+    .appendix-section .card-head {
+      flex-wrap: wrap;
+    }
+
+    .appendix-title-input.field-input {
+      flex: 1 1 12rem;
       min-width: 0;
       width: auto;
     }
 
-    .editor-inline.apendix-editor {
+    .editor-inline.appendix-editor {
       min-height: 220px;
     }
 
-    .apendix-note {
+    .appendix-note {
       margin: 6px 0 0;
+      padding: 0 20px;
+      /* lines up with the toggle's text */
       font-size: var(--font-size-xxs);
       color: var(--text-muted);
     }
 
     /* Left behind where an appendix was removed, so it can be brought back */
-    .apendix-removed {
+    .appendix-removed {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -210,7 +218,7 @@
       color: var(--text-muted);
     }
 
-    .apendix-removed p {
+    .appendix-removed p {
       margin: 0;
     }
 
@@ -222,7 +230,16 @@
 
     input::placeholder,
     textarea::placeholder {
-      color: var(--text-subtle);
+      color: var(--text-placeholder);
+    }
+
+    input[type='date']:not(:valid)::-webkit-datetime-edit {
+      color: var(--text-placeholder);
+      /* light gray placeholder look */
+    }
+
+    select.field-input:invalid {
+      color: var(--text-placeholder);
     }
 
     input[type="date"] {
@@ -298,7 +315,6 @@
     }
 
     .field-input:focus,
-    .field-select:focus,
     .field-textarea:focus {
       border-color: var(--action-primary);
       box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
@@ -329,7 +345,7 @@
 
     .editor-inline.is-empty::before {
       content: attr(data-placeholder);
-      color: var(--text-subtle);
+      color: var(--text-placeholder);
       pointer-events: none;
       font-size: var(--font-size-xs);
     }
@@ -463,12 +479,12 @@
 
     .btn-ghost {
       background: transparent;
-      color: var(--text-link, var(--bch-spruce));
-      border: 1.5px solid var(--text-link, var(--bch-spruce));
+      color: var(--color-error);
+      border: 1.5px solid var(--color-error);
     }
 
     .btn-ghost:hover {
-      background: rgba(0, 79, 108, 0.08);
+      background: var(--status-danger-surface);
     }
 
     .seg {
@@ -860,6 +876,10 @@
       margin-bottom: 22px;
     }
 
+    .section-card:last-child {
+      margin-bottom: 0;
+    }
+
     .project-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -943,12 +963,20 @@
       resize: vertical;
     }
 
-    .actions-bar,
-    .actions-bar-right {
+    .actions-bar {
       display: flex;
       gap: 12px;
       justify-content: space-between;
       flex-wrap: wrap;
+      padding: 10px 20px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .actions-bar-right {
+      display: flex;
+      justify-content: flex-end;
+      gap: 24px;
     }
 
     .btn .material-symbols-sharp {
@@ -1072,6 +1100,7 @@
       .actions-bar .btn {
         flex: 1 1 auto;
       }
+
     }
 
     @media print {
@@ -1234,6 +1263,7 @@
       color: inherit;
     }
 
+    /* Needed: .toast's display: flex comes after the generic .hidden rule and would win over it. */
     .toast.hidden {
       display: none;
     }
@@ -1260,7 +1290,7 @@
     /* Placeholder colour: a select still on its empty first option, and an empty (required) date input */
     select:has(option[value='']:checked),
     input[type='date']:invalid {
-      color: var(--text-subtle);
+      color: var(--text-placeholder);
     }
 
     /* Estimated Peak Demand against the available capacity */
@@ -1318,7 +1348,7 @@
 
     [data-field-status='warning'],
     [data-field-status='warning']:focus {
-      border-color: var(--bch-quartz-deep);
+      border-color: var(--text-warning);
     }
 
     .field-optional {
@@ -1388,10 +1418,9 @@
     const REVISION = '1.0';
     const PUBLISHED = '2026-04-24';
 
-    const PDF_FONT_SIZES = Object.freeze({ xs: 8, sm: 9, base: 9.5, lg: 12, xl: 16 });
-    const PDF_SPACE_SIZES = Object.freeze({ 0: 0, 2: 2, 4: 4, 8: 8, 12: 12, 16: 16 });
-    /** pdfmake margin [left, top, right, bottom] with no side margins; values are PDF_SPACE_SIZES keys. */
-    const pdfMarginY = (top, bottom = top) => [0, PDF_SPACE_SIZES[top], 0, PDF_SPACE_SIZES[bottom]];
+    const PDF_FONT_SIZES = Object.freeze({ xs: 8, sm: 9, base: 9.5 });
+    /** pdfmake margin [left, top, right, bottom] with no side margins. */
+    const pdfMarginY = (top, bottom = top) => [0, top, 0, bottom];
 
     const STAGES = Object.freeze(['Unconfirmed', 'Confirmed']);
 
@@ -1417,16 +1446,18 @@
           FORECAST_ITEM,
         ],
       },
-      POWER_FACTOR,
-      CUSTOMER_TYPES: ['Residential', 'Commercial', 'Industrial', 'Mixed Use', 'EV - Rural', 'EV - Urban', 'Other'],
-      /** Demand Factor filled in, and locked, when one of these Customer Types is chosen. */
+      /**
+       * Customer Types (the keys, in menu order) and the Demand Factor each one fills in and locks.
+       * A null factor (Other) leaves Demand Factor empty and open for a manual entry.
+       */
       DEMAND_FACTORS: {
         'Residential': 0.4,
         'Commercial': 0.5,
         'Industrial': 0.9,
-        'Mixed Use': 0.5,
-        'EV - Rural': 0.5,
-        'EV - Urban': 0.9,
+        'BCH Fast Chargers - Urban': 0.5,
+        'BCH Fast Chargers - Rural': 0.3,
+        'External Fast Chargers': 0.5,
+        'Other': null,
       },
       /** Sub-panels inside Project Details; a field joins one through its `group`. Ungrouped fields sit above them. */
       PROJECT_GROUPS: [
@@ -1441,7 +1472,7 @@
        * `positive`: the number must be more than 0 (0 itself is refused), on top of `max`.
        * `warnIf`: 'past' or 'future', a date that is allowed but shown with a warning.
        * `example`: extra help added to the message once the same error has been shown three times.
-       * `showValid`: a checked value is shown in green. `remember`: the last value is kept in this browser and filled in when empty.
+       * `showValid`: a checked value is shown in green.
        */
       PROJECT_FIELDS: [
         { id: 'desrt_id', label: 'DESRT link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here', required: true, showValid: true, example: 'Open the request in DESRT, copy the whole address from the browser bar, and paste it here.' },
@@ -1451,20 +1482,20 @@
         { id: 'feeder_peak_demand', group: 'feeder', label: 'Peak demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0, hint: 'At the target in-service date', required: true },
         { id: 'technical_limit', group: 'feeder', label: 'Technical limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0, positive: true, hint: `Power factor = ${POWER_FACTOR}`, required: true },
         { id: 'demand', group: 'customer', label: 'Customer CEC load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0, positive: true, required: true },
-        { id: 'customer_type', group: 'customer', label: 'Customer type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES', required: true },
+        { id: 'customer_type', group: 'customer', label: 'Customer type', kind: 'select', icon: 'category', options: 'DEMAND_FACTORS', required: true },
         { id: 'demand_factor', group: 'customer', label: 'Demand factor', kind: 'number', icon: 'percent', min: 0, positive: true, max: 1, step: 0.01, placeholder: '0.00', screenHint: 'Set by customer type. Choose Other to enter your own.', required: true },
         { id: 'estimated_peak_demand', group: 'customer', label: 'Estimated peak demand', kind: 'number', icon: 'calculate', unit: 'kW', readonly: true, hint: 'CEC load × demand factor' },
       ],
       /** Sign-off fields, same format as PROJECT_FIELDS. */
       SIGNOFF_FIELDS: [
         { id: 'completed_date', label: 'Completed date', kind: 'date', warnIf: 'future', required: true },
-        { id: 'completed_by', label: 'Completed by', kind: 'text', icon: 'badge', placeholder: 'Full name', autocomplete: 'name', required: true, remember: true },
+        { id: 'completed_by', label: 'Completed by', kind: 'text', icon: 'badge', placeholder: 'Full name', autocomplete: 'name', required: true },
       ],
       /** `showWhen`: id of a PLANNING_PANEL question; the row is shown, and included in the PDF, only while it is answered Yes. */
       REQUIREMENTS: [
-        { key: 'lpd', name: 'Local protection device', sub: 'e.g. fuse, recloser, vista switch' },
-        { key: 'scw', name: 'System civil works', sub: 'e.g. feeder ducts, maintenance holes' },
-        { key: 'plm', name: 'Primary line modifications', sub: 'e.g. voltage regulators, reconductoring, 3-phasing' },
+        { key: 'lpd', name: 'Protection Requirements', sub: 'e.g. Fuse, recloser, or Vista switch requirements identified; Required protection equipment additions or upgrades; Potential protection coordination, etc. ' },
+        { key: 'plm', name: 'UD/URD Line Modifications', sub: 'e.g. Primary dip, reconductoring, cable upgrades, 3-phasing, etc.' },
+        { key: 'scw', name: 'Civil Work Requirements', sub: 'e.g. feeder ducts, maintenance holes, underground routing, junction boxes, etc.' },
         { key: 'ftm', name: 'Feeder topology modifications', sub: 'e.g. new feeders, load transfers', showWhen: 'feeder_topology_changes' },
       ],
       /**
@@ -1505,7 +1536,7 @@
     const HEADER_LOGO = 'data:image/png;base64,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';
     const FOOTER_LOGO = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgaWQ9IkxvZ28iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIiBmaWxsPSIjM2UzOTM1IiB2aWV3Qm94PSIwIDAgMjg4IDg3LjY5OTIiPgogIDxkZWZzPgogICAgCiAgPC9kZWZzPgogIDxnPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNzYuMjYzNywzLjQxNWM4LjE3MTgsMCwxMi4xMTgxLDQuODM2LDEyLjExODEsMTEuMDA2OSwwLDQuMzM0OS0xLjk0NTMsNy4xNjk5LTQuODkxNiw4LjQ0OTIsMy4wNTcyLDEuMzM0LDQuODkxNiw0LjI4MTIsNC44OTE2LDguNDQ5MiwwLDYuMTcwOS0zLjk0NjMsMTEuMDA1OS0xMi4xMTgxLDExLjAwNTloLTE2LjczMjRWMy40MTVoMTYuNzMyNFpNNzUuOTg1OCwxMi44NjQzaC03LjAwNDR2NS4yODEyaDYuODM3NGMxLjg5MDIsMCwzLjExMzMtMSwzLjExMzMtMi43MjM2LDAtMS40NDUzLS44ODk2LTIuNTU3Ni0yLjk0NjMtMi41NTc2Wk03NS44MTg4LDI3LjU5NjdoLTYuODM3NHY1LjI4MTJoNy4wMDQ0YzIuMDU2NywwLDIuOTQ2My0xLjA1NjYsMi45NDYzLTIuNTU3NiwwLTEuNzc5My0xLjIyMzEtMi43MjM2LTMuMTEzMy0yLjcyMzZaIj48L3BhdGg+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTAuMjMxNCwzLjQxNWM1LjI4MTMsMCwxMC40NTEyLDEuNjEyMywxNC4yODYyLDUuMjI1NmwtNC42MTMzLDguNjE2MmMtMi45NDYzLTMuMTEzMi02LjAwMzktNC4zOTI1LTkuNjcyOS00LjM5MjUtNS44OTIsMC0xMC4xMTcxLDQuMTE0Mi0xMC4xMTcxLDEwLjAwNjhzNC4xNjk0LDEwLjAwNjgsMTAuMDYyLDEwLjAwNjhjMy41MDE5LDAsNy4xMTUyLTEuMjIzNiwxMC4zMzkzLTQuOTQ4Mmw0Ljc4MDgsOC43Mjc1Yy00LjAwMjUsMy42NjktOS4xMTY3LDUuNjY5LTE0Ljk1MzYsNS42NjktMTEuMzQwNCwwLTE5LjY3ODctOC4zOTI2LTE5LjY3ODctMTkuNTEwOFM5OS4wNTgxLDMuNDE1LDExMC4yMzE0LDMuNDE1WiI+PC9wYXRoPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTY5LjI3MjQ5LDMuNDE1djM4LjkxMTJoLTkuNDQ5M3YtMTQuNzI5NWgtMTMuOTUzMXYxNC43Mjk1aC05LjQ1MDJWMy40MTVoOS40NTAydjE0LjczMDVoMTMuOTUzMVYzLjQxNWg5LjQ0OTNaIj48L3BhdGg+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNzcuNzA2MDksNTEuMDkyOGw1LjczNjMtMTIuOTM0Ni0xMS43NDMyLTIzLjYyNWgxMC4zNTM1bDYuMDAzLDEzLjIyOTUsNS44MzY5LTEzLjIyOTVoOS4zOTQ1bC0xNi4yNDIyLDM2LjU1OTZoLTkuMzM4OFoiPjwvcGF0aD4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIzMi4zNjAzOSwzLjQxNXYzOC45MTEyaC04Ljg5NDZ2LTMuNzc5M2MtMi4wMDEsMi44MzQ5LTUuMTE0Miw0LjUwMTktOC45NDkyLDQuNTAxOS02LjM5MjU5LDAtMTIuMTczOC00Ljg5MDYtMTIuMTczOC0xNC42MTkxczUuNzI1Ni0xNC42MjAxLDEyLjAwNjgtMTQuNjIwMWM0LjI4MDMsMCw3LjQ0OTIsMi4xMTMzLDkuMTE2Miw0LjY2OTlWMy40MTVoOC44OTQ2Wk0yMTEuNDU5LDI4LjQyOTdjMCwzLjY2ODksMi44MzU4OSw1LjgzNzksNi4wNTk1OSw1LjgzNzlzNi4wNTg1LTIuMTY5LDYuMDU4NS01LjgzNzktMi44MzQ5LTUuODM2OS02LjA1ODUtNS44MzY5LTYuMDU5NTksMi4xNjc5LTYuMDU5NTksNS44MzY5WiI+PC9wYXRoPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjUzLjY1NDI5LDEzLjg2NTJjMS4wNTY2LDAsMS44MzUuMTY3LDIuNjY4OS40NDUzdjkuNjE3MmMtMS4wMDA5LS4zODk2LTIuMzkwNi0uNTU1Ni0zLjYxMzE5LS41NTU2LTQuMDAzLDAtNi4zMzc5MSwxLjgzNC02LjMzNzkxLDYuNjY5OXYxMi4yODQyaC04Ljg5NDZWMTQuNTMzMmg4LjU2MTZ2NC44MzU5YzEuMzg5Ni0zLjMzNDksMy43MjQ2LTUuNTAzOSw3LjYxNTItNS41MDM5WiI+PC9wYXRoPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjcyLjgyNDE5LDEzLjg2NTJjOC42NzE5LDAsMTUuMTc1ODEsNS42NzA5LDE1LjE3NTgxLDE0LjU2NDUsMCw4Ljg5NDUtNi41MDM5MSwxNC41NjQ0LTE1LjE3NTgxLDE0LjU2NDRzLTE1LjE3NTgtNS42Njk5LTE1LjE3NTgtMTQuNTY0NGMwLTguODkzNiw2LjUwMzktMTQuNTY0NSwxNS4xNzU4LTE0LjU2NDVaTTI3Mi44MjQxOSwyMi41OTI4Yy0zLjIyMzYsMC02LjA1OTYsMi4xNjc5LTYuMDU5Niw1LjgzNjlzMi44MzYsNS44Mzc5LDYuMDU5Niw1LjgzNzljMy4yMjQ2LDAsNi4wNTg2LTIuMTY5LDYuMDU4Ni01LjgzNzlzLTIuODM0LTUuODM2OS02LjA1ODYtNS44MzY5WiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY5LjA5NzIsNjAuMzQ2N2M1LjIyNDYsMCw5LjA2NjQsMy44NDE4LDkuMDY2NCw5LjA2NjRzLTMuODQxOCw5LjA2NjQtOS4wNjY0LDkuMDY2NGgtNi4xMDg0djguNzU4OGgtMy40NTc1di0yNi44OTE2aDkuNTY1OVpNNjkuMDk3Miw2My44MDM3aC02LjEwODR2MTEuMjE4OGg2LjEwODRjMy4xMTE4LDAsNS42MDg5LTIuMzQzOCw1LjYwODktNS42MDk0LDAtMy4yNjQ3LTIuNDk3MS01LjYwOTQtNS42MDg5LTUuNjA5NFoiPjwvcGF0aD4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTkwLjYzNTcsNjcuNTY5M2M1Ljc2MjcsMCwxMC4wNjUsNC4zMDI4LDEwLjA2NSwxMC4wNjQ1LDAsNS43NjI3LTQuMzAyMywxMC4wNjU0LTEwLjA2NSwxMC4wNjU0cy0xMC4wNjQ5LTQuMzAyNy0xMC4wNjQ5LTEwLjA2NTRjMC01Ljc2MTcsNC4zMDIyLTEwLjA2NDUsMTAuMDY0OS0xMC4wNjQ1Wk05MC42MzU3LDcwLjc1NzhjLTMuOTk1MSwwLTYuNjQ1NSwyLjg3OTktNi42NDU1LDYuODc2LDAsMy45OTUxLDIuNjUwNCw2Ljg3NjksNi42NDU1LDYuODc2OXM2LjY0NjUtMi44ODE4LDYuNjQ2NS02Ljg3NjljMC0zLjk5NjEtMi42NTEzLTYuODc2LTYuNjQ2NS02Ljg3NloiPjwvcGF0aD4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwOS45OTk1LDg3LjIzODNsLTcuODc1NS0xOS4yMDhoMy43NjQ3bDUuNDU1NSwxNC4yNTE5LDUuODM5NC0xNC4yNTE5aDIuMzgxOGw1LjgzODksMTQuMjUxOSw1LjQ1NTEtMTQuMjUxOWgzLjc2NDZsLTcuODc1NSwxOS4yMDhoLTIuNTM1MWwtNS44Mzg5LTEzLjc5MS01LjgzOTMsMTMuNzkxaC0yLjUzNTdaIj48L3BhdGg+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNDUuNTk2Nyw2Ny41NjkzYzYuMDMxMiwwLDkuMjE5Nyw0LjM3ODksOS4yMTk3LDEwLjA2NDV2Ljk5OWgtMTUuMzY3N3YuMDM5MWMuMTkxNCwzLjkxNzksMy4wMzUyLDUuOTUzMSw2LjMwMTMsNS45NTMxLDIuODA1NywwLDQuNzYzNy0xLjM4MTgsNi4xMDk0LTIuOTU3bDEuNzI4NSwyLjU3NDJjLTEuNTM2MSwxLjcyODUtNC4xMTA0LDMuNDU3LTcuNjgzNiwzLjQ1Ny01LjgwMjIsMC05Ljc5NzktMy44NDE4LTkuNzk3OS05LjkxMjEsMC01LjY0NjUsMy42ODc1LTEwLjIxNzgsOS40OTAzLTEwLjIxNzhaTTE0NS42MzQ4LDcwLjY0MTZjLTMuNjEyOCwwLTUuNTcxOCwyLjE1MjMtNi4wMzIzLDUuMzQwOGgxMS42MDM2Yy0uMzA3Ny0zLjE4ODUtMi4xMTQzLTUuMzQwOC01LjU3MTMtNS4zNDA4WiI+PC9wYXRoPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTY4LjI0NjA5LDY3LjU2OTNjLjY1MzMsMCwxLjI2NzYuMDc2MiwxLjg4MTguMTkyNHYzLjQ5NDJjLS42NTMzLS4xNTM0LTEuMjI4NS0uMjI5NS0xLjkyMDg5LS4yMjk1LTQuMzAyNzEsMC01LjY0ODQxLDIuOTIwOS01LjY0ODQxLDcuMjYwN3Y4Ljk1MTJoLTMuMzAzN3YtMTkuMjA4aDMuMTg5NHYyLjg4MThjMS4xOTE0LTIuMTEzMywzLjExMjMtMy4zNDI4LDUuODAxOC0zLjM0MjhaIj48L3BhdGg+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xOTEuNzMwNDksNjcuNTY5M2MzLjgwMjcsMCw2LjE4NDUxLDEuNjE0Myw3LjYwNTQsNC4xNDk1bC0yLjcyNzUsMS43Mjg1Yy0uODA2Ni0xLjU3NTItMi4zMDM3LTIuODA1Ny00Ljk1NDEtMi44MDU3LTIuMTUyMjksMC0zLjgwMjcuODg0OC0zLjgwMjcsMi40MjA5LDAsMS44MDU3LDEuOTU4LDIuMzA1Nyw0LjU3MDMsMi44ODA5LDMuMTg5NC42OTIzLDYuOTE0LDEuMzgyOCw2LjkxNCw1LjgwMDcsMCw0LjExMDQtMy4xODg0LDUuOTU1MS03LjM3NCw1Ljk1NTEtMy41NzQyLDAtNi45NTMxLTEuMzQ1Ny04LjQ5MTItNC40OTUxbDIuNzI3NS0xLjcyODVjMS4xNTM0LDIuMzgxOCwzLjQ5NjEsMy4xNDk0LDUuODM4OSwzLjE0OTQsMi40OTcxLDAsMy45OTYxLS44NDM3LDMuOTk2MS0yLjY0OTQsMC0xLjkyMTktMS43Mjg1LTIuMzQzOC00LjI2NDYtMi44ODE4LTMuMTQ5NS0uNjUzNC03LjIyMjctMS42MTQzLTcuMjIyNy01LjgzODksMC0zLjM4MDksMi42ODk1LTUuNjg1Niw3LjE4NDYtNS42ODU2WiI+PC9wYXRoPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjI2Ljc4MjE5LDY3LjU2OTNjNS4zNzgsMCw3LjQ1MzIsMy40MTgsNy40NTMyLDguNjAzNnYxMS4wNjU0aC0zLjM0Mjh2LTExLjQ4NzNjMC0zLjMwMjgtMS40OTktNS4xMDk0LTQuNDU2MS01LjEwOTQtNC4zNzg5LDAtNS42ODU0OSwzLjM0MjgtNS42ODU0OSw3LjY0NTV2OC45NTEyaC0zLjMwMzcxdi0xMS40ODczYzAtMy4zMDI4LTEuNTM3MS01LjEwOTQtNC41MzMyLTUuMTA5NC00LjM3ODksMC01LjU3MTMsMy40MTk5LTUuNTcxMyw3LjY0NTV2OC45NTEyaC0zLjMwMjc5di0xOS4yMDhoMy4xODg0OXYyLjY4OTRjMS4xOTE0LTEuOTU5OSwzLjI2NjYtMy4xNTA0LDYuMTA4NC0zLjE1MDQsMy4yNjQ3LDAsNS4yNjM3LDEuNTM2Miw2LjI5OTgsMy44MDM3LDEuNDk5LTIuMjY3NSwzLjUzNTItMy44MDM3LDcuMTQ1NS0zLjgwMzdaIj48L3BhdGg+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNDYuNzg5MDksNjcuNTY5M2M1LjI5OTgsMCw3LjcyMDcsMi42MTE0LDcuNzIwNyw3LjE4Mjd2MTIuNDg2M2gtMy4zMDM3di0yLjcyNzZjLTEuMzA1NywxLjk2LTMuNTM0MiwzLjExMDQtNi4yOTg5LDMuMTEwNC00LjE0OTQsMC02LjUzMTE5LTIuNTcyMy02LjUzMTE5LTUuOTUzMSwwLTMuNTczMywyLjY1MDM5LTUuNTcwMyw2LjE4NDQ5LTUuOTE3bDUuNDE3LS41MzYyYy44ODI5LS4wNzgxLDEuMjI4Ni0uMzg0NywxLjIyODYtMS4wMzh2LS41YzAtMS44ODE5LTEuNDIwOS0zLjE0OTUtNC4yNjM3LTMuMTQ5NS0yLjY1MDM5LDAtNC41MzQyLDEuMDc1Mi00Ljk1NjEsMy40NTcxbC0yLjkxOTktMS41NzUyYy43MzA1LTIuODQyOCwzLjA3MzItNC44Mzk5LDcuNzIyNy00LjgzOTlaTTI1MS4yMDYwOSw3OC4wNTc2bC02LjI2MTguNzY3NmMtMi4xNTEyOS4yNjg2LTMuMTExMjksMS40Ni0zLjExMTI5LDIuODgxOCwwLDEuNjUwNCwxLjIyODQ5LDIuODAzNywzLjU3MzI5LDIuODAzNywzLjY0OTQsMCw1Ljc5OTgtMi42MTMyLDUuNzk5OC01LjAzMjJ2LTEuNDIwOVoiPjwvcGF0aD4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI2OS4wMzIxOSw2Ny41NjkzYy42NTMzLDAsMS4yNjc2LjA3NjIsMS44ODE5LjE5MjR2My40OTQyYy0uNjUzNC0uMTUzNC0xLjIyODYtLjIyOTUtMS45MjA5LS4yMjk1LTQuMzAyOCwwLTUuNjQ4NSwyLjkyMDktNS42NDg1LDcuMjYwN3Y4Ljk1MTJoLTMuMzAyNjl2LTE5LjIwOGgzLjE4ODQ5djIuODgxOGMxLjE5MTQtMi4xMTMzLDMuMTEyMy0zLjM0MjgsNS44MDE3LTMuMzQyOFoiPjwvcGF0aD4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI4Mi44NTE1OSw4Ny40MzA3Yy0zLjQ5NjEsMC01LjMwMDgtMS40OTkxLTUuMzAwOC01LjU3MDN2LTEwLjk0ODNoLTMuODAyNzl2LTIuODgxOGgzLjgwMjc5di01LjE0ODVoMy4zMDM3djUuMTQ4NWg1LjI2Mzd2Mi44ODE4aC01LjI2Mzd2MTEuMTM4N2MwLDEuNDU5OS41NzYyLDIuMzA1NiwyLjE4OTQsMi4zMDU2LDEuMjI4NiwwLDIuMDc0My0uMTE0MiwzLjExMTQtLjMwNjZ2Mi45MThjLS45OTgxLjI3MDUtMi4wNzUyLjQ2MjktMy4zMDM3LjQ2MjlaIj48L3BhdGg+CiAgPC9nPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIyLjUwMzYsNDUuMDA3MmMxMS45NjE2NCwwLDIxLjczOTM4LTkuMzI5MTMsMjIuNDYxOTItMjEuMTA1ODctMy4wOTYwOS4wMzEyMi02LjE5ODU1LS4wNTg2NC05LjI2NzI1LjQ5MzQtMi4yNTk0My40MDY0Mi0zLjcwNDA4LDEuNTkzMzQtNC4yNTE2OCwzLjk0ODQyLS4xMjY2NS41NDQzNC0yLjQ5ODMsOS4zNDg4MS0yLjUyNDQ5LDkuNDUwNzMtLjE3MDk4LjY2NTQ1LS4zODgyOCwxLjM3OTY0LTEuMjg0NSwxLjM3OTY0LS45NjY4MywwLTEuMTQ4MzItLjcxMDMzLTEuMjk5My0xLjM3NTM3LS4wMTU4My0uMDY5NzEtMS43NDQ3Ny0xMC4wNjg4Ni0yLjA0MTc4LTExLjE1NjU5LS4yNjUzNy0uOTcxNzYtMS4wMzAxNy0xLjYyMjQzLTEuNzkyOTMtMS42MjI0My0uNzYyNzcsMC0xLjUyNzU2LjY1MDY3LTEuNzkyOTMsMS42MjI0My0uMjk3MDEsMS4wODc3My0yLjAyNTk1LDExLjA4Njg4LTIuMDQxNzgsMTEuMTU2NTktLjE1MDk4LjY2NTA0LS4zMzI0NywxLjM3NTM3LTEuMjk5MywxLjM3NTM3LS44OTYyMSwwLTEuMTEzNTItLjcxNDE5LTEuMjg0NS0xLjM3OTY0LS4wMjYxOS0uMTAxOTItMi4zOTc4NC04LjkwNjM5LTIuNTI0NDktOS40NTA3My0uNTQ3NTktMi4zNTUwOC0xLjk5MjI0LTMuNTQyLTQuMjUxNjgtMy45NDg0Mi0zLjA2ODctLjU1MjA0LTYuMTcxMTctLjQ2MjE4LTkuMjY3MjUtLjQ5MzQuNzIyNTQsMTEuNzc2NzMsMTAuNTAwMjgsMjEuMTA1ODcsMjIuNDYxOTIsMjEuMTA1ODciPjwvcGF0aD4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMi41MDM2LDBjMTEuOTYxNjQsMCwyMS43MzkzOCw5LjMyOTEzLDIyLjQ2MTkyLDIxLjEwNTg3LTMuMDk2MDktLjAzMTIyLTYuMTk4NTUuMDU4NjQtOS4yNjcyNS0uNDkzNC0yLjI1OTQzLS40MDY0Mi0zLjcwNDA4LTEuNTkzMzQtNC4yNTE2OC0zLjk0ODQyLS4xMjY2NS0uNTQ0MzQtMi40OTgzLTkuMzQ4ODEtMi41MjQ0OS05LjQ1MDczLS4xNzA5OC0uNjY1NDUtLjM4ODI4LTEuMzc5NjQtMS4yODQ1LTEuMzc5NjQtLjk2NjgzLDAtMS4xNDgzMi43MTAzMy0xLjI5OTMsMS4zNzUzNy0uMDE1ODMuMDY5NzEtMS43NDQ3NywxMC4wNjg4Ni0yLjA0MTc4LDExLjE1NjU5LS4yNjUzNy45NzE3Ni0xLjAzMDE3LDEuNjIyNDMtMS43OTI5MywxLjYyMjQzLS43NjI3NywwLTEuNTI3NTYtLjY1MDY3LTEuNzkyOTMtMS42MjI0My0uMjk3MDEtMS4wODc3My0yLjAyNTk1LTExLjA4Njg4LTIuMDQxNzgtMTEuMTU2NTktLjE1MDk4LS42NjUwNC0uMzMyNDctMS4zNzUzNy0xLjI5OTMtMS4zNzUzNy0uODk2MjEsMC0xLjExMzUyLjcxNDE5LTEuMjg0NSwxLjM3OTY0LS4wMjYxOS4xMDE5Mi0yLjM5Nzg0LDguOTA2MzktMi41MjQ0OSw5LjQ1MDczLS41NDc1OSwyLjM1NTA4LTEuOTkyMjQsMy41NDItNC4yNTE2OCwzLjk0ODQyLTMuMDY4Ny41NTIwNC02LjE3MTE3LjQ2MjE4LTkuMjY3MjUuNDkzNEMuNzY0MjIsOS4zMjkxMywxMC41NDE5NiwwLDIyLjUwMzYsMCI+PC9wYXRoPgo8L3N2Zz4=';
 
-    const PDF_PAGE_SIZE = Object.freeze({ width: 595.28, height: 841.89 }); // A4 in points
+    const PDF_PAGE_SIZE = Object.freeze({ width: 595.28, height: 841.89 }); // A4 in points; also passed to pdfmake as pageSize
     const PDF_PAGE_MARGINS = Object.freeze([40, 25, 40, 30]);
     const PDF_CONTENT_WIDTH = PDF_PAGE_SIZE.width - PDF_PAGE_MARGINS[0] - PDF_PAGE_MARGINS[2];
     // PDF layout geometry, all in PDF points (1 pt = 1/72 in). Mirrors the on-screen cards and field boxes.
@@ -1524,11 +1555,13 @@
     /** Feeder / Customer Information sub-panels: same 4 columns, inside the sub-panel padding and borders. */
     const SUB_PANEL_PAD = 8;
     const SUB_PANEL_COL_WIDTH = (CARD_INNER_WIDTH - 2 * SUB_PANEL_PAD - 2 * PDF_LINE - 3 * PDF_GAP) / 4;
-    /** Requirements grid: 1fr 3fr like the screen. */
+    /** Requirements grid: 1.1 : 2.35, a wider name column than the screen's 1fr 3fr, so names wrap less on the narrower page. */
     const REQ_CELL_PAD = 8;
     const REQ_COL_WIDTHS = (() => {
       const free = CARD_INNER_WIDTH - 2 * 2 * REQ_CELL_PAD - 3 * PDF_LINE;
-      return Object.freeze([1.1, 2.35].map(fr => (free * fr) / 3.45));
+      const fr = [1.1, 2.35];
+      const total = fr[0] + fr[1];
+      return Object.freeze(fr.map(f => (free * f) / total));
     })();
     /** Widest content inside a field box of the given outer width. */
     const boxContentWidth = outer => outer - 2 * BOX_PAD_X - 2 * PDF_LINE;
@@ -1550,7 +1583,7 @@
       }
       return roughPdfHeight(node.stack ?? node.ul ?? node.ol ?? node.columns ?? node.table?.body ?? []);
     };
-    /** Screen palette (from the page's CSS variables). */
+    /** Screen palette: copies of the :root CSS variables (pdfmake can't read CSS). Change both together. */
     const PDF_COLORS = Object.freeze({
       sea: '#05a1c6',
       spruce: '#004f6c',
@@ -1569,22 +1602,6 @@
 
     /** Every field with a definition, built once. */
     const FIELD_DEFS = Object.freeze([...CONFIG.PROJECT_FIELDS, ...CONFIG.SIGNOFF_FIELDS]);
-
-    /** Values kept in this browser for fields marked `remember`. Storage can be blocked (e.g. some file:// settings). */
-    const remembered = {
-      get: id => {
-        try {
-          return localStorage.getItem(`loadReqForm.${id}`) || '';
-        } catch {
-          return '';
-        }
-      },
-      set: (id, value) => {
-        try {
-          localStorage.setItem(`loadReqForm.${id}`, value);
-        } catch { /* storage blocked */ }
-      },
-    };
 
     const DURATION = 10000; // at least 10 s to read a notice; paused while it's hovered or focused
 
@@ -1665,7 +1682,8 @@
      */
     async function loadCdnAsset (key, timeoutMs, isReady) {
       let lastError;
-      for (const [src, integrity] of [[HYDROSHARE_JS + HYDROSHARE_FILES[key]], CDN[key]]) {
+      // The HydroShare copy must match the pinned CDN build; a mismatch (or no CORS) fails over to the CDN.
+      for (const [src, integrity] of [[HYDROSHARE_JS + HYDROSHARE_FILES[key], CDN[key][1]], CDN[key]]) {
         try {
           await loadScript(src, integrity, timeoutMs, isReady);
           return;
@@ -1683,6 +1701,8 @@
     const safeFileBase = (title, maxLength = 80) => (title || '').replace(/[\\/:*?"<>|]+/g, '-').trim().replace(/\s+/g, '_').slice(0, maxLength);
 
     const formatNumber = n => n.toLocaleString('en-CA');
+    /** Today's local date as YYYY-MM-DD, built from its parts (locale formats have changed between browser versions). */
+    const localIsoDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
     /** Downloads a Blob through a temporary anchor, then releases its object URL. */
     function downloadBlob (blob, filename, revokeDelay = 1000) {
@@ -1864,8 +1884,8 @@
         );
       }
 
-      /** Creates a bordered sub-panel with an icon and title bar around `body`. */
       /**
+       * Creates a bordered sub-panel with an icon and title bar around `body`.
        * `foldable`: the title becomes a toggle (in the heading, so the panel keeps its name) and the body starts folded.
        * `cls` / `iconCls`: extra classes on the panel and its icon. `noPrint`: screen only.
        */
@@ -1878,7 +1898,7 @@
             icon('expand_more', 'toggle-chevron'))
           : title;
         return el(
-          'div',
+          'summary',
           { class: ['sub-panel', foldable && 'sub-panel--foldable', cls].filter(Boolean).join(' '), id: `sub-${key}`, role: 'group', 'aria-labelledby': `sub-${key}-title`, 'data-no-print': noPrint || null },
           el('div', { class: 'sub-panel-head' }, icon(iconName, `sub-panel-icon ${iconCls}`.trim()), el('h3', { class: 'sub-panel-title', id: `sub-${key}-title` }, heading)),
           foldable ? collapsible('div', { id: bodyId }, body) : body
@@ -1963,9 +1983,10 @@
        * Creates a rich-text field: hidden textarea (the saved value) + contenteditable editor.
        * @param {string} name Field name and id.
        * @param {string} placeholder Placeholder text.
-       * @param {{ editorCls?: string, label?: string }} [opts] label: accessible name; without it, the visible `${name}_label` element names the editor.
+       * @param {{ editorCls?: string, label?: string, describedBy?: string }} [opts] label: accessible name; without it, the visible
+       *   `${name}_label` element names the editor. describedBy: id of guidance text read with the editor.
        */
-      static richField (name, placeholder, { editorCls = '', label } = {}) {
+      static richField (name, placeholder, { editorCls = '', label, describedBy } = {}) {
         const { el } = HtmlBuilder;
         return el(
           'div',
@@ -1979,6 +2000,7 @@
             'aria-multiline': 'true',
             'aria-label': label,
             'aria-labelledby': label ? null : `${name}_label`,
+            'aria-describedby': describedBy,
             'data-placeholder': placeholder,
             'data-field-name': name,
           })
@@ -1993,7 +2015,7 @@
         const { el, icon, btnText, richField } = HtmlBuilder;
         const section = el(
           'div',
-          { class: 'card card-accent-top section-card apendix-section', id: `appendix-${n}` },
+          { class: 'card card-accent-top section-card appendix-section', id: `appendix-${n}` },
           el(
             'div',
             { class: 'card-head' },
@@ -2001,14 +2023,14 @@
             el('h3', { class: 'card-head-title' }),
             el('input', {
               type: 'text',
-              class: 'field-input apendix-title-input',
+              class: 'field-input appendix-title-input',
               id: `appendix_${n}_title`,
               name: `appendix_${n}_title`,
               placeholder: 'Enter a title for this appendix',
             }),
-            n > 1 && el('button', { type: 'button', class: 'btn btn-ghost apendix-remove', 'data-remove-appendix': '' }, icon('delete'), btnText('Remove'))
+            n > 1 && el('button', { type: 'button', class: 'btn btn-ghost appendix-remove', 'data-remove-appendix': '' }, icon('delete'), btnText('Remove'))
           ),
-          el('div', { class: 'card-body' }, richField(`appendix_${n}`, 'Add notes, references or screenshots…', { editorCls: 'apendix-editor', label: 'Appendix' }))
+          el('div', { class: 'card-body' }, richField(`appendix_${n}`, 'Add notes, references or screenshots…', { editorCls: 'appendix-editor', label: 'Appendix' }))
         );
         HtmlBuilder.labelAppendix(section, position);
         return section;
@@ -2019,7 +2041,7 @@
         const title = `Appendix ${position}`;
         const heading = query('.card-head-title', section);
         if (heading) heading.textContent = title;
-        query('.apendix-title-input', section)?.setAttribute('aria-label', `${title} title`);
+        query('.appendix-title-input', section)?.setAttribute('aria-label', `${title} title`);
         query('.editor-inline', section)?.setAttribute('aria-label', title);
         query('[data-remove-appendix]', section)?.setAttribute('aria-label', `Remove ${title}`);
       }
@@ -2042,7 +2064,7 @@
           class: `field-input${def.showValid ? ' show-valid' : ''}`,
           required: def.required,
           'aria-invalid': 'false', // stops screen readers calling an untouched required field invalid
-          'aria-describedby': [hint && `${id}_hint`, `${id}_error`].filter(Boolean).join(' '),
+          'aria-describedby': [def.unit && `${id}_unit`, hint && `${id}_hint`, `${id}_error`].filter(Boolean).join(' '),
         };
         let control;
         if (isDesrt) {
@@ -2078,7 +2100,7 @@
               'select',
               shared,
               el('option', { value: '', text: 'Choose an item…' }),
-              CONFIG[def.options].map(text => el('option', { text }))
+              Object.keys(CONFIG[def.options]).map(text => el('option', { text }))
             )
           );
         } else {
@@ -2096,7 +2118,7 @@
               readonly: def.readonly,
               autocomplete: def.autocomplete,
             }),
-            def.unit && el('span', { class: 'field-unit', text: def.unit })
+            def.unit && el('span', { class: 'field-unit', id: `${id}_unit`, text: def.unit })
           );
         }
         return el(
@@ -2223,9 +2245,9 @@
               'div',
               { class: 'req-cell' },
               el('div', { class: 'req-name', text: name }),
-              el('div', { class: 'req-sub', text: sub })
+              el('div', { class: 'req-sub', id: `req-${key}-sub`, text: sub })
             ),
-            el('div', { class: 'req-cell' }, richField(`scope_${key}`, 'Describe potential scope, notes or dependencies…', { editorCls: 'req-textarea', label: `Potential scope, notes or dependencies — ${name}` }))
+            el('div', { class: 'req-cell' }, richField(`scope_${key}`, 'Describe potential scope, notes or dependencies…', { editorCls: 'req-textarea', label: `Potential scope, notes or dependencies — ${name}`, describedBy: `req-${key}-sub` }))
           );
           return showWhen ? collapsible('div', null, row) : row;
         });
@@ -2249,7 +2271,7 @@
               'div',
               { class: 'form-block-spaced' },
               el('label', { class: 'field-label', for: 'additional_requirements_editor', id: 'additional_requirements_label', text: 'Additional requirements not noted above' }),
-              richField('additional_requirements', 'Describe any additional requirements not captured in the grid above…')
+              richField('additional_requirements', 'Describe any additional requirements not captured in the grid above…e.g. outage mitigations, constructability, ')
             )
           )
         );
@@ -2314,26 +2336,27 @@
         return el(
           'div',
           // A region with a heading, so it can be found by landmark or heading (it sits outside <main>)
-          { class: 'apendix', id: 'appendix', 'data-no-print': true, role: 'region', 'aria-labelledby': 'appendixHeading' },
+          { class: 'appendix', id: 'appendix', 'data-no-print': true, role: 'region', 'aria-labelledby': 'appendixHeading' },
           el(
             'h2',
-            { class: 'apendix-heading', id: 'appendixHeading' },
+            { class: 'appendix-heading', id: 'appendixHeading' },
             el(
               'button',
-              { type: 'button', class: 'apendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody', 'aria-describedby': 'appendixNote' },
+              { type: 'button', class: 'appendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody', 'aria-describedby': 'appendixNote' },
               icon('attach_file', 'card-head-icon'),
-              el('span', { class: 'apendix-toggle-title' }, 'Appendices ', el('span', { class: 'apendix-count', id: 'appendixCount', text: '(1)' })),
-              icon('expand_more', 'apendix-toggle-icon toggle-chevron')
+              el('span', { class: 'appendix-toggle-title' }, 'Appendices ', el('span', { class: 'appendix-count', id: 'appendixCount', text: '(1)' })),
+              icon('expand_more', 'appendix-toggle-icon toggle-chevron')
             )
           ),
-          el('p', { class: 'apendix-note', id: 'appendixNote', text: 'Saved in the draft, not included in the PDF.' }),
+          // Outside the toggle: the count is rewritten as appendices come and go, and a <p> can't sit in a button.
+          el('p', { class: 'appendix-note', id: 'appendixNote', text: 'Saved in the draft, not included in the PDF.' }),
           HtmlBuilder.collapsible(
             'div',
             { id: 'appendixBody' },
             el(
               'div',
-              { class: 'apendix-content' },
-              el('div', { class: 'apendix-list', id: 'appendixList' }, HtmlBuilder.appendixSection(1)),
+              { class: 'appendix-content' },
+              el('div', { class: 'appendix-list', id: 'appendixList' }, HtmlBuilder.appendixSection(1)),
               el(
                 'div',
                 { class: 'actions-bar', 'data-no-print': true },
@@ -2365,8 +2388,8 @@
               this.buildProjectCard(),
               this.buildRequirementsCard(),
               this.buildSignOffCard(),
-              this.buildActions()
-            )
+            ),
+            this.buildActions(),
           )
         );
       }
@@ -2392,6 +2415,8 @@
       #body;
       #timer = null;
       #duration = 0;
+      /** Where focus was before the toast took it, to go back to when it closes. */
+      #returnFocus = null;
 
       constructor(el) {
         this.#el = el;
@@ -2436,13 +2461,22 @@
           items.length ? el('ul', null, items.map(({ id, text }) => el('li', null, el('a', { href: `#${id}`, text })))) : ''
         );
         this.#el.scrollIntoView?.({ block: 'nearest' });
-        if (items.length) this.#el.focus({ preventScroll: true });
+        if (items.length) {
+          if (!this.#el.contains(document.activeElement)) this.#returnFocus = document.activeElement;
+          this.#el.focus({ preventScroll: true });
+        }
         clearTimeout(this.#timer);
         this.#duration = duration;
         if (duration > 0) this.#timer = setTimeout(() => this.hide(), duration);
       }
 
       hide () {
+        // Hiding the focused toast would drop focus to the top of the page (WCAG 2.4.3): send it back first.
+        if (this.#el?.contains(document.activeElement)) {
+          const back = this.#returnFocus?.isConnected ? this.#returnFocus : getById('exportPdfBtn');
+          back?.focus({ preventScroll: true });
+        }
+        this.#returnFocus = null;
         this.#el?.classList.add('hidden');
         clearTimeout(this.#timer);
       }
@@ -2548,18 +2582,13 @@
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
         this.updateRequirementRows();
-        this.#fillRemembered();
+        // A name kept by earlier versions is no longer used: remove it from this browser. Storage can be blocked.
+        try {
+          localStorage.removeItem('loadReqForm.completed_by');
+        } catch { /* storage blocked */ }
         // Prefetch so the first export does not wait for pdfmake + fonts; errors retry at export.
         loadPdfMake().catch(() => { });
         loadCdnAsset('DOMPURIFY_JS', 10000, () => typeof window.DOMPurify !== 'undefined').catch(() => { });
-      }
-
-      /** Fills empty `remember` fields with the value last used in this browser (when the page opens, not after Reset). */
-      #fillRemembered () {
-        for (const { id } of FIELD_DEFS.filter(def => def.remember)) {
-          const input = getById(id);
-          if (input && !input.value) input.value = remembered.get(id);
-        }
       }
 
       get stage () {
@@ -2585,6 +2614,7 @@
           this.#queueSync(name);
         });
         editor.addEventListener('paste', e => this.#handlePaste(e, editor));
+        editor.addEventListener('input', () => this.#pasteNote(editor, '')); // a paste note is old news once the text changes
         editor.addEventListener('blur', () => this.syncHidden(name));
       }
 
@@ -2592,54 +2622,54 @@
       addAppendix () {
         const list = getById('appendixList');
         if (!list) return;
-        this.#clearUndo();
-        // Ids never repeat, even after a removal; the number shown follows the order.
-        const sections = queryAll('.apendix-section', list);
-        const n = Math.max(0, ...sections.map(section => Number(section.id.split('-')[1]) || 0)) + 1;
+        // Ids never repeat, even after a removal (a removed one can still come back with Undo); the number shown follows the order.
+        const sections = queryAll('.appendix-section', list);
+        const ids = [...sections.map(section => section.id), ...queryAll('.appendix-removed', list).map(note => note.dataset.appendixId)];
+        const n = Math.max(0, ...ids.map(id => Number(id?.split('-')[1]) || 0)) + 1;
         const section = HtmlBuilder.appendixSection(n, sections.length + 1);
         list.append(section);
         this.#wireRichEditor(query('.editor-inline', section));
         this.#updateAppendixCount();
         this.#dirty = true;
-        query('.apendix-title-input', section).focus();
+        query('.appendix-title-input', section).focus();
       }
 
       /** Removes an appendix, leaving an Undo in its place, and puts focus on Undo. */
       removeAppendix (section) {
         const list = getById('appendixList');
         if (!list || !query('[data-remove-appendix]', section ?? list)) return; // only appendices with a Remove button
-        this.#clearUndo();
         const { el, icon, btnText } = HtmlBuilder;
         const label = query('.card-head-title', section)?.textContent ?? 'Appendix';
-        const title = query('.apendix-title-input', section)?.value.trim();
+        const title = query('.appendix-title-input', section)?.value.trim();
         const textId = `${section.id}-removed`;
         const undo = el('button', { type: 'button', class: 'btn btn-secondary', 'aria-describedby': textId }, icon('undo'), btnText('Undo'));
-        const note = el('div', { class: 'apendix-removed' }, el('p', { id: textId, text: `${label}${title ? ` (${title})` : ''} removed.` }), undo);
+        const note = el('div', { class: 'appendix-removed', 'data-appendix-id': section.id }, el('p', { id: textId, text: `${label}${title ? ` (${title})` : ''} removed.` }), undo);
         section.replaceWith(note);
         undo.addEventListener('click', () => {
           note.replaceWith(section);
           this.#renumberAppendices();
-          query('.apendix-title-input', section)?.focus();
+          this.#dirty = true;
+          query('.appendix-title-input', section)?.focus();
         });
         this.#renumberAppendices();
         this.#dirty = true;
         undo.focus();
       }
 
-      /** Removes the Undo left by a removed appendix: one undo at a time, and only in this session. */
+      /** Removes the Undos left by removed appendices (each stays until Reset; drafts never keep them). */
       #clearUndo (root = document) {
-        queryAll('.apendix-removed', root).forEach(note => note.remove());
+        queryAll('.appendix-removed', root).forEach(note => note.remove());
       }
 
       /** Shows the appendices numbered 1, 2, 3… in their order, and updates the count. */
       #renumberAppendices () {
-        queryAll('.apendix-section').forEach((section, i) => HtmlBuilder.labelAppendix(section, i + 1));
+        queryAll('.appendix-section').forEach((section, i) => HtmlBuilder.labelAppendix(section, i + 1));
         this.#updateAppendixCount();
       }
 
       #updateAppendixCount () {
         const count = getById('appendixCount');
-        if (count) count.textContent = `(${queryAll('.apendix-section').length})`;
+        if (count) count.textContent = `(${queryAll('.appendix-section').length})`;
       }
 
       /** Opens or folds what a toggle controls (its aria-controls); `open` omitted flips it. */
@@ -2659,7 +2689,7 @@
         const { stageToggle, desrtEditor } = this.elements;
         stageToggle?.addEventListener('click', e => {
           const btn = e.target.closest('button[data-stage]');
-          if (!btn) return;
+          if (!btn || btn.dataset.stage === this.stage) return;
           this.setStage(btn.dataset.stage);
           this.#dirty = true;
         });
@@ -2670,6 +2700,7 @@
           this.#setQuestionError(id, '');
           this.updatePlanningAlert();
           this.updateRequirementRows();
+          this.#warnHiddenRows(id);
         })));
         getById('exportPdfBtn')?.addEventListener('click', () => this.exportPdf());
         getById('saveSnapshotBtn')?.addEventListener('click', () => this.saveSnapshot());
@@ -2680,9 +2711,8 @@
         });
         // Leaving a field: only wrong values are reported. Missing ones wait for Complete (PDF).
         this.form.addEventListener('change', e => {
-          const def = this.#fieldDefs.find(({ id }) => id === e.target.id);
+          const def = FIELD_DEFS.find(({ id }) => id === e.target.id);
           if (!def) return;
-          if (def.remember) remembered.set(def.id, e.target.value.trim());
           // An emptied field goes back to neutral; "required" waits for Complete (PDF).
           if (!e.target.value.trim() && !e.target.validity.badInput) return this.#setFieldError(def.id, '');
           const { status, message } = this.#fieldStatus(def);
@@ -2703,7 +2733,7 @@
         getById('addAppendixBtn')?.addEventListener('click', () => this.addAppendix());
         getById('appendixList')?.addEventListener('click', e => {
           const button = e.target.closest('[data-remove-appendix]');
-          if (button) this.removeAppendix(button.closest('.apendix-section'));
+          if (button) this.removeAppendix(button.closest('.appendix-section'));
         });
         getById('appendixToggle')?.addEventListener('click', () => this.toggleAppendix());
         queryAll('.sub-panel-toggle').forEach(toggle => toggle.addEventListener('click', () => this.#toggleDisclosure(toggle)));
@@ -2787,7 +2817,7 @@
         if (hint) {
           hint.textContent = status
             ? `${formatNumber(status.estimateKva)} kVA, ${status.over ? 'over' : 'within'} the available ${formatNumber(status.limit)} kVA`
-            : this.#fieldDefs.find(({ id }) => id === 'estimated_peak_demand').hint;
+            : FIELD_DEFS.find(({ id }) => id === 'estimated_peak_demand').hint;
         }
         this.updatePlanningAlert();
       }
@@ -2799,7 +2829,7 @@
         if (status?.over) {
           reasons.unshift({
             id: 'peak_demand',
-            text: `Estimated peak demand of ${formatNumber(status.estimate)} kW (${formatNumber(status.estimateKva)} kVA at ${CONFIG.POWER_FACTOR} power factor) exceeds the available feeder capacity of ${formatNumber(status.limit)} kVA: ` +
+            text: `Estimated peak demand of ${formatNumber(status.estimate)} kW (${formatNumber(status.estimateKva)} kVA at ${POWER_FACTOR} power factor) exceeds the available feeder capacity of ${formatNumber(status.limit)} kVA: ` +
               `technical limit ${formatNumber(status.techLimit)} − feeder peak demand ${formatNumber(status.feederPeak)}.`,
           });
         }
@@ -2838,7 +2868,7 @@
       }
 
       /**
-       * Compares Estimated Peak Demand, converted to kVA with CONFIG.POWER_FACTOR, with the available capacity,
+       * Compares Estimated Peak Demand, converted to kVA with POWER_FACTOR, with the available capacity,
        * Technical Limit − Feeder Peak Demand.
        * @returns {{over: boolean, limit: number, estimate: number, estimateKva: number, techLimit: number, feederPeak: number}|null} null until all three values are present.
        */
@@ -2852,7 +2882,7 @@
         const feederPeak = read('feeder_peak_demand');
         if ([estimate, techLimit, feederPeak].some(v => v == null || !Number.isFinite(v))) return null;
         const limit = Math.round((techLimit - feederPeak) * 100) / 100;
-        const estimateKva = Math.round((estimate / CONFIG.POWER_FACTOR) * 100) / 100;
+        const estimateKva = Math.round((estimate / POWER_FACTOR) * 100) / 100;
         return { over: estimateKva > limit, limit, estimate, estimateKva, techLimit, feederPeak };
       }
 
@@ -2860,21 +2890,17 @@
       syncDemandFactorLock () {
         const input = getById('demand_factor');
         if (!input) return;
-        input.readOnly = getById('customer_type')?.value in CONFIG.DEMAND_FACTORS;
+        input.readOnly = CONFIG.DEMAND_FACTORS[getById('customer_type')?.value] != null;
       }
 
       /* ---------- field errors ---------- */
-
-      get #fieldDefs () {
-        return FIELD_DEFS;
-      }
 
       /**
        * Shows `message` under the field ('' clears it) and marks the field. A message means invalid unless `status` is
        * 'warning' (allowed, but worth a second look). 'valid' marks an accepted value; no status leaves the field neutral.
        */
       #setFieldError (id, message, status = message ? 'invalid' : '') {
-        const def = this.#fieldDefs.find(field => field.id === id);
+        const def = FIELD_DEFS.find(field => field.id === id);
         if (!def) return;
         const target = getById(`${id}_editor`) ?? getById(id);
         if (!target) return;
@@ -2892,10 +2918,25 @@
         else delete target.dataset.fieldStatus;
       }
 
+      /** Under a question answered No, warns that rows it folded away still hold text, which the PDF leaves out. */
+      #warnHiddenRows (id) {
+        if (answeredYes(id)) return;
+        const names = CONFIG.REQUIREMENTS
+          .filter(({ key, showWhen }) => showWhen === id && !this.#isEditorEmpty(getById(`scope_${key}_editor`)))
+          .map(({ name }) => name);
+        const error = getById(`${id}_error`);
+        if (!names.length || !error) return;
+        error.textContent = `${names.join(', ')} still has text, which won't go in the PDF while this is No.`;
+        error.classList.add('is-warning');
+      }
+
       /** Shows `message` under a Yes/No question ('' clears it) and marks its radios invalid while there is one. */
       #setQuestionError (id, message) {
         const error = getById(`${id}_error`);
-        if (error) error.textContent = message;
+        if (error) {
+          error.textContent = message;
+          error.classList.remove('is-warning');
+        }
         yesNoRadios(id).forEach(radio => radio.setAttribute('aria-invalid', String(Boolean(message))));
       }
 
@@ -2926,7 +2967,7 @@
         const { value, validity } = getById(id);
         const invalid = message => ({ status: 'invalid', message });
         // A number input reports '' for unparseable text, so badInput is checked before emptiness.
-        if (validity.badInput) return invalid(`${label} must be a number.`);
+        if (validity.badInput) return invalid(kind === 'date' ? `Enter a complete ${label.toLowerCase()}.` : `${label} must be a number.`);
         const text = value.trim();
         if (!text) return required ? invalid(`${label} is required.`) : { status: 'empty', message: '' };
         if (kind === 'desrt') {
@@ -2941,8 +2982,8 @@
           return invalid(max == null ? `${label} must be ${min} or more.` : `${label} must be between ${min} and ${max}.`);
         }
         if (!warnIf) return { status: 'valid', message: '' };
-        // Dates are YYYY-MM-DD, so they compare as text; en-CA gives today's local date in that form.
-        const today = new Date().toLocaleDateString('en-CA');
+        // Dates are YYYY-MM-DD, so they compare as text.
+        const today = localIsoDate();
         if (warnIf === 'past' && text < today) return { status: 'warning', message: `This date is in the past. Check the ${label.toLowerCase()}.` };
         if (warnIf === 'future' && text > today) return { status: 'warning', message: `This date is in the future. Check the ${label.toLowerCase()}.` };
         return { status: 'valid', message: '' };
@@ -2991,7 +3032,7 @@
       /** Alt text for a pasted screenshot: names the field it was pasted into, e.g. "Screenshot in Appendix 2: Site plan". */
       #imageAlt (editor) {
         const field = editor.getAttribute('aria-label') || getById(editor.getAttribute('aria-labelledby'))?.textContent.trim() || 'this field';
-        const appendixTitle = editor.closest('.apendix-section')?.querySelector('.apendix-title-input')?.value.trim();
+        const appendixTitle = editor.closest('.appendix-section')?.querySelector('.appendix-title-input')?.value.trim();
         return `Screenshot in ${field}${appendixTitle ? `: ${appendixTitle}` : ''}`;
       }
 
@@ -3002,6 +3043,11 @@
       async #handlePaste (e, editor) {
         const data = e.clipboardData;
         if (!data) return;
+        // One paste at a time per editor: a second one while images load would land at the old caret, or twice.
+        if (editor.getAttribute('aria-busy') === 'true') {
+          e.preventDefault();
+          return;
+        }
         const html = data.getData('text/html');
         const tpl = document.createElement('template');
         if (html) tpl.innerHTML = sanitizeHtml(html);
@@ -3019,37 +3065,63 @@
           }
           document.execCommand('insertHTML', false, markup);
         };
+        this.#pasteNote(editor, '');
         if (file) {
           if (file.size > CONFIG.IMAGE_MAX_SIZE) {
-            this.showToast({ type: 'warn', title: 'Image too large', body: 'The image is larger than 5 MB. Paste a smaller screenshot.' });
+            this.#pasteNote(editor, 'The image is larger than 5 MB and wasn\'t pasted. Paste a smaller screenshot.');
             return;
           }
-          insert(`<img src="${await readBlobAsDataUrl(file)}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
+          try {
+            insert(`<img src="${await readBlobAsDataUrl(file)}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
+          } catch (error) {
+            console.error('Image paste failed:', error);
+            this.#pasteNote(editor, 'The image couldn\'t be pasted. Try again, or save it as a file and paste a smaller one.');
+          }
           return;
         }
         // Web images become embedded copies, so they still show offline and can go into the PDF.
         let dropped = 0;
-        await Promise.all(
-          [...tpl.content.querySelectorAll('img')].map(async img => {
-            const src = img.getAttribute('src') || '';
-            if (!img.getAttribute('alt')) img.setAttribute('alt', this.#imageAlt(editor));
-            if (SAFE_DATA_IMAGE.test(src)) return;
-            const embedded = /^https?:\/\//i.test(src) ? await embedWebImage(src) : '';
-            if (embedded) img.setAttribute('src', embedded);
-            else {
-              img.remove();
-              dropped += 1;
-            }
-          })
-        );
-        insert(tpl.innerHTML);
-        if (dropped) {
-          this.showToast({
-            type: 'warn',
-            title: dropped === 1 ? "An image wasn't pasted" : `${dropped} images weren't pasted`,
-            body: "They couldn't be copied from the page. Save each image or take a screenshot, then paste it.",
-          });
+        const hasWebImages = [...tpl.content.querySelectorAll('img')].some(img => !SAFE_DATA_IMAGE.test(img.getAttribute('src') || ''));
+        if (hasWebImages) {
+          editor.setAttribute('aria-busy', 'true');
+          this.#pasteNote(editor, 'Pasting images…');
         }
+        try {
+          await Promise.all(
+            [...tpl.content.querySelectorAll('img')].map(async img => {
+              const src = img.getAttribute('src') || '';
+              if (!img.getAttribute('alt')) img.setAttribute('alt', this.#imageAlt(editor));
+              if (SAFE_DATA_IMAGE.test(src)) return;
+              const embedded = /^https?:\/\//i.test(src) ? await embedWebImage(src) : '';
+              if (embedded) img.setAttribute('src', embedded);
+              else {
+                img.remove();
+                dropped += 1;
+              }
+            })
+          );
+        } finally {
+          editor.removeAttribute('aria-busy');
+        }
+        insert(tpl.innerHTML);
+        this.#pasteNote(
+          editor,
+          dropped === 1 ? "An image wasn't pasted: it couldn't be copied from the page. Save it or take a screenshot, then paste that."
+            : dropped ? `${dropped} images weren't pasted: they couldn't be copied from the page. Save each one or take a screenshot, then paste that.` : ''
+        );
+      }
+
+      /**
+       * Shows a note about a paste right under the editor that got it ('' removes it), so the page doesn't jump to the toast.
+       * A status region, so screen readers hear it without losing their place.
+       */
+      #pasteNote (editor, text) {
+        const id = `${editor.id}_paste`;
+        let note = getById(id);
+        if (!text) return note?.remove();
+        note ??= HtmlBuilder.el('p', { class: 'field-error is-warning paste-note', id, role: 'status' });
+        if (!note.isConnected) editor.after(note);
+        note.textContent = text;
       }
 
       /* ---------- DESRT link ---------- */
@@ -3108,7 +3180,8 @@
         if (!confirmed) return;
         // form.reset() would bring back a snapshot's saved values (they are the defaults there), so clear explicitly.
         this.#clearUndo();
-        queryAll('.apendix-section').filter(section => query('[data-remove-appendix]', section)).forEach(section => section.remove()); // back to Appendix 1 only
+        queryAll('.paste-note').forEach(note => note.remove());
+        queryAll('.appendix-section').filter(section => query('[data-remove-appendix]', section)).forEach(section => section.remove()); // back to Appendix 1 only
         this.#updateAppendixCount();
         for (const control of this.#controls) {
           if (control.type === 'hidden' || control.type === 'submit') continue;
@@ -3129,9 +3202,9 @@
           this.#updateEmptyState(editor);
         }
         if (this.elements.desrtEditor) this.#renderDesrt('');
-        this.#fieldDefs.forEach(({ id }) => this.#setFieldError(id, ''));
+        FIELD_DEFS.forEach(({ id }) => this.#setFieldError(id, ''));
         CONFIG.PLANNING_PANEL.questions.forEach(({ id }) => this.#setQuestionError(id, ''));
-        this.#repeats = {}; // remembered values aren't filled back in: Reset leaves every field empty
+        this.#repeats = {};
         this.setStage(STAGES[0]);
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
@@ -3142,11 +3215,11 @@
 
       /* ---------- data ---------- */
 
-      /** Plain values of every named control, plus the stage; Yes/No questions are 'yes', 'no' or '' (unanswered). */
+      /** Plain values of every named control (appendices included), plus the stage; Yes/No questions are 'yes', 'no' or '' (unanswered). */
       collectData () {
         this.syncAllHidden();
         const data = {};
-        for (const el of this.form.elements) {
+        for (const el of this.#controls) { // the form's controls and the appendices', which sit outside the form
           if (!el.name) continue;
           // A Yes/No question gives 'yes', 'no', or '' while unanswered.
           if (el.type === 'radio') data[el.name] = el.checked ? el.value : (data[el.name] ?? '');
@@ -3181,7 +3254,7 @@
         checkFields(CONFIG.SIGNOFF_FIELDS);
         if (!problems.length) return true;
         this.showToast({
-          type: 'warn',
+          type: 'error',
           title: "The PDF can't be created yet",
           body: `Fix ${problems.length === 1 ? 'this field' : `these ${problems.length} fields`}:`,
           items: problems,
@@ -3249,11 +3322,13 @@
         const button = this.elements.exportPdf;
         if (!button || button.disabled) return;
         // The other actions wait too: a draft saved or a reset mid-export would catch the form half done.
-        const actions = queryAll('.actions-bar button', this.form);
+        const actions = ['resetFormBtn', 'exportPdfBtn', 'saveSnapshotBtn'].map(getById).filter(Boolean);
         actions.forEach(btn => (btn.disabled = true));
         const buttonText = query('.button-text', button);
         const originalText = buttonText?.textContent || 'Complete (PDF)';
         if (buttonText) buttonText.textContent = 'Preparing PDF…';
+        const status = getById('saveStatus'); // a status region, so screen readers hear the wait too
+        if (status) status.textContent = 'Preparing PDF…';
         try {
           this.syncAllHidden();
           try {
@@ -3271,15 +3346,26 @@
           });
           const definition = await this.#buildPdfDefinition();
           const pdfBytes = await window.pdfMake.createPdf(definition).getBuffer();
-          const finalBytes = await this.#addSignatureFields(pdfBytes);
+          // Signature fields are an extra: if pdf-lib can't load or fails, the PDF still downloads without them.
+          let finalBytes = pdfBytes;
+          let sigSkipped = false;
+          try {
+            finalBytes = await this.#addSignatureFields(pdfBytes);
+          } catch (error) {
+            console.error('PDF signature fields skipped:', error);
+            sigSkipped = true;
+          }
           const pdfName = `${this.#fileName()}.pdf`;
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), pdfName);
           // The form is left as it is, and still counts as unsaved: the PDF can't be reopened for editing and leaves out
           // the appendices and Planning answers, so only a draft keeps everything.
+          const keepDraft = 'Choose Download draft too, to keep an editable copy of this form for future reference.';
           this.showToast({
-            type: 'success',
-            title: 'PDF saved',
-            body: `Saved as ${pdfName}. Choose Download draft too, to keep an editable copy of this form for future reference.`,
+            type: sigSkipped ? 'warn' : 'success',
+            title: sigSkipped ? 'PDF saved without signature fields' : 'PDF saved',
+            body: sigSkipped
+              ? `File: ${pdfName}. The digital signature fields couldn't be added. Check your network connection, then choose Complete (PDF) again to add them. ${keepDraft}`
+              : `File: ${pdfName}. ${keepDraft}`,
             duration: 0, // stays until closed, so the suggestion isn't missed
           });
         } catch (error) {
@@ -3292,6 +3378,7 @@
         } finally {
           actions.forEach(btn => (btn.disabled = false));
           if (buttonText) buttonText.textContent = originalText;
+          if (status) status.textContent = this.#dirty ? 'Unsaved changes' : this.#savedNote;
         }
       }
 
@@ -3299,7 +3386,7 @@
       #fileName () {
         const number = getById('desrt_id').value.match(/\d{7}/)?.[0];
         const title = safeFileBase(getById('project_name').value) || (number ? `DESRT-${number}` : '');
-        const date = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+        const date = localIsoDate();
         return [title, this.stage, 'Load_Requirements', date].filter(Boolean).join('_');
       }
 
@@ -3385,9 +3472,9 @@
         };
 
         /** Inline nodes collect into one paragraph; an image ends the paragraph and becomes its own block. */
-        const inlineContent = async (nodes, prefix = '') => {
+        const inlineContent = async nodes => {
           const blocks = [];
-          let runs = prefix ? [{ text: prefix }] : [];
+          let runs = [];
           const flush = () => {
             if (!runs.length) return;
             blocks.push({ text: runs, style: 'richValue', margin: pdfMarginY(0, 2) });
@@ -3427,21 +3514,16 @@
         const renderBlocks = async node => {
           if (node.nodeType === Node.TEXT_NODE) return node.nodeValue?.trim() ? inlineContent([node]) : [];
           if (node.nodeType !== Node.ELEMENT_NODE) return [];
+          // pdfmake's own lists: wrapped lines hang under the text, not the bullet, and nesting indents by itself.
           if (node.matches('ol, ul')) {
-            const rendered = [];
-            let number = 0;
+            const items = [];
             for (const item of [...node.children].filter(child => child.matches('li'))) {
-              number += 1;
-              const prefix = node.matches('ul') ? '• ' : `${number}. `;
-              const inlineNodes = [...item.childNodes].filter(child => !(child.nodeType === Node.ELEMENT_NODE && child.matches('ol, ul')));
-              rendered.push(...(await inlineContent(inlineNodes, prefix)));
-              for (const nested of [...item.children].filter(child => child.matches('ol, ul'))) {
-                const nestedBlocks = await renderBlocks(nested);
-                nestedBlocks.forEach(block => block.margin && (block.margin[0] += 12));
-                rendered.push(...nestedBlocks);
-              }
+              const isList = child => child.nodeType === Node.ELEMENT_NODE && child.matches('ol, ul');
+              const stack = await inlineContent([...item.childNodes].filter(child => !isList(child)));
+              for (const nested of [...item.children].filter(isList)) stack.push(...(await renderBlocks(nested)));
+              items.push(stack.length ? { stack } : { text: ' ' });
             }
-            return rendered;
+            return items.length ? [{ [node.matches('ul') ? 'ul' : 'ol']: items, style: 'richValue', margin: pdfMarginY(0, 2) }] : [];
           }
           if (node.matches('p, div')) return inlineContent(node.childNodes);
           if (node.matches('img[src]')) return [await pdfImage(node)];
@@ -3537,7 +3619,7 @@
           subset: 'PDF/A-3b',
           tagged: true,
           displayTitle: true,
-          pageSize: 'A4',
+          pageSize: { ...PDF_PAGE_SIZE },
           pageMargins: [...PDF_PAGE_MARGINS],
           info: {
             title: data.projectName ? `${data.projectName} - ${title}` : `BC Hydro Distribution Engineering ${title}`,
@@ -3686,9 +3768,7 @@
 
       /** Header card: title and subtitle on the left, logo on the right. */
       #buildPageHeader (title) {
-        const logo = HEADER_LOGO.startsWith('data:image/')
-          ? { width: 90, image: HEADER_LOGO, alignment: 'right' }
-          : { width: 'auto', text: 'BC Hydro', bold: true, color: PDF_COLORS.hemlock, fontSize: PDF_FONT_SIZES.xl };
+        const logo = { width: 90, image: HEADER_LOGO, alignment: 'right' };
         const card = this.#card({
           body: {
             columns: [
@@ -3928,6 +4008,8 @@
         clone.querySelectorAll('[aria-invalid]').forEach(n => n.setAttribute('aria-invalid', 'false'));
         clone.querySelectorAll('[data-field-status]').forEach(n => delete n.dataset.fieldStatus);
         clone.querySelectorAll('.field-error').forEach(n => n.replaceChildren());
+        clone.querySelectorAll('.paste-note').forEach(n => n.remove());
+        clone.querySelectorAll('[aria-busy]').forEach(n => n.removeAttribute('aria-busy'));
 
         for (const live of this.#controls) {
           const key = live.id || live.name;
@@ -3960,14 +4042,8 @@
           editor.removeAttribute('style');
         });
         clone.querySelector('#desrt_id_editor')?.replaceChildren();
+        // Drafts from earlier versions carried a JSON copy of every value; nothing reads it, so it's dropped.
         clone.querySelectorAll('script[data-snapshot-form-state], [data-runtime-asset]').forEach(node => node.remove());
-
-        // "<" is escaped as < so the JSON can never close its own <script> tag.
-        const metaScript = document.createElement('script');
-        metaScript.type = 'application/json';
-        metaScript.dataset.snapshotFormState = '';
-        metaScript.textContent = JSON.stringify(formState).replace(/</g, '\\u003c');
-        clone.querySelector('body')?.appendChild(metaScript);
         return { clone, formState };
       }
 
@@ -3976,7 +4052,7 @@
         return this.#buildSnapshot().formState;
       }
 
-      /** Saves a standalone HTML snapshot with the current controls and JSON state. */
+      /** Saves a standalone HTML snapshot with the current values. */
       async saveSnapshot () {
         const { clone } = this.#buildSnapshot();
         const blob = new Blob([`<!DOCTYPE html>\n${clone.outerHTML}`], { type: 'text/html;charset=utf-8' });
@@ -3995,7 +4071,7 @@
         const filename = `${name}.html`;
         downloadBlob(blob, filename);
         this.#markSaved('Draft downloaded');
-        this.showToast({ type: 'success', title: 'Draft saved', body: `Saved as ${filename}. Open it in your browser to continue later.` });
+        this.showToast({ type: 'success', title: 'Draft saved', body: `File: ${filename}` });
       }
     }
 
