@@ -293,22 +293,6 @@
       }
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .shell {
-        animation: fadeUp 0.3s ease both;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      .shell,
-      .chevron,
-      .progress-fill {
-        animation: none;
-        transition: none;
-      }
-    }
-
     /* --------------------------------
        4. Header
        -------------------------------- */
@@ -463,12 +447,6 @@
       display: block;
       animation: flying-card-out 0.15s ease forwards;
       pointer-events: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #card-re {
-        animation: none;
-      }
     }
 
     #card-ds {
@@ -1310,16 +1288,6 @@
     @starting-style {
       .notice-message {
         opacity: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      .collapsible,
-      #globalNoticeText,
-      .is-open #globalNotice,
-      .notice-message {
-        transition: none;
       }
     }
 
