@@ -159,10 +159,14 @@
 
     .apendix-toggle-icon {
       font-size: var(--font-size-xxl);
+    }
+
+    /* The arrow of any fold-out toggle (appendices, foldable sub-panels) turns when it opens */
+    .toggle-chevron {
       transition: rotate var(--duration-base) var(--ease-standard);
     }
 
-    .apendix-toggle[aria-expanded='true'] .apendix-toggle-icon {
+    [aria-expanded='true']>.toggle-chevron {
       rotate: 180deg;
     }
 
@@ -769,16 +773,12 @@
       margin: 0 20px 16px;
     }
 
-    .help-panel .sub-panel-title {
+    /* A foldable sub-panel: its whole title is the toggle */
+    .sub-panel--foldable .sub-panel-title {
       flex: 1;
     }
 
-    /* In the Use and limitations card, so its icon takes that card's orange like the other icons there */
-    .help-panel .sub-panel-icon {
-      color: var(--bch-arbutus);
-    }
-
-    .help-toggle {
+    .sub-panel-toggle {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -793,21 +793,16 @@
       cursor: pointer;
     }
 
-    .help-toggle-text {
+    .sub-panel-toggle-text {
       flex: 1;
     }
 
-    .help-toggle-icon {
+    .sub-panel-toggle .toggle-chevron {
       font-size: var(--font-size-xl);
-      transition: rotate var(--duration-base) var(--ease-standard);
-    }
-
-    .help-toggle[aria-expanded='true'] .help-toggle-icon {
-      rotate: 180deg;
     }
 
     /* Folded: no line under the title bar */
-    .help-panel:has(.help-toggle[aria-expanded='false']) .sub-panel-head {
+    .sub-panel--foldable:has(.sub-panel-toggle[aria-expanded='false']) .sub-panel-head {
       border-bottom-color: transparent;
     }
 
@@ -888,6 +883,11 @@
     .sub-panel-icon {
       font-size: var(--font-size-lg);
       color: var(--form-accent);
+    }
+
+    /* For a sub-panel inside an orange-accented card (e.g. Use and limitations) */
+    .sub-panel-icon--accent {
+      color: var(--bch-arbutus);
     }
 
     .sub-panel-title {
@@ -1287,10 +1287,10 @@
       box-shadow: 0 0 0 3px rgba(250, 70, 22, 0.12);
     }
 
-    /* A checked DESRT link (the one hard-to-get-right field). Other fields keep data-field-status
-       without a colour, so a plain filled field doesn't look like a result. */
-    #desrt_id_editor[data-field-status='valid'],
-    #desrt_id_editor[data-field-status='valid']:focus {
+    /* A checked value, only on fields marked `showValid` (hard-to-get-right ones such as the DESRT link). Other fields
+       keep data-field-status without a colour, so a plain filled field doesn't look like a result. */
+    .show-valid[data-field-status='valid'],
+    .show-valid[data-field-status='valid']:focus {
       border-color: var(--color-success);
       background-color: var(--status-success-surface);
     }
@@ -1436,9 +1436,10 @@
        * `positive`: the number must be more than 0 (0 itself is refused), on top of `max`.
        * `warnIf`: 'past' or 'future', a date that is allowed but shown with a warning.
        * `example`: extra help added to the message once the same error has been shown three times.
+       * `showValid`: a checked value is shown in green. `remember`: the last value is kept in this browser and filled in when empty.
        */
       PROJECT_FIELDS: [
-        { id: 'desrt_id', label: 'DESRT link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here', required: true, example: 'Open the request in DESRT, copy the whole address from the browser bar, and paste it here.' },
+        { id: 'desrt_id', label: 'DESRT link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here', required: true, showValid: true, example: 'Open the request in DESRT, copy the whole address from the browser bar, and paste it here.' },
         { id: 'project_name', label: 'Project name', kind: 'text', icon: 'gite', placeholder: 'Project or customer name', wide: true, required: true },
         { id: 'feeder', group: 'feeder', label: 'Feeder ID', kind: 'text', icon: 'tag', placeholder: 'e.g. CSQ 12F411', required: true },
         { id: 'in_service_date', group: 'feeder', label: 'Target in-service date', kind: 'date', warnIf: 'past', required: true },
@@ -1452,7 +1453,7 @@
       /** Sign-off fields, same format as PROJECT_FIELDS. */
       SIGNOFF_FIELDS: [
         { id: 'completed_date', label: 'Completed date', kind: 'date', warnIf: 'future', required: true },
-        { id: 'completed_by', label: 'Completed by', kind: 'text', icon: 'badge', placeholder: 'Full name', autocomplete: 'name', required: true },
+        { id: 'completed_by', label: 'Completed by', kind: 'text', icon: 'badge', placeholder: 'Full name', autocomplete: 'name', required: true, remember: true },
       ],
       /** `showWhen`: id of a PLANNING_PANEL question; the row is shown, and included in the PDF, only while it is answered Yes. */
       REQUIREMENTS: [
@@ -1544,12 +1545,28 @@
       link: '#0563C1',
     });
 
-    const REMEMBER_KEY = 'loadReqForm.completedBy';
+    /** Every field with a definition, built once. */
+    const FIELD_DEFS = Object.freeze([...CONFIG.PROJECT_FIELDS, ...CONFIG.SIGNOFF_FIELDS]);
+
+    /** Values kept in this browser for fields marked `remember`. Storage can be blocked (e.g. some file:// settings). */
+    const remembered = {
+      get: id => {
+        try {
+          return localStorage.getItem(`loadReqForm.${id}`) || '';
+        } catch {
+          return '';
+        }
+      },
+      set: (id, value) => {
+        try {
+          localStorage.setItem(`loadReqForm.${id}`, value);
+        } catch { /* storage blocked */ }
+      },
+    };
+
     const DURATION = 10000; // at least 10 s to read a notice; paused while it's hovered or focused
 
     /** True once pdfmake's virtual file system holds the Roboto fonts. */
-    /** Whether the Yes/No question named `name` is answered Yes. */
-    const answeredYes = name => !!document.querySelector(`input[name="${CSS.escape(name)}"][value="yes"]:checked`);
     const pdfMakeFontsReady = () => !!window.pdfMake?.sharedVirtualfs?.existsSync?.('Roboto-Regular.ttf');
     let pdfMakePromise = null;
 
@@ -1577,6 +1594,10 @@
     const getById = id => document.getElementById(id);
     const query = (sel, root = document) => root.querySelector(sel);
     const queryAll = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    /** The Yes and No radios of the question named `name`, and whether it is answered Yes. */
+    const yesNoRadios = name => queryAll(`input[name="${CSS.escape(name)}"]`);
+    const answeredYes = name => yesNoRadios(name).some(radio => radio.value === 'yes' && radio.checked);
 
     /**
      * Loads one script and resolves after it loads and passes the optional readiness check.
@@ -1822,13 +1843,23 @@
       }
 
       /** Creates a bordered sub-panel with an icon and title bar around `body`. */
-      static subPanel ({ key, title, icon: iconName }, body) {
-        const { el, icon } = HtmlBuilder;
+      /**
+       * `foldable`: the title becomes a toggle (in the heading, so the panel keeps its name) and the body starts folded.
+       * `cls` / `iconCls`: extra classes on the panel and its icon. `noPrint`: screen only.
+       */
+      static subPanel ({ key, title, icon: iconName, foldable = false, cls = '', iconCls = '', noPrint = false }, body) {
+        const { el, icon, collapsible } = HtmlBuilder;
+        const bodyId = `sub-${key}-body`;
+        const heading = foldable
+          ? el('button', { type: 'button', class: 'sub-panel-toggle', 'aria-expanded': 'false', 'aria-controls': bodyId },
+            el('span', { class: 'sub-panel-toggle-text', text: title }),
+            icon('expand_more', 'toggle-chevron'))
+          : title;
         return el(
           'div',
-          { class: 'sub-panel', id: `sub-${key}`, role: 'group', 'aria-labelledby': `sub-${key}-title` },
-          el('div', { class: 'sub-panel-head' }, icon(iconName, 'sub-panel-icon'), el('h3', { class: 'sub-panel-title', id: `sub-${key}-title`, text: title })),
-          body
+          { class: ['sub-panel', foldable && 'sub-panel--foldable', cls].filter(Boolean).join(' '), id: `sub-${key}`, role: 'group', 'aria-labelledby': `sub-${key}-title`, 'data-no-print': noPrint || null },
+          el('div', { class: 'sub-panel-head' }, icon(iconName, `sub-panel-icon ${iconCls}`.trim()), el('h3', { class: 'sub-panel-title', id: `sub-${key}-title` }, heading)),
+          foldable ? collapsible('div', { id: bodyId }, body) : body
         );
       }
 
@@ -1869,7 +1900,7 @@
 
       /** "How to fill this in": the steps of the form, in a sub-panel folded until its title is clicked. Screen only. */
       static helpSteps () {
-        const { el, icon, subPanel, collapsible } = HtmlBuilder;
+        const { el, subPanel } = HtmlBuilder;
         const steps = [
           'Paste the DESRT link of the request.',
           'Enter the feeder ID, target in-service date, peak demand and technical limit. Feeder Load Forecast (link above) has the last two.',
@@ -1878,17 +1909,10 @@
           'Outline the potential scope of each requirement. Paste screenshots where they help. Appendices are kept in the draft only.',
           'Fill in the sign-off, then choose Complete (PDF). To stop and continue later, choose Download draft.',
         ];
-        const title = 'How to fill this in';
-        const panel = subPanel({ key: 'help', title, icon: 'help' }, collapsible('div', { id: 'helpBody' }, el('ol', { class: 'help-steps' }, steps.map(text => el('li', { text })))));
-        // The title becomes the toggle; the heading stays, so the panel keeps its name and its place in the outline.
-        query('.sub-panel-title', panel).replaceChildren(
-          el('button', { type: 'button', class: 'help-toggle', id: 'helpToggle', 'aria-expanded': 'false', 'aria-controls': 'helpBody' },
-            el('span', { class: 'help-toggle-text', text: title }),
-            icon('expand_more', 'help-toggle-icon'))
+        return subPanel(
+          { key: 'help', title: 'How to fill this in', icon: 'help', foldable: true, cls: 'help-panel', iconCls: 'sub-panel-icon--accent', noPrint: true },
+          el('ol', { class: 'help-steps' }, steps.map(text => el('li', { text })))
         );
-        panel.classList.add('help-panel');
-        panel.dataset.noPrint = '';
-        return panel;
       }
 
       /** Creates a Yes/No question: two native radios named `id`, neither checked, so they save and reset like other fields. */
@@ -1943,27 +1967,37 @@
        */
       static appendixSection (n, position = n) {
         const { el, icon, btnText, richField } = HtmlBuilder;
-        const title = `Appendix ${position}`;
-        return el(
+        const section = el(
           'div',
           { class: 'card card-accent-top section-card apendix-section', id: `appendix-${n}` },
           el(
             'div',
             { class: 'card-head' },
             icon('attach_file', 'card-head-icon'),
-            el('h3', { class: 'card-head-title', text: title }),
+            el('h3', { class: 'card-head-title' }),
             el('input', {
               type: 'text',
               class: 'field-input apendix-title-input',
               id: `appendix_${n}_title`,
               name: `appendix_${n}_title`,
               placeholder: 'Enter a title for this appendix',
-              'aria-label': `${title} title`,
             }),
-            n > 1 && el('button', { type: 'button', class: 'btn btn-ghost apendix-remove', 'data-remove-appendix': '', 'aria-label': `Remove ${title}` }, icon('delete'), btnText('Remove'))
+            n > 1 && el('button', { type: 'button', class: 'btn btn-ghost apendix-remove', 'data-remove-appendix': '' }, icon('delete'), btnText('Remove'))
           ),
-          el('div', { class: 'card-body' }, richField(`appendix_${n}`, 'Add notes, references or screenshots…', { editorCls: 'apendix-editor', label: title }))
+          el('div', { class: 'card-body' }, richField(`appendix_${n}`, 'Add notes, references or screenshots…', { editorCls: 'apendix-editor', label: 'Appendix' }))
         );
+        HtmlBuilder.labelAppendix(section, position);
+        return section;
+      }
+
+      /** Writes "Appendix `position`" into a section's heading and the names of its title box, editor and Remove button. */
+      static labelAppendix (section, position) {
+        const title = `Appendix ${position}`;
+        const heading = query('.card-head-title', section);
+        if (heading) heading.textContent = title;
+        query('.apendix-title-input', section)?.setAttribute('aria-label', `${title} title`);
+        query('.editor-inline', section)?.setAttribute('aria-label', title);
+        query('[data-remove-appendix]', section)?.setAttribute('aria-label', `Remove ${title}`);
       }
 
       /** Creates the input group for one field definition (PROJECT_FIELDS, SIGNOFF_FIELDS). */
@@ -1981,7 +2015,7 @@
         const shared = {
           id,
           name: id,
-          class: 'field-input',
+          class: `field-input${def.showValid ? ' show-valid' : ''}`,
           required: def.required,
           'aria-invalid': 'false', // stops screen readers calling an untouched required field invalid
           'aria-describedby': [hint && `${id}_hint`, `${id}_error`].filter(Boolean).join(' '),
@@ -1994,7 +2028,7 @@
             icon(def.icon),
             el('input', { type: 'hidden', id, name: id }),
             el('div', {
-              class: 'editor-inline req-input is-empty',
+              class: `editor-inline req-input is-empty${def.showValid ? ' show-valid' : ''}`,
               id: `${id}_editor`,
               contenteditable: 'true',
               role: 'textbox',
@@ -2265,7 +2299,7 @@
               { type: 'button', class: 'apendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody', 'aria-describedby': 'appendixNote' },
               icon('attach_file', 'card-head-icon'),
               el('span', { class: 'apendix-toggle-title' }, 'Appendices ', el('span', { class: 'apendix-count', id: 'appendixCount', text: '(1)' })),
-              icon('expand_more', 'apendix-toggle-icon')
+              icon('expand_more', 'apendix-toggle-icon toggle-chevron')
             )
           ),
           el('p', { class: 'apendix-note', id: 'appendixNote', text: 'Saved in the draft, not included in the PDF.' }),
@@ -2458,6 +2492,7 @@
       }
 
       set #dirty (value) {
+        if (value && this.#isDirty) return; // every keystroke sets it; nothing changes while already dirty
         this.#isDirty = value;
         if (value) this.#savedNote = '';
         const status = getById('saveStatus');
@@ -2495,13 +2530,12 @@
         loadCdnAsset('DOMPURIFY_JS', 10000, () => typeof window.DOMPurify !== 'undefined').catch(() => { });
       }
 
-      /** Fills "Completed by" with the name last used in this browser, if it's empty. Kept only in this browser. */
+      /** Fills empty `remember` fields with the value last used in this browser. */
       #fillRemembered () {
-        const input = getById('completed_by');
-        if (!input || input.value) return;
-        try {
-          input.value = localStorage.getItem(REMEMBER_KEY) || '';
-        } catch { /* storage blocked (e.g. some file:// settings) */ }
+        for (const { id } of FIELD_DEFS.filter(def => def.remember)) {
+          const input = getById(id);
+          if (input && !input.value) input.value = remembered.get(id);
+        }
       }
 
       get stage () {
@@ -2534,7 +2568,7 @@
       addAppendix () {
         const list = getById('appendixList');
         if (!list) return;
-        queryAll('.apendix-removed', list).forEach(note => note.remove()); // one undo at a time
+        this.#clearUndo();
         // Ids never repeat, even after a removal; the number shown follows the order.
         const sections = queryAll('.apendix-section', list);
         const n = Math.max(0, ...sections.map(section => Number(section.id.split('-')[1]) || 0)) + 1;
@@ -2549,8 +2583,8 @@
       /** Removes an appendix, leaving an Undo in its place, and puts focus on Undo. */
       removeAppendix (section) {
         const list = getById('appendixList');
-        if (!list || !section || section.id === 'appendix-1') return;
-        queryAll('.apendix-removed', list).forEach(note => note.remove()); // one undo at a time
+        if (!list || !query('[data-remove-appendix]', section ?? list)) return; // only appendices with a Remove button
+        this.#clearUndo();
         const { el, icon, btnText } = HtmlBuilder;
         const label = query('.card-head-title', section)?.textContent ?? 'Appendix';
         const title = query('.apendix-title-input', section)?.value.trim();
@@ -2568,16 +2602,14 @@
         undo.focus();
       }
 
+      /** Removes the Undo left by a removed appendix: one undo at a time, and only in this session. */
+      #clearUndo (root = document) {
+        queryAll('.apendix-removed', root).forEach(note => note.remove());
+      }
+
       /** Shows the appendices numbered 1, 2, 3… in their order, and updates the count. */
       #renumberAppendices () {
-        queryAll('.apendix-section').forEach((section, i) => {
-          const title = `Appendix ${i + 1}`;
-          const heading = query('.card-head-title', section);
-          if (heading) heading.textContent = title;
-          query('.apendix-title-input', section)?.setAttribute('aria-label', `${title} title`);
-          query('.editor-inline', section)?.setAttribute('aria-label', title);
-          query('[data-remove-appendix]', section)?.setAttribute('aria-label', `Remove ${title}`);
-        });
+        queryAll('.apendix-section').forEach((section, i) => HtmlBuilder.labelAppendix(section, i + 1));
         this.#updateAppendixCount();
       }
 
@@ -2586,14 +2618,17 @@
         if (count) count.textContent = `(${queryAll('.apendix-section').length})`;
       }
 
-      /** Folds or unfolds the whole appendix area. */
-      toggleAppendix (open) {
-        const toggle = getById('appendixToggle');
-        const body = getById('appendixBody');
-        if (!toggle || !body) return;
+      /** Opens or folds what a toggle controls (its aria-controls); `open` omitted flips it. */
+      #toggleDisclosure (toggle, open) {
+        if (!toggle) return;
         const isOpen = open ?? toggle.getAttribute('aria-expanded') !== 'true';
         toggle.setAttribute('aria-expanded', String(isOpen));
-        body.classList.toggle('is-open', isOpen);
+        getById(toggle.getAttribute('aria-controls'))?.classList.toggle('is-open', isOpen);
+      }
+
+      /** Folds or unfolds the whole appendix area. */
+      toggleAppendix (open) {
+        this.#toggleDisclosure(getById('appendixToggle'), open);
       }
 
       #attachEventListeners () {
@@ -2607,16 +2642,11 @@
         getById('resetFormBtn')?.addEventListener('click', () => this.resetForm());
         getById('customer_type')?.addEventListener('change', e => this.applyDemandFactor(e.target.value));
         ['demand', 'demand_factor', 'technical_limit', 'feeder_peak_demand'].forEach(id => getById(id)?.addEventListener('input', () => this.updateEstimatedPeakDemand()));
-        CONFIG.PLANNING_PANEL.questions.forEach(({ id }) => queryAll(`input[name="${id}"]`).forEach(radio => radio.addEventListener('change', () => {
+        CONFIG.PLANNING_PANEL.questions.forEach(({ id }) => yesNoRadios(id).forEach(radio => radio.addEventListener('change', () => {
           this.updatePlanningAlert();
           this.updateRequirementRows();
         })));
         getById('exportPdfBtn')?.addEventListener('click', () => this.exportPdf());
-        getById('completed_by')?.addEventListener('change', e => {
-          try {
-            localStorage.setItem(REMEMBER_KEY, e.target.value.trim());
-          } catch { /* storage blocked */ }
-        });
         getById('saveSnapshotBtn')?.addEventListener('click', () => this.saveSnapshot());
         this.form.addEventListener('submit', e => e.preventDefault());
         this.form.addEventListener('input', e => {
@@ -2627,6 +2657,7 @@
         this.form.addEventListener('change', e => {
           const def = this.#fieldDefs.find(({ id }) => id === e.target.id);
           if (!def) return;
+          if (def.remember) remembered.set(def.id, e.target.value.trim());
           // An emptied field goes back to neutral; "required" waits for Complete (PDF).
           if (!e.target.value.trim() && !e.target.validity.badInput) return this.#setFieldError(def.id, '');
           const { status, message } = this.#fieldStatus(def);
@@ -2650,11 +2681,7 @@
           if (button) this.removeAppendix(button.closest('.apendix-section'));
         });
         getById('appendixToggle')?.addEventListener('click', () => this.toggleAppendix());
-        getById('helpToggle')?.addEventListener('click', e => {
-          const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
-          e.currentTarget.setAttribute('aria-expanded', String(open));
-          getById('helpBody')?.classList.toggle('is-open', open);
-        });
+        queryAll('.sub-panel-toggle').forEach(toggle => toggle.addEventListener('click', () => this.#toggleDisclosure(toggle)));
         // The appendices are outside the form, so its input listener misses them
         getById('appendix')?.addEventListener('input', () => {
           this.#dirty = true;
@@ -2814,7 +2841,7 @@
       /* ---------- field errors ---------- */
 
       get #fieldDefs () {
-        return [...CONFIG.PROJECT_FIELDS, ...CONFIG.SIGNOFF_FIELDS];
+        return FIELD_DEFS;
       }
 
       /**
@@ -2824,18 +2851,19 @@
       #setFieldError (id, message, status = message ? 'invalid' : '') {
         const def = this.#fieldDefs.find(field => field.id === id);
         if (!def) return;
-        message = this.#withRepeatHelp(def, message, status);
         const target = getById(`${id}_editor`) ?? getById(id);
         if (!target) return;
-        const isWarning = status === 'warning' && Boolean(message);
-        if (message && !isWarning) status = 'invalid';
+        // Typing calls this on every key; a field that is already neutral needs no writes.
+        if (!message && !status && !target.dataset.fieldStatus) return;
+        message = this.#withRepeatHelp(def, message, status);
+        if (message) status = status === 'warning' ? 'warning' : 'invalid';
         const error = getById(`${id}_error`);
         if (error) {
           error.textContent = message;
-          error.classList.toggle('is-warning', isWarning);
+          error.classList.toggle('is-warning', status === 'warning');
         }
         target.setAttribute('aria-invalid', String(status === 'invalid'));
-        if (['valid', 'invalid', 'warning'].includes(status)) target.dataset.fieldStatus = status;
+        if (status) target.dataset.fieldStatus = status;
         else delete target.dataset.fieldStatus;
       }
 
@@ -2880,6 +2908,7 @@
         if (validity.rangeUnderflow || validity.rangeOverflow) {
           return invalid(max == null ? `${label} must be ${min} or more.` : `${label} must be between ${min} and ${max}.`);
         }
+        if (!warnIf) return { status: 'valid', message: '' };
         // Dates are YYYY-MM-DD, so they compare as text; en-CA gives today's local date in that form.
         const today = new Date().toLocaleDateString('en-CA');
         if (warnIf === 'past' && text < today) return { status: 'warning', message: `This date is in the past. Check the ${label.toLowerCase()}.` };
@@ -2993,7 +3022,7 @@
         return hostname === host && pathname.toLowerCase().startsWith(path) ? link : '';
       }
 
-      /** Shows a DESRT request link as "DESRT: 1234567". Any other text stays, marked invalid, so nothing typed is lost. Returns the problem, or ''. */
+      /** Shows a DESRT request link as "DESRT: 1234567". Any other text stays, marked invalid, so nothing typed is lost. */
       #renderDesrt (source) {
         const editor = this.elements.desrtEditor;
         const text = (source || '').trim();
@@ -3006,10 +3035,8 @@
             : text
         );
         getById('desrt_id').value = url || text;
-        const problem = this.#desrtProblem(text);
-        this.#setFieldError('desrt_id', problem, url ? 'valid' : '');
+        this.#setFieldError('desrt_id', this.#desrtProblem(text), url ? 'valid' : '');
         this.#updateEmptyState(editor);
-        return problem;
       }
 
       #syncDesrtInput () {
@@ -3039,7 +3066,8 @@
         });
         if (!confirmed) return;
         // form.reset() would bring back a snapshot's saved values (they are the defaults there), so clear explicitly.
-        queryAll('.apendix-section, .apendix-removed').filter(node => node.id !== 'appendix-1').forEach(node => node.remove()); // back to Appendix 1 only
+        this.#clearUndo();
+        queryAll('.apendix-section').filter(section => query('[data-remove-appendix]', section)).forEach(section => section.remove()); // back to Appendix 1 only
         this.#updateAppendixCount();
         for (const control of this.#controls) {
           if (control.type === 'hidden' || control.type === 'submit') continue;
@@ -3073,7 +3101,7 @@
 
       /* ---------- data ---------- */
 
-      /** Plain values of every named control, plus the stage; switches are true / false. */
+      /** Plain values of every named control, plus the stage; Yes/No questions are 'yes', 'no' or '' (unanswered). */
       collectData () {
         this.syncAllHidden();
         const data = {};
@@ -3838,7 +3866,7 @@
         clone.querySelector('#appModal')?.remove();
         clone.querySelector('#toast')?.classList.add('hidden');
         clone.querySelector('#saveStatus')?.replaceChildren(); // the opened draft starts saved
-        clone.querySelectorAll('.apendix-removed').forEach(n => n.remove()); // an Undo only means something in this session
+        this.#clearUndo(clone);
         clone.querySelectorAll('[aria-invalid]').forEach(n => n.setAttribute('aria-invalid', 'false'));
         clone.querySelectorAll('[data-field-status]').forEach(n => delete n.dataset.fieldStatus);
         clone.querySelectorAll('.field-error').forEach(n => n.replaceChildren());
