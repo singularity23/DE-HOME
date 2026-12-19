@@ -648,6 +648,11 @@
       color: var(--text-body);
     }
 
+    /* Below the floated question and its options */
+    .yesno-field .field-error {
+      clear: both;
+    }
+
     .yesno-options {
       display: inline-flex;
       gap: 16px;
@@ -1446,7 +1451,7 @@
         { id: 'feeder_peak_demand', group: 'feeder', label: 'Peak demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0, hint: 'At the target in-service date', required: true },
         { id: 'technical_limit', group: 'feeder', label: 'Technical limit', kind: 'number', icon: 'speed', unit: 'kVA', min: 0, positive: true, hint: `Power factor = ${POWER_FACTOR}`, required: true },
         { id: 'demand', group: 'customer', label: 'Customer CEC load', kind: 'number', icon: 'electric_meter', unit: 'kW', min: 0, positive: true, required: true },
-        { id: 'customer_type', group: 'customer', label: 'Customer type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES' },
+        { id: 'customer_type', group: 'customer', label: 'Customer type', kind: 'select', icon: 'category', options: 'CUSTOMER_TYPES', required: true },
         { id: 'demand_factor', group: 'customer', label: 'Demand factor', kind: 'number', icon: 'percent', min: 0, positive: true, max: 1, step: 0.01, placeholder: '0.00', screenHint: 'Set by customer type. Choose Other to enter your own.', required: true },
         { id: 'estimated_peak_demand', group: 'customer', label: 'Estimated peak demand', kind: 'number', icon: 'calculate', unit: 'kW', readonly: true, hint: 'CEC load × demand factor' },
       ],
@@ -1528,6 +1533,23 @@
     /** Widest content inside a field box of the given outer width. */
     const boxContentWidth = outer => outer - 2 * BOX_PAD_X - 2 * PDF_LINE;
     const PDF_IMAGE_MAX_HEIGHT = 300;
+    /** Tallest requirement row kept whole on one page; leaves room for the page margins and the repeated grid header. */
+    const PDF_ROW_MAX_HEIGHT = 600;
+
+    /**
+     * A generous guess at the height (pt) of PDF content: each image at its largest, text at about 90 characters a line.
+     * Guessing high only lets rows split sooner; guessing low could cut a row off.
+     */
+    const roughPdfHeight = node => {
+      if (Array.isArray(node)) return node.reduce((height, kid) => height + roughPdfHeight(kid), 0);
+      if (!node || typeof node !== 'object') return 0;
+      if (node.image) return PDF_IMAGE_MAX_HEIGHT;
+      if (node.text != null) {
+        const chars = [node.text].flat(Infinity).reduce((n, run) => n + String(run?.text ?? run ?? '').length, 0);
+        return Math.max(1, Math.ceil(chars / 90)) * 16;
+      }
+      return roughPdfHeight(node.stack ?? node.ul ?? node.ol ?? node.columns ?? node.table?.body ?? []);
+    };
     /** Screen palette (from the page's CSS variables). */
     const PDF_COLORS = Object.freeze({
       sea: '#05a1c6',
@@ -1920,7 +1942,7 @@
         const { el } = HtmlBuilder;
         return el(
           'fieldset',
-          { class: 'yesno-field' },
+          { class: 'yesno-field', 'aria-describedby': `${id}_error` },
           el('legend', { class: 'yesno-text', text }),
           el(
             'div',
@@ -1928,10 +1950,12 @@
             ['Yes', 'No'].map(answer => el(
               'label',
               { class: 'yesno-option' },
-              el('input', { type: 'radio', name: id, id: `${id}_${answer.toLowerCase()}`, value: answer.toLowerCase() }),
+              // `required` on a radio group: screen readers announce the question as required
+              el('input', { type: 'radio', name: id, id: `${id}_${answer.toLowerCase()}`, value: answer.toLowerCase(), required: true, 'aria-invalid': 'false' }),
               answer
             ))
-          )
+          ),
+          el('p', { class: 'field-error', id: `${id}_error`, 'aria-live': 'polite' })
         );
       }
 
@@ -2389,7 +2413,7 @@
           const id = e.target.closest('a[href^="#"]')?.hash.slice(1);
           if (!id) return;
           e.preventDefault();
-          query(`label[for="${id}"]`)?.scrollIntoView();
+          (query(`label[for="${id}"]`) ?? getById(id)?.closest('fieldset') ?? getById(id))?.scrollIntoView();
           getById(id)?.focus({ preventScroll: true });
         });
       }
@@ -2530,7 +2554,7 @@
         loadCdnAsset('DOMPURIFY_JS', 10000, () => typeof window.DOMPurify !== 'undefined').catch(() => { });
       }
 
-      /** Fills empty `remember` fields with the value last used in this browser. */
+      /** Fills empty `remember` fields with the value last used in this browser (when the page opens, not after Reset). */
       #fillRemembered () {
         for (const { id } of FIELD_DEFS.filter(def => def.remember)) {
           const input = getById(id);
@@ -2643,6 +2667,7 @@
         getById('customer_type')?.addEventListener('change', e => this.applyDemandFactor(e.target.value));
         ['demand', 'demand_factor', 'technical_limit', 'feeder_peak_demand'].forEach(id => getById(id)?.addEventListener('input', () => this.updateEstimatedPeakDemand()));
         CONFIG.PLANNING_PANEL.questions.forEach(({ id }) => yesNoRadios(id).forEach(radio => radio.addEventListener('change', () => {
+          this.#setQuestionError(id, '');
           this.updatePlanningAlert();
           this.updateRequirementRows();
         })));
@@ -2867,6 +2892,13 @@
         else delete target.dataset.fieldStatus;
       }
 
+      /** Shows `message` under a Yes/No question ('' clears it) and marks its radios invalid while there is one. */
+      #setQuestionError (id, message) {
+        const error = getById(`${id}_error`);
+        if (error) error.textContent = message;
+        yesNoRadios(id).forEach(radio => radio.setAttribute('aria-invalid', String(Boolean(message))));
+      }
+
       /** How often each field has shown the same error in a row: { id: { message, count } }. Editing doesn't reset it; a good value does. */
       #repeats = {};
 
@@ -2963,51 +2995,60 @@
         return `Screenshot in ${field}${appendixTitle ? `: ${appendixTitle}` : ''}`;
       }
 
-      /** Pastes images as embedded data URLs and HTML as sanitized markup. */
+      /**
+       * Pastes HTML as sanitized markup and images as embedded data URLs. HTML with text wins over an image file:
+       * Excel and Word put a picture of the copied cells next to the HTML, and the text is what's wanted.
+       */
       async #handlePaste (e, editor) {
         const data = e.clipboardData;
         if (!data) return;
-        const file = [...data.files].find(f => /^image\/(png|jpe?g|gif|webp)$/.test(f.type));
+        const html = data.getData('text/html');
+        const tpl = document.createElement('template');
+        if (html) tpl.innerHTML = sanitizeHtml(html);
+        const file = tpl.content.textContent.trim() ? null : [...data.files].find(f => /^image\/(png|jpe?g|gif|webp)$/.test(f.type));
+        if (!file && !html) return; // plain text: the browser pastes it
+        e.preventDefault();
+        // Images load before anything is inserted, so keep the paste point in case the caret moves meanwhile.
+        const selection = getSelection();
+        const range = selection.rangeCount && editor.contains(selection.getRangeAt(0).startContainer) ? selection.getRangeAt(0).cloneRange() : null;
+        const insert = markup => {
+          editor.focus();
+          if (range) {
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+          document.execCommand('insertHTML', false, markup);
+        };
         if (file) {
-          e.preventDefault();
           if (file.size > CONFIG.IMAGE_MAX_SIZE) {
             this.showToast({ type: 'warn', title: 'Image too large', body: 'The image is larger than 5 MB. Paste a smaller screenshot.' });
             return;
           }
-          const src = await readBlobAsDataUrl(file);
-          editor.focus();
-          document.execCommand('insertHTML', false, `<img src="${src}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
-        } else {
-          const html = data.getData('text/html');
-          if (html) {
-            e.preventDefault();
-            const tpl = document.createElement('template');
-            tpl.innerHTML = sanitizeHtml(html);
-            // Web images become embedded copies, so they still show offline and can go into the PDF.
-            let dropped = 0;
-            await Promise.all(
-              [...tpl.content.querySelectorAll('img')].map(async img => {
-                const src = img.getAttribute('src') || '';
-                if (!img.getAttribute('alt')) img.setAttribute('alt', this.#imageAlt(editor));
-                if (SAFE_DATA_IMAGE.test(src)) return;
-                const embedded = /^https?:\/\//i.test(src) ? await embedWebImage(src) : '';
-                if (embedded) img.setAttribute('src', embedded);
-                else {
-                  img.remove();
-                  dropped += 1;
-                }
-              })
-            );
-            editor.focus();
-            document.execCommand('insertHTML', false, tpl.innerHTML);
-            if (dropped) {
-              this.showToast({
-                type: 'warn',
-                title: dropped === 1 ? "An image wasn't pasted" : `${dropped} images weren't pasted`,
-                body: "They couldn't be copied from the page. Save each image or take a screenshot, then paste it.",
-              });
+          insert(`<img src="${await readBlobAsDataUrl(file)}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
+          return;
+        }
+        // Web images become embedded copies, so they still show offline and can go into the PDF.
+        let dropped = 0;
+        await Promise.all(
+          [...tpl.content.querySelectorAll('img')].map(async img => {
+            const src = img.getAttribute('src') || '';
+            if (!img.getAttribute('alt')) img.setAttribute('alt', this.#imageAlt(editor));
+            if (SAFE_DATA_IMAGE.test(src)) return;
+            const embedded = /^https?:\/\//i.test(src) ? await embedWebImage(src) : '';
+            if (embedded) img.setAttribute('src', embedded);
+            else {
+              img.remove();
+              dropped += 1;
             }
-          }
+          })
+        );
+        insert(tpl.innerHTML);
+        if (dropped) {
+          this.showToast({
+            type: 'warn',
+            title: dropped === 1 ? "An image wasn't pasted" : `${dropped} images weren't pasted`,
+            body: "They couldn't be copied from the page. Save each image or take a screenshot, then paste it.",
+          });
         }
       }
 
@@ -3089,8 +3130,8 @@
         }
         if (this.elements.desrtEditor) this.#renderDesrt('');
         this.#fieldDefs.forEach(({ id }) => this.#setFieldError(id, ''));
-        this.#repeats = {};
-        this.#fillRemembered();
+        CONFIG.PLANNING_PANEL.questions.forEach(({ id }) => this.#setQuestionError(id, ''));
+        this.#repeats = {}; // remembered values aren't filled back in: Reset leaves every field empty
         this.setStage(STAGES[0]);
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
@@ -3121,13 +3162,23 @@
       /** Checks every field; marks the ones with a problem and lists them, each linked to its field. */
       pdfValidation () {
         const problems = [];
-        for (const def of this.#fieldDefs) {
-          const { status, message: text } = this.#fieldStatus(def);
-          this.#setFieldError(def.id, text, status);
-          if (status !== 'invalid') continue; // a warning doesn't stop the PDF
-          // The DESRT link is edited in its editor; the hidden input can't take focus.
-          if (text) problems.push({ id: def.kind === 'desrt' ? `${def.id}_editor` : def.id, text });
+        const checkFields = defs => {
+          for (const def of defs) {
+            const { status, message: text } = this.#fieldStatus(def);
+            this.#setFieldError(def.id, text, status);
+            if (status !== 'invalid') continue; // a warning doesn't stop the PDF
+            // The DESRT link is edited in its editor; the hidden input can't take focus.
+            if (text) problems.push({ id: def.kind === 'desrt' ? `${def.id}_editor` : def.id, text });
+          }
+        };
+        // In page order: Project details, the Planning questions, then Sign-off.
+        checkFields(CONFIG.PROJECT_FIELDS);
+        for (const { id, text } of CONFIG.PLANNING_PANEL.questions) {
+          const message = yesNoRadios(id).some(radio => radio.checked) ? '' : 'Choose Yes or No.';
+          this.#setQuestionError(id, message);
+          if (message) problems.push({ id: `${id}_yes`, text: `${text} ${message}` });
         }
+        checkFields(CONFIG.SIGNOFF_FIELDS);
         if (!problems.length) return true;
         this.showToast({
           type: 'warn',
@@ -3223,8 +3274,14 @@
           const finalBytes = await this.#addSignatureFields(pdfBytes);
           const pdfName = `${this.#fileName()}.pdf`;
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), pdfName);
-          this.#markSaved('PDF saved');
-          this.showToast({ type: 'success', title: 'PDF saved', body: `Saved as ${pdfName}.` });
+          // The form is left as it is, and still counts as unsaved: the PDF can't be reopened for editing and leaves out
+          // the appendices and Planning answers, so only a draft keeps everything.
+          this.showToast({
+            type: 'success',
+            title: 'PDF saved',
+            body: `Saved as ${pdfName}. Choose Download draft too, to keep an editable copy of this form for future reference.`,
+            duration: 0, // stays until closed, so the suggestion isn't missed
+          });
         } catch (error) {
           console.error('PDF export failed:', error);
           const message =
@@ -3760,17 +3817,18 @@
       /** Requirements card: intro, the 2-column grid (requirement | potential scope), additional box. */
       #buildRequirementsCard (data) {
         const header = ['REQUIREMENT', 'POTENTIAL SCOPE, NOTES OR DEPENDENCIES'].map(text => ({ text, style: 'gridHeader' }));
-        const rows = data.requirements.map(req => {
-          return [
-            {
-              stack: [
-                { text: req.name, style: 'reqName' },
-                { text: req.sub, style: 'reqSub' },
-              ],
-            },
-            this.#richBox(null, req.scope),
-          ];
-        });
+        const rows = data.requirements.map(req => [
+          {
+            stack: [
+              { text: req.name, style: 'reqName' },
+              { text: req.sub, style: 'reqSub' },
+            ],
+          },
+          this.#richBox(null, req.scope),
+        ]);
+        // Rows are kept whole on a page, but pdfmake keeps only the first page of a block that can't break, so a row
+        // taller than a page would lose the rest. When a row may be that tall, rows are allowed to split instead.
+        const keepRowsWhole = data.requirements.every(({ scope }) => roughPdfHeight(scope) <= PDF_ROW_MAX_HEIGHT);
         return this.#card({
           title: 'High-level requirements assessment',
           // After a page break the padding would land below the repeated grid header and leave a gap,
@@ -3784,7 +3842,7 @@
             },
             {
               // A copy: pdfmake overwrites the widths it is given, which broke image sizes from the second export on.
-              table: { widths: [...REQ_COL_WIDTHS], headerRows: 1, dontBreakRows: true, body: [header, ...rows] },
+              table: { widths: [...REQ_COL_WIDTHS], headerRows: 1, dontBreakRows: keepRowsWhole, body: [header, ...rows] },
               layout: {
                 hLineWidth: () => PDF_LINE,
                 vLineWidth: () => PDF_LINE,
