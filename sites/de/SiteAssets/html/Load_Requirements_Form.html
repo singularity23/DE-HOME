@@ -14,7 +14,7 @@
 
   <!-- One static icon style, only the icons used. display=block hides the ligature text while the font loads. -->
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20,600,0,0&icon_names=add,attach_file,badge,bolt,calculate,cancel,category,check_circle,checklist,close,delete,description,draw,electric_meter,electrical_services,error,event,event_repeat,expand_more,fact_check,gite,groups,help,info,link,lock,notification_important,percent,person,picture_as_pdf,remove_circle,restore_page,save,speed,tag,undo,warning&display=block">
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20,600,0,0&icon_names=add,attach_file,badge,bolt,calculate,cancel,category,check_circle,checklist,close,delete,description,draw,electric_meter,electrical_services,error,event,event_repeat,expand_more,fact_check,gite,groups,help,info,link,lock,notification_important,percent,person,picture_as_pdf,remove_circle,restore_page,save,speed,tag,undo,warning&display=block">
 
   <style>
     .material-symbols-sharp {
@@ -253,6 +253,7 @@
       color: var(--text-strong);
       margin-bottom: 6px;
       letter-spacing: 0.075em;
+      text-transform: capitalize;
     }
 
     .field-input,
@@ -343,6 +344,11 @@
       overflow-wrap: anywhere;
     }
 
+    .editor-inline.req-input:focus-visible {
+      border-color: var(--bch-arbutus);
+      box-shadow: 0 0 0 3px rgba(0, 79, 108, 0.12);
+    }
+
     .editor-inline.is-empty::before {
       content: attr(data-placeholder);
       color: var(--text-placeholder);
@@ -408,6 +414,7 @@
       gap: 10px;
       padding: 14px 20px;
       border-bottom: 1px solid var(--border-subtle);
+      text-transform: capitalize;
     }
 
     .card-head-icon {
@@ -450,6 +457,7 @@
       white-space: nowrap;
       transition: background var(--duration-base) var(--ease-standard),
         transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+      text-transform: capitalize;
     }
 
     .btn:hover {
@@ -578,7 +586,8 @@
     .yesno-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 40px;
+      gap: 10px 40px;
+      flex-direction: column;
     }
 
     /* Slides and fades open when .is-open is added (grid-template-rows 0fr -> 1fr). Closed content is
@@ -922,6 +931,7 @@
       font-size: var(--font-size-sm);
       letter-spacing: 0.025em;
       color: var(--bch-spruce);
+      text-transform: capitalize;
     }
 
     .sub-panel-body {
@@ -1416,7 +1426,7 @@
     // 1. Configuration
     // ============================================================
     const REVISION = '1.0';
-    const PUBLISHED = '2026-04-24';
+    const PUBLISHED = '2026-12-19';
 
     const PDF_FONT_SIZES = Object.freeze({ xs: 8, sm: 9, base: 9.5 });
     /** pdfmake margin [left, top, right, bottom] with no side margins. */
@@ -1476,7 +1486,7 @@
        */
       PROJECT_FIELDS: [
         { id: 'desrt_id', label: 'DESRT link', kind: 'desrt', icon: 'link', placeholder: 'Paste DESRT link here', required: true, showValid: true, example: 'Open the request in DESRT, copy the whole address from the browser bar, and paste it here.' },
-        { id: 'project_name', label: 'Project name', kind: 'text', icon: 'gite', placeholder: 'Project or customer name', wide: true, required: true },
+        { id: 'project_name', label: 'Project name / address', kind: 'text', icon: 'gite', placeholder: 'Project or customer name or address', wide: true, required: true },
         { id: 'feeder', group: 'feeder', label: 'Feeder ID', kind: 'text', icon: 'tag', placeholder: 'e.g. CSQ 12F411', required: true },
         { id: 'in_service_date', group: 'feeder', label: 'Target in-service date', kind: 'date', warnIf: 'past', required: true },
         { id: 'feeder_peak_demand', group: 'feeder', label: 'Peak demand', kind: 'number', icon: 'bolt', unit: 'kVA', min: 0, hint: 'At the target in-service date', required: true },
@@ -1898,7 +1908,7 @@
             icon('expand_more', 'toggle-chevron'))
           : title;
         return el(
-          'summary',
+          'div',
           { class: ['sub-panel', foldable && 'sub-panel--foldable', cls].filter(Boolean).join(' '), id: `sub-${key}`, role: 'group', 'aria-labelledby': `sub-${key}-title`, 'data-no-print': noPrint || null },
           el('div', { class: 'sub-panel-head' }, icon(iconName, `sub-panel-icon ${iconCls}`.trim()), el('h3', { class: 'sub-panel-title', id: `sub-${key}-title` }, heading)),
           foldable ? collapsible('div', { id: bodyId }, body) : body
@@ -2186,7 +2196,7 @@
           'div',
           { id: 'usePanel', class: 'use-panel' },
           card(
-            { icon: 'notification_important', iconCls: 'card-head-icon--accent', title: 'Use and limitations', cls: 'card use-panel-card use-panel-card--primary' },
+            { icon: 'notification_important', iconCls: 'card-head-icon--accent', title: 'Use & Limitations', cls: 'card use-panel-card use-panel-card--primary' },
             el('div', { id: 'useLimitationsBody' }, bodies),
             HtmlBuilder.helpSteps()
           )
@@ -3838,7 +3848,7 @@
           ],
           margin: [0, 0, 0, 4],
         }));
-        return this.#card({ title: 'Use and limitations', accent: PDF_COLORS.arbutus, body: items });
+        return this.#card({ title: 'Use &amp; limitations', accent: PDF_COLORS.arbutus, body: items });
       }
 
       /** Lays field boxes out in rows of 4 columns (a wide field spans 3), like the screen grid. */
@@ -3886,7 +3896,7 @@
       #buildProjectCard (data) {
         const fieldsIn = group => data.fields.filter(({ def }) => (def.group ?? null) === group);
         return this.#card({
-          title: 'Project details',
+          title: 'Project Details',
           body: [
             ...this.#fieldRows(fieldsIn(null), PROJECT_COL_WIDTH).map(row => ({ ...row, margin: [0, 0, 0, 8] })),
             ...CONFIG.PROJECT_GROUPS.map(({ key, title }) => this.#subPanel(title, this.#fieldRows(fieldsIn(key), SUB_PANEL_COL_WIDTH))),
@@ -3910,7 +3920,7 @@
         // taller than a page would lose the rest. When a row may be that tall, rows are allowed to split instead.
         const keepRowsWhole = data.requirements.every(({ scope }) => roughPdfHeight(scope) <= PDF_ROW_MAX_HEIGHT);
         return this.#card({
-          title: 'High-level requirements assessment',
+          title: 'High-Level Requirements Assessment',
           // After a page break the padding would land below the repeated grid header and leave a gap,
           // so the intro and the additional box bring their own top spacing instead.
           bodyPadTop: 0,
