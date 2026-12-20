@@ -814,7 +814,7 @@ The Material Symbols stylesheet in `<head>` requests only the icons the form use
 
 ### Hosting (SharePoint / HydroShare)
 - **Page:** `/sites/de/SiteAssets/html/DE_Check_Review_Form.html`
-- Older variants in the same folder (`CheckReviewForm.html`, `DE_Check_Review_Form_prefixed.html`) are separate files; this document covers `DE_Check_Review_Form.html` only.
+- Older variants (`CheckReviewForm.html`, `DE_Check_Review_Form_prefixed.html` and others) are archived in `sites/de/SiteAssets/html/_archive/`; this document covers `DE_Check_Review_Form.html` only.
 - Reference links: see [A11](#a11-reference-links).
 
 ### External libraries (lazy-loaded; HydroShare copy first, then jsDelivr)
