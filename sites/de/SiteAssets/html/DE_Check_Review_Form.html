@@ -4177,7 +4177,7 @@
     function closeCollapsible (node, done) {
       node.classList.remove('is-open');
       if (!done) return;
-      Promise.allSettled(node.getAnimations().map(a => a.finished)).then(() => {
+      Promise.allSettled((node.getAnimations?.() ?? []).map(a => a.finished)).then(() => {
         if (!node.classList.contains('is-open')) done();
       });
     }
@@ -4272,7 +4272,7 @@
             scrolled = grown;
           }
           this.#el.scrollIntoView?.({ block: 'nearest' });
-          if (this.#panel.getAnimations({ subtree: true }).length) requestAnimationFrame(step);
+          if (this.#panel.getAnimations?.({ subtree: true }).length) requestAnimationFrame(step);
           else this.stopFollowing();
         };
         step();
@@ -4318,7 +4318,7 @@
         text.style.height = `${from}px`;
         void text.offsetHeight; // apply the old height first, so the change to the new one animates
         text.style.height = `${to}px`;
-        const resizing = text.getAnimations();
+        const resizing = text.getAnimations?.() ?? [];
         Promise.allSettled(resizing.map(a => a.finished)).then(results => {
           // Interrupted by another change: that one cleans up.
           if (results.some(r => r.status === 'rejected')) return;
