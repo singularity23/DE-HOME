@@ -157,6 +157,7 @@
     .appendix-count {
       font-size: var(--font-size-xs);
       color: var(--text-muted);
+      margin-left: 40px;
     }
 
     .appendix-toggle-icon {
@@ -938,10 +939,11 @@
       padding: 8px 16px;
       background: var(--surface-sunken);
       border-bottom: 1px solid var(--border-subtle);
+      max-width: 100%;
+
     }
 
     .sub-panel-icon {
-      font-size: var(--font-size-lg);
       color: var(--form-accent);
       flex: 0 0 auto;
     }
@@ -953,14 +955,14 @@
 
     .sub-panel-title {
       display: flex;
-      justify-content: space-between;
-      margin: 0;
+
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: var(--font-size-sm);
       letter-spacing: 0.025em;
       color: var(--bch-spruce);
       text-transform: capitalize;
+      align-items: center;
     }
 
     .sub-panel-body {
@@ -2414,7 +2416,7 @@
               'div',
               { role: 'group', class: 'appendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody', 'aria-describedby': 'appendixNote' },
               icon('attach_file', 'sub-panel-icon'),
-              el('span', { class: 'sub-panel-title' }, 'Appendices ', el('span', { class: 'appendix-count', id: 'appendixCount', text: '(1)', }), el('p', { class: 'appendix-note', id: 'appendixNote', text: 'Saved in the draft, not included in the PDF.' }),),
+              el('span', { class: 'sub-panel-title' }, el('span', { class: 'sub-panel-toggle-text', text: 'Appendices ' }), el('span', { class: 'appendix-count', id: 'appendixCount', text: '(1) Saved in the draft, not included in the PDF.', })),
               icon('expand_more', 'appendix-toggle-icon toggle-chevron')
             ),
 
