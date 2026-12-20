@@ -11,7 +11,8 @@ async function createForm (fallbackEditor = false) {
   let html = source.replace('<script type="module">', '<script>').replace(
     marker,
     '      setSignatureForTest (prefix, dataUrl) { this.#sig.setSignature(prefix, dataUrl); }\n' + marker
-  );
+  ).replaceAll(':hover~.sig-tooltip', '.test-hover~.sig-tooltip')
+    .replace(':hover~.sec-tooltip', '.test-hover~.sec-tooltip');
   if (fallbackEditor) {
     html = html.replace('      #loadDependencies () {', '      #loadDependencies () { return Promise.reject(new Error("offline"));');
   }
@@ -26,12 +27,6 @@ async function createForm (fallbackEditor = false) {
     beforeParse (window) {
       window.HTMLCanvasElement.prototype.getContext = () => ({ clearRect () {} });
       window.CSS = { escape: value => value };
-      window.HTMLElement.prototype.showPopover = function () { this.dataset.popoverOpen = 'true'; };
-      window.HTMLElement.prototype.hidePopover = function () { delete this.dataset.popoverOpen; };
-      const matches = window.Element.prototype.matches;
-      window.Element.prototype.matches = function (selector) {
-        return selector === ':popover-open' ? this.dataset.popoverOpen === 'true' : matches.call(this, selector);
-      };
     },
   });
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
@@ -39,54 +34,43 @@ async function createForm (fallbackEditor = false) {
   return dom;
 }
 
-const delay = () => new Promise(resolve => setTimeout(resolve, 200));
-
 test('signature tooltip follows signature state without affecting other tooltips', async () => {
   const dom = await createForm();
   try {
-    const { document, Event, CheckFormAPI } = dom.window;
+    const { document, CheckFormAPI } = dom.window;
     const form = CheckFormAPI.instance;
     const container = document.getElementById('scSigContainer');
     const tooltip = document.getElementById('scSigTooltip');
     const peerHead = document.getElementById('sec4-head');
     const peerTooltip = document.getElementById('prTooltip');
-    const hover = element => element.dispatchEvent(new Event('mouseenter'));
-    const leave = element => element.dispatchEvent(new Event('mouseleave'));
-    const isOpen = element => element.matches(':popover-open');
+    const hover = element => element.classList.add('test-hover');
+    const leave = element => element.classList.remove('test-hover');
+    const isOpen = element => dom.window.getComputedStyle(element).visibility === 'visible';
 
     hover(container);
-    await delay();
     assert.ok(isOpen(tooltip));
     form.setSignatureForTest('sc', 'data:image/png;base64,AA==');
     assert.ok(!isOpen(tooltip));
     hover(container);
-    container.dispatchEvent(new Event('focus'));
-    await delay();
     assert.ok(!isOpen(tooltip));
 
     const otherContainer = document.getElementById('chSigContainer');
     hover(otherContainer);
-    await delay();
     assert.ok(isOpen(document.getElementById('chSigTooltip')));
     leave(otherContainer);
-    await delay();
 
     hover(peerHead);
-    await delay();
     assert.ok(isOpen(peerTooltip));
     leave(peerHead);
-    await delay();
 
     form.setSignatureForTest('sc', '');
     hover(container);
     form.setSignatureForTest('sc', 'data:image/png;base64,AA==');
-    await delay();
-    assert.ok(!isOpen(tooltip), 'a pending show must not reopen a signed tooltip');
+    assert.ok(!isOpen(tooltip));
 
     form.clearSection('s1');
-    assert.equal(container.querySelector('.has-signature'), null);
+    assert.equal(container.classList.contains('has-signature'), false);
     hover(container);
-    await delay();
     assert.ok(isOpen(tooltip));
   } finally {
     dom.window.close();
