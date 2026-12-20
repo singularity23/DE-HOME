@@ -2427,6 +2427,8 @@
         high: 'Type 1 Independent Review Required',
       }),
       EMPTY_EDITOR_HTML: '<p><br></p>',
+      /** Pasted images are scaled to fit this box and saved as JPEG, to keep drafts small. */
+      PASTED_IMAGE: Object.freeze({ maxDimension: 1400, jpegQuality: 0.82 }),
       COMMENT_EDITOR_MIN_HEIGHT: 150,
       SIGNATURE_FILE_TYPES: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
       SIGNATURE_MAX_SIZE: 5 * 1024 * 1024, // 5 MiB
@@ -2497,7 +2499,8 @@
     const CDN = Object.freeze({
       QUILL_CSS: 'https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css',
       QUILL_JS: 'https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js',
-      DOMPURIFY_JS: 'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js',
+      QUILL_IMAGE_COMPRESS_JS: 'https://cdn.jsdelivr.net/npm/quill-image-compress@2.0.3/dist/quill.imageCompressor.min.js',
+      DOMPURIFY_JS: 'https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js',
       PDFMAKE_JS: 'https://cdn.jsdelivr.net/npm/pdfmake@0.3.14/build/pdfmake.min.js',
       PDFMAKE_FONTS_JS: 'https://cdn.jsdelivr.net/npm/pdfmake@0.3.14/build/vfs_fonts.js',
       PDFLIB_JS: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
@@ -2507,6 +2510,7 @@
     const CDN_ALT = Object.freeze({
       QUILL_CSS: '/sites/de/SiteAssets/css/quill.snow.css',
       QUILL_JS: '/sites/de/SiteAssets/js/quill.js',
+      QUILL_IMAGE_COMPRESS_JS: '/sites/de/SiteAssets/js/quill.imageCompressor.min.js',
       DOMPURIFY_JS: '/sites/de/SiteAssets/js/purify.min.js',
       PDFMAKE_JS: '/sites/de/SiteAssets/js/pdfmake.min.js',
       PDFMAKE_FONTS_JS: '/sites/de/SiteAssets/js/vfs_fonts.js',
@@ -2529,7 +2533,7 @@
     const SIG_CELL_PADDING = 3;
     const SIG_CELL_HORIZONTAL_PADDING = 4;
     const PDF_TABLE_BORDER_WIDTH = 0.5;
-    const PDF_COMMENT_IMAGE_FIT = [
+    const PDF_PASTED_IMAGE_FIT = [
       PDF_PAGE_SIZE.width - PDF_PAGE_MARGINS[0] - PDF_PAGE_MARGINS[2] - 2 * SIG_CELL_HORIZONTAL_PADDING - 2 * PDF_TABLE_BORDER_WIDTH,
       PDF_PAGE_SIZE.height - PDF_PAGE_MARGINS[1] - PDF_PAGE_MARGINS[3] - 2 * SIG_CELL_PADDING - 2 * PDF_TABLE_BORDER_WIDTH - 2 * PDF_SPACE_SIZES[4],
     ];
@@ -2841,6 +2845,36 @@
         reader.onerror = () => reject(reader.error ?? new Error('Failed to read file.'));
         reader.readAsDataURL(blob);
       });
+    }
+
+    /**
+     * Shrinks a pasted image: scales it to fit CONFIG.PASTED_IMAGE.maxDimension and re-encodes it as JPEG.
+     * Used by the plain-text fallback editor; Quill editors get the same settings through quill-image-compress.
+     * Keeps the original when it is already small enough and the JPEG would not be smaller.
+     * @param {Blob} blob Pasted image.
+     * @returns {Promise<string>} Image data URL.
+     */
+    async function compressPastedImage (blob) {
+      const original = await readBlobAsDataUrl(blob);
+      const { maxDimension, jpegQuality } = CONFIG.PASTED_IMAGE;
+      const image = new Image();
+      image.src = original;
+      try {
+        await image.decode();
+      } catch {
+        return original; // not an image the browser can draw: keep it as it is
+      }
+      const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext('2d');
+      if (!context) return original;
+      context.fillStyle = '#fff'; // JPEG has no transparency
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const jpeg = canvas.toDataURL('image/jpeg', jpegQuality);
+      return scale === 1 && jpeg.length >= original.length ? original : jpeg;
     }
 
     /**
@@ -5257,7 +5291,7 @@
       }
 
       /**
-       * Loads DOMPurify (optional), Quill, and Quill's CSS in parallel.
+       * Loads DOMPurify (optional), Quill (then its image compressor, optional), and Quill's CSS in parallel.
        * A DOMPurify failure is tolerated (the allowlist sanitizer takes over).
        * @returns {Promise<[void, void, void]>} Results of the purifier, Quill, and stylesheet loads.
        */
@@ -5268,12 +5302,30 @@
               console.warn('DOMPurify failed to load, using fallback sanitizer:', err);
             })
             : Promise.resolve();
-        const quill =
+        const quill = (
           typeof Quill === 'undefined'
             ? loadCdnAsset('QUILL_JS', 'script', 10000, () => typeof Quill === 'function')
-            : Promise.resolve();
+            : Promise.resolve()
+        ).then(() => this.#loadImageCompressor());
         const css = loadCdnAsset('QUILL_CSS', 'stylesheet');
         return Promise.all([purifier, quill, css]);
+      }
+
+      /**
+       * Loads and registers quill-image-compress, which shrinks images pasted or dropped into Quill.
+       * A failure is tolerated: Quill still works, it just keeps images at full size.
+       * @returns {Promise<void>}
+       */
+      async #loadImageCompressor () {
+        if (typeof window.imageCompressor === 'undefined') {
+          try {
+            await loadCdnAsset('QUILL_IMAGE_COMPRESS_JS', 'script', 10000, () => typeof window.imageCompressor === 'function');
+          } catch (err) {
+            console.warn('quill-image-compress failed to load, pasted images stay full size:', err);
+            return;
+          }
+        }
+        Quill.register('modules/imageCompressor', window.imageCompressor, true);
       }
 
       // ---------- Adapter ----------
@@ -5391,10 +5443,20 @@
        * @returns {void}
        */
       #initQuillEditor (fieldId, placeholder) {
+        const { maxDimension, jpegQuality } = CONFIG.PASTED_IMAGE;
         const quillConfig = {
           theme: 'snow',
           modules: {
             toolbar: [['bold', 'italic', 'underline'], [{ list: 'ordered' }], ['link'], ['clean']],
+            ...(typeof window.imageCompressor === 'function' && {
+              imageCompressor: {
+                quality: jpegQuality,
+                maxWidth: maxDimension,
+                maxHeight: maxDimension,
+                imageType: 'image/jpeg',
+                debug: false,
+              },
+            }),
           },
         };
         const container = getById(`${fieldId}-editor`);
@@ -5558,7 +5620,7 @@
         const editor = this.#fallbackEditors[fieldId];
         if (!editor) return;
         try {
-          this.#insertImage(editor, await readBlobAsDataUrl(file));
+          this.#insertImage(editor, await compressPastedImage(file));
           this.syncHidden(fieldId);
           this.updatePlaceholder(editor);
         } catch {
@@ -7637,7 +7699,7 @@
           const referenceWidth = Math.max(0, ...[...document.querySelectorAll('.comments-inline-editor, .comments-area .ql-editor')]
             .map(editorContentWidth));
           if (referenceWidth) return Math.min(1, naturalWidth / referenceWidth);
-          return Math.min(1, (naturalWidth * 0.75) / PDF_COMMENT_IMAGE_FIT[0]);
+          return Math.min(1, (naturalWidth * 0.75) / PDF_PASTED_IMAGE_FIT[0]);
         };
 
         /** Converts an embedded image to a pdfmake image block sized like it is in the editor. */
@@ -7649,7 +7711,7 @@
             try again.`);
           }
           if (!image.naturalWidth) await image.decode?.().catch(() => { });
-          const [maxFitWidth, maxFitHeight] = PDF_COMMENT_IMAGE_FIT;
+          const [maxFitWidth, maxFitHeight] = PDF_PASTED_IMAGE_FIT;
           return {
             image: await this.#imageForPdf(src, `${id} screenshot ${imageIndex}`, {
               maxWidth: 2000, maxHeight: 2000, type: 'image/jpeg',

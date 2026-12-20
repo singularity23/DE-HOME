@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { openForm, saveAndReopenDraft } = require('./helpers');
+const { openForm, pasteLargeScreenshot, saveAndReopenDraft } = require('./helpers');
 
 const FORM = 'html/DE_Check_Review_Form.html';
 
@@ -66,3 +66,26 @@ test('a saved draft reopens with the same answers', async ({ page }, testInfo) =
   await expect(page.locator('#ch-name')).toHaveValue('Test Checker');
   expect(errors).toEqual([]);
 });
+
+for (const [mode, libraries, editor] of [
+  ['rich-text editor', true, '#checkerComments-editor .ql-editor[contenteditable="true"]'],
+  ['plain fallback editor', false, '#checkerComments-editor.comments-inline-editor'],
+]) {
+  test(`a large pasted screenshot is shrunk to 1400 px JPEG in the ${mode}`, async ({ page }) => {
+    await openForm(page, FORM, { libraries });
+    await page.click('.risk-btn[data-risk="medium"]');
+    await page.click('#checkerComments-editor'); // the editors start on first use
+    await expect(page.locator(editor)).toHaveCount(1);
+    await pasteLargeScreenshot(page, editor);
+    const image = page.locator(`${editor} img`);
+    await expect(image).toHaveCount(1);
+    await expect(image).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+    const size = await image.evaluate(async (img) => {
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight };
+    });
+    expect(size).toEqual({ width: 1400, height: 1050 });
+    // The hidden field the draft and PDF read from holds the same small image.
+    await expect(page.locator('#checkerComments')).toHaveValue(/data:image\/jpeg;base64,/);
+  });
+}

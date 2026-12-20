@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { openForm, saveAndReopenDraft } = require('./helpers');
+const { openForm, pasteLargeScreenshot, saveAndReopenDraft } = require('./helpers');
 
 const FORM = 'html/Load_Requirements_Form.html';
 
@@ -53,4 +53,18 @@ test('a saved draft reopens with the same entries', async ({ page }, testInfo) =
   await expect(page.locator('#demand')).toHaveValue('1000');
   await expect(page.locator('#feeder_topology_changes_yes')).toBeChecked();
   expect(errors).toEqual([]);
+});
+
+test('a large pasted screenshot is shrunk to 1400 px JPEG', async ({ page }) => {
+  await openForm(page, FORM);
+  const editor = '#additional_requirements_editor';
+  await pasteLargeScreenshot(page, editor);
+  const image = page.locator(`${editor} img`);
+  await expect(image).toHaveCount(1);
+  await expect(image).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  const size = await image.evaluate(async (img) => {
+    await img.decode();
+    return { width: img.naturalWidth, height: img.naturalHeight };
+  });
+  expect(size).toEqual({ width: 1400, height: 1050 });
 });

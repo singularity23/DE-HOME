@@ -1523,6 +1523,8 @@
       TOAST_ICON_TYPES: Object.freeze({ success: 'check_circle', error: 'error', warn: 'warning', info: 'info' }),
       DESRT_URL: Object.freeze({ host: 'designhub.bchydro.bc.ca', path: '/web/app/request' }),
       IMAGE_MAX_SIZE: 5 * 1024 * 1024, // 5 MiB per pasted image
+      /** Pasted images are scaled to fit this box and saved as JPEG, to keep drafts small. */
+      PASTED_IMAGE: Object.freeze({ maxDimension: 1400, jpegQuality: 0.82 }),
     });
 
     /** CDN copies, pinned by hash: [URL, SRI integrity]. Update both together. */
@@ -1737,6 +1739,35 @@
         reader.onerror = () => reject(reader.error ?? new Error('Failed to read file.'));
         reader.readAsDataURL(blob);
       });
+    }
+
+    /**
+     * Shrinks a pasted image: scales it to fit CONFIG.PASTED_IMAGE.maxDimension and re-encodes it as JPEG.
+     * Keeps the original when it is already small enough and the JPEG would not be smaller.
+     * @param {Blob} blob Pasted image.
+     * @returns {Promise<string>} Image data URL.
+     */
+    async function compressPastedImage (blob) {
+      const original = await readBlobAsDataUrl(blob);
+      const { maxDimension, jpegQuality } = CONFIG.PASTED_IMAGE;
+      const image = new Image();
+      image.src = original;
+      try {
+        await image.decode();
+      } catch {
+        return original; // not an image the browser can draw: keep it as it is
+      }
+      const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext('2d');
+      if (!context) return original;
+      context.fillStyle = '#fff'; // JPEG has no transparency
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const jpeg = canvas.toDataURL('image/jpeg', jpegQuality);
+      return scale === 1 && jpeg.length >= original.length ? original : jpeg;
     }
 
     /**
@@ -3082,7 +3113,7 @@
             return;
           }
           try {
-            insert(`<img src="${await readBlobAsDataUrl(file)}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
+            insert(`<img src="${await compressPastedImage(file)}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
           } catch (error) {
             console.error('Image paste failed:', error);
             this.#pasteNote(editor, 'The image couldn\'t be pasted. Try again, or save it as a file and paste a smaller one.');
