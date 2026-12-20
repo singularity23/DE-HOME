@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AmpCalculator — Benchmarks</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; color: #1f2937; }
+    table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { border: 1px solid #d1d5db; padding: 6px 10px; text-align: right; }
+    th:first-child, td:first-child, td.src { text-align: left; }
+    .pass { color: #047857; font-weight: 600; }
+    .fail { color: #b91c1c; font-weight: 600; }
+    .summary { margin-top: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>AmpCalculator benchmarks</h1>
+  <p>Compares <code>groupAmpacity()</code> in <code>calc.js</code> with reference results. Open this file directly in a browser.</p>
+  <table>
+    <thead>
+      <tr><th>Case</th><th>Source</th><th>Ref I (A)</th><th>Calc I (A)</th><th>Err I %</th>
+          <th>Ref T4</th><th>Calc T4</th><th>Err T4 %</th><th>Tol %</th><th>Result</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="summary" id="summary"></div>
+
+  <h2>Transient checks</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Detail</th><th>Result</th></tr></thead>
+    <tbody id="checks"></tbody>
+  </table>
+  <div class="summary" id="checkSummary"></div>
+
+  <script src="../calc.js"></script>
+  <script src="cases.js"></script>
+  <script src="runner.js"></script>
+  <script>
+    const fmt = (v, d) => (Number.isFinite(v) ? v.toFixed(d) : '—');
+    const results = runBenchmarks(BENCHMARK_CASES, BENCHMARK_DEFAULTS, groupAmpacity);
+    const tbody = document.getElementById('rows');
+    for (const r of results) {
+      const tr = document.createElement('tr');
+      const cells = [
+        r.id, r.source, fmt(r.expected.I_group, 1), fmt(r.I_group, 1), fmt(r.errI, 2),
+        fmt(r.expected.T4, 4), fmt(r.T4, 4), fmt(r.errT4, 2), String(r.tolerancePct),
+        r.error ? 'ERROR: ' + r.error : r.pass ? 'PASS' : 'FAIL',
+      ];
+      cells.forEach((text, i) => {
+        const td = document.createElement('td');
+        td.textContent = text;
+        if (i === 1) td.className = 'src';
+        if (i === cells.length - 1) td.className = r.pass ? 'pass' : 'fail';
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+    const passed = results.filter(r => r.pass).length;
+    document.getElementById('summary').textContent = `${passed}/${results.length} within tolerance`;
+
+    const checks = runTransientChecks(BENCHMARK_CASES, BENCHMARK_DEFAULTS, transientAll, expIntE1);
+    const checkBody = document.getElementById('checks');
+    for (const c of checks) {
+      const tr = document.createElement('tr');
+      [c.id, c.detail, c.pass ? 'PASS' : 'FAIL'].forEach((text, i) => {
+        const td = document.createElement('td');
+        td.textContent = text;
+        if (i < 2) td.className = 'src';
+        if (i === 2) td.className = c.pass ? 'pass' : 'fail';
+        tr.appendChild(td);
+      });
+      checkBody.appendChild(tr);
+    }
+    const checksPassed = checks.filter(c => c.pass).length;
+    document.getElementById('checkSummary').textContent = `${checksPassed}/${checks.length} transient checks passed`;
+  </script>
+</body>
+</html>

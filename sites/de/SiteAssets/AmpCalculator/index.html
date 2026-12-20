@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cable Thermal Calculator — Neher-McGrath</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cable Thermal Calculator</h1>
+    <p class="subtitle">IEC 60287 / Neher–McGrath · Direct Burial &amp; Duct Banks</p>
+  </header>
+
+  <main>
+    <section class="inputs">
+
+      <fieldset>
+        <legend>Installation Configuration</legend>
+        <label>Layout
+          <select id="installMode">
+            <option value="direct" selected>Trefoil (trifold) - Direct Burial</option>
+            <option value="duct">Duct Bank (Grid)</option>
+          </select>
+        </label>
+        <label id="spacingLabel">Centre-to-centre spacing (mm)<input type="number" id="spacing" value="44" step="1"></label>
+        <p class="hint" id="modeHint">Trefoil: use the distance between adjacent cable centres (jacket OD for touching cables).</p>
+      </fieldset>
+
+      <fieldset id="gridConfig" style="display: none;">
+        <legend>Grid Layout (Duct Bank)</legend>
+        <label>Number of columns (n_col)<input type="number" id="nCol" value="3" min="1" step="1"></label>
+        <label>Number of rows (n_row)<input type="number" id="nRow" value="2" min="1" step="1"></label>
+        <label>Horizontal pitch (mm)<input type="number" id="pitchX" value="300" step="1"></label>
+        <label>Vertical pitch (mm)  <input type="number" id="pitchZ" value="300" step="1"></label>
+      </fieldset>
+
+      <fieldset id="ductGridConfig" style="display: none;">
+        <legend>Duct Configuration Matrix</legend>
+        <div id="ductGrid" class="duct-grid"></div>
+        <p class="hint">Select the content of each duct. Trefoils (3) and Singles (1) generate heat. Empty (0) ducts do not.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cable Geometry</legend>
+        <label>Conductor OD (mm)<input type="number" id="dCond" value="20.5" step="0.1"></label>
+        <label>Insulation OD (mm)<input type="number" id="dIns" value="36.5" step="0.1"></label>
+        <label>Sheath OD (mm)<input type="number" id="dSheath" value="39.5" step="0.1"></label>
+        <label>Jacket OD (mm)<input type="number" id="dJacket" value="43.5" step="0.1"></label>
+        <label>Cross-section (mm²)<input type="number" id="crossSection" value="300"></label>
+        <label>Material
+          <select id="material">
+            <option value="copper" selected>Copper</option>
+            <option value="aluminum">Aluminum</option>
+          </select>
+        </label>
+        <label>AC resistance @ T_limit (Ω/km)<input type="number" id="Rac" value="0.082" step="0.001"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Thermal Resistivities (K·m/W)</legend>
+        <label>Insulation ρ<input type="number" id="rhoIns" value="3.5" step="0.1"></label>
+        <label>Bedding/Sheath ρ<input type="number" id="rhoBed" value="1.0" step="0.1"></label>
+        <label>Jacket ρ<input type="number" id="rhoJacket" value="6.0" step="0.1"></label>
+      </fieldset>
+
+      <fieldset id="ductConfig" style="display: none;">
+        <legend>Duct Geometry &amp; Resistance</legend>
+        <label>Duct outside diameter (mm)<input type="number" id="dDuct" value="110" step="0.1"></label>
+        <label>Duct thermal resistance per duct, T4′+T4″ (K·m/W)<input type="number" id="Tduct" value="0.3" step="0.01"></label>
+        <p class="hint">Air gap plus duct wall, cable surface to duct outside (IEC 60287-2-1 §4.2.7). It carries the heat of every cable in the duct.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Losses</legend>
+        <label>Sheath Bonding Type
+          <select id="bondingType">
+            <option value="cross">Cross-bonded (Typ. 0.05)</option>
+            <option value="single">Single-point (Typ. 0.03)</option>
+            <option value="solid">Solid Bonded (Typ. 0.50)</option>
+            <option value="manual">Manual Entry...</option>
+          </select>
+        </label>
+        <label>Sheath loss ratio λ_s<input type="number" id="lambdaS" value="0.05" step="0.01"></label>
+        <label>Dielectric loss per phase (W/m)<input type="number" id="Wdielectric" value="0.5" step="0.001"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Environment</legend>
+        <label>Depth to top-row / trefoil centre (mm)<input type="number" id="depthTop" value="1000"></label>
+        <label>Conductor temperature limit (°C)<input type="number" id="Tlimit" value="90"></label>
+        <label>Undisturbed soil temperature (°C)<input type="number" id="Tambient" value="20"></label>
+        <label>Native soil ρ (K·m/W)<input type="number" id="rhoSoil" value="1.2" step="0.1"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Backfill Envelope</legend>
+        <label><input type="checkbox" id="envelopeEnabled"> Enable envelope</label>
+        <label>Width (mm)<input type="number" id="bankW" value="1000" step="1"></label>
+        <label>Height (mm)<input type="number" id="bankH" value="800" step="1"></label>
+        <label>Envelope ρ (K·m/W)<input type="number" id="rhoFill" value="0.85" step="0.05"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Transient</legend>
+        <label>Duration (hours)<input type="number" id="tMaxHours" value="24"></label>
+      </fieldset>
+
+    </section>
+
+    <section class="results">
+      <div class="ampacity-box">
+        <div class="label" id="groupLabel">Steady-state ampacity</div>
+        <div class="value"><span id="ampacity">—</span> <span class="unit">A</span></div>
+        <div class="breakdown" id="breakdown"></div>
+      </div>
+
+      <div class="error" id="error" hidden></div>
+
+      <button id="calcBtn">Calculate Ampacity</button>
+
+      <h2>Transient Temperature Rise</h2>
+      <canvas id="transientChart"></canvas>
+      <button id="transBtn">Run Transient</button>
+      <button id="csvBtn">Export CSV</button>
+
+      <h2>Parameter Sweep (group ampacity)</h2>
+      <label style="justify-content:flex-start;gap:8px">
+        Sweep:
+        <select id="sweepField">
+          <option value="rhoSoil">Native soil ρ (K·m/W)</option>
+          <option value="depthTop">Depth to centres (mm)</option>
+          <option value="Tambient">Ambient temperature (°C)</option>
+          <option value="spacing">Cable spacing (mm) [Direct Burial]</option>
+          <option value="pitchX">Horizontal pitch (mm) [Duct Bank]</option>
+        </select>
+      </label>
+      <canvas id="sweepChart"></canvas>
+      <button id="sweepBtn">Run Sweep</button>
+    </section>
+  </main>
+
+  <script src="calc.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
