@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
-async function createForm (source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8')) {
+async function createForm (source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8')) {
   const marker = '      async #buildPdfDefinition () {';
   assert.ok(source.includes(marker));
   const html = source.replace('<script type="module">', '<script>').replace(
@@ -332,7 +332,7 @@ test('restored rows and answers survive a single initialization refresh', async 
       if (radio.checked) radio.setAttribute('checked', '');
       else radio.removeAttribute('checked');
     });
-    const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8');
     const snapshot = source.replace('<div id="app"></div>', `<div id="app">${document.getElementById('app').innerHTML}</div>`);
     restored = await createForm(snapshot);
     await new Promise(resolve => setTimeout(resolve, 100));
@@ -513,7 +513,7 @@ test('collapsed applicable sections still require fields and signatures and appe
 });
 
 test('comment editors initialize by card pair and section clear releases undo history', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8')
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8')
     .replace('      #loadDependencies () {', '      #loadDependencies () { return Promise.resolve();');
   const dom = await createForm(source);
   try {
@@ -560,7 +560,7 @@ test('comment editors initialize by card pair and section clear releases undo hi
 });
 
 test('focus stays on the most recently focused editor while its pair loads', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8')
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8')
     .replace('      #loadDependencies () {', '      #loadDependencies () { return new Promise(resolve => { window.finishEditorLoad = resolve; });');
   const dom = await createForm(source);
   try {
@@ -841,7 +841,7 @@ test('PDF image conversion preserves screenshot detail and keeps signature limit
 });
 
 test('PDF image conversions run sequentially across signatures and comments', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8')
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8')
     .replace(
       "      async #imageForPdf (dataUrl, description, { maxWidth = 1200, type = 'image/png' } = {}) {",
       "      async #imageForPdf (dataUrl, description, { maxWidth = 1200, type = 'image/png' } = {}) {\n" +

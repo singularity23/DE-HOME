@@ -5,7 +5,7 @@ const test = require('node:test');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 test('PDF places direct supervision between the self-check and its signature', async () => {
-    const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
     const marker = '        async #buildPdfDefinition () {';
     assert.ok(source.includes(marker));
     const html = source.replace(marker, '        buildPdfForTest () { return this.#buildPdfDefinition(); }\n' + marker);
@@ -111,7 +111,7 @@ test('PDF places direct supervision between the self-check and its signature', a
   }, async () => {
     const pdfMake = require(process.env.PDFMAKE_PATH);
     pdfMake.addVirtualFileSystem(require(process.env.PDFMAKE_FONTS_PATH));
-    const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
     const marker = '        async #buildPdfDefinition () {';
     const html = source.replace(marker, '        buildPdfForTest () { return this.#buildPdfDefinition(); }\n        signatureFieldsForTest () { return this.#sigFields; }\n' + marker);
     const dom = new JSDOM(html, {
@@ -212,7 +212,7 @@ test('PDF places direct supervision between the self-check and its signature', a
   });
 
 test('CDN assets retry alternate URLs on failure or invalid scripts', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
   const marker = '      // 3. Sanitization';
   const html = source.replace(marker, '      window.testLoadCdnAsset = loadCdnAsset;\n' + marker);
   const requests = [];
@@ -285,7 +285,7 @@ test('CDN assets retry alternate URLs on failure or invalid scripts', async () =
 });
 
 test('comment editor loads alternate scripts and stylesheet together', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
   const html = source
     .replace('        #loadDependencies () {', '        loadDependenciesForTest () { return this.#loadDependencies(); }\n        #loadDependencies () {')
     .replace('      class CheckForm {', '      window.TestCommentEditorManager = CommentEditorManager;\n      class CheckForm {');
@@ -329,7 +329,7 @@ test('comment editor loads alternate scripts and stylesheet together', async () 
 });
 
 test('PDF export retries alternate libraries and reports failed signature dependencies', async () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
   const requests = [];
   const messages = [];
   let downloaded = 0;
@@ -408,7 +408,7 @@ test('PDF export retries alternate libraries and reports failed signature depend
 });
 
 test('role changes keep self-check answers and progress synchronized', async () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
   const errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', (error) => errors.push(error));
@@ -463,7 +463,7 @@ test('role changes keep self-check answers and progress synchronized', async () 
 });
 
 test('Save PDF remains available after browser print removal', async () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
   assert.doesNotMatch(source, /window\.print\s*\(|beforeprint|@media\s+print|saveAsPdfBtn|Print \/ PDF/);
   const html = source.replace('let pdfMakeFontsLoaded = false;', 'let pdfMakeFontsLoaded = true;');
   let definitions = 0;
@@ -516,7 +516,7 @@ test('Save PDF remains available after browser print removal', async () => {
 });
 
 test('PDF includes only visible and expanded cards, including nested direct supervision', async () => {
-      const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+      const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
       const marker = '        async #buildPdfDefinition () {';
       const html = source.replace(marker, '        buildPdfForTest () { return this.#buildPdfDefinition(); }\n' + marker);
       const dom = new JSDOM(html, {
@@ -601,7 +601,7 @@ test('PDF includes only visible and expanded cards, including nested direct supe
     });
 
 test('PDF includes embedded screenshots from all comment editors and saved HTML', async () => {
-    const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261102.html'), 'utf8');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261102.html'), 'utf8');
     const marker = '        async #buildPdfDefinition () {';
     const html = source.replace(marker, '        syncCommentsForTest () { this.#comments.syncAllHidden(); }\n        buildPdfForTest () { return this.#buildPdfDefinition(); }\n' + marker);
     const dom = new JSDOM(html, {
