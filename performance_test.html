@@ -39,7 +39,7 @@
   <h1>createElement Performance Comparison</h1>
   <p>Testing performance improvements between original and optimized implementations</p>
 
-  <button onclick="runPerformanceTest()">Run Performance Test</button>
+  <button type="button" onclick="runPerformanceTest()">Run Performance Test</button>
 
   <div id="results" class="results" style="display:none;">
     <h3>Performance Results:</h3>
@@ -48,7 +48,7 @@
 
   <script>
     // Original implementation (from the provided code)
-    function createElementOriginal(tag, options = {}) {
+    function createElementOriginal (tag, options = {}) {
       const element = document.createElement(tag);
 
       const setters = {
@@ -72,7 +72,7 @@
     }
 
     // Optimized implementation
-    function createElementOptimized(tag, options = {}) {
+    function createElementOptimized (tag, options = {}) {
       // Input validation
       if (typeof tag !== 'string' || !tag.trim()) {
         throw new Error('Invalid tag name: must be a non-empty string');
@@ -131,7 +131,7 @@
       return element;
     }
 
-    function runPerformanceTest() {
+    function runPerformanceTest () {
       const iterations = 10000;
       const testOptions = {
         className: 'test-class',
