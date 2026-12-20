@@ -115,34 +115,35 @@
       padding: 28px 20px 64px;
     }
 
-    .wrap {
+    .wrap,
+    .appendix {
       max-width: 1180px;
       margin: 0 auto;
     }
 
     /* Appendices: a sibling of .wrap, below the form, same width. Folded until the bar is clicked. */
-    .appendix {
-      max-width: 1180px;
-      margin: 22px auto 0;
-    }
+
 
     .appendix-heading {
       margin: 0;
       font: inherit;
     }
 
-    .appendix-toggle {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .appendix {
       width: 100%;
-      padding: 14px 20px;
+      padding: 14px 24px;
       border: 1px solid var(--border-subtle);
       background: var(--surface-card);
       box-shadow: var(--shadow-sm);
       font: inherit;
       text-align: left;
       color: var(--bch-spruce);
+    }
+
+    .appendix-toggle {
+      display: flex;
+      gap: 10px;
+      align-items: center;
       cursor: pointer;
     }
 
@@ -160,6 +161,8 @@
 
     .appendix-toggle-icon {
       font-size: var(--font-size-xxl);
+      display: inline-flex;
+      flex: 0 0 auto;
     }
 
     /* The arrow of any fold-out toggle (appendices, foldable sub-panels) turns when it opens */
@@ -924,7 +927,7 @@
 
     /* Titled sub-panels inside a card (Feeder / Customer Information, Distribution Planning Involvement) */
     .sub-panel {
-      margin-top: 16px;
+      margin-top: 14px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -940,6 +943,7 @@
     .sub-panel-icon {
       font-size: var(--font-size-lg);
       color: var(--form-accent);
+      flex: 0 0 auto;
     }
 
     /* For a sub-panel inside an orange-accented card (e.g. Use and limitations) */
@@ -948,6 +952,8 @@
     }
 
     .sub-panel-title {
+      display: flex;
+      justify-content: space-between;
       margin: 0;
       font-family: var(--font-sans);
       font-weight: 700;
@@ -2400,20 +2406,20 @@
         return el(
           'div',
           // A region with a heading, so it can be found by landmark or heading (it sits outside <main>)
-          { class: 'appendix', id: 'appendix', 'data-no-print': true, role: 'region', 'aria-labelledby': 'appendixHeading' },
+          { class: 'appendix sub-panel--foldable', id: 'appendix', 'data-no-print': true, role: 'region', 'aria-labelledby': 'appendixHeading' },
           el(
             'h2',
-            { class: 'appendix-heading', id: 'appendixHeading' },
+            { class: 'appendix-heading sub-panel-head', id: 'appendixHeading' },
             el(
-              'button',
-              { type: 'button', class: 'appendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody', 'aria-describedby': 'appendixNote' },
-              icon('attach_file', 'card-head-icon'),
-              el('span', { class: 'appendix-toggle-title' }, 'Appendices ', el('span', { class: 'appendix-count', id: 'appendixCount', text: '(1)' })),
+              'div',
+              { role: 'group', class: 'appendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody', 'aria-describedby': 'appendixNote' },
+              icon('attach_file', 'sub-panel-icon'),
+              el('span', { class: 'sub-panel-title' }, 'Appendices ', el('span', { class: 'appendix-count', id: 'appendixCount', text: '(1)', }), el('p', { class: 'appendix-note', id: 'appendixNote', text: 'Saved in the draft, not included in the PDF.' }),),
               icon('expand_more', 'appendix-toggle-icon toggle-chevron')
-            )
+            ),
+
           ),
           // Outside the toggle: the count is rewritten as appendices come and go, and a <p> can't sit in a button.
-          el('p', { class: 'appendix-note', id: 'appendixNote', text: 'Saved in the draft, not included in the PDF.' }),
           HtmlBuilder.collapsible(
             'div',
             { id: 'appendixBody' },

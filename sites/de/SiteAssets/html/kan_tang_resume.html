@@ -5,9 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kan Tang – M.Eng P.Eng</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
   <style>
     *,
     *::before,
@@ -34,7 +33,6 @@
 
     @page {
       size: letter;
-      margin: 0.4in;
     }
 
     body {
@@ -45,7 +43,6 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 2rem 1rem 4rem;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -401,49 +398,12 @@
         print-color-adjust: exact;
       }
 
-      body {
-        background: white;
-        padding: 0;
-        display: block;
-      }
-
+      body,
       .page {
-        box-shadow: none;
         width: 100%;
-        min-height: 0;
-        animation: none;
+        box-shadow: none;
       }
 
-      .body {
-        grid-template-columns: 1fr;
-      }
-
-      .main {
-        border-right: 0;
-      }
-
-      .sidebar {
-        background: none;
-        border-top: 1px solid var(--line);
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 1.6rem;
-        padding: 0.8rem 1.6rem;
-      }
-
-      .side-title,
-      .section-title {
-        letter-spacing: 0;
-      }
-
-      .contact a {
-        text-decoration: none;
-      }
-
-      .job,
-      .side-section {
-        break-inside: avoid;
-      }
     }
   </style>
 </head>
@@ -459,11 +419,11 @@
           <p class="credentials">M.Eng &nbsp;·&nbsp; P.Eng</p>
         </div>
         <address class="contact">
-          <a href="tel:+17789288264">778-928-8264</a><br>
+          <a href="tel:+17789288264">778&#8209;928&#8209;8264</a><br>
           <a href="mailto:micookie@gmail.com">micookie@gmail.com</a><br>
           206-7088 14th Ave, Burnaby, BC V3N 0E7<br>
           <a href="https://www.linkedin.com/in/kantang52/" target="_blank" rel="noopener">linkedin.com/in/kantang52<span
-              class="visually-hidden"> (opens in a new tab)</span></a>
+                  class="visually-hidden"> (opens in a new tab)</span></a>
         </address>
       </div>
     </header>
@@ -473,14 +433,6 @@
 
       <!-- MAIN COLUMN -->
       <main class="main">
-
-        <section class="section">
-          <h2 class="section-title">Profile</h2>
-          <p class="summary">Registered P.Eng. with 15+ years in power utility engineering, specialising in
-            distribution design, operations and technical leadership. Brings deep regional expertise, proven people
-            leadership and thorough knowledge of BC Hydro processes and safety frameworks.</p>
-        </section>
-
         <section class="section">
           <h2 class="section-title">Professional Experience</h2>
 
@@ -621,7 +573,12 @@
 
       <!-- SIDEBAR -->
       <aside class="sidebar">
-
+        <section class="side-section">
+          <h2 class="side-title">Profile</h2>
+          <p class="summary">Registered P.Eng. with 15+ years in power utility engineering, specialising in
+            distribution design, operations and technical leadership. Brings deep regional expertise, proven people
+            leadership and thorough knowledge of BC Hydro processes and safety frameworks.</p>
+        </section>
         <section class="side-section">
           <h2 class="side-title">Skills</h2>
           <ul class="bullets">
