@@ -5,6 +5,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
     "acorn": "^8.17.0",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
@@ -13,10 +14,11 @@
   },
   "scripts": {
     "test": "node --test \"sites/de/SiteAssets/js/*.test.js\"",
+    "test:e2e": "playwright test",
     "test:py": "python -m pytest sites/de/SiteAssets/python",
     "build:aspen": "node tools/build-aspen-bookmarklet.mjs",
     "check:aspen": "node tools/build-aspen-bookmarklet.mjs --check",
-    "lint": "eslint pdf-generator tools eslint.config.mjs \"sites/de/SiteAssets/js/*.test.js\"",
+    "lint": "eslint pdf-generator tools e2e playwright.config.js eslint.config.mjs \"sites/de/SiteAssets/js/*.test.js\"",
     "dead-code-review": "node tools/engineering-dead-code-review.mjs",
     "dead-code-review:json": "node tools/engineering-dead-code-review.mjs --json",
     "duplication-review": "node tools/engineering-duplication-review.mjs",

@@ -2309,7 +2309,7 @@
         box.</p>
       <ul>
         <li>Basic formatting: bold, italic, underline, numbered list, link.</li>
-        <li><strong>Paste screenshots</strong> straight in with <strong>Ctrl+V</strong>. The boxes grow to fit.</li>
+        <li><strong>Paste screenshots</strong> straight in with <strong>Ctrl+V</strong>. The boxes grow to fit. Large screenshots are shrunk to at most 1400 px and saved as JPEG, so saved files stay small.</li>
         <li>Screenshots must be pasted (embedded) — a linked web image will stop the PDF from being created.</li>
         <li>
           If the rich editor cannot load (e.g. network blocked), you get a plain box with a warning; pasting
@@ -3482,10 +3482,6 @@
             <td>Emptiness tests (images count as content)</td>
           </tr>
           <tr>
-            <td><code>syncHeights()</code></td>
-            <td>Each editor grows to fit its content, minimum 150 px; batched per animation frame</td>
-          </tr>
-          <tr>
             <td><code>showImageModal(dataUrl)</code></td>
             <td>Full-size preview of a pasted image (fallback editor)</td>
           </tr>
@@ -3500,6 +3496,15 @@
         <code>div.comments-inline-editor</code> accepts pasted images (inserted at the caret as data URLs) and shows a
         "Ctrl+V to paste
         screenshots" hint.
+      </p>
+      <p>
+        Editors are sized by CSS (they grow with their content); paired editors share a grid row. There is no JS height syncing.
+      </p>
+      <p>
+        <strong>Pasted images</strong> are scaled to fit <code>CONFIG.PASTED_IMAGE.maxDimension</code> (1400 px) and saved as JPEG at
+        <code>jpegQuality</code> (0.82). Quill does this through the
+        <a href="https://github.com/benwinding/quill-image-compress">quill-image-compress</a> module; the fallback editor uses the
+        page's own <code>compressPastedImage(blob)</code>, which keeps the original when it is already smaller.
       </p>
       <hr>
       <h3 id="htmlbuilder"><code>HtmlBuilder</code></h3>
@@ -3926,7 +3931,7 @@
       <ul>
         <li><strong>Page:</strong> <code>/sites/de/SiteAssets/html/DE_Check_Review_Form.html</code></li>
         <li>
-          Older variants in the same folder (<code>CheckReviewForm.html</code>,
+          Older variants in <code>_archive/</code> (<code>CheckReviewForm.html</code>,
           <code>DE_Check_Review_Form_prefixed.html</code>) are
           separate files; this document covers <code>DE_Check_Review_Form.html</code> only.
         </li>
@@ -3950,8 +3955,13 @@
             <td>First focus in a comment box</td>
           </tr>
           <tr>
+            <td>quill-image-compress</td>
+            <td>2.0.3</td>
+            <td>After Quill (optional — pasted images kept as-is otherwise)</td>
+          </tr>
+          <tr>
             <td>DOMPurify</td>
-            <td>3.2.4</td>
+            <td>3.5.1</td>
             <td>With Quill (optional — fallback sanitizer otherwise)</td>
           </tr>
           <tr>

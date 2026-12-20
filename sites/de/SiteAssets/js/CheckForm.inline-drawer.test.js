@@ -5,7 +5,7 @@ const test = require('node:test');
 const { JSDOM } = require('jsdom');
 
 const drawerScript = fs.readFileSync(path.join(__dirname, '..', 'fluent-check-form-drawer', 'dist', 'check-form-drawer.js'), 'utf8');
-const formHtml = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108_2.html'), 'utf8');
+const formHtml = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108_2.html'), 'utf8');
 
 test('empty drawer opens and closes without changing its content', () => {
   const dom = new JSDOM(formHtml, { runScripts: 'outside-only' });

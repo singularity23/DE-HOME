@@ -136,7 +136,7 @@ The Direct Supervisor's name in Work Information becomes required.
 The Checker answers 10 questions. The first question ("I have sufficient experience and knowledge… to complete a check") allows only **Yes** or **No**.
 
 - If **any** answer is **No**, a notice says your **Team Lead** must complete a **Peer Review** (Section 4), and Section 4 opens and becomes required.
-- **Checker Comments & Corrections**: the Checker writes comments here. Press **Ctrl + V** to paste screenshots.
+- **Checker Comments & Corrections**: the Checker writes comments here. Press **Ctrl + V** to paste screenshots. Large screenshots are shrunk to at most 1400 px and saved as JPEG, so saved files stay small.
 - **POR Response**: the POR replies to each comment.
 - **Are all comments and corrections addressed?** — Yes / No / N/A. The Checker's signature box stays **locked** until this is **Yes** or **N/A**.
 - Enter the Checker's date and name, then sign.
@@ -270,7 +270,7 @@ The form is a single HTML file with no build step. Its script is split into numb
 | 4 | `HtmlBuilder` | Builds all markup with DOM calls |
 | 5 | `Toast` | Notice banner |
 | 6 | `SignatureManager` | Upload / draw, validation, locking by "comments addressed" |
-| 7 | `CommentEditorManager` | Lazy-loaded Quill editors with a contenteditable fallback and pasted images |
+| 7 | `CommentEditorManager` | Lazy-loaded Quill editors with a contenteditable fallback; pasted images are compressed (quill-image-compress for Quill, `compressPastedImage` for the fallback) |
 | 8 | `CheckForm` | Visibility (`computeVisibilityState`), risk notices (`evaluateRiskNotices`), progress, validation, PDF export (pdfmake + pdf-lib signature fields), snapshots |
 | 9 | `readerSummary` | Plain-text mirror for reader modes |
 | 10 | Boot | `boot()` and `window.CheckFormAPI` |
@@ -280,3 +280,5 @@ The form is a single HTML file with no build step. Its script is split into numb
 **To change question wording** edit `CONFIG.SC_ITEMS`, `DS_ITEMS`, `CH_ITEMS`, `PR_ITEMS` or `IR_ITEMS`. **To change risk rules** edit `CONFIG.RISK_MAP`, `CheckForm.evaluateRiskNotices` and `CheckForm.computeVisibilityState`. Bump `REVISION` when the form changes.
 
 **Snapshots** are a copy of the page with the form state embedded as JSON in `<script type="application/json" data-snapshot-form-state>`.
+
+**Tests:** `npm test` (unit tests with jsdom), `npm run test:e2e` (Playwright browser tests in `e2e/`) and `npm run lint`. See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions, how to add a test, and which library files must be uploaded to SharePoint.

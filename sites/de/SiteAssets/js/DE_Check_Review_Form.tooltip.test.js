@@ -39,55 +39,31 @@ async function createForm (fallbackEditor = false) {
   return dom;
 }
 
-const delay = () => new Promise(resolve => setTimeout(resolve, 200));
-
 test('signature tooltip follows signature state without affecting other tooltips', async () => {
   const dom = await createForm();
   try {
-    const { document, Event, CheckFormAPI } = dom.window;
+    const { document, CheckFormAPI } = dom.window;
     const form = CheckFormAPI.instance;
     const container = document.getElementById('scSigContainer');
-    const tooltip = document.getElementById('scSigTooltip');
-    const peerHead = document.getElementById('sec4-head');
-    const peerTooltip = document.getElementById('prTooltip');
-    const hover = element => element.dispatchEvent(new Event('mouseenter'));
-    const leave = element => element.dispatchEvent(new Event('mouseleave'));
-    const isOpen = element => element.matches(':popover-open');
-
-    hover(container);
-    await delay();
-    assert.ok(isOpen(tooltip));
-    form.setSignatureForTest('sc', 'data:image/png;base64,AA==');
-    assert.ok(!isOpen(tooltip));
-    hover(container);
-    container.dispatchEvent(new Event('focus'));
-    await delay();
-    assert.ok(!isOpen(tooltip));
-
     const otherContainer = document.getElementById('chSigContainer');
-    hover(otherContainer);
-    await delay();
-    assert.ok(isOpen(document.getElementById('chSigTooltip')));
-    leave(otherContainer);
-    await delay();
+    // The tooltips are shown and hidden by CSS on hover, which jsdom can't run, so check the rule
+    // and the class it depends on.
+    const css = [...document.querySelectorAll('style')].map(style => style.textContent).join('\n');
+    assert.match(css, /\.signature-pad-container\.has-signature:hover~\.sig-tooltip\s*\{[^}]*visibility:\s*hidden/);
+    assert.equal(document.getElementById('scSigTooltip').previousElementSibling, container);
 
-    hover(peerHead);
-    await delay();
-    assert.ok(isOpen(peerTooltip));
-    leave(peerHead);
-    await delay();
+    assert.ok(!container.classList.contains('has-signature'));
+    form.setSignatureForTest('sc', 'data:image/png;base64,AA==');
+    assert.ok(container.classList.contains('has-signature'));
+    assert.ok(!otherContainer.classList.contains('has-signature'), 'other signature tooltips are unaffected');
 
     form.setSignatureForTest('sc', '');
-    hover(container);
+    assert.ok(!container.classList.contains('has-signature'));
     form.setSignatureForTest('sc', 'data:image/png;base64,AA==');
-    await delay();
-    assert.ok(!isOpen(tooltip), 'a pending show must not reopen a signed tooltip');
 
     form.clearSection('s1');
     assert.equal(container.querySelector('.has-signature'), null);
-    hover(container);
-    await delay();
-    assert.ok(isOpen(tooltip));
+    assert.ok(!container.classList.contains('has-signature'), 'clearing the section lets the tooltip show again');
   } finally {
     dom.window.close();
   }

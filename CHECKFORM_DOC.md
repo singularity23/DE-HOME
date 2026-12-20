@@ -124,7 +124,7 @@ Each signature block has two tabs:
 
 Sections 3, 4, and 5 each have a **reviewer comments** box and a **POR response** box.
 - Basic formatting: bold, italic, underline, numbered list, link.
-- **Paste screenshots** straight in with **Ctrl+V**. The boxes grow to fit.
+- **Paste screenshots** straight in with **Ctrl+V**. The boxes grow to fit. Large screenshots are shrunk to at most 1400 px and saved as JPEG, so saved files stay small.
 - Screenshots must be pasted (embedded) — a linked web image will stop the PDF from being created.
 - If the rich editor cannot load (e.g. network blocked), you get a plain box with a warning; pasting screenshots still works.
 
@@ -603,15 +603,18 @@ Six comment boxes (`CONFIG.COMMENT_FIELDS`), initialised in pairs (`CONFIG.COMME
 
 | Method                                                      | Purpose                                                                                                                                                                                   |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ensureInitialized(target, focusAfterInit)`                 | On first focus/pointerdown in a box, loads DOMPurify (optional), Quill 2.0.3 JS and CSS once, then initialises that pair. If Quill fails, shows a warning toast and uses fallback editors |
+| `ensureInitialized(target, focusAfterInit)`                 | On first focus/pointerdown in a box, loads DOMPurify (optional), Quill 2.0.3 JS and CSS, then quill-image-compress (optional), once, then initialises that pair. If Quill fails, shows a warning toast and uses fallback editors |
 | `setHtml(fieldId, html)`                                    | Replaces a box's content (sanitised)                                                                                                                                                      |
 | `syncHidden(fieldId)` / `syncAllHidden()`                   | Copies editor HTML into the hidden input(s)                                                                                                                                               |
 | `isEditorEmpty(editorOrHtml)` / `htmlToPlainText(html)`     | Emptiness tests (images count as content)                                                                                                                                                 |
-| `syncHeights()` / `scheduleSyncHeights()` / `autosize(el)`  | Each editor grows to fit its content, minimum 150 px; batched per animation frame                                                                                                         |
 | `showImageModal(dataUrl)`                                   | Full-size preview of a pasted image (fallback editor)                                                                                                                                     |
 | `clearContent(root)` / `clearGalleries(root)` / `destroy()` | Cleanup                                                                                                                                                                                   |
 
 Quill toolbar: bold, italic, underline, ordered list, link, clean. In fallback mode, a contenteditable `div.comments-inline-editor` accepts pasted images (inserted at the caret as data URLs) and shows a "Ctrl+V to paste screenshots" hint.
+
+Editors are sized by CSS (they grow with their content); paired editors share a grid row (`grid-template-rows: auto auto`). There is no JS height syncing.
+
+**Pasted images** are scaled to fit `CONFIG.PASTED_IMAGE.maxDimension` (1400 px) and saved as JPEG at `jpegQuality` (0.82). Quill does this through the [quill-image-compress](https://github.com/benwinding/quill-image-compress) module (registered as `modules/imageCompressor` when it loads); the fallback editor uses the page's own `compressPastedImage(blob)`, which keeps the original when it is already smaller.
 
 ---
 
@@ -814,7 +817,7 @@ The Material Symbols stylesheet in `<head>` requests only the icons the form use
 
 ### Hosting (SharePoint / HydroShare)
 - **Page:** `/sites/de/SiteAssets/html/DE_Check_Review_Form.html`
-- Older variants in the same folder (`CheckReviewForm.html`, `DE_Check_Review_Form_prefixed.html`) are separate files; this document covers `DE_Check_Review_Form.html` only.
+- Older variants (`CheckReviewForm.html`, `DE_Check_Review_Form_prefixed.html` and others) are archived in `sites/de/SiteAssets/html/_archive/`; this document covers `DE_Check_Review_Form.html` only.
 - Reference links: see [A11](#a11-reference-links).
 
 ### External libraries (lazy-loaded; HydroShare copy first, then jsDelivr)
@@ -822,7 +825,8 @@ The Material Symbols stylesheet in `<head>` requests only the icons the form use
 | Library                  | Version | Loaded when                                           |
 | ------------------------ | ------- | ----------------------------------------------------- |
 | Quill (JS + snow CSS)    | 2.0.3   | First focus in a comment box                          |
-| DOMPurify                | 3.2.4   | With Quill (optional — fallback sanitizer otherwise)  |
+| quill-image-compress     | 2.0.3   | After Quill (optional — pasted images kept as-is otherwise) |
+| DOMPurify                | 3.5.1   | With Quill (optional — fallback sanitizer otherwise)  |
 | pdfmake + `vfs_fonts.js` | 0.3.14  | First PDF export                                      |
 | pdf-lib                  | 1.17.1  | PDF export with at least one unsigned signature block |
 
@@ -845,3 +849,5 @@ Google Analytics `G-MYQM69XE6F` is injected at build; events `export_pdf` (title
 - `CheckForm.Optimized261108.sections.test.js`
 - `CheckForm.reference-card.test.js`
 - `DE_Check_Review_Form.tooltip.test.js`
+
+`npm run test:e2e` runs the Playwright browser tests in `e2e/` (`check-review-form.spec.js`, `layout-stability.spec.js`): load, risk-driven sections, PDF validation notice, reference card, draft round trip, pasted-image compression (Quill and fallback) and a layout-shift budget. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run and add tests.

@@ -9,4 +9,9 @@ export default defineConfig([
     files: ["pdf-generator/**/*.js", "tools/**/*.mjs", "**/*.test.js", "eslint.config.mjs"],
     languageOptions: { globals: { ...globals.node } },
   },
+  // Playwright browser tests: Node, plus browser globals inside page.evaluate callbacks.
+  {
+    files: ["e2e/**/*.js", "playwright.config.js"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
 ]);

@@ -26,7 +26,7 @@ const getLaidOutPages = async definition => {
 
 test('generated PDF is PDF/A-3b and retains signature fields', async () => {
   configurePdfMake();
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8');
   const marker = '      async #buildPdfDefinition () {';
   assert.ok(source.includes(marker));
   const html = source.replace('<script type="module">', '<script>').replace(
@@ -81,7 +81,7 @@ test('generated PDF is PDF/A-3b and retains signature fields', async () => {
 
 test('checklist section titles move with the checklist when there is not room for its first row', async () => {
   configurePdfMake();
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8');
   const marker = '      async #buildPdfDefinition () {';
   assert.ok(source.includes(marker));
   const html = source.replace('<script type="module">', '<script>').replace(
@@ -138,7 +138,7 @@ test('checklist section titles move with the checklist when there is not room fo
 
 test('pdfmake applies middle vertical alignment to checklist response cells', async () => {
   configurePdfMake();
-  const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8');
   const marker = '      async #buildPdfDefinition () {';
   assert.ok(source.includes(marker));
   const html = source.replace('<script type="module">', '<script>').replace(
@@ -178,7 +178,7 @@ test('pdfmake applies middle vertical alignment to checklist response cells', as
 
 test('signature images retain their proportions and are centered in PDF cells', async () => {
     configurePdfMake();
-    const source = fs.readFileSync(path.join(__dirname, '..', 'html', 'CheckForm.Optimized261108.html'), 'utf8');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'html', '_archive', 'CheckForm.Optimized261108.html'), 'utf8');
     const marker = '      async #buildPdfDefinition () {';
     assert.ok(source.includes(marker));
     const html = source.replace('<script type="module">', '<script>').replace(

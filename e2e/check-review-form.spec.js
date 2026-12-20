@@ -1,0 +1,91 @@
+const { test, expect } = require('@playwright/test');
+const { openForm, pasteLargeScreenshot, saveAndReopenDraft } = require('./helpers');
+
+const FORM = 'html/DE_Check_Review_Form.html';
+
+/** True when the card is on screen (not inside a hidden ancestor). */
+const shown = (page, id) => page.evaluate((cardId) => !document.getElementById(cardId).closest('.hidden, [hidden]'), id);
+
+test('loads without script errors', async ({ page }) => {
+  const errors = await openForm(page, FORM);
+  await expect(page.locator('#card-sc')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('risk level sets the minimum review level and the sections shown', async ({ page }) => {
+  await openForm(page, FORM);
+  const cases = [
+    ['low', 'Self-Check', { 'card-ch': false, 'card-final': false }],
+    ['medium', 'Check', { 'card-ch': true, 'card-final': false }],
+    ['high', 'Type 1 Independent Review Required', { 'card-ch': true, 'card-final': true }],
+  ];
+  for (const [risk, level, cards] of cases) {
+    await page.click(`.risk-btn[data-risk="${risk}"]`);
+    await expect(page.locator('#minCheckLevel')).toHaveValue(level);
+    for (const [id, visible] of Object.entries(cards)) expect(await shown(page, id), `${risk}: ${id}`).toBe(visible);
+  }
+});
+
+test('Complete (PDF) lists what is missing instead of creating a PDF', async ({ page }) => {
+  await openForm(page, FORM);
+  let downloaded = false;
+  page.on('download', () => {
+    downloaded = true;
+  });
+  await page.click('#exportPdfBtn');
+  await expect(page.locator('#globalNotice')).toContainText("The PDF can't be created yet");
+  await expect(page.locator('#globalNotice')).toContainText('Work Title');
+  expect(downloaded).toBe(false);
+});
+
+test('reference card opens from the help link and closes from its close button', async ({ page }) => {
+  await openForm(page, FORM);
+  const link = page.locator('.help-link[aria-controls="card-re"]').first();
+  await link.click();
+  await expect(page.locator('#card-re')).not.toHaveClass(/\bhidden\b/);
+  await expect(link).toHaveAttribute('aria-expanded', 'true');
+  await page.click('#card-re .close');
+  await expect(page.locator('#card-re')).toHaveClass(/\bhidden\b/);
+  await expect(link).toHaveAttribute('aria-expanded', 'false');
+  await expect(link).toBeFocused();
+});
+
+test('a saved draft reopens with the same answers', async ({ page }, testInfo) => {
+  await openForm(page, FORM);
+  await page.fill('#workTitle', 'Smoke test work');
+  await page.click('.risk-btn[data-risk="medium"]');
+  await page.click('label[for="sc_role_eit"]'); // users pick by the visible label
+  await page.click('label[for="sc1_yes"]');
+  await page.fill('#ch-name', 'Test Checker');
+
+  const errors = await saveAndReopenDraft(page, testInfo);
+  await expect(page.locator('#workTitle')).toHaveValue('Smoke test work');
+  await expect(page.locator('.risk-btn[data-risk="medium"]')).toHaveClass(/\bactive\b/);
+  await expect(page.locator('#sc_role_eit')).toBeChecked();
+  await expect(page.locator('#sc1_yes')).toBeChecked();
+  await expect(page.locator('#ch-name')).toHaveValue('Test Checker');
+  expect(errors).toEqual([]);
+});
+
+for (const [mode, libraries, editor] of [
+  ['rich-text editor', true, '#checkerComments-editor .ql-editor[contenteditable="true"]'],
+  ['plain fallback editor', false, '#checkerComments-editor.comments-inline-editor'],
+]) {
+  test(`a large pasted screenshot is shrunk to 1400 px JPEG in the ${mode}`, async ({ page }) => {
+    await openForm(page, FORM, { libraries });
+    await page.click('.risk-btn[data-risk="medium"]');
+    await page.click('#checkerComments-editor'); // the editors start on first use
+    await expect(page.locator(editor)).toHaveCount(1);
+    await pasteLargeScreenshot(page, editor);
+    const image = page.locator(`${editor} img`);
+    await expect(image).toHaveCount(1);
+    await expect(image).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+    const size = await image.evaluate(async (img) => {
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight };
+    });
+    expect(size).toEqual({ width: 1400, height: 1050 });
+    // The hidden field the draft and PDF read from holds the same small image.
+    await expect(page.locator('#checkerComments')).toHaveValue(/data:image\/jpeg;base64,/);
+  });
+}

@@ -25,14 +25,17 @@ async function open (html = source) {
   const $ = id => document.getElementById(id);
   const set = (id, value) => {
     const field = $(id);
-    if (field.type === 'checkbox') field.checked = value;
+    if (field.type === 'checkbox' || field.type === 'radio') field.checked = value;
     else field.value = value;
     for (const type of ['input', 'change']) field.dispatchEvent(new Event(type, { bubbles: true }));
   };
   return { dom, window: dom.window, document, api, $, set };
 }
 
+const DESRT_LINK = 'https://designhub.bchydro.bc.ca/web/app/request/1234567';
+
 const VALID = {
+  desrt_id: DESRT_LINK,
   project_name: 'Test project',
   feeder: 'CSQ 12F411',
   in_service_date: '2027-06-01',
@@ -42,16 +45,31 @@ const VALID = {
   customer_type: 'Commercial',
   completed_date: '2027-01-15',
   completed_by: 'A. Engineer',
+  new_switchgear_no: true,
+  feeder_topology_changes_no: true,
 };
 
-const fill = (form, values = VALID) => Object.entries(values).forEach(([id, value]) => form.set(id, value));
+/** Enters a DESRT link the way a user does: in its editor, then leaving it. */
+const enterDesrt = (form, text) => {
+  const editor = form.$('desrt_id_editor');
+  editor.textContent = text;
+  editor.dispatchEvent(new form.window.Event('blur'));
+};
+
+const fill = (form, values = VALID) => Object.entries(values).forEach(([id, value]) => {
+  if (id === 'desrt_id') enterDesrt(form, value);
+  else form.set(id, value);
+});
 
 test('PDF validation lists every missing field with a link, then passes once they are filled', async t => {
   const form = await open();
   t.after(() => form.window.close());
   assert.equal(form.api.instance.pdfValidation(), false);
   const links = [...form.document.querySelectorAll('#toastBody a')].map(a => a.hash.slice(1));
-  assert.deepEqual(links, ['project_name', 'feeder', 'in_service_date', 'feeder_peak_demand', 'technical_limit', 'demand', 'demand_factor', 'completed_date', 'completed_by']);
+  assert.deepEqual(links, [
+    'desrt_id_editor', 'project_name', 'feeder', 'in_service_date', 'feeder_peak_demand', 'technical_limit', 'demand',
+    'customer_type', 'demand_factor', 'new_switchgear_yes', 'feeder_topology_changes_yes', 'completed_date', 'completed_by',
+  ]);
   assert.equal(form.document.activeElement.id, 'toast');
   assert.equal(form.$('feeder').getAttribute('aria-invalid'), 'true');
   assert.equal(form.$('feeder_error').textContent, 'Feeder ID is required.');
@@ -66,8 +84,8 @@ test('out-of-range numbers are refused', async t => {
   const form = await open();
   t.after(() => form.window.close());
   fill(form, { ...VALID, customer_type: 'Other', demand_factor: '7', feeder_peak_demand: '-50' });
-  assert.equal(form.$('demand_factor_error').textContent, 'Demand Factor must be between 0 and 1.');
-  assert.equal(form.$('feeder_peak_demand_error').textContent, 'Peak Demand must be 0 or more.');
+  assert.equal(form.$('demand_factor_error').textContent, 'Demand factor must be more than 0 and no more than 1.');
+  assert.equal(form.$('feeder_peak_demand_error').textContent, 'Peak demand must be 0 or more.');
   assert.equal(form.api.instance.pdfValidation(), false);
 });
 
@@ -88,15 +106,12 @@ test('DESRT field accepts only request links, keeps other text, and never links 
   const form = await open();
   t.after(() => form.window.close());
   const editor = form.$('desrt_id_editor');
-  const enter = text => {
-    editor.textContent = text;
-    editor.dispatchEvent(new form.window.Event('blur'));
-  };
+  const enter = text => enterDesrt(form, text);
   const pdfField = async () => (await form.api.collectPdfData()).fields[0];
 
-  enter('https://designhub.bchydro.bc.ca/web/app/request/1234567');
+  enter(DESRT_LINK);
   assert.equal(editor.querySelector('a').textContent, 'DESRT: 1234567');
-  assert.equal((await pdfField()).link, 'https://designhub.bchydro.bc.ca/web/app/request/1234567');
+  assert.equal((await pdfField()).link, DESRT_LINK);
 
   enter('https://evil.example/?designhub.bchydro.bc.ca/web/app/request');
   assert.equal(editor.querySelector('a'), null);
@@ -110,18 +125,21 @@ test('a list inside a div keeps its bullets in the PDF', async t => {
   t.after(() => form.window.close());
   form.$('scope_lpd_editor').innerHTML = '<div>Intro<ul><li>One</li><li>Two</li></ul></div>';
   const { requirements } = await form.api.collectPdfData();
-  assert.deepEqual(Array.from(requirements[0].scope, block => Array.from(block.text, run => run.text).join('')), ['Intro', '• One', '• Two']);
+  const [intro, list] = requirements[0].scope;
+  const text = block => Array.from(block.text, run => run.text).join('');
+  assert.equal(text(intro), 'Intro');
+  assert.deepEqual(Array.from(list.ul, item => text(item.stack[0])), ['One', 'Two']);
 });
 
 test('a draft reopens with the same data', async t => {
   const form = await open();
   t.after(() => form.window.close());
-  fill(form, { ...VALID, feeder_topology_changes: true });
+  fill(form, { ...VALID, feeder_topology_changes_no: false, feeder_topology_changes_yes: true });
   form.api.setStage('Confirmed');
   form.$('scope_ftm_editor').innerHTML = '<b>New feeder</b>';
   const before = form.api.collectData();
-  assert.equal(before.feeder_topology_changes, true);
-  assert.equal(before.new_switchgear, false);
+  assert.equal(before.feeder_topology_changes, 'yes');
+  assert.equal(before.new_switchgear, 'no');
 
   let blob;
   form.window.URL.createObjectURL = value => {
