@@ -25,6 +25,13 @@
   </table>
   <div class="summary" id="summary"></div>
 
+  <h2>Loss and duct checks</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Detail</th><th>Result</th></tr></thead>
+    <tbody id="lossChecks"></tbody>
+  </table>
+  <div class="summary" id="lossSummary"></div>
+
   <h2>Transient checks</h2>
   <table>
     <thead><tr><th>Check</th><th>Detail</th><th>Result</th></tr></thead>
@@ -58,21 +65,28 @@
     const passed = results.filter(r => r.pass).length;
     document.getElementById('summary').textContent = `${passed}/${results.length} within tolerance`;
 
-    const checks = runTransientChecks(BENCHMARK_CASES, BENCHMARK_DEFAULTS, transientAll, expIntE1);
-    const checkBody = document.getElementById('checks');
-    for (const c of checks) {
-      const tr = document.createElement('tr');
-      [c.id, c.detail, c.pass ? 'PASS' : 'FAIL'].forEach((text, i) => {
-        const td = document.createElement('td');
-        td.textContent = text;
-        if (i < 2) td.className = 'src';
-        if (i === 2) td.className = c.pass ? 'pass' : 'fail';
-        tr.appendChild(td);
-      });
-      checkBody.appendChild(tr);
+    function renderChecks(list, bodyId, summaryId, noun) {
+      const body = document.getElementById(bodyId);
+      for (const c of list) {
+        const tr = document.createElement('tr');
+        [c.id, c.detail, c.pass ? 'PASS' : 'FAIL'].forEach((text, i) => {
+          const td = document.createElement('td');
+          td.textContent = text;
+          if (i < 2) td.className = 'src';
+          if (i === 2) td.className = c.pass ? 'pass' : 'fail';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      }
+      const passedCount = list.filter(c => c.pass).length;
+      document.getElementById(summaryId).textContent = `${passedCount}/${list.length} ${noun} passed`;
     }
-    const checksPassed = checks.filter(c => c.pass).length;
-    document.getElementById('checkSummary').textContent = `${checksPassed}/${checks.length} transient checks passed`;
+
+    const lossFns = { conductorResistance, sheathLossFactor, ductResistances, dielectricLoss, vanWormer };
+    renderChecks(runLossChecks(BENCHMARK_CASES, BENCHMARK_DEFAULTS, lossFns), 'lossChecks', 'lossSummary', 'loss and duct checks');
+
+    const checks = runTransientChecks([...BENCHMARK_CASES, ...TRANSIENT_EXTRA_CASES], BENCHMARK_DEFAULTS, transientAll, expIntE1);
+    renderChecks(checks, 'checks', 'checkSummary', 'transient checks');
   </script>
 </body>
 </html>

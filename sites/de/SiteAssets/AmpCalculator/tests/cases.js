@@ -12,23 +12,23 @@
 
 const BENCHMARK_DEFAULTS = {
   installMode: 'direct',
-  spacing: 44,
+  spacing: 43.5,
   nCol: 3, nRow: 2,
   pitchX: 300, pitchZ: 300,
   dCond: 20.5, dIns: 36.5, dSheath: 39.5, dJacket: 43.5,
-  crossSection: 300,
-  material: 'copper',
-  Rac: 0.082,
-  rhoIns: 3.5, rhoBed: 1.0, rhoJacket: 6.0,
-  dDuct: 110, Tduct: 0.3,
-  lambdaS: 0.05,
-  Wdielectric: 0.5,
+  material: 'copper', conductorType: 'round',
+  R20: 0.0601, frequency: 50,
+  screenType: 'wire', screenMaterial: 'copper', screenArea: 35,
+  bondingType: 'solid', lambdaS: 0,
+  U0: 8.7, epsilon: 2.5, tanDelta: 0.004, capacitance: 0,
+  rhoIns: 3.5, rhoJacket: 6.0,
+  dDuct: 110, dDuctInner: 100, ductMaterial: 'pe',
   depthTop: 1000,
   Tlimit: 90,
   Tambient: 20,
   rhoSoil: 1.2,
   envelopeEnabled: false,
-  bankW: 1000, bankH: 800, rhoFill: 0.85,
+  bankW: 1000, bankH: 800, rhoFill: 0.85, envDepth: 0,
   ductTypes: {},
   tMaxSeconds: 24 * 3600,
   nPoints: 300,
@@ -47,17 +47,19 @@ function rhoForLayer(T_target, dInner, dOuter) {
 // conductor 30.3, insulation screen 66.9, sheath 68.5, oversheath 75.5.
 // Reference values from frdmendoza/cbl_CIGRE_TB880 notebooks
 // (https://github.com/frdmendoza/cbl_CIGRE_TB880), which reproduce TB 880.
+// Losses are computed by calc.js from the TB 880 input data:
+// R20 = 28.3 µΩ/m (IEC 60228), ks = kp = 1, 50 Hz, Al sheath 0.8 mm,
+// U0 = 132/√3 kV, tan δ = 0.001, C = 0.21108 µF/km.
 const TB880_CASE01_BASE = {
   installMode: 'direct',
   spacing: 75.5,                 // touching: centre spacing = oversheath OD
   dCond: 30.3, dIns: 66.9, dSheath: 68.5, dJacket: 75.5,
-  crossSection: 630,
-  material: 'copper',
-  Rac: 0.0395215264,             // Ω/km at 90 °C (TB 880 converged R)
-  rhoIns: rhoForLayer(0.4198714890, 30.3, 66.9),   // T1 = 0.41987 K·m/W
-  rhoBed: 1e-9,                  // T2 = 0 (unarmoured; metal sheath)
+  material: 'copper', conductorType: 'round',
+  R20: 0.0283, frequency: 50,
+  screenType: 'tubular', screenMaterial: 'aluminium',
+  U0: 132 / Math.sqrt(3), epsilon: 2.5, tanDelta: 0.001, capacitance: 0.21107662202,
+  rhoIns: rhoForLayer(0.4198714890, 30.3, 66.9),   // T1 = 0.41987 K·m/W (screens + XLPE)
   rhoJacket: rhoForLayer(0.0541996092, 68.5, 75.5), // T3 before ×1.6 (calc.js applies it)
-  Wdielectric: 0.3851382172,
   depthTop: 1000,                // depth to trefoil centre
   Tlimit: 90, Tambient: 20,
   rhoSoil: 1.0,
@@ -68,25 +70,32 @@ const BENCHMARK_CASES = [
   {
     id: 'TB880-0-1',
     source: 'CIGRE TB 880 Case 0-1 (both-ends bonded)',
-    params: { ...TB880_CASE01_BASE, lambdaS: 0.2939044196 },
+    params: { ...TB880_CASE01_BASE, bondingType: 'solid' },        // λ1 = 0.29390 computed
     expected: { I_group: 821.776, T4: 1.5946928925 },
     tolerancePct: 2,
   },
   {
     id: 'TB880-0-1-SPB',
     source: 'CIGRE TB 880 Case 0-1, 4.6.3 single-point bonding',
-    params: { ...TB880_CASE01_BASE, lambdaS: 0.0777048320 },
+    params: { ...TB880_CASE01_BASE, bondingType: 'single' },       // λ1 = 0.07770 (eddy) computed
     expected: { I_group: 886.175, T4: 1.5946928925 },
     tolerancePct: 2,
   },
   {
     id: 'TB880-0-1-ECL',
     source: 'CIGRE TB 880 Case 0-1, 4.6.4 with eddy-current losses',
-    params: { ...TB880_CASE01_BASE, lambdaS: 0.3662940220 },
+    params: { ...TB880_CASE01_BASE, bondingType: 'manual', lambdaS: 0.3662940220 }, // λ1′ + λ1″ entered
     expected: { I_group: 803.160, T4: 1.5946928925 },
     tolerancePct: 2,
   },
   // CYMCAP cases go here (see CYMCAP_TEMPLATE).
+];
+
+// Extra layouts for the transient long-term check only (no reference ampacity).
+const TRANSIENT_EXTRA_CASES = [
+  { id: 'Default duct bank', params: { installMode: 'duct' } },
+  { id: 'Duct bank + envelope', params: { installMode: 'duct', envelopeEnabled: true } },
+  { id: 'Spaced trefoil + env.', params: { spacing: 150, envelopeEnabled: true, bankW: 600, bankH: 600 } },
 ];
 
 const CYMCAP_TEMPLATE = {
@@ -97,16 +106,19 @@ const CYMCAP_TEMPLATE = {
     nCol: 3, nRow: 2, pitchX: 300, pitchZ: 300,
     ductTypes: { '0,0': 3, '0,1': 3, '0,2': 3, '1,0': 3, '1,1': 3, '1,2': 3 },
     dCond: 0, dIns: 0, dSheath: 0, dJacket: 0,
-    Rac: 0, lambdaS: 0, Wdielectric: 0,
-    rhoIns: 3.5, rhoBed: 1.0, rhoJacket: 3.5,
-    dDuct: 0, Tduct: 0,
+    material: 'copper', conductorType: 'round', R20: 0, frequency: 60,
+    screenType: 'wire', screenMaterial: 'copper', screenArea: 0,
+    bondingType: 'solid', lambdaS: 0,
+    U0: 0, epsilon: 2.5, tanDelta: 0.004, capacitance: 0,
+    rhoIns: 3.5, rhoJacket: 3.5,
+    dDuct: 0, dDuctInner: 0, ductMaterial: 'pe',
     depthTop: 0, Tlimit: 90, Tambient: 20, rhoSoil: 1.0,
-    envelopeEnabled: true, bankW: 0, bankH: 0, rhoFill: 0,
+    envelopeEnabled: true, bankW: 0, bankH: 0, rhoFill: 0, envDepth: 0,
   },
   expected: { I_group: 0 },
   tolerancePct: 2,
 };
 
 if (typeof module !== 'undefined') {
-  module.exports = { BENCHMARK_DEFAULTS, BENCHMARK_CASES, CYMCAP_TEMPLATE, rhoForLayer };
+  module.exports = { BENCHMARK_DEFAULTS, BENCHMARK_CASES, TRANSIENT_EXTRA_CASES, CYMCAP_TEMPLATE, rhoForLayer };
 }

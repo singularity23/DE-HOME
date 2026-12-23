@@ -134,6 +134,17 @@ button:hover { background: var(--accent-dark); }
   font-size: 0.9em;
 }
 
+.warning {
+  background: #fffbeb;
+  border: 1px solid #d97706;
+  color: #92400e;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 0.9em;
+  white-space: pre-line;
+}
+
 canvas {
   display: block;
   width: 100%;

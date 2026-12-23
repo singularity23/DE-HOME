@@ -59,7 +59,7 @@ $('installMode').addEventListener('change', () => {
     $('ductGridConfig').style.display = 'block';
     $('ductConfig').style.display = 'block';
     $('spacingLabel').style.display = 'none';
-    $('modeHint').textContent = 'Duct bank: Each grid position is one duct containing 3 cables in a trefoil.';
+    $('modeHint').textContent = 'Duct bank: each grid position is one duct holding a trefoil of 3 cables or a single cable.';
   } else {
     $('gridConfig').style.display = 'none';
     $('ductGridConfig').style.display = 'none';
@@ -70,14 +70,21 @@ $('installMode').addEventListener('change', () => {
   updateSweepOptions();
 });
 
+const BONDING_HINTS = {
+  solid: 'λ1 is computed: circulating-current loss for trefoil (IEC 60287-1-1 §2.3.1); eddy loss neglected.',
+  single: 'λ1 is computed: eddy-current loss only (IEC 60287-1-1 §2.3.6).',
+  cross: 'λ1 is computed: eddy-current loss plus a circulating-loss allowance of 0.03 (direct) or 0.05 (ducts) for unknown minor-section lengths.',
+  manual: 'Enter the total λ1 = λ1′ + λ1″, e.g. from CYMCAP.',
+};
+
 $('bondingType').addEventListener('change', () => {
   const type = $('bondingType').value;
-  const lambdaInput = $('lambdaS');
-  
-  if (type === 'cross') { lambdaInput.value = 0.05; lambdaInput.disabled = true; }
-  else if (type === 'single') { lambdaInput.value = 0.03; lambdaInput.disabled = true; }
-  else if (type === 'solid') { lambdaInput.value = 0.50; lambdaInput.disabled = true; }
-  else { lambdaInput.disabled = false; lambdaInput.focus(); }
+  $('lambdaLabel').style.display = type === 'manual' ? 'flex' : 'none';
+  $('bondingHint').textContent = BONDING_HINTS[type];
+});
+
+$('screenType').addEventListener('change', () => {
+  $('screenAreaLabel').style.display = $('screenType').value === 'wire' ? 'flex' : 'none';
 });
 
 function readParams() {
@@ -98,19 +105,24 @@ function readParams() {
     pitchX: +$('pitchX').value, pitchZ: +$('pitchZ').value,
     dCond: +$('dCond').value, dIns: +$('dIns').value,
     dSheath: +$('dSheath').value, dJacket: +$('dJacket').value,
-    crossSection: +$('crossSection').value,
-    material: $('material').value,
-    Rac: +$('Rac').value,
-    rhoIns: +$('rhoIns').value, rhoBed: +$('rhoBed').value, rhoJacket: +$('rhoJacket').value,
-    dDuct: +$('dDuct').value, Tduct: +$('Tduct').value,
+    material: $('material').value, conductorType: $('conductorType').value,
+    R20: +$('R20').value, frequency: +$('frequency').value,
+    screenType: $('screenType').value, screenMaterial: $('screenMaterial').value,
+    screenArea: +$('screenArea').value,
+    rhoIns: +$('rhoIns').value, rhoJacket: +$('rhoJacket').value,
+    ductMaterial: $('ductMaterial').value,
+    dDuct: +$('dDuct').value, dDuctInner: +$('dDuctInner').value,
+    bondingType: $('bondingType').value,
     lambdaS: +$('lambdaS').value,
-    Wdielectric: +$('Wdielectric').value,
+    U0: +$('U0').value, epsilon: +$('epsilon').value,
+    tanDelta: +$('tanDelta').value, capacitance: +$('capacitance').value,
     depthTop: +$('depthTop').value,
     Tlimit: +$('Tlimit').value,
     Tambient: +$('Tambient').value,
     rhoSoil: +$('rhoSoil').value,
     envelopeEnabled: $('envelopeEnabled').checked,
     bankW: +$('bankW').value, bankH: +$('bankH').value, rhoFill: +$('rhoFill').value,
+    envDepth: +$('envDepth').value,
     ductTypes,
     tMaxSeconds: tMaxHours * 3600,
     nPoints: 300,
@@ -123,31 +135,46 @@ function showError(msg) {
   else { el.textContent = ''; el.hidden = true; }
 }
 
+function showWarnings(list) {
+  const el = $('warning');
+  const text = (list || []).join('\n');
+  el.textContent = text;
+  el.hidden = !text;
+}
+
 function renderBreakdown(p, group) {
   try {
+    const w = group.worst;
+    const f = (v, d = 4) => (Number.isFinite(v) ? v.toFixed(d) : '—');
     const lines = [];
     lines.push(`Layout : ${p.installMode === 'duct' ? 'Duct Bank' : 'Direct Burial Trefoil'}`);
-    lines.push(`Limiting: ${group.worst.isDuct ? 'Duct ' + group.worst.id : 'Phase ' + ['A','B','C'][group.worst.col]} (${group.I_group.toFixed(1)} A)`);
+    lines.push(`Limiting: ${w.isDuct ? 'Duct ' + w.id : 'Phase ' + ['A', 'B', 'C'][w.col]} (${group.I_group.toFixed(1)} A)`);
     lines.push('');
-    
-    if (p.installMode === 'direct') {
-      const w = group.worst;
-      const { T1, T2, T3, T3factor } = internalResistances(p);
-      lines.push(`Internal Thermal Resistances:`);
-      lines.push(`  T1 (Insulation) : ${T1.toFixed(4)} K·m/W`);
-      lines.push(`  T2 (Bedding)    : ${T2.toFixed(4)} K·m/W`);
-      lines.push(`  T3 (Jacket)     : ${T3.toFixed(4)} K·m/W${T3factor !== 1 ? ' (×1.6, touching)' : ''}`);
-      lines.push('');
-      lines.push(`External Thermal Resistance (Phase ${['A','B','C'][w.col]}):`);
-      if (w.touching) {
-        lines.push(`  T4 (touching trefoil, IEC 60287-2-1 §4.2.4.3.2): ${w.T4.toFixed(4)} K·m/W`);
-      } else {
-        lines.push(`  T_self          : ${w.Tself.toFixed(4)} K·m/W`);
-        lines.push(`  T_mutual        : ${w.Tmut.toFixed(4)} K·m/W`);
-      }
-      lines.push(`  T_envelope      : ${w.Tenv.toFixed(4)} K·m/W`);
-      lines.push(`  T4 total        : ${w.T4.toFixed(4)} K·m/W`);
+    lines.push('Losses (limiting cable):');
+    lines.push(`  R_ac at ${p.Tlimit} °C  : ${f(w.Rac * 1000, 5)} Ω/km (R_dc ${f(w.Rdc * 1000, 5)}, ys ${f(w.ys)}, yp ${f(w.yp)})`);
+    lines.push(`  λ1              : ${f(w.lambda1)}${Number.isFinite(w.lambdaCirc) ? ` (circulating ${f(w.lambdaCirc)}, eddy ${f(w.lambdaEddy)})` : ' (entered)'}`);
+    lines.push(`  W_d             : ${f(w.Wd)} W/m`);
+    lines.push(`  W_c             : ${f(w.Wc, 2)} W/m`);
+    lines.push('');
+    lines.push('Thermal resistances (K·m/W):');
+    lines.push(`  T1 (insulation) : ${f(w.T1)}${w.T1factor !== 1 ? ` (×${w.T1factor}, wire screen in trefoil)` : ''}`);
+    lines.push(`  T3 (jacket)     : ${f(w.T3)}${w.T3factor !== 1 ? ' (×1.6, touching trefoil)' : ''}`);
+    if (w.isDuct) {
+      lines.push(`  T4′ (air gap)   : ${f(w.T4air)} per duct, mean air ${f(w.thetaM, 1)} °C`);
+      lines.push(`  T4″ (duct wall) : ${f(w.T4wall)} per duct`);
+    }
+    if (w.touching) {
+      lines.push(`  T4 (touching trefoil, IEC 60287-2-1 §4.2.4): ${f(w.Tself)}`);
     } else {
+      lines.push(`  T4 self         : ${f(w.Tself)}`);
+      lines.push(`  T4 mutual       : ${f(w.Tmut)}`);
+    }
+    if (p.envelopeEnabled) lines.push(`  T4 envelope     : ${f(w.Tenv)}`);
+    lines.push(`  T4 total        : ${f(w.T4)}${w.isDuct ? ` (× ${w.phasesPerNode} cables in duct)` : ''}`);
+    lines.push(`  Screen temp.    : ${f(w.thetaS, 1)} °C`);
+
+    if (p.installMode === 'duct') {
+      lines.push('');
       lines.push('Ampacity matrix (A):');
       for (let r = 0; r < p.nRow; r++) {
         const row = [];
@@ -167,11 +194,13 @@ $('calcBtn').onclick = () => {
   try {
     const p = readParams();
     const group = groupAmpacity(p);
+    showWarnings(group.warnings);
     $('ampacity').textContent = Number.isFinite(group.I_group) ? group.I_group.toFixed(1) : '—';
     $('groupLabel').textContent = `Steady-state ampacity`;
     $('breakdown').textContent = renderBreakdown(p, group);
   } catch (e) {
     showError(e.message);
+    showWarnings([]);
     $('ampacity').textContent = '—';
     $('breakdown').textContent = '';
   }
@@ -252,6 +281,7 @@ $('nCol').addEventListener('input', updateDuctGridUI);
 window.addEventListener('load', () => {
   updateDuctGridUI();
   $('bondingType').dispatchEvent(new Event('change'));
+  $('screenType').dispatchEvent(new Event('change'));
   $('installMode').dispatchEvent(new Event('change'));
   $('calcBtn').click();
   $('transBtn').click();

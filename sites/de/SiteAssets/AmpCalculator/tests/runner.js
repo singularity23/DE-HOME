@@ -63,6 +63,35 @@ function runTransientChecks(cases, defaults, transientAllFn, expIntE1Fn) {
   return checks;
 }
 
+// Loss and duct checks against intermediate values of CIGRE TB 880
+// (frdmendoza/cbl_CIGRE_TB880 notebooks):
+//  - Case 0-2 T4′ for De = 75.5 mm, θm = 70 °C, plastic duct: 0.3520961015 K·m/W
+//  - Case 0-2 T4″ for a PE duct 140/119.4 mm: 0.08866064719 K·m/W
+//  - Case 0-2 first iteration λ1 (solid bonding, s = 140 mm, θs = 80 °C): 0.8387035149
+//  - Case 0-1 R at 90 °C (touching, s = 75.5 mm): 3.95215264e-5 Ω/m
+//  - Case 0-1 Wd: 0.3851382172 W/m
+// fns: { conductorResistance, sheathLossFactor, ductResistances, dielectricLoss, vanWormer }
+function runLossChecks(cases, defaults, fns) {
+  const base = { ...defaults, ...cases.find(c => c.id === 'TB880-0-1').params };
+  const ductNode = { isDuct: true, phasesPerNode: 1 };
+  const case02 = { ...base, installMode: 'duct', nCol: 2, pitchX: 140, dDuct: 140, dDuctInner: 119.4, ductMaterial: 'pe' };
+  const R02 = fns.conductorResistance(case02, 140).R;
+  const values = [
+    ['TB880-0-2 T4′', fns.ductResistances(case02, ductNode, 70).T4air, 0.3520961015],
+    ['TB880-0-2 T4″', fns.ductResistances(case02, ductNode, 70).T4wall, 0.08866064719],
+    ['TB880-0-2 λ1 (iter 1)', fns.sheathLossFactor({ ...case02, bondingType: 'solid' }, ductNode, R02, 80).lambda1, 0.8387035149],
+    ['TB880-0-1 R(90 °C)', fns.conductorResistance(base, 75.5).R, 3.95215264e-5],
+    ['TB880-0-1 Wd', fns.dielectricLoss(base).Wd, 0.3851382172],
+  ];
+  const checks = values.map(([id, v, ref]) => {
+    const err = pctError(v, ref);
+    return { id, detail: `${v.toPrecision(10)} vs ${ref}`, pass: Math.abs(err) < 1e-4 };
+  });
+  const thin = fns.vanWormer(40, 40);
+  checks.push({ id: 'Van Wormer, zero-thickness layer', detail: `${thin}`, pass: thin === 0.5 });
+  return checks;
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { runBenchmarks, runTransientChecks, pctError };
+  module.exports = { runBenchmarks, runTransientChecks, runLossChecks, pctError };
 }

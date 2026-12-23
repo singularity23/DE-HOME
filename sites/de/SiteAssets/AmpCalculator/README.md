@@ -1,78 +1,73 @@
-# Cable Thermal Calculator — Neher–McGrath Multi-Cable
+# Cable Thermal Calculator — IEC 60287 / Neher–McGrath
 
 Vanilla HTML/CSS/JS. No build step, no dependencies, works offline.
 
 ## Run
 Open `index.html` in any modern browser (file:// works — no server needed).
+Benchmarks: open `tests/benchmarks.html`, or run `node tests/run-node.js`.
 
 ## What it computes
-- **Steady-state ampacity** of a rectangular grid of identical single-core
-  cables, in duct bank or direct burial, with an optional rectangular
-  backfill envelope.
-- **Transient temperature rise** for a step load at the group rating, with
-  one curve per grid position. The worst (hottest) cable is highlighted.
-- **Parameter sweep** of soil ρ, depth, spacing, or temperature limit
-  against the group ampacity.
+- **Steady-state ampacity** of identical, equally loaded, unarmoured
+  single-core cables with a metallic screen or sheath:
+  - direct-buried trefoil (touching or spaced), or
+  - a rectangular duct bank, each duct holding a trefoil of 3 cables or a
+    single cable,
+  - with an optional rectangular backfill/concrete envelope.
+- **Transient temperature rise** for a step load at the group rating
+  (IEC 60853-2), one curve per cable/duct, the hottest highlighted.
+- **Parameter sweep** of soil ρ, depth, soil temperature, spacing or pitch.
 
-## Model (Neher–McGrath 1957)
-External thermal resistance per cable `p`:
+## Method (IEC 60287-1-1 / 60287-2-1)
+Rating equation (n = 1, T2 = 0, λ2 = 0), NB cables per duct:
 
-    T4,p = ρ_m/(2π) [ ln(4 z_p / D_o) + Σ_{q≠p} ln(d'_pq / d_pq) ]
-           + (N(ρ_e − ρ_m)/(2π)) · acosh(L_b / r_b) / N
+    I = sqrt( (Δθ − Wd·[T1/2 + T3 + NB(Td + T4)]) /
+              (R·[T1 + (1 + λ1)(T3 + NB(Td + T4))]) )
 
-- **Self term** uses the depth to the cable centre.
-- **Mutual term** sums over all other cables using the image-source
-  distances `d'` (reflected at the isothermal ground surface).
-- **Envelope term** uses the equivalent-cylinder radius
-  `r_b = (x/2)[1 + (y/x)^2]^(f/2)`, `f = (x/y)(4/π − x/y)`,
-  with `x ≤ y` the smaller and larger envelope dimensions.
-  The envelope correction is divided by `N` because heat is shared
-  equally by all cables.
+Computed inside the tool, iterated on the screen temperature and the mean
+duct-air temperature:
+- **R**: R20 → R′ at the temperature limit, skin and proximity factors
+  (trefoil formula, axis spacing s), IEC 60287-1-1 §2.1.
+- **Wd** = ωC·U0²·tan δ, C from the diameters or entered, §2.2.
+- **λ1**: both-ends bonded → circulating loss (trefoil), eddy ignored;
+  single-point → eddy loss (§2.3.6.1); cross-bonded → eddy loss plus a
+  0.03 (direct) / 0.05 (duct) allowance for unknown minor-section lengths;
+  or entered manually.
+- **T1, T3**: insulation OD is taken over the insulation screen. Touching
+  trefoil (direct or 3 cables in one duct): T3 × 1.6, and T1 × 1.07
+  (≤ 35 kV) / × 1.16 for wire screens.
+- **Td = T4′ + T4″**: T4′ = U/[1 + 0.1(V + Y·θm)·De] with plastic-duct
+  constants, De = 2.15 × jacket OD for 3 cables; T4″ = ρ/(2π)·ln(Do/Di).
+- **T4**: touching trefoil 1.5/π·ρ·[ln(2u) − 0.630]; otherwise
+  ρ/(2π)·[acosh(2L/D) + Σ ln(d′/d)] with image sources; envelope correction
+  NL/(2π)·(ρ_soil − ρ_fill)·acosh(L_G/r_b), L_G = envelope centre depth.
 
-Steady-state ampacity:
+The group ampacity is the smallest cable ampacity (the limiting cable).
 
-    I_p = sqrt( (T_lim − T_a − W_d (T_i/2 + T_o)) /
-                (R_ac [T_i + (1 + λ_s) T_o]) )
+## Validity checks
+Errors: overlapping cables/ducts, cables that do not fit the duct,
+envelope not enclosing the cables or not below ground, envelope aspect ratio
+above 3:1, envelope ρ above native soil ρ. Warnings: touching-trefoil
+formula with u < 4, skin-effect argument above 2.8.
 
-where `T_o = T_jacket + T_duct + T4`. The **group ampacity** is the
-smallest `I_p` across the grid (the limiting cable).
+## Transient
+Two-loop cable network (long-duration form, IEC heat capacities, duct wall
+included) plus Kennelly soil response with images and an attainment factor.
+With an envelope, the inner terms use the fill properties and the envelope
+correction is a separate, delayed line-source term in native soil. The
+first hour is indicative only; this is a heating curve from a cold start,
+not an emergency rating.
 
-## Modes
-- **Duct bank**: one cable per duct. Uses `d_duct` for the mutual-heating
-  outer diameter and adds `T_duct` to `T_o`.
-- **Direct burial**: separated cables. Uses `d_cable` and sets `T_duct = 0`.
-
-## Assumptions (from the WiredWhite model)
-- Identical round single-core cables, equal continuous current and uniform
-  loss parameters at every grid position.
-- AC resistance, sheath-loss ratio and all internal/duct thermal resistances
-  are supplied at the design operating conditions and remain fixed.
-- Two-dimensional transverse heat conduction; isothermal ground surface.
-- Soil and envelope properties are constant (no moisture migration/drying).
-- Envelope is centred around the grid, contains every outer cable circle,
-  and has thermal resistivity no higher than the native soil.
-- Separated cables/ducts: centre spacing ≥ 1.25 outer diameters,
-  top-row depth ≥ 5 outer diameters.
-- Envelope aspect ratio 1/3–3; centre depth ≥ 2× equivalent radius.
-- No cyclic-load credit, transients from the model's perspective, soil
-  drying, layering, external heat sources, crossings, touching trefoil,
-  magnetic ducts, armour losses, multiple cables per duct, or unequal
-  circuit loading.
-
-## Verifying against published cases
-The WiredWhite page includes three regression cases you can use to
-validate this port:
-1. **Six-cable default** (3×2 duct bank, envelope on): 455.4 A.
-2. **Maplesoft direct-burial reference** (1 row, 3 cables): 906.2 A.
-3. **Neher–McGrath 1957 six-duct earth resistance**: 2.573 ± 0.015 K·m/W.
-
-Set the corresponding inputs and compare `I_group` (and the limiting
-`T4`) to the published values. Small differences are expected because
-the original envelope and image-distance formulas are approximated here.
+## Verification
+`tests/` holds CIGRE TB 880 Case 0-1 (both-ends, single-point and
+eddy-current variants), matched to 0.00 % with all losses computed, plus
+intermediate checks from TB 880 Case 0-2 (T4′, T4″, λ1). Add CYMCAP cases
+with `CYMCAP_TEMPLATE` in `tests/cases.js`; run CYMCAP with load factor 1,
+no soil drying and equal loading.
 
 ## Files
 - `index.html` — markup
 - `style.css`  — layout
-- `calc.js`    — physics (grid, Neher–McGrath, transient, sweep)
+- `calc.js`    — physics (losses, thermal resistances, rating, transient, sweep)
 - `chart.js`   — Canvas line charts
 - `app.js`     — DOM wiring, CSV export
+- `tests/`     — benchmarks

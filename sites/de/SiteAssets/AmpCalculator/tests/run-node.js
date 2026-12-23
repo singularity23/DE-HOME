@@ -7,10 +7,10 @@ const vm = require('vm');
 
 const calcPath = process.argv[2] || path.join(__dirname, '..', 'calc.js');
 const context = vm.createContext({ Math, console });
-vm.runInContext(fs.readFileSync(calcPath, 'utf8') + '\nthis.groupAmpacity = groupAmpacity; this.transientAll = transientAll; this.expIntE1 = expIntE1;', context);
+vm.runInContext(fs.readFileSync(calcPath, 'utf8') + '\nObject.assign(this, { groupAmpacity, transientAll, expIntE1, conductorResistance, sheathLossFactor, ductResistances, dielectricLoss, vanWormer });', context);
 
-const { BENCHMARK_DEFAULTS, BENCHMARK_CASES } = require('./cases.js');
-const { runBenchmarks, runTransientChecks } = require('./runner.js');
+const { BENCHMARK_DEFAULTS, BENCHMARK_CASES, TRANSIENT_EXTRA_CASES } = require('./cases.js');
+const { runBenchmarks, runTransientChecks, runLossChecks } = require('./runner.js');
 
 const fmt = (v, d) => (Number.isFinite(v) ? v.toFixed(d) : '—');
 const results = runBenchmarks(BENCHMARK_CASES, BENCHMARK_DEFAULTS, context.groupAmpacity);
@@ -31,9 +31,15 @@ for (const r of results) {
 const failed = results.filter(r => !r.pass).length;
 console.log(`\n${results.length - failed}/${results.length} within tolerance`);
 
-const checks = runTransientChecks(BENCHMARK_CASES, BENCHMARK_DEFAULTS, context.transientAll, context.expIntE1);
+const lossChecks = runLossChecks(BENCHMARK_CASES, BENCHMARK_DEFAULTS, context);
+console.log('\nLoss and duct checks');
+for (const c of lossChecks) console.log(' ', c.id.padEnd(32), c.detail.padEnd(36), c.pass ? 'PASS' : 'FAIL');
+const failedLoss = lossChecks.filter(c => !c.pass).length;
+console.log(`\n${lossChecks.length - failedLoss}/${lossChecks.length} loss and duct checks passed`);
+
+const checks = runTransientChecks([...BENCHMARK_CASES, ...TRANSIENT_EXTRA_CASES], BENCHMARK_DEFAULTS, context.transientAll, context.expIntE1);
 console.log('\nTransient checks');
 for (const c of checks) console.log(' ', c.id.padEnd(24), c.detail.padEnd(36), c.pass ? 'PASS' : 'FAIL');
 const failedChecks = checks.filter(c => !c.pass).length;
 console.log(`\n${checks.length - failedChecks}/${checks.length} transient checks passed`);
-process.exitCode = failed || failedChecks ? 1 : 0;
+process.exitCode = failed || failedLoss || failedChecks ? 1 : 0;

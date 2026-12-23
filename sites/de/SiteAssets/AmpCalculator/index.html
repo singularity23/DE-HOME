@@ -23,7 +23,7 @@
             <option value="duct">Duct Bank (Grid)</option>
           </select>
         </label>
-        <label id="spacingLabel">Centre-to-centre spacing (mm)<input type="number" id="spacing" value="44" step="1"></label>
+        <label id="spacingLabel">Centre-to-centre spacing (mm)<input type="number" id="spacing" value="43.5" step="0.5"></label>
         <p class="hint" id="modeHint">Trefoil: use the distance between adjacent cable centres (jacket OD for touching cables).</p>
       </fieldset>
 
@@ -44,45 +44,90 @@
       <fieldset>
         <legend>Cable Geometry</legend>
         <label>Conductor OD (mm)<input type="number" id="dCond" value="20.5" step="0.1"></label>
-        <label>Insulation OD (mm)<input type="number" id="dIns" value="36.5" step="0.1"></label>
-        <label>Sheath OD (mm)<input type="number" id="dSheath" value="39.5" step="0.1"></label>
+        <label>Insulation OD, over insulation screen (mm)<input type="number" id="dIns" value="36.5" step="0.1"></label>
+        <label>Metallic screen OD (mm)<input type="number" id="dSheath" value="39.5" step="0.1"></label>
         <label>Jacket OD (mm)<input type="number" id="dJacket" value="43.5" step="0.1"></label>
-        <label>Cross-section (mm²)<input type="number" id="crossSection" value="300"></label>
+        <p class="hint">Single-core, unarmoured cable. Semiconducting screens count as insulation (IEC 60287-2-1).</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Conductor</legend>
         <label>Material
           <select id="material">
             <option value="copper" selected>Copper</option>
-            <option value="aluminum">Aluminum</option>
+            <option value="aluminium">Aluminium</option>
           </select>
         </label>
-        <label>AC resistance @ T_limit (Ω/km)<input type="number" id="Rac" value="0.082" step="0.001"></label>
+        <label>Construction
+          <select id="conductorType">
+            <option value="round" selected>Round stranded or solid (ks = kp = 1)</option>
+            <option value="milliken">Milliken, 4 segments, copper (ks 0.435, kp 0.37)</option>
+          </select>
+        </label>
+        <label>DC resistance at 20 °C (Ω/km)<input type="number" id="R20" value="0.0601" step="0.0001"></label>
+        <label>Frequency (Hz)
+          <select id="frequency">
+            <option value="50" selected>50</option>
+            <option value="60">60</option>
+          </select>
+        </label>
+        <p class="hint">DC resistance from IEC 60228 or the cable datasheet. AC resistance at the temperature limit, with skin and proximity effect, is computed (IEC 60287-1-1 §2.1).</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Metallic Screen / Sheath</legend>
+        <label>Type
+          <select id="screenType">
+            <option value="wire" selected>Wire or tape screen</option>
+            <option value="tubular">Tubular sheath (insulation OD to screen OD)</option>
+          </select>
+        </label>
+        <label>Material
+          <select id="screenMaterial">
+            <option value="copper" selected>Copper</option>
+            <option value="aluminium">Aluminium</option>
+            <option value="lead">Lead</option>
+          </select>
+        </label>
+        <label id="screenAreaLabel">Screen cross-section (mm²)<input type="number" id="screenArea" value="35" step="1"></label>
       </fieldset>
 
       <fieldset>
         <legend>Thermal Resistivities (K·m/W)</legend>
         <label>Insulation ρ<input type="number" id="rhoIns" value="3.5" step="0.1"></label>
-        <label>Bedding/Sheath ρ<input type="number" id="rhoBed" value="1.0" step="0.1"></label>
         <label>Jacket ρ<input type="number" id="rhoJacket" value="6.0" step="0.1"></label>
       </fieldset>
 
       <fieldset id="ductConfig" style="display: none;">
         <legend>Duct Geometry &amp; Resistance</legend>
+        <label>Duct material
+          <select id="ductMaterial">
+            <option value="pe" selected>PE / HDPE</option>
+            <option value="pvc">PVC</option>
+          </select>
+        </label>
         <label>Duct outside diameter (mm)<input type="number" id="dDuct" value="110" step="0.1"></label>
-        <label>Duct thermal resistance per duct, T4′+T4″ (K·m/W)<input type="number" id="Tduct" value="0.3" step="0.01"></label>
-        <p class="hint">Air gap plus duct wall, cable surface to duct outside (IEC 60287-2-1 §4.2.7). It carries the heat of every cable in the duct.</p>
+        <label>Duct inside diameter (mm)<input type="number" id="dDuctInner" value="100" step="0.1"></label>
+        <p class="hint">Air gap T4′ (iterated on the mean air temperature, group diameter 2.15 × jacket OD for 3 cables) and duct wall T4″ are computed per IEC 60287-2-1 §4.2.6. They carry the heat of every cable in the duct.</p>
       </fieldset>
 
       <fieldset>
         <legend>Losses</legend>
-        <label>Sheath Bonding Type
+        <label>Screen bonding
           <select id="bondingType">
-            <option value="cross">Cross-bonded (Typ. 0.05)</option>
-            <option value="single">Single-point (Typ. 0.03)</option>
-            <option value="solid">Solid Bonded (Typ. 0.50)</option>
-            <option value="manual">Manual Entry...</option>
+            <option value="solid" selected>Both ends (solid) bonded</option>
+            <option value="single">Single-point bonded</option>
+            <option value="cross">Cross-bonded</option>
+            <option value="manual">Enter λ1 manually</option>
           </select>
         </label>
-        <label>Sheath loss ratio λ_s<input type="number" id="lambdaS" value="0.05" step="0.01"></label>
-        <label>Dielectric loss per phase (W/m)<input type="number" id="Wdielectric" value="0.5" step="0.001"></label>
+        <label id="lambdaLabel">Sheath loss factor λ1 (λ1′ + λ1″)<input type="number" id="lambdaS" value="0.05" step="0.01"></label>
+        <p class="hint" id="bondingHint"></p>
+        <label>Phase-to-ground voltage U0 (kV)<input type="number" id="U0" value="8.7" step="0.1"></label>
+        <label>Insulation permittivity ε<input type="number" id="epsilon" value="2.5" step="0.1"></label>
+        <label>Insulation tan δ<input type="number" id="tanDelta" value="0.004" step="0.0005"></label>
+        <label>Capacitance (µF/km, 0 = from diameters)<input type="number" id="capacitance" value="0" step="0.01"></label>
+        <p class="hint">Dielectric loss Wd = ωC·U0²·tan δ (IEC 60287-1-1 §2.2). XLPE: ε 2.5, tan δ 0.004 up to 18/30 kV, 0.001 above.</p>
       </fieldset>
 
       <fieldset>
@@ -99,6 +144,8 @@
         <label>Width (mm)<input type="number" id="bankW" value="1000" step="1"></label>
         <label>Height (mm)<input type="number" id="bankH" value="800" step="1"></label>
         <label>Envelope ρ (K·m/W)<input type="number" id="rhoFill" value="0.85" step="0.05"></label>
+        <label>Envelope centre depth (mm, 0 = centred on cables)<input type="number" id="envDepth" value="0" step="10"></label>
+        <p class="hint">IEC 60287-2-1 §4.2.7: aspect ratio up to 3:1, envelope ρ no higher than native soil. Horizontally centred on the cables.</p>
       </fieldset>
 
       <fieldset>
@@ -116,10 +163,12 @@
       </div>
 
       <div class="error" id="error" hidden></div>
+      <div class="warning" id="warning" hidden></div>
 
       <button id="calcBtn">Calculate Ampacity</button>
 
       <h2>Transient Temperature Rise</h2>
+      <p class="hint">Step load at the steady-state rating from a cold start (IEC 60853-2). The first hour is indicative only. This is a heating curve, not an emergency rating.</p>
       <canvas id="transientChart"></canvas>
       <button id="transBtn">Run Transient</button>
       <button id="csvBtn">Export CSV</button>

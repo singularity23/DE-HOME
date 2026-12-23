@@ -141,6 +141,7 @@
     }
 
     .appendix-toggle {
+      flex: 1;
       display: flex;
       gap: 10px;
       align-items: center;
@@ -155,15 +156,16 @@
     }
 
     .appendix-count {
-      font-size: var(--font-size-xs);
+      font-size: var(--font-size-sm);
       color: var(--text-muted);
-      margin-left: 40px;
+      margin-left: 12px;
     }
 
     .appendix-toggle-icon {
       font-size: var(--font-size-xxl);
       display: inline-flex;
       flex: 0 0 auto;
+      margin-left: auto;
     }
 
     /* The arrow of any fold-out toggle (appendices, foldable sub-panels) turns when it opens */
@@ -204,7 +206,7 @@
 
     .appendix-note {
       margin: 6px 0 0;
-      padding: 0 20px;
+      padding-top: 6px;
       /* lines up with the toggle's text */
       font-size: var(--font-size-xxs);
       color: var(--text-muted);
@@ -848,10 +850,7 @@
       color: inherit;
       text-align: left;
       cursor: pointer;
-    }
-
-    .sub-panel-toggle-text {
-      flex: 1;
+      justify-content: space-between;
     }
 
     .sub-panel-toggle .toggle-chevron {
@@ -1972,7 +1971,7 @@
         return el(
           'div',
           { class: ['sub-panel', foldable && 'sub-panel--foldable', cls].filter(Boolean).join(' '), id: `sub-${key}`, role: 'group', 'aria-labelledby': `sub-${key}-title`, 'data-no-print': noPrint || null },
-          el('div', { class: 'sub-panel-head' }, icon(iconName, `sub-panel-icon ${iconCls}`.trim()), el('h3', { class: 'sub-panel-title', id: `sub-${key}-title` }, heading)),
+          el('div', { class: 'sub-panel-head' }, icon(iconName, `sub-panel-icon ${iconCls}`.trim()), el('div', { class: 'sub-panel-title', id: `sub-${key}-title` }, heading)),
           foldable ? collapsible('div', { id: bodyId }, body) : body
         );
       }
@@ -2092,7 +2091,7 @@
             'div',
             { class: 'card-head' },
             icon('attach_file', 'card-head-icon'),
-            el('h3', { class: 'card-head-title' }),
+            el('div', { class: 'card-head-title' }),
             el('input', {
               type: 'text',
               class: 'field-input appendix-title-input',
@@ -2126,7 +2125,7 @@
         const hint = def.hint ?? def.screenHint;
         const label = el(
           'label',
-          { class: 'field-label', for: isDesrt ? `${id}_editor` : id, id: `${id}_label` },
+          { class: 'field-label', for: id, id: `${id}_label` },
           def.label,
           !def.required && !def.readonly && el('span', { class: 'field-optional', text: ' (optional)' })
         );
@@ -2416,11 +2415,12 @@
               'div',
               { role: 'group', class: 'appendix-toggle', id: 'appendixToggle', 'aria-expanded': 'false', 'aria-controls': 'appendixBody', 'aria-describedby': 'appendixNote' },
               icon('attach_file', 'sub-panel-icon'),
-              el('span', { class: 'sub-panel-title' }, el('span', { class: 'sub-panel-toggle-text', text: 'Appendices ' }), el('span', { class: 'appendix-count', id: 'appendixCount', text: '(1) Saved in the draft, not included in the PDF.', })),
+              el('span', { class: 'sub-panel-title' }, el('span', { class: 'sub-panel-toggle-text', text: 'Appendices ' }), el('span', { class: 'appendix-count', id: 'appendixCount', text: '(1) ' })),
               icon('expand_more', 'appendix-toggle-icon toggle-chevron')
             ),
 
           ),
+          el('span', { class: 'appendix-note', id: 'appendixNote', text: 'Can be used for references - will not be included in the final pdf file' }),
           // Outside the toggle: the count is rewritten as appendices come and go, and a <p> can't sit in a button.
           HtmlBuilder.collapsible(
             'div',
