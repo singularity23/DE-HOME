@@ -1340,6 +1340,7 @@
       text-decoration: underline;
       text-align: left;
       cursor: pointer;
+      font-weight: 600;
     }
 
     .notice-link:focus-visible {
@@ -2282,10 +2283,6 @@
     </p>
     <p>Revision: <span id="formRevision"></span> | Updated: <span id="updated"></span></p>
 
-
-    <script>
-      document.getElementById('updated').innerText = new Intl.DateTimeFormat("en-CA").format(new Date(document.lastModified));
-    </script>
   </footer>
   <script type="module">
     /**
@@ -2309,6 +2306,7 @@
     // 1. Configuration
     // ============================================================
     const REVISION = '1.2';
+    const UPDATED = '2026-12-10';
     const PDF_FONT_SIZES = Object.freeze({
       xs: 9,
       sm: 10,
@@ -8655,6 +8653,7 @@
         builder.initializeAnalytics();
       }
       getById('formRevision').textContent = REVISION;
+      getById('updated').textContent = UPDATED;
       for (const [fieldId] of CONFIG.COMMENT_FIELDS) {
         const hidden = getById(fieldId);
         const editor = commentSurface(fieldId);
