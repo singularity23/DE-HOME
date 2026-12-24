@@ -17,7 +17,7 @@ const BENCHMARK_DEFAULTS = {
   pitchX: 300, pitchZ: 300,
   dCond: 20.5, dIns: 36.5, dSheath: 39.5, dJacket: 43.5,
   material: 'copper', conductorType: 'round',
-  R20: 0.0601, frequency: 50,
+  R20: 0.0601, frequency: 60,
   screenType: 'wire', screenMaterial: 'copper', screenArea: 35,
   bondingType: 'solid', lambdaS: 0,
   U0: 8.7, epsilon: 2.5, tanDelta: 0.004, capacitance: 0,

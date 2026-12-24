@@ -402,16 +402,31 @@
 
     .card {
       background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-sm);
     }
 
-    .card-accent-top {
+    #loadReqApp::before,
+    .section-card::before,
+    #reqForm::before {
+      content: "";
+      display: block;
+      width: 100%;
       border-top: 6px solid var(--form-accent);
     }
 
     #card-req {
       --form-accent: var(--bch-hemlock);
+    }
+
+    #reqForm {
+      --form-accent: var(--bch-arbutus);
+    }
+
+    .section-card {
+      --form-accent: var(--bch-sea);
     }
 
     .card-head {
@@ -877,7 +892,6 @@
     .use-panel-card--primary {
       flex: 2;
       min-width: 280px;
-      border-top: 6px solid var(--bch-arbutus);
     }
 
     .use-limitations-body {

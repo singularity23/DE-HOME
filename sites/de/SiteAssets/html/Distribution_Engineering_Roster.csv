@@ -1,0 +1,98 @@
+﻿Name,Title,Department / Team,Reports To,Employment,Status / Notes,Area
+Mike Kwok,Division Manager,Distribution Engineering,Samira ,FTR,,
+Windy Kwok,Lead Admin,Distribution Engineering,Mike Kwok,FTR,,
+Paul Therrien,Principal Engineer,Distribution Engineering,Mike Kwok,FTR,,
+Joshua Wilson,Eng Services Clerk,Distribution Engineering,Mike Kwok,FTT,,
+Vivian Polanczyk,Eng Services Clerk,Distribution Engineering,Mike Kwok,FTR,Rot out,
+Edward T Mah,Team Lead,Civil Engineering,Mike Kwok,FTR,,
+Gavin Lee,Specialist Engineer,Civil Engineering,Edward T Mah,FTR,,
+Jesse Liu,Specialist Engineer,Civil Engineering,Edward T Mah,FTR,,
+Syed Abbas,Sr.Engineer,Civil Engineering,Edward T Mah,FTR,,
+Meraj Afshord,Sr.Engineer,Civil Engineering,Edward T Mah,FTR,,
+Ramy Awad,Sr.Engineer,Civil Engineering,Edward T Mah,FTR,,
+Declan Baker,Sr.Engineer,Civil Engineering,Edward T Mah,FTR,,
+Samer Bawab,Sr.Engineer,Civil Engineering,Edward T Mah,FTR,,
+Oliver Gao,Sr.Engineer,Civil Engineering,Edward T Mah,FTR,,
+Gregory Hustler,Engineer,Civil Engineering,Edward T Mah,FTR,,
+Kirsten Krajnc,EIT,Civil Engineering,Edward T Mah,FTR,Rot out,
+Cynthia Lee,EIT,Civil Engineering,Edward T Mah,FTR,Rot out,
+Albert Setiapoetra,EIT,Civil Engineering,Edward T Mah,FTR,Rot in,
+Lawrence Siu,Sr.Engineer,Civil Engineering,Edward T Mah,FTR,,
+Saman Hashemi,Consultant,Civil Engineering,Edward T Mah,FTT,,
+Hassan Pashnesaz,Consultant,Civil Engineering,Edward T Mah,FTT,,
+Mary Congdon,Team Lead,VI Regional,Mike Kwok,FTR,,
+Chase Bistretzan,Co-op,VI Regional,Mary Congdon,FTT,Co-op,
+Ricky Duggal,Sr.Engineer,VI Regional,Mary Congdon,FTR,,Central VI
+Bill Kiedaisch,Sr.Engineer,VI Regional,Mary Congdon,FTR,,Northern VI
+Marjan Mehrabi,Sr.Engineer,VI Regional,Mary Congdon,FTR,,Southern VI
+Geir Opdahl,Sr.Engineer,VI Regional,Mary Congdon,FTR,,Southern VI
+Irem Algan,Consultant,VI Regional,Mary Congdon,FTT,,
+Harun Buyukkocabas,Consultant,VI Regional,Mary Congdon,FTT,,
+Sherif Elbassiouny,Consultant,VI Regional,Mary Congdon,FTT,,
+Sina Golkhatmi,Consultant,VI Regional,Mary Congdon,FTT,,
+Ryan Kelly,Consultant,VI Regional,Mary Congdon,FTT,,
+Greg Wasyliw,Team Lead,INT Regional,Mike Kwok,FTR,,
+Hristin Stoichev,Specialist Engineer,INT Regional,Greg Wasyliw,FTR,,
+Akhil Jacob,EIT,INT Regional,Greg Wasyliw,FTR,Rot out,
+Frank (Hua) Chen,EIT,INT Regional,Greg Wasyliw,FTR,Rot out,
+Gursharanjit Dhunna,Sr.Engineer,INT Regional,Greg Wasyliw,FTR,,Northern Interior
+Brian Hofer,Sr.Engineer,INT Regional,Greg Wasyliw,FTR,,Northern Interior
+Cam Huston,Engineer,INT Regional,Greg Wasyliw,FTR,,Southern Interior
+Josh Patton,Sr.Engineer,INT Regional,Greg Wasyliw,FTR,,Southern Interior
+Jag Sandu,EIT,INT Regional,Greg Wasyliw,FTR,Rot out,
+Jovan Santiago,EIT,INT Regional,Greg Wasyliw,FTR,Rot out,
+Drew Seguin,EIT,INT Regional,Greg Wasyliw,FTR,Rot out,
+Aleksa Vujicic,EIT,INT Regional,Greg Wasyliw,FTR,,
+David Chicotte,Consultant,INT Regional,Greg Wasyliw,FTT,,
+Tyler Ferguson,Consultant,INT Regional,Greg Wasyliw,FTT,,
+Alvaro Ramirez,Consultant,INT Regional,Greg Wasyliw,FTT,,
+Kan Tang,Team Lead,LMN Regional,Mike Kwok,FTR,Rot in,
+Vacancy,Team Lead,LMN Regional,Mike Kwok,Vacancy,,
+Tianyu Ding,Specialist Engineer,LMN Regional,Kan Tang,FTR,,
+Kan Tang,Specialist Engineer,LMN Regional,Kan Tang,FTR,Rot out,
+Alex Corbett,Sr.Engineer,LMN Regional,Kan Tang,FTR,,North Shore/Costal
+Liang Liu,Sr.Engineer,LMN Regional,Kan Tang,FTR,,Vancouver
+Wei Liu,Sr.Engineer,LMN Regional,Kan Tang,FTR,,Vancouver
+Pauline Pham,Sr.Engineer,LMN Regional,Kan Tang,FTR,,Burnaby
+Harpreet Pinglia,Sr.Engineer,LMN Regional,Kan Tang,FTR,,Coquitlam/Maple Ridge
+Jaydeep Janjuha,Consultant,LMN Regional,Kan Tang,FTT,,
+Fabian Ocampo,Consultant,LMN Regional,Kan Tang,FTT,,
+Ammar Zaidi,Consultant,LMN Regional,Kan Tang,FTT,,
+Bradley Vrecko,Team Lead,LMS Regional,Mike Kwok,FTR,,
+Ijaz Abbasi,Sr.Engineer,LMS Regional,Bradley Vrecko,FTR,,Surrey
+Tien Huynh,Sr.Engineer,LMS Regional,Bradley Vrecko,FTR,,Richmond/Delta
+Anthony Litvin,EIT,LMS Regional,Bradley Vrecko,FTR,,
+William Ma,Sr.Engineer,LMS Regional,Bradley Vrecko,FTR,,Abbotsford/Chilliwack
+Brandon Magnus,EIT,LMS Regional,Bradley Vrecko,FTR,,
+Michael Zhang,Sr.Engineer,LMS Regional,Bradley Vrecko,FTR,,Langley/White Rock
+Sergiy Goncharuk,Consultant,LMS Regional,Bradley Vrecko,FTT,,
+Aidin Houshmand,Team Lead,Projects A,Mike Kwok,FTR,,
+Joanne Kwok,Specialist Engineer,Projects A,Aidin Houshmand,FTR,,
+Stefano Ghirardello,Specialist Engineer,Projects A,Aidin Houshmand,FTR,,
+Edgar Cave,Sr.Engineer,Projects A,Aidin Houshmand,FTR,,
+Catherine Marti,Engineer,Projects A,Aidin Houshmand,FTR,,
+Milly Martin,Engineer,Projects A,Aidin Houshmand,FTR,,
+Zach McQuaid,EIT,Projects A,Aidin Houshmand,FTR,,
+Mike Nagra,Engineer,Projects A,Aidin Houshmand,FTR,,
+Billy Su,Engineer,Projects A,Aidin Houshmand,FTR,,
+Gabor Paroczai,Consultant,Projects A,Aidin Houshmand,FTT,,
+Mohammad Nazer,Team Lead,Projects B,Mike Kwok,FTR,,
+Shawn Crockett,Specialist Engineer,Projects B,Mohammad Nazer,FTR,,
+Haley Dittmann,Engineer,Projects B,Mohammad Nazer,FTR,,
+Ilia Kalmanson,Sr.Engineer,Projects B,Mohammad Nazer,FTR,,
+Roein Manafi,Engineer,Projects B,Mohammad Nazer,FTR,,
+Hamidreza Mirzaeian,Sr.Engineer,Projects B,Mohammad Nazer,FTR,,
+Mohammed Shaban,Sr.Engineer,Projects B,Mohammad Nazer,FTR,,
+Shane Yargeau,EIT,Projects B,Mohammad Nazer,FTR,,
+Nikhil Ahir,Consultant,Projects B,Mohammad Nazer,FTT,,
+Matthew McGrath,Team Lead,Programs,Mike Kwok,FTR,,
+Sam D Jones,Specialist Engineer,Programs,Matthew McGrath,FTR,,
+Vacancy,Specialist Engineer,Programs,Matthew McGrath,Vacancy,,
+Akhil Jacob,EIT,Programs,Matthew McGrath,FTR,Rot in,
+Elmar Flaris,Technologist,Programs,Matthew McGrath,FTR,,
+Gokhan Cetin,Consultant,Programs,Matthew McGrath,FTT,,
+Shahrukh Mumtaz,Consultant,Programs,Matthew McGrath,FTT,,
+Falah Numan,Consultant,Programs,Matthew McGrath,FTT,,
+Hua Ying,Consultant,Programs,Matthew McGrath,FTT,,
+Hamid Gharachamani,Estimating Specialist Engineer,Estimating,Matthew McGrath,FTR,,
+Satinder Sahai,Project Technologist,Estimating,Matthew McGrath,FTR,,
