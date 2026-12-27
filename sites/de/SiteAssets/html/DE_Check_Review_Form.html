@@ -831,7 +831,12 @@
 
     .date-icon-wrap:hover .material-symbols-sharp,
     .select-wrapper:focus-within .material-symbols-sharp {
-      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+      font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 200, 'opsz' 40;
+    }
+
+    .date-icon-wrap:active .material-symbols-sharp {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      color: var(--surface-base);
     }
 
 
@@ -2029,13 +2034,15 @@
     .btn:hover .material-symbols-sharp,
     .notice-close:hover .material-symbols-sharp,
     .image-thumbnail-remove:hover .material-symbols-sharp,
-    div.close:hover .material-symbols-sharp {
+    div.close:hover .material-symbols-sharp,
+    .modal-close:hover .material-symbols-sharp {
       font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 40;
     }
 
     .btn:active .material-symbols-sharp,
     .notice-close:active .material-symbols-sharp,
-    div.close:active .material-symbols-sharp {
+    div.close:active .material-symbols-sharp,
+    .modal-close:active .material-symbols-sharp {
       font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
     }
 
@@ -2266,6 +2273,13 @@
       background: var(--danger);
       border-color: var(--danger);
       color: var(--color-secondary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-error);
     }
   </style>
 </head>
@@ -4045,12 +4059,7 @@
               'div',
               { class: 'sig-modal-head' },
               el('div', { class: 'sig-modal-title', id: 'sigModalTitle', text: 'Draw Signature' }),
-              el(
-                'button',
-                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
-                icon('clear_all'),
-                btnText('Clear')
-              ),
+              el('button', { class: 'modal-close', type: 'button', 'data-action': 'close-sig-modal' }, icon('cancel')),
             ),
             el(
               'div',
@@ -4067,7 +4076,12 @@
             el(
               'div',
               { class: 'sig-modal-actions' },
-              el('button', { class: 'btn btn-clear', type: 'button', 'data-action': 'close-sig-modal' }, icon('close'), btnText('Close')),
+              el(
+                'button',
+                { class: 'btn btn-clear', type: 'button', 'data-action': 'clear-sig-modal' },
+                icon('clear_all'),
+                btnText('Clear')
+              ),
               el('button', { class: 'btn btn-primary', type: 'button', 'data-action': 'save-sig-modal' }, icon('save'), btnText('Save'))
             )
           )
@@ -4439,7 +4453,7 @@
           el(
             'form',
             { class: 'sig-modal-panel app-modal-panel', novalidate: true },
-            el('div', { class: 'sig-modal-head' }, el('h2', { class: 'sig-modal-title', id: 'appModalTitle' })),
+            el('div', { class: 'sig-modal-head' }, el('h2', { class: 'sig-modal-title', id: 'appModalTitle' }), el('button', { class: 'modal-close', type: 'button', 'data-modal': 'cancel', id: 'appModalCancel' }, icon('cancel'), btnText('')),),
             el(
               'div',
               { class: 'sig-modal-body' },
@@ -4454,7 +4468,6 @@
             el(
               'div',
               { class: 'sig-modal-actions' },
-              el('button', { class: 'btn btn-clear', type: 'button', 'data-modal': 'cancel', id: 'appModalCancel' }, icon('cancel'), btnText('')),
               el('button', { class: 'btn btn-primary', type: 'submit', id: 'appModalConfirm' }, icon('check_circle'), btnText(''))
             )
           )
@@ -4483,7 +4496,7 @@
        * @param {{label: string, value?: string}} [opts.input] Show a text field (prompt mode).
        * @returns {Promise<{confirmed: boolean, value: string}>}
        */
-      open ({ title, body, confirmText, cancelText = 'Cancel', confirmIcon = 'check_circle', cancelIcon = 'cancel', danger = false, input = null }) {
+      open ({ title, body, confirmText, cancelText = '', confirmIcon = 'check_circle', cancelIcon = 'cancel', danger = false, input = null }) {
         if (this.#resolve) this.#finish(false);
         const root = this.#ensure();
         root.querySelector('#appModalTitle').textContent = title;
