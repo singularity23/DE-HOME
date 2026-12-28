@@ -6979,7 +6979,10 @@
           if (!label) continue;
           label.classList.add('is-invalid');
           const control = el.previousElementSibling;
-          if (control?.matches('input, select, textarea')) control.setAttribute('aria-invalid', 'true');
+          const wrapper = control?.querySelector('select');
+          console.log(control, wrapper?.disabled);
+          if (control?.matches('input, textarea')) control.setAttribute('aria-invalid', 'true');
+          if (wrapper && !wrapper.disabled) wrapper.setAttribute('aria-invalid', 'true');
           this.#invalidMarks.set(el, label);
         }
       }
