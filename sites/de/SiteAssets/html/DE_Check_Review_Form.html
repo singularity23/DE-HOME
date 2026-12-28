@@ -7310,6 +7310,7 @@
         clearTimeout(this.#draftTimer);
         this.#draftTimer = null;
         this.#dirty = false;
+        if (this.#draftPending) return; // the stored draft is the offered one: only an answer to the banner removes it
         try {
           localStorage.removeItem(this.#draftKey);
         } catch { /* storage unavailable */ }
@@ -7348,7 +7349,9 @@
         openCollapsible(panel);
         this.#draftPending = true;
         this.#pendingDraft = draft;
-        banner.querySelector('[data-action="restore-draft"]').focus({ preventScroll: true });
+        // After a reload the browser goes back to the old scroll position, which would leave the question out of view.
+        history.scrollRestoration = 'manual';
+        banner.querySelector('[data-action="restore-draft"]').focus();
       }
 
       #pendingDraft = null;
@@ -7362,6 +7365,7 @@
         const draft = this.#pendingDraft;
         this.#pendingDraft = null;
         this.#draftPending = false;
+        history.scrollRestoration = 'auto';
         const panel = getById('draftNotice')?.closest('.collapsible');
         if (panel) {
           panel.inert = true; // no second answer while it closes
