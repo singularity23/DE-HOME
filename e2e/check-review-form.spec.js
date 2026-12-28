@@ -67,6 +67,45 @@ test('a saved draft reopens with the same answers', async ({ page }, testInfo) =
   expect(errors).toEqual([]);
 });
 
+test.describe('unsaved work', () => {
+  const RESTORE = '[data-action="restore-draft"]';
+
+  /** Types a name in Section 1, then reloads past the "Leave site?" prompt, so the restore banner shows. */
+  async function leaveWithUnsavedWork(page) {
+    page.on('dialog', (dialog) => dialog.accept());
+    await openForm(page, FORM);
+    await page.click('#sc-name');
+    await page.keyboard.type('OFFERED');
+    await page.reload();
+    await expect(page.locator('#draftNotice')).toBeVisible();
+  }
+
+  test('a download before answering keeps the offered work', async ({ page }) => {
+    await leaveWithUnsavedWork(page);
+    const download = page.waitForEvent('download');
+    await page.click('#saveSnapshotBtn');
+    await download;
+    await page.reload();
+    await page.click(RESTORE);
+    await expect(page.locator('#sc-name')).toHaveValue('OFFERED');
+  });
+
+  test('a reset before answering keeps the offered work', async ({ page }) => {
+    await leaveWithUnsavedWork(page);
+    await page.click('#resetFormBtn');
+    await page.click('#appModal .btn-danger');
+    await page.reload();
+    await page.click(RESTORE);
+    await expect(page.locator('#sc-name')).toHaveValue('OFFERED');
+  });
+
+  test('the restore question is in view after a reload from further down the page', async ({ page }) => {
+    await leaveWithUnsavedWork(page);
+    await page.waitForTimeout(500); // the browser puts the old scroll position back after load
+    await expect(page.locator(RESTORE)).toBeInViewport();
+  });
+});
+
 for (const [mode, libraries, editor] of [
   ['rich-text editor', true, '#checkerComments-editor .ql-editor[contenteditable="true"]'],
   ['plain fallback editor', false, '#checkerComments-editor.comments-inline-editor'],
