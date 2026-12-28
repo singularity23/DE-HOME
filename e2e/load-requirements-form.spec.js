@@ -158,6 +158,41 @@ test('discarded work is not offered again', async ({ page }) => {
   await expect(page.locator('#draftNotice')).toHaveCount(0);
 });
 
+test('a download or reset before answering keeps the offered work', async ({ page }) => {
+  await openForm(page, FORM);
+  await typeIn(page, '#feeder', 'OFFERED');
+  await reloadPage(page);
+  const download = page.waitForEvent('download');
+  await page.click('#saveSnapshotBtn');
+  await download;
+  await page.click('#resetFormBtn');
+  await page.click('#appModal .btn-danger');
+  await reloadPage(page);
+  await page.click(RESTORE);
+  await expect(page.locator('#feeder')).toHaveValue('OFFERED');
+});
+
+test('restoring opens the Planning alert when an answer calls for it', async ({ page }) => {
+  await openForm(page, FORM);
+  await page.locator('#new_switchgear_yes').check();
+  await reloadPage(page);
+  const alert = page.locator('#planningAlert > .collapsible');
+  await expect(alert).not.toHaveClass(/\bis-open\b/);
+  await page.click(RESTORE);
+  await expect(alert).toHaveClass(/\bis-open\b/);
+});
+
+test('a paste counts as unsaved while its image is still being prepared', async ({ page }) => {
+  await openForm(page, FORM);
+  const status = await page.locator('#additional_requirements_editor').evaluate((target) => {
+    const data = new DataTransfer();
+    data.items.add(new File([new Uint8Array([1])], 'screenshot.png', { type: 'image/png' }));
+    target.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    return document.getElementById('saveStatus').textContent; // read before the image is ready
+  });
+  expect(status).toBe('Unsaved changes');
+});
+
 test('changes made while the restore question is open are kept after Discard', async ({ page }) => {
   await openForm(page, FORM);
   await typeIn(page, '#feeder', 'OLD');

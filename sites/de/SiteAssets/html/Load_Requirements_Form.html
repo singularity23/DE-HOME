@@ -3220,6 +3220,7 @@
             this.#pasteNote(editor, 'The image is larger than 5 MB and wasn\'t pasted. Paste a smaller screenshot.');
             return;
           }
+          this.#markDirty(); // before the wait, so leaving meanwhile still warns
           try {
             insert(`<img src="${await compressPastedImage(file)}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
           } catch (error) {
@@ -3232,6 +3233,7 @@
         let dropped = 0;
         const hasWebImages = [...tpl.content.querySelectorAll('img')].some(img => !SAFE_DATA_IMAGE.test(img.getAttribute('src') || ''));
         if (hasWebImages) {
+          this.#markDirty();
           editor.setAttribute('aria-busy', 'true');
           this.#pasteNote(editor, 'Pasting images…');
         }
@@ -3386,6 +3388,7 @@
         clearTimeout(this.#draftTimer);
         this.#draftTimer = null;
         this.#dirty = false;
+        if (this.#draftPending) return; // the stored draft is the offered one: only an answer to the banner removes it
         try {
           localStorage.removeItem(this.#draftKey);
         } catch { /* storage blocked */ }
