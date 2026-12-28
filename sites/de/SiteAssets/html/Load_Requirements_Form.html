@@ -627,6 +627,8 @@
       grid-template-rows: 1fr;
       opacity: 1;
       visibility: visible;
+      /* Visible at once when opening, so a button inside can take focus */
+      transition-duration: var(--duration-base), var(--duration-base), 0s;
     }
 
     .collapsible-clip {
@@ -1342,6 +1344,35 @@
       color: var(--text-strong);
     }
 
+    /* "Unsaved work was found" banner at the top of the form */
+    .draft-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      padding: 12px 18px;
+      border-left: 6px solid var(--bch-jay);
+      background: var(--status-info-surface);
+      font-size: var(--font-size-xs);
+      color: var(--text-body);
+    }
+
+    .draft-notice-icon {
+      flex: 0 0 auto;
+      font-size: var(--font-size-xl);
+      color: var(--bch-jay);
+    }
+
+    .draft-notice-text {
+      flex: 1 1 240px;
+    }
+
+    .draft-notice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     /* Placeholder colour: a select still on its empty first option, and an empty (required) date input */
     select:has(option[value='']:checked),
     input[type='date']:invalid {
@@ -1470,8 +1501,8 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
-    const REVISION = '1.0';
-    const PUBLISHED = '2026-12-19';
+    const REVISION = '1.1';
+    const PUBLISHED = '2026-12-28';
 
     const PDF_FONT_SIZES = Object.freeze({ xs: 8, sm: 9, base: 9.5 });
     /** pdfmake margin [left, top, right, bottom] with no side margins. */
@@ -2494,6 +2525,21 @@
     // 5. Toast + AppModal
     // ============================================================
 
+    /** Opens a .collapsible. CSS does the animation. */
+    function openCollapsible (node) {
+      void node.offsetHeight; // lay out the closed state first, so a newly added element animates too
+      node.classList.add('is-open');
+    }
+
+    /** Closes a .collapsible, then calls `done` (at once if nothing animates) unless it was opened again meanwhile. */
+    function closeCollapsible (node, done) {
+      node.classList.remove('is-open');
+      if (!done) return;
+      Promise.allSettled((node.getAnimations?.() ?? []).map(a => a.finished)).then(() => {
+        if (!node.classList.contains('is-open')) done();
+      });
+    }
+
     /** Shows short messages in the notice banner and hides them after a delay. */
     class Toast {
       #el;
@@ -2630,8 +2676,13 @@
       #isDirty = false;
       /** What the save status shows once everything is saved, e.g. "Draft downloaded 10:42". */
       #savedNote = '';
+      /** True while the "restore unsaved work" banner waits for an answer; autosave pauses meanwhile. */
+      #draftPending = false;
+      #pendingDraft = null;
+      #draftTimer = null;
+      #draftQuotaWarned = false;
 
-      /** True while there are entries that no draft or PDF holds yet; shown next to the buttons. */
+      /** True while there are entries that no downloaded draft holds yet; shown next to the buttons. */
       get #dirty () {
         return this.#isDirty;
       }
@@ -2645,10 +2696,17 @@
         if (status && status.textContent !== text) status.textContent = text; // a status region reads out only changes
       }
 
+      /** Records an unsaved change and schedules keeping it in this browser. */
+      #markDirty () {
+        this.#dirty = true;
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = setTimeout(() => this.#saveDraftNow(), 1000);
+      }
+
       /** Marks everything saved, noting what was saved and when. */
       #markSaved (what) {
         this.#savedNote = `${what} ${new Date().toLocaleTimeString('en-CA', { hour: '2-digit', minute: '2-digit' })}`;
-        this.#dirty = false;
+        this.#clearDraft();
       }
 
       constructor() {
@@ -2673,6 +2731,7 @@
         try {
           localStorage.removeItem('loadReqForm.completed_by');
         } catch { /* storage blocked */ }
+        this.#offerDraftRestore();
         // Prefetch so the first export does not wait for pdfmake + fonts; errors retry at export.
         loadPdfMake().catch(() => { });
         loadCdnAsset('DOMPURIFY_JS', 10000, () => typeof window.DOMPurify !== 'undefined').catch(() => { });
@@ -2717,7 +2776,7 @@
         list.append(section);
         this.#wireRichEditor(query('.editor-inline', section));
         this.#updateAppendixCount();
-        this.#dirty = true;
+        this.#markDirty();
         query('.appendix-title-input', section).focus();
       }
 
@@ -2735,11 +2794,11 @@
         undo.addEventListener('click', () => {
           note.replaceWith(section);
           this.#renumberAppendices();
-          this.#dirty = true;
+          this.#markDirty();
           query('.appendix-title-input', section)?.focus();
         });
         this.#renumberAppendices();
-        this.#dirty = true;
+        this.#markDirty();
         undo.focus();
       }
 
@@ -2778,7 +2837,7 @@
           const btn = e.target.closest('button[data-stage]');
           if (!btn || btn.dataset.stage === this.stage) return;
           this.setStage(btn.dataset.stage);
-          this.#dirty = true;
+          this.#markDirty();
         });
         getById('resetFormBtn')?.addEventListener('click', () => this.resetForm());
         getById('customer_type')?.addEventListener('change', e => this.applyDemandFactor(e.target.value));
@@ -2793,7 +2852,7 @@
         getById('saveSnapshotBtn')?.addEventListener('click', () => this.saveSnapshot());
         this.form.addEventListener('submit', e => e.preventDefault());
         this.form.addEventListener('input', e => {
-          this.#dirty = true;
+          this.#markDirty();
           this.#setFieldError(e.target.id, '');
         });
         // Leaving a field: only wrong values are reported. Missing ones wait for Complete (PDF).
@@ -2810,11 +2869,14 @@
           const id = e.target.closest('label')?.htmlFor;
           if (id?.endsWith('_editor')) getById(id)?.focus();
         });
+        // Leave guard (MDN pattern): warn only while there are unsaved changes, and keep them in this browser.
         window.addEventListener('beforeunload', e => {
           if (!this.#dirty) return;
+          this.#saveDraftNow();
           e.preventDefault();
           e.returnValue = '';
         });
+        window.addEventListener('pagehide', () => this.#saveDraftNow());
 
         this.#richEditors.forEach(editor => this.#wireRichEditor(editor));
         getById('addAppendixBtn')?.addEventListener('click', () => this.addAppendix());
@@ -2826,7 +2888,7 @@
         queryAll('.sub-panel-toggle').forEach(toggle => toggle.addEventListener('click', () => this.#toggleDisclosure(toggle)));
         // The appendices are outside the form, so its input listener misses them
         getById('appendix')?.addEventListener('input', () => {
-          this.#dirty = true;
+          this.#markDirty();
         });
 
         if (desrtEditor) {
@@ -2838,7 +2900,7 @@
             const text = e.clipboardData.getData('text/plain');
             const href = template.content.querySelector('a[href]')?.getAttribute('href');
             this.#renderDesrt(this.#desrtUrl(text) || !this.#desrtUrl(href) ? text : href);
-            this.#dirty = true;
+            this.#markDirty();
           });
           desrtEditor.addEventListener('keydown', e => {
             if (e.key === 'Enter' && !e.target.closest('a')) e.preventDefault();
@@ -3158,6 +3220,7 @@
             this.#pasteNote(editor, 'The image is larger than 5 MB and wasn\'t pasted. Paste a smaller screenshot.');
             return;
           }
+          this.#markDirty(); // before the wait, so leaving meanwhile still warns
           try {
             insert(`<img src="${await compressPastedImage(file)}" alt="${escapeAttr(this.#imageAlt(editor))}">`);
           } catch (error) {
@@ -3170,6 +3233,7 @@
         let dropped = 0;
         const hasWebImages = [...tpl.content.querySelectorAll('img')].some(img => !SAFE_DATA_IMAGE.test(img.getAttribute('src') || ''));
         if (hasWebImages) {
+          this.#markDirty();
           editor.setAttribute('aria-busy', 'true');
           this.#pasteNote(editor, 'Pasting images…');
         }
@@ -3254,6 +3318,140 @@
         this.#toast.show(opts);
       }
 
+      /* ---------- unsaved work: browser draft (same as DE_Check_Review_Form.html) ---------- */
+
+      /** localStorage key for this page's draft (one per file path). */
+      get #draftKey () {
+        return `load-requirements-form:draft:v1:${window.location.pathname}`;
+      }
+
+      /** Values of every control by id, appendices included: { c: checked } for radios and checkboxes, else { v: value }. */
+      #collectControls () {
+        this.syncAllHidden();
+        const values = {};
+        for (const control of this.#controls) {
+          if (!control.id) continue;
+          values[control.id] = control.type === 'radio' || control.type === 'checkbox' ? { c: control.checked } : { v: control.value };
+        }
+        return { values };
+      }
+
+      /** Writes values read by #collectControls back into the form and refreshes what depends on them. */
+      #applyControls ({ values }) {
+        // Appendix 1 is always there; the others are rebuilt with their own ids, since removals leave gaps.
+        this.#clearUndo();
+        queryAll('.appendix-section').filter(section => query('[data-remove-appendix]', section)).forEach(section => section.remove());
+        const ids = Object.keys(values).map(key => Number(key.match(/^appendix_(\d+)$/)?.[1])).filter(n => n > 1);
+        for (const n of ids) {
+          const section = HtmlBuilder.appendixSection(n);
+          getById('appendixList')?.append(section);
+          this.#wireRichEditor(query('.editor-inline', section));
+        }
+        this.#renumberAppendices();
+        for (const control of this.#controls) {
+          const entry = values[control.id];
+          if (!entry) continue;
+          if (control.type === 'radio' || control.type === 'checkbox') control.checked = Boolean(entry.c);
+          else control.value = entry.v ?? '';
+        }
+        this.#richEditors.forEach(editor => editor.replaceChildren()); // restoreEditors fills only empty ones
+        this.restoreEditors();
+        this.setStage(this.stage);
+        this.syncDemandFactorLock();
+        this.updateEstimatedPeakDemand();
+        this.updateRequirementRows();
+      }
+
+      /** Keeps the current entries in localStorage, unless the restore question is still open. */
+      #saveDraftNow () {
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = null;
+        if (this.#draftPending || !this.#dirty) return;
+        try {
+          localStorage.setItem(this.#draftKey, JSON.stringify({ savedAt: Date.now(), state: this.#collectControls() }));
+        } catch (error) {
+          console.warn('Could not keep a draft in this browser:', error);
+          if (!this.#draftQuotaWarned) {
+            this.#draftQuotaWarned = true;
+            this.showToast({
+              type: 'warn',
+              title: "Your work isn't being kept",
+              body: 'This form is too large to keep in this browser. Choose Download draft to keep your work.',
+              duration: 10000,
+            });
+          }
+        }
+      }
+
+      /** Forgets the browser draft and marks the form as saved. */
+      #clearDraft () {
+        clearTimeout(this.#draftTimer);
+        this.#draftTimer = null;
+        this.#dirty = false;
+        if (this.#draftPending) return; // the stored draft is the offered one: only an answer to the banner removes it
+        try {
+          localStorage.removeItem(this.#draftKey);
+        } catch { /* storage blocked */ }
+      }
+
+      /** Shows a banner at the top of the form when unsaved work from an earlier visit exists. */
+      #offerDraftRestore () {
+        let draft = null;
+        try {
+          draft = JSON.parse(localStorage.getItem(this.#draftKey) || 'null');
+        } catch { /* unreadable draft or storage blocked */ }
+        const main = this.form.closest('main');
+        if (!draft?.state?.values || !main) return;
+
+        const { el, icon, btnText, collapsible } = HtmlBuilder;
+        const when = new Date(draft.savedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        const restore = el('button', { type: 'button', class: 'btn btn-primary', 'data-action': 'restore-draft' }, icon('restore_from_trash'), btnText('Restore work'));
+        const discard = el('button', { type: 'button', class: 'btn btn-ghost', 'data-action': 'discard-draft' }, icon('delete_forever'), btnText('Discard'));
+        restore.addEventListener('click', () => this.#answerDraftPrompt(true));
+        discard.addEventListener('click', () => this.#answerDraftPrompt(false));
+        const panel = collapsible(
+          'div',
+          { 'data-no-print': true },
+          el(
+            'div',
+            { class: 'draft-notice', id: 'draftNotice', role: 'region', 'aria-label': 'Unsaved work' },
+            icon('restore', 'draft-notice-icon'),
+            el('div', { class: 'draft-notice-text' }, 'Unsaved work from ', el('b', { text: when }), ' was found in this browser.'),
+            el('div', { class: 'draft-notice-actions' }, restore, discard)
+          )
+        );
+        main.prepend(panel);
+        openCollapsible(panel);
+        this.#draftPending = true;
+        this.#pendingDraft = draft;
+        // After a reload the browser goes back to the old scroll position, which would leave the question out of view.
+        history.scrollRestoration = 'manual';
+        restore.focus();
+      }
+
+      /** Restores or discards the offered draft, then removes the banner. */
+      #answerDraftPrompt (restore) {
+        const draft = this.#pendingDraft;
+        this.#pendingDraft = null;
+        this.#draftPending = false;
+        history.scrollRestoration = 'auto';
+        const panel = getById('draftNotice')?.closest('.collapsible');
+        if (panel) {
+          panel.inert = true; // no second answer while it closes
+          closeCollapsible(panel, () => panel.remove());
+        }
+        if (restore && draft) {
+          this.#applyControls(draft.state);
+          this.#dirty = true;
+          this.showToast({ type: 'success', title: 'Unsaved work restored' });
+        } else {
+          // Changes made while the question was open still count as unsaved.
+          const edited = this.#dirty;
+          this.#clearDraft();
+          if (edited) this.#markDirty();
+        }
+      }
+
       /* ---------- reset ---------- */
 
       async resetForm () {
@@ -3296,7 +3494,7 @@
         this.syncDemandFactorLock();
         this.updateEstimatedPeakDemand();
         this.updateRequirementRows();
-        this.#dirty = false;
+        this.#clearDraft();
         this.showToast({ type: 'success', title: 'Form reset', body: 'All fields have been cleared.' });
       }
 
@@ -4089,6 +4287,7 @@
         const formState = {};
 
         clone.querySelector('#appModal')?.remove();
+        clone.querySelector('#draftNotice')?.closest('.collapsible').remove();
         clone.querySelector('#toast')?.classList.add('hidden');
         clone.querySelector('#saveStatus')?.replaceChildren(); // the opened draft starts saved
         this.#clearUndo(clone);
