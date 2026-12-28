@@ -15,7 +15,7 @@
   "scripts": {
     "test": "node --test \"sites/de/SiteAssets/js/*.test.js\"",
     "test:e2e": "playwright test",
-    "test:py": "python -m pytest sites/de/SiteAssets/python",
+    "test:py": "python -m pytest sites/de/SiteAssets/python --ignore=sites/de/SiteAssets/python/ShortCircuit_2_fixed && python -m pytest sites/de/SiteAssets/python/ShortCircuit_2_fixed",
     "build:aspen": "node tools/build-aspen-bookmarklet.mjs",
     "check:aspen": "node tools/build-aspen-bookmarklet.mjs --check",
     "lint": "eslint pdf-generator tools e2e playwright.config.js eslint.config.mjs \"sites/de/SiteAssets/js/*.test.js\"",

@@ -1492,6 +1492,8 @@ class FaultPoint(BaseEquipment):
             "prefault": self.data["PrefaultVoltage"],
         }
 
+        # Blank inputs arrive as None; leave them blank on the form
+        _params = {key: "" if val is None else val for key, val in _params.items()}
         query_string = urlencode(_params, quote_via=quote)
 
         link = f"{self._PATH}?{query_string}"
