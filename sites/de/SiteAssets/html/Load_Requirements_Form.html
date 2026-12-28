@@ -1338,7 +1338,9 @@
       padding: 0;
     }
 
-
+    .toast-close:hover .toast-icon {
+      color: var(--text-strong);
+    }
 
     /* Placeholder colour: a select still on its empty first option, and an empty (required) date input */
     select:has(option[value='']:checked),
@@ -2291,7 +2293,7 @@
               { class: 'toast-head' },
               icon('info', 'toast-icon'),
               el('div', { class: 'toast-title', id: 'toastTitle' }),
-              el('button', { type: 'button', class: 'toast-close', id: 'toastClose', 'aria-label': 'Dismiss' }, icon('close'))
+              el('button', { type: 'button', class: 'toast-close', id: 'toastClose', 'aria-label': 'Dismiss' }, icon('close', 'toast-icon'))
             ),
             el('div', { class: 'toast-body', id: 'toastBody' })
           )
