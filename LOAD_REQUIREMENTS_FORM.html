@@ -835,7 +835,7 @@ hue-6-2: #e6c07b
         <body class="vscode-body vscode-light">
             <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
 				<h1 id="de-load-requirements-form--user-guide">DE Load Requirements Form — User Guide</h1>
-<p><strong>Form:</strong> <a href="sites/de/SiteAssets/html/Load_Requirements_Form.html"><code>Load_Requirements_Form.html</code></a> · <strong>Form revision:</strong> 1.0</p>
+<p><strong>Form:</strong> <a href="sites/de/SiteAssets/html/Load_Requirements_Form.html"><code>Load_Requirements_Form.html</code></a> · <strong>Form revision:</strong> 1.1</p>
 <hr>
 <h2 id="1-what-is-this-form">1. What is this form?</h2>
 <p>The <strong>Load Requirements Form</strong> records a high-level assessment of a new customer load on a distribution feeder. It is linked to a DESRT request and produces a PDF record.</p>
@@ -964,6 +964,8 @@ hue-6-2: #e6c07b
 <h2 id="5-saving-and-finishing">5. Saving and finishing</h2>
 <h3 id="download-draft-html">Download draft (.html)</h3>
 <p>Saves a copy of the page with everything you have entered, named like <code>Project_Unconfirmed_Load_Requirements_2026-12-20.html</code>. You can change the name before it downloads. <strong>Open the saved file in your browser to continue later.</strong> The form stores nothing online.</p>
+<h3 id="unsaved-work">Unsaved work</h3>
+<p>While you have changes that are not in a downloaded draft, the browser asks before you leave or close the page. The form also keeps those changes in this browser, on this computer. When you open the form again, a banner offers to <strong>Restore work</strong> or <strong>Discard</strong> it. Downloading a draft or resetting the form removes the kept copy; <strong>Complete (PDF)</strong> does not, because the PDF can't be edited.</p>
 <h3 id="complete-pdf">Complete (PDF)</h3>
 <p>Checks every required field first. If something is missing or wrong, a notice lists each problem as a link: click one to jump to that field. When everything is valid, a PDF with the same name pattern downloads.</p>
 <h3 id="reset-form">Reset form</h3>
@@ -997,6 +999,10 @@ hue-6-2: #e6c07b
 <tr>
 <td>A pasted image is refused</td>
 <td>It is over 5 MB. Paste a smaller screenshot.</td>
+</tr>
+<tr>
+<td>"Your work isn't being kept"</td>
+<td>The form is too large for the browser to keep. Click <strong>Download draft (.html)</strong> to save your work.</td>
 </tr>
 </tbody>
 </table>
@@ -1050,7 +1056,7 @@ hue-6-2: #e6c07b
 </tbody>
 </table>
 <p><strong>To add or change a field</strong>, edit <code>CONFIG.PROJECT_FIELDS</code> or <code>SIGNOFF_FIELDS</code>; the comment above <code>PROJECT_FIELDS</code> lists every option (<code>kind</code>, <code>unit</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>positive</code>, <code>warnIf</code>, <code>example</code>, <code>showValid</code>). <strong>To change demand factors</strong>, edit <code>CONFIG.DEMAND_FACTORS</code>. <strong>To add a requirement row</strong>, add it to <code>CONFIG.REQUIREMENTS</code> (use <code>showWhen</code> to tie it to a Planning question). Bump <code>REVISION</code> and <code>PUBLISHED</code> when the form changes.</p>
-<p><strong>Tests:</strong> <code>sites/de/SiteAssets/js/Load_Requirements_Form.test.js</code> (unit, jsdom) and <code>e2e/load-requirements-form.spec.js</code> (Playwright: load, validation links, Planning alert threshold, draft round trip, pasted-image compression). See <a href="CONTRIBUTING.html">CONTRIBUTING.md</a>.</p>
+<p><strong>Tests:</strong> <code>sites/de/SiteAssets/js/Load_Requirements_Form.test.js</code> (unit, jsdom) and <code>e2e/load-requirements-form.spec.js</code> (Playwright: load, validation links, Planning alert threshold, draft round trip, unsaved work, pasted-image compression). See <a href="CONTRIBUTING.html">CONTRIBUTING.md</a>.</p>
 
             
             

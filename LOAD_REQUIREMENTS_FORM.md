@@ -1,6 +1,6 @@
 # DE Load Requirements Form — User Guide
 
-**Form:** [`Load_Requirements_Form.html`](sites/de/SiteAssets/html/Load_Requirements_Form.html) · **Form revision:** 1.0
+**Form:** [`Load_Requirements_Form.html`](sites/de/SiteAssets/html/Load_Requirements_Form.html) · **Form revision:** 1.1
 
 ---
 
@@ -103,6 +103,10 @@ Enter the **Completed date** (a future date is allowed but shown with a warning)
 
 Saves a copy of the page with everything you have entered, named like `Project_Unconfirmed_Load_Requirements_2026-12-20.html`. You can change the name before it downloads. **Open the saved file in your browser to continue later.** The form stores nothing online.
 
+### Unsaved work
+
+While you have changes that are not in a downloaded draft, the browser asks before you leave or close the page. The form also keeps those changes in this browser, on this computer. When you open the form again, a banner offers to **Restore work** or **Discard** it. Downloading a draft or resetting the form removes the kept copy; **Complete (PDF)** does not, because the PDF can't be edited.
+
 ### Complete (PDF)
 
 Checks every required field first. If something is missing or wrong, a notice lists each problem as a link: click one to jump to that field. When everything is valid, a PDF with the same name pattern downloads.
@@ -122,6 +126,7 @@ Clears everything after you confirm.
 | "The PDF tools couldn't load…"              | Check your network connection, then click **Complete (PDF)** again. Your entries are kept.          |
 | The PDF downloaded without signature fields | The signature tool couldn't load. Check your network connection and click **Complete (PDF)** again. |
 | A pasted image is refused                   | It is over 5 MB. Paste a smaller screenshot.                                                        |
+| "Your work isn't being kept"                | The form is too large for the browser to keep. Click **Download draft (.html)** to save your work.  |
 
 ---
 
@@ -141,4 +146,4 @@ The form is a single HTML file with no build step, organised like the Check Revi
 
 **To add or change a field**, edit `CONFIG.PROJECT_FIELDS` or `SIGNOFF_FIELDS`; the comment above `PROJECT_FIELDS` lists every option (`kind`, `unit`, `required`, `min`, `max`, `positive`, `warnIf`, `example`, `showValid`). **To change demand factors**, edit `CONFIG.DEMAND_FACTORS`. **To add a requirement row**, add it to `CONFIG.REQUIREMENTS` (use `showWhen` to tie it to a Planning question). Bump `REVISION` and `PUBLISHED` when the form changes.
 
-**Tests:** `sites/de/SiteAssets/js/Load_Requirements_Form.test.js` (unit, jsdom) and `e2e/load-requirements-form.spec.js` (Playwright: load, validation links, Planning alert threshold, draft round trip, pasted-image compression). See [CONTRIBUTING.md](CONTRIBUTING.md).
+**Tests:** `sites/de/SiteAssets/js/Load_Requirements_Form.test.js` (unit, jsdom) and `e2e/load-requirements-form.spec.js` (Playwright: load, validation links, Planning alert threshold, draft round trip, unsaved work, pasted-image compression). See [CONTRIBUTING.md](CONTRIBUTING.md).
