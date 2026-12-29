@@ -1878,7 +1878,7 @@
           blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         }
         if (!blob || blob.size > CONFIG.IMAGE_MAX_SIZE) return '';
-        return await compressPastedImage(blob);
+        return blob;
       } catch {
         return '';
       }
