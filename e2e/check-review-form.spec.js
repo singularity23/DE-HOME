@@ -141,6 +141,38 @@ test('a pasted screenshot counts as unsaved work', async ({ page }) => {
   await pasteLargeScreenshot(page, editor);
   await expect(page.locator(`${editor} img`)).toHaveCount(1);
   await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage).includes('data:image/jpeg'))).toBe(true);
+  const dialogs = [];
+  page.on('dialog', (dialog) => {
+    dialogs.push(dialog.type());
+    dialog.accept();
+  });
+  await page.reload();
+  expect(dialogs).toEqual(['beforeunload']);
+});
+
+test('a screenshot still being shrunk when a draft is downloaded stays unsaved', async ({ page }) => {
+  await openForm(page, FORM, { libraries: false }); // the plain fallback editor
+  await page.click('.risk-btn[data-risk="medium"]');
+  await page.click('#checkerComments-editor');
+  const editor = '#checkerComments-editor.comments-inline-editor';
+  await expect(page.locator(editor)).toHaveCount(1);
+  await page.evaluate(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = async function () {
+      await new Promise((resolve) => {
+        window.finishDecoding = resolve;
+      });
+      return decode.call(this);
+    };
+  });
+  await pasteLargeScreenshot(page, editor);
+  await page.waitForFunction(() => window.finishDecoding);
+  const download = page.waitForEvent('download');
+  await page.click('#saveSnapshotBtn');
+  await download;
+  await page.evaluate(() => window.finishDecoding());
+  await expect(page.locator(`${editor} img`)).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage).includes('data:image/jpeg'))).toBe(true);
 });
 
 test('a Checker who is also the Engineer or Direct Supervisor gets a warning', async ({ page }) => {
@@ -156,6 +188,7 @@ test('a Checker who is also the Engineer or Direct Supervisor gets a warning', a
   await expect(warnings).toHaveCount(0);
   await page.click('label[for="sc_role_eit"]'); // turns on the Direct Supervisor field
   await page.fill('#direct-supervisor', 'Sam Lee');
+  await expect(warnings).toHaveCount(2);
   await expect(warnings.first()).toContainText('same name as the Direct Supervisor');
   await page.click('.risk-btn[data-risk="low"]'); // no Check needed, so no warning
   await expect(warnings).toHaveCount(0);

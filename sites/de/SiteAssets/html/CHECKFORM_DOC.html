@@ -2815,7 +2815,7 @@
       </p>
       <h4 id="draft-autosave">Draft autosave (private)</h4>
       <ul>
-        <li><code>markDirty(target)</code> runs on user edits inside <code>#check_form</code> (change, input, comment
+        <li><code>#markDirty(target)</code> runs on user edits inside <code>#check_form</code> (change, input, comment
           editor changes including pasted images, signature save/clear, section clear, undo) and saves a draft after 1 s (debounced).</li>
         <li>The draft is stored in <code>localStorage</code> under
           <code>de-check-form:draft:v3:&lt;location.pathname&gt;</code> as <code>{ savedAt, state }</code>, where

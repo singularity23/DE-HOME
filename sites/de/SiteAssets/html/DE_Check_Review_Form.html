@@ -5237,6 +5237,7 @@
      */
     class CommentEditorManager {
       #host;
+      #onChange;
       #loadPromise = null;
       #quillEditors = {};
       #fallbackEditors = {};
@@ -5244,9 +5245,11 @@
 
       /**
        * @param {CheckForm} host Owning form (used for toasts and state flags).
+       * @param {() => void} onChange Called when an editor changes, to record unsaved work.
        */
-      constructor(host) {
+      constructor(host, onChange) {
         this.#host = host;
+        this.#onChange = onChange;
       }
 
       // ---------- Lazy init ----------
@@ -5514,8 +5517,10 @@
         // Keep the hidden field in sync after changes.
         quill.on('text-change', () => {
           this.syncHidden(fieldId);
-          this.#host.markDirty(); // a pasted image or a toolbar button fires no input event
+          this.#onChange(); // a pasted image or a toolbar button fires no input event
         });
+        // Pasted images are shrunk before they reach Quill, so leaving meanwhile must warn already.
+        quill.root.addEventListener('paste', () => this.#onChange(), true);
         quill.root.tabIndex = 0;
       }
 
@@ -5642,10 +5647,11 @@
         if (!file?.type?.startsWith('image/')) return;
         const editor = this.#fallbackEditors[fieldId];
         if (!editor) return;
-        this.#host.markDirty(); // before the wait, so leaving meanwhile still warns
+        this.#onChange(); // before the wait, so leaving meanwhile still warns
         try {
           this.#insertImage(editor, await compressPastedImage(file));
           this.syncHidden(fieldId);
+          this.#onChange(); // again: a draft saved during the wait doesn't hold the image
           this.updatePlaceholder(editor);
         } catch {
           this.#host.showToast('Failed to read image.', 'error');
@@ -5833,7 +5839,7 @@
         this.elements = this.#cacheElements();
         this.sectionConfig = this.#buildSectionConfig();
         this.#sig = new SignatureManager(this);
-        this.#comments = new CommentEditorManager(this);
+        this.#comments = new CommentEditorManager(this, () => this.#markDirty());
         this.#toast = new Toast(this.elements.globalNotice, this.elements.globalNoticeText);
         this.#clickActions = {
           clearWorkInfoBtn: () => this.clearSection('sec-info-body'),
@@ -6285,7 +6291,7 @@
           e.preventDefault();
           const prefix = clearInline.dataset.prefix;
           if (prefix) this.#sig.clearInline(prefix);
-          this.markDirty();
+          this.#markDirty();
           return;
         }
 
@@ -6299,7 +6305,7 @@
         if (action === 'save-sig-modal') {
           e.preventDefault();
           this.#sig.close(true);
-          this.markDirty();
+          this.#markDirty();
           return;
         }
         if (action === 'undo-clear') {
@@ -6354,7 +6360,7 @@
        */
       #handleChange (e) {
         const target = e.target;
-        this.markDirty(target);
+        this.#markDirty(target);
         this.#onFieldMaybeValid(target);
 
         if (target.matches('input[type="radio"]')) {
@@ -6378,7 +6384,7 @@
        */
       #handleInput (e) {
         const target = e.target;
-        this.markDirty(target);
+        this.#markDirty(target);
         if (LINKED_NAME_IDS.has(target.id)) {
           const showDs = this.isSc1No() || this.isEitRole();
           if ((target.id === 'engineer' || target.id === 'sc-name') && !showDs) {
@@ -7230,7 +7236,7 @@
         if (gatedPrefix) this.#sig.setEnabled(gatedPrefix, false);
 
         this.#refreshState({ resetSc1: sec.contains(this.elements.scRoleEng) });
-        this.markDirty();
+        this.#markDirty();
         const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
         this.showToast(
           `${escapeHtml(title)} cleared. <button type="button" class="notice-link" data-action="undo-clear">Undo</button>`,
@@ -7250,7 +7256,7 @@
         const sec = undo && getById(undo.sectionId);
         if (!sec) return;
         this.#applyControls(undo.saved, sec);
-        this.markDirty();
+        this.#markDirty();
         const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
         this.showToast(`${escapeHtml(title)} restored`, 'success');
       }
@@ -7322,7 +7328,7 @@
        * @param {EventTarget} [target] Changed element; changes outside the form are ignored.
        * @returns {void}
        */
-      markDirty (target) {
+      #markDirty (target) {
         if (target instanceof Element && !target.closest('#check_form')) return;
         if (target instanceof Element && target.closest('#draftNotice, #globalNotice')) return;
         this.#dirty = true;
@@ -7427,7 +7433,7 @@
           // Changes made while the question was open still count as unsaved.
           const edited = this.#dirty;
           this.#clearDraft();
-          if (edited) this.markDirty();
+          if (edited) this.#markDirty();
         }
       }
 
