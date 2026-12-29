@@ -175,24 +175,29 @@ test('a screenshot still being shrunk when a draft is downloaded stays unsaved',
   await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage).includes('data:image/jpeg'))).toBe(true);
 });
 
-test('a Checker who is also the Engineer or Direct Supervisor gets an error message', async ({ page }) => {
+test('a Checker who is also the Engineer or Direct Supervisor gets an error in the global notice', async ({ page }) => {
   await openForm(page, FORM);
-  const notices = page.locator('#checker_notice_stack .is-open, #ch-name_notice_stack .is-open');
+  const open = page.locator('.is-open #globalNotice');
   await page.fill('#engineer', 'Alex Smith');
-  await expect(notices).toHaveCount(0);
   await page.click('.risk-btn[data-risk="medium"]');
+  await expect(open).toHaveCount(0);
   await page.fill('#checker', ' alex  SMITH ');
-  await expect(notices).toHaveCount(2); // Work Info and Section 3
-  await expect(notices.first()).toContainText('same name as the Engineer');
-  await expect(notices.locator('.notice.error')).toHaveCount(2);
+  await expect(open).toContainText('same name as the Engineer');
+  await expect(open).toHaveClass(/\berror\b/);
+  await expect(page.locator('.card .notice', { hasText: 'same name' })).toHaveCount(0); // not inside the cards
   await page.fill('#ch-name', 'Sam Lee');
-  await expect(notices).toHaveCount(0);
+  await expect(open).toHaveCount(0);
   await page.click('label[for="sc_role_eit"]'); // turns on the Direct Supervisor field
   await page.fill('#direct-supervisor', 'Sam Lee');
-  await expect(notices).toHaveCount(2);
-  await expect(notices.first()).toContainText('same name as the Direct Supervisor');
+  await expect(open).toContainText('same name as the Direct Supervisor');
   await page.click('.risk-btn[data-risk="low"]'); // no Check needed, so no message
-  await expect(notices).toHaveCount(0);
+  await expect(open).toHaveCount(0);
+  await page.click('.risk-btn[data-risk="medium"]');
+  await expect(open).toContainText('same name as the Direct Supervisor');
+  await page.click('#globalNotice .notice-close');
+  await page.fill('#workTitle', 'Other work'); // a closed notice stays closed until the names change
+  await page.click('label[for="sc3_yes"]');
+  await expect(open).toHaveCount(0);
 });
 
 test('Complete (PDF) waits until the Checker is a different person', async ({ page }) => {

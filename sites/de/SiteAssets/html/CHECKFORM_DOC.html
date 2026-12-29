@@ -1902,7 +1902,7 @@
             <td>
               <ul>
                 <li>The message about a Checker with the same name as the Engineer or the Direct Supervisor now shows as an
-                  error instead of a warning, and the PDF can't be created until the names differ.</li>
+                  error between the cards instead of a warning inside them, and the PDF can't be created until the names differ.</li>
               </ul>
             </td>
           </tr>
@@ -2302,8 +2302,8 @@
         applies.
       </p>
       <p>
-        If the Checker has the same name as the Engineer or the Direct Supervisor, an error message shows in Work Info and
-        Section 3. The Check must be done by a different person, and the PDF can't be created until the
+        If the Checker has the same name as the Engineer or the Direct Supervisor, an error message shows between the cards, near
+        the field you changed. The Check must be done by a different person, and the PDF can't be created until the
         names differ. If two people share a name, add a middle initial.
       </p>
       <hr>
@@ -2945,11 +2945,12 @@
         loop.</p>
       <h4 id="same-person-error">Same-person error</h4>
       <p>
-        <code>static evaluateCheckerNotice({ checker, others })</code> compares the Checker's name with each
-        <code>{ role, name }</code> in <code>others</code>, ignoring capitals and extra spaces, and returns one
-        <code>error</code> notice or none (no DOM access). <code>showCheckerNotice()</code> passes it the Engineer and
-        Direct Supervisor names, skips disabled fields, and shows the result in <code>#checker_notice_stack</code> and
-        <code>#ch-name_notice_stack</code>. It runs on linked-name input and from <code>applyVisibilityState()</code>,
+        <code>static evaluateCheckerMessage({ checker, others })</code> compares the Checker's name with each
+        <code>{ role, name }</code> in <code>others</code>, ignoring capitals and extra spaces, and returns the
+        message or an empty string (no DOM access). <code>showCheckerNotice()</code> passes it the Engineer and
+        Direct Supervisor names, skips disabled fields, and shows the message as an error in the global notice
+        (<code>#globalNotice</code>). It acts only when the message changes, and leaves an open list of missing items in
+        place because that list already names the problem. It runs on linked-name input and from <code>applyVisibilityState()</code>,
         and <code>getReadinessState()</code> makes the same check, so <code>canExportPdf</code> is false until the names
         differ.
       </p>

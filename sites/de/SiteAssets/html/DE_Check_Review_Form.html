@@ -2990,15 +2990,6 @@
       }
 
       /**
-       * Creates an empty place for notices; renderNoticeStack finds it by its id.
-       * @param {string} name Row or field the notices belong to.
-       * @returns {HTMLDivElement}
-       */
-      static noticeStack (name) {
-        return HtmlBuilder.el('div', { class: 'row-notice-stack', id: `${name}_notice_stack`, 'aria-live': 'polite' });
-      }
-
-      /**
        * Creates the text span used inside buttons.
        * @param {string} text Button label.
        * @returns {HTMLSpanElement}
@@ -3696,8 +3687,7 @@
                 autocomplete: 'name',
                 disabled: true,
               })
-            ),
-            HtmlBuilder.noticeStack('checker')
+            )
           )
         );
       }
@@ -3842,8 +3832,7 @@
                 lockTab: true,
                 lockControl: true,
               })
-            ),
-            HtmlBuilder.noticeStack('ch-name')
+            )
           )
         );
       }
@@ -5819,6 +5808,10 @@
       #invalidMarks = new Map();
       /** Items listed in the "not ready" notice while it is open, or null when it is closed. */
       #missingItems = null;
+      /** Same-person message for the names now in the form, or '' when they differ. */
+      #checkerMessage = '';
+      /** True while the global notice shows the same-person message. */
+      #checkerNoticeOpen = false;
       /** Section state saved by the last Clear, for Undo. */
       #undoClear = null;
       /** True when there are changes not yet saved to a file. */
@@ -6202,7 +6195,7 @@
               { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
               HtmlBuilder.answerPills(name, { binary: isBinary })
             ),
-            HtmlBuilder.noticeStack(name)
+            el('div', { class: 'row-notice-stack', id: `${name}_notice_stack`, 'aria-live': 'polite' })
           ));
         });
         container.appendChild(fragment);
@@ -6588,7 +6581,7 @@
        * Shows the given notices under one checklist row. Notices already there stay as they are, new ones
        * slide open, and ones no longer listed slide closed and are then removed.
        * @param {string} prefix Section prefix.
-       * @param {number|string} n 1-based question number, or '' for a stack that isn't a checklist row.
+       * @param {number} n 1-based question number.
        * @param {Array<{message: string, type?: 'warn'|'error'}>} blocks Notices to show.
        * @returns {void}
        */
@@ -6693,27 +6686,27 @@
       }
 
       /**
-       * Works out the error notice for a Checker who is also the Engineer or the Direct Supervisor. Does not change the DOM.
-       * Capitals and extra spaces are ignored. The PDF stays blocked while a notice is returned.
+       * Works out the error message for a Checker who is also the Engineer or the Direct Supervisor. Does not change the DOM.
+       * Capitals and extra spaces are ignored. The PDF stays blocked while there is a message.
        * @param {{checker: string, others: Array<{role: string, name: string}>}} input Names to compare.
-       * @returns {Array<{message: string, type: 'error'}>} One notice, or none.
+       * @returns {string} Message (HTML), or '' when the names differ.
        */
-      static evaluateCheckerNotice ({ checker, others }) {
+      static evaluateCheckerMessage ({ checker, others }) {
         const normalize = name => (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
         const roles = others.filter(({ name }) => normalize(name) && normalize(name) === normalize(checker)).map(({ role }) => `<b>${role}</b>`);
         return roles.length
-          ? [{ message: `<b>Correction required:</b> The <b>Checker</b> has the same name as the ${roles.join(' and the ')}. The Check must be done by a different person.`, type: 'error' }]
-          : [];
+          ? `<b>Correction required:</b> The <b>Checker</b> has the same name as the ${roles.join(' and the ')}. The Check must be done by a different person.`
+          : '';
       }
 
       /**
        * Compares the names now in the form. Disabled name fields don't apply.
-       * @returns {ReturnType<typeof CheckForm.evaluateCheckerNotice>} One notice, or none.
+       * @returns {string} Message (HTML), or '' when the names differ.
        */
-      #checkerNotices () {
+      #getCheckerMessage () {
         const { checker, engineer, directSuper } = this.elements;
         const nameOf = input => (input && !input.disabled ? input.value : '');
-        return CheckForm.evaluateCheckerNotice({
+        return CheckForm.evaluateCheckerMessage({
           checker: nameOf(checker),
           others: [
             { role: this.isEitRole() ? 'Engineer-in-Training' : 'Engineer', name: nameOf(engineer) },
@@ -6723,13 +6716,20 @@
       }
 
       /**
-       * Shows or removes the same-person error notice in Work Info and in Section 3.
+       * Shows the same-person error in the global notice, and hides it once the names differ. Acts only when the
+       * message changes, so a dismissed notice stays closed. An open "not ready" notice already lists it.
        * @returns {void}
        */
       showCheckerNotice () {
-        const notices = this.#checkerNotices();
-        this.renderNoticeStack('checker', '', notices);
-        this.renderNoticeStack('ch-name', '', notices);
+        const message = this.#getCheckerMessage();
+        if (message === this.#checkerMessage) return;
+        this.#checkerMessage = message;
+        if (message && !this.#missingItems) {
+          this.showToast(message, 'error');
+          this.#checkerNoticeOpen = true;
+        } else if (!message && this.#checkerNoticeOpen) {
+          this.hideToast();
+        }
       }
 
       /**
@@ -6935,7 +6935,7 @@
         const fieldsValid = this.allRequiredFieldsValid();
         const signaturesUnlocked = this.#sig.allOpenEnabled();
         const riskConsistent = !this.#inconsistent;
-        const checkerDiffers = !this.#checkerNotices().length;
+        const checkerDiffers = !this.#getCheckerMessage();
 
         return {
           pct,
@@ -7112,7 +7112,7 @@
           items.push({ text: 'Self-Check — answers conflict with the Risk Level', focusEl: focusTarget(row) ?? this.elements.riskBtns[0] });
         }
         // Checker who is also the Engineer or the Direct Supervisor
-        if (this.#checkerNotices().length) {
+        if (this.#getCheckerMessage()) {
           const { checker } = this.elements;
           items.push({ text: `${titleOf(checker)} — the Checker must be a different person`, focusEl: checker });
         }
@@ -7502,6 +7502,7 @@
        */
       hideToast () {
         this.#missingItems = null;
+        this.#checkerNoticeOpen = false;
         this.#toast.hide();
       }
 
@@ -7513,6 +7514,7 @@
        */
       showToast (msg, type, duration) {
         this.#missingItems = null;
+        this.#checkerNoticeOpen = false;
         this.#toast.show(msg, type, duration);
       }
 
@@ -7645,6 +7647,7 @@
           this.#comments.syncAllHidden();
 
           await loadPdfMake();
+          if (!this.pdfValidation()) return; // answers may have changed during the wait
 
           window.pdfMake.addFonts({
             Roboto: {
