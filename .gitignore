@@ -19,3 +19,7 @@ test_results*.txt
 # Playwright output
 test-results/
 playwright-report/
+
+# Private tickets and specs (see docs/agents/issue-tracker.md)
+.scratch/
+.out-of-scope/
