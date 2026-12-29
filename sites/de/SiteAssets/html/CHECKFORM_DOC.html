@@ -1897,6 +1897,22 @@
         <tbody>
           <tr>
             <td>
+              <strong>Revision 1.3</strong>
+            </td>
+            <td>
+              <ul>
+                <li>A warning shows when the Checker has the same name as the Engineer or the Direct Supervisor. It does
+                  not stop the PDF and is not in it.</li>
+                <li>A pasted screenshot now counts as unsaved work, so the form keeps it and asks before you leave.</li>
+                <li>After <strong>Complete (PDF)</strong>, your work still counts as unsaved until you download a draft,
+                  because a PDF can't be reopened for editing.</li>
+                <li>Drafts with screenshots or signatures are smaller.</li>
+                <li>The error mark on Deliverable or Milestone clears for screen readers once you choose an item.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
               <strong>Revision 1.2</strong>
             </td>
             <td>
@@ -1944,7 +1960,7 @@
       <p>
         <strong>Source:</strong>
         <a href="./DE_Check_Review_Form.html"><code>./DE_Check_Review_Form.html</code></a>
-        (form revision <code>1.2</code>, see <code>REVISION</code>)
+        (form revision <code>1.3</code>, see <code>REVISION</code>)
       </p>
       <p>
         <strong>CheckForm</strong> is the BC Hydro Distribution Engineering (DE) <strong>Check &amp; Review
@@ -2274,6 +2290,10 @@
         when Section 3
         applies.
       </p>
+      <p>
+        If the Checker has the same name as the Engineer or the Direct Supervisor, a warning shows in Work Info and
+        Section 3. The Check should be done by a different person, but the warning does not stop the PDF.
+      </p>
       <hr>
 
       <h2 id="a6-signatures-and-comments">A6. Signatures and comments</h2>
@@ -2331,6 +2351,10 @@
           comments — is inside.
         </li>
         <li>To continue, <strong>open that file</strong> in your browser and carry on.</li>
+        <li>
+          Download a draft after <strong>Complete (PDF)</strong> too. The PDF can't be edited, so the form still counts
+          your work as unsaved until you do.
+        </li>
         <li>If you are already working from a saved file, you are asked for a filename first.</li>
         <li>
           A saved copy keeps the <strong>form version it was saved with</strong>. To get the latest form, start a new
@@ -2463,7 +2487,7 @@
         <li>Progress bar and per-section "answered / total" badges</li>
         <li>PDF export with pdfmake + pdf-lib (PDF/A-3b, tagged, A4) that adds clickable signature fields for unsigned
           blocks</li>
-        <li>HTML snapshot ("Download draft (.html)") with the form state embedded as JSON</li>
+        <li>HTML snapshot ("Download draft (.html)") with the current values written into its fields</li>
         <li>A console API (<code>window.CheckFormAPI</code>) for inspecting state and for tests</li>
       </ul>
       <h3 id="boot-sequence">Boot sequence</h3>
@@ -2791,10 +2815,10 @@
       </p>
       <h4 id="draft-autosave">Draft autosave (private)</h4>
       <ul>
-        <li><code>#markDirty(target)</code> runs on user edits inside <code>#check_form</code> (change, input, signature
-          save/clear, section clear, undo) and saves a draft after 1 s (debounced).</li>
+        <li><code>markDirty(target)</code> runs on user edits inside <code>#check_form</code> (change, input, comment
+          editor changes including pasted images, signature save/clear, section clear, undo) and saves a draft after 1 s (debounced).</li>
         <li>The draft is stored in <code>localStorage</code> under
-          <code>de-check-form:draft:&lt;location.pathname&gt;</code> as <code>{ savedAt, state }</code>, where
+          <code>de-check-form:draft:v3:&lt;location.pathname&gt;</code> as <code>{ savedAt, state }</code>, where
           <code>state</code> comes from <code>#collectControls(root)</code> (control values by id, risk level,
           comment galleries). A full storage quota shows one warning toast.
         </li>
@@ -2803,8 +2827,8 @@
           Restore applies the state with <code>#applyControls()</code> and runs a full refresh.</li>
         <li><code>beforeunload</code> asks before leaving only when there are unsaved edits; <code>pagehide</code>
           saves the draft.</li>
-        <li>The draft is removed after <strong>Download draft</strong> and <strong>Reset form</strong>; a successful
-          PDF export clears the unsaved flag.</li>
+        <li>The draft is removed after <strong>Download draft</strong> and <strong>Reset form</strong>; a PDF export
+          leaves it, and the form still counts as unsaved.</li>
       </ul>
       <hr>
       <h3 id="checkform-rows"><code>CheckForm</code> — rows</h3>
@@ -2907,6 +2931,15 @@
       </table>
       <p>Sync happens only on user <code>input</code> events and writes <code>.value</code> directly, so it cannot
         loop.</p>
+      <h4 id="same-person-warning">Same-person warning</h4>
+      <p>
+        <code>static evaluateCheckerNotice({ checker, others })</code> compares the Checker's name with each
+        <code>{ role, name }</code> in <code>others</code>, ignoring capitals and extra spaces, and returns one
+        <code>warn</code> notice or none (no DOM access). <code>showCheckerNotice()</code> passes it the Engineer and
+        Direct Supervisor names, skips disabled fields, and shows the result in <code>#checker_notice_stack</code> and
+        <code>#ch-name_notice_stack</code>. It runs on linked-name input and from <code>applyVisibilityState()</code>,
+        and never affects <code>canExportPdf</code>.
+      </p>
       <hr>
       <h3 id="checkform-role"><code>CheckForm</code> — role</h3>
       <h4 id="iseitrole-boolean">
@@ -3210,8 +3243,8 @@
           <code>SigFlags: 1</code>) for every unsigned signature block.
         </li>
         <li>
-          Downloads <code>&lt;Work Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.pdf</code>, shows "PDF saved successfully",
-          and sends a GA
+          Downloads <code>&lt;Work Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.pdf</code>, shows a "PDF saved" notice that suggests
+          downloading a draft too, and sends a GA
           <code>export_pdf</code> event.
         </li>
       </ol>
@@ -3267,11 +3300,8 @@
       <p>
         Clones <code>document.documentElement</code>, copies every live control's state into attributes of the clone
         (<code>value</code>,
-        <code>checked</code>, <code>selected</code>, textarea text), writes the progress value, empties comment editor
-        DOM whose HTML is
-        in the hidden input, and appends a <code>&lt;script type="application/json"
-          data-snapshot-form-state&gt;</code> block with the
-        same state (<code>&lt;</code> escaped as <code>&lt;</code>). Downloads
+        <code>checked</code>, <code>selected</code>, textarea text), writes the progress value, and
+        empties comment editor DOM whose HTML is in the hidden input. There is no separate JSON copy. Downloads
         <code>&lt;Work_Title&gt;_Check_Form_&lt;YYYY-MM-DD&gt;.html</code>; when the page itself was opened from
         <code>file:</code>, the
         user is asked for the filename in the <code>AppModal</code> (File Name field) first. Async. Removes the
@@ -3284,7 +3314,7 @@
         is restored from the hidden inputs, and <code>CheckForm</code> treats the page as restored.
       </p>
       <h4 id="getsnapshotstate-object"><code>getSnapshotState()</code> → <code>Object</code></h4>
-      <p>The JSON state a snapshot would contain, without downloading.</p>
+      <p>The current form state as an object, without downloading.</p>
       <hr>
       <h3 id="checkform-utilities"><code>CheckForm</code> — utilities</h3>
       <table>
@@ -3647,7 +3677,7 @@
           </tr>
           <tr>
             <td><code>getSnapshotState()</code></td>
-            <td>Snapshot JSON state</td>
+            <td>Current form state as an object</td>
           </tr>
           <tr>
             <td><code>collectPdfData()</code></td>
