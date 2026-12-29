@@ -247,7 +247,7 @@ else boot();
 
 ```javascript
 CheckFormAPI.getState();            // { sc: {1: 'yes', ...}, ds: {}, ch: {}, pr: {}, ir: {} }
-CheckFormAPI.getReadinessState();   // { pct, complete, fieldsValid, signaturesUnlocked, riskConsistent, canSubmit, canExportPdf, ... }
+CheckFormAPI.getReadinessState();   // { pct, complete, fieldsValid, signaturesUnlocked, riskConsistent, checkerDiffers, canSubmit, canExportPdf, ... }
 CheckFormAPI.computeVisibilityState();
 await CheckFormAPI.collectPdfData();
 CheckFormAPI.setRiskLevel('high');
@@ -458,8 +458,9 @@ Read-only. Combines every readiness rule:
   fieldsValid,         // allRequiredFieldsValid()
   signaturesUnlocked,  // every active ch / pr / ir section has "comments addressed" = Yes or N/A
   riskConsistent,      // no error notices on 1.8–1.11
+  checkerDiffers,      // Checker isn't the Engineer or the Direct Supervisor
   canSubmit,           // complete && fieldsValid
-  canExportPdf,        // complete && fieldsValid && signaturesUnlocked && riskConsistent
+  canExportPdf,        // complete && fieldsValid && signaturesUnlocked && riskConsistent && checkerDiffers
 }
 ```
 

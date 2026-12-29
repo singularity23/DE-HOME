@@ -1,6 +1,6 @@
 # DE Check & Review Form — User Guide
 
-**Form:** [`DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) · **Form revision:** 1.3
+**Form:** [`DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) · **Form revision:** 1.4
 
 ---
 
@@ -82,7 +82,7 @@ To open or close a section, click its title bar. Each section also has a **Clear
 **Names fill themselves in.** Some names are copied for you, so you only type them once:
 - Your name is copied to the Section 1 signature block. When direct supervision applies, the **Direct Supervisor's** name is copied there instead, because they sign as POR.
 - The Checker's name is copied between Work Information and Section 3.
-- If the Checker has the same name as the Engineer or the Direct Supervisor, a warning shows. It does not stop the PDF.
+- If the Checker has the same name as the Engineer or the Direct Supervisor, an error message shows between the cards. The PDF can't be created until the names differ. If two people share a name, add a middle initial.
 
 ### 4.2 Section 1 — Self-Check (always required)
 
