@@ -1861,6 +1861,8 @@
      * @returns {Promise<string>}
      */
     async function embedImage (src) {
+      // Base64 is 4/3 the size of the image, so a data URL that is far too long is refused before it is decoded.
+      if (/^data:/i.test(src) && src.length > CONFIG.IMAGE_MAX_SIZE * 1.4) return '';
       try {
         const response = await fetch(src, { mode: 'cors', credentials: 'omit', signal: AbortSignal.timeout(10000) });
         if (!response.ok) return '';
@@ -3238,7 +3240,7 @@
         }
         // Images become shrunk, embedded copies, so they still show offline, can go into the PDF, and keep drafts small.
         let dropped = 0;
-        if (tpl.content.querySelector('img')) {
+        if (query('img', tpl.content)) {
           this.#markDirty();
           editor.setAttribute('aria-busy', 'true');
           this.#pasteNote(editor, 'Pasting images…');

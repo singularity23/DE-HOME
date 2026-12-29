@@ -88,6 +88,20 @@ test('a large image inside pasted text is shrunk to 1400 px JPEG', async ({ page
   expect(await image.evaluate((img) => img.decode().then(() => [img.naturalWidth, img.naturalHeight]))).toEqual([1400, 1050]);
 });
 
+test('an image over 5 MB inside pasted text is left out with a note', async ({ page }) => {
+  await openForm(page, FORM);
+  const editor = '#additional_requirements_editor';
+  await page.locator(editor).evaluate((target) => {
+    const data = new DataTransfer();
+    data.setData('text/html', `<p>Site notes</p><img src="data:image/png;base64,${'A'.repeat(8 * 1024 * 1024)}">`);
+    target.focus();
+    target.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+  });
+  await expect(page.locator(`${editor}_paste`)).toContainText("An image wasn't pasted");
+  await expect(page.locator(editor)).toContainText('Site notes');
+  await expect(page.locator(`${editor} img`)).toHaveCount(0);
+});
+
 /** Types into an editor as a user would, so the browser counts it as interaction. */
 async function typeIn(page, selector, text) {
   await page.click(selector);
