@@ -1854,8 +1854,30 @@
     }
 
     /**
-     * Reads a web or data-URL image and returns it shrunk as an embedded data URL, or '' when it can't be copied:
-     * the site doesn't allow it (CORS), it's too large, or it isn't an image. Types other than
+     * True when re-encoding as JPEG would lose animation (GIF, WebP) or transparency (PNG).
+     * @param {Blob} blob Image the browser can draw.
+     * @returns {Promise<boolean>}
+     */
+    async function losesDetailAsJpeg (blob) {
+      if (/^image\/(gif|webp)$/.test(blob.type)) return true;
+      if (blob.type !== 'image/png') return false;
+      const bitmap = await createImageBitmap(blob);
+      const scale = Math.min(1, CONFIG.PASTED_IMAGE.maxDimension / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext('2d');
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      for (let i = 3; i < data.length; i += 4) if (data[i] < 255) return true; // every 4th value is the alpha
+      return false;
+    }
+
+    /**
+     * Reads a web or data-URL image and returns it as an embedded data URL, or '' when it can't be copied:
+     * the site doesn't allow it (CORS), it's too large, or it isn't an image. It is shrunk like a pasted screenshot,
+     * unless that would lose transparency or animation. Types other than
      * PNG/JPEG/GIF/WebP (e.g. AVIF) are redrawn as PNG.
      * @param {string} src Absolute http(s) or data: image URL.
      * @returns {Promise<string>}
@@ -1878,7 +1900,7 @@
           blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         }
         if (!blob || blob.size > CONFIG.IMAGE_MAX_SIZE) return '';
-        return blob;
+        return await losesDetailAsJpeg(blob) ? await readBlobAsDataUrl(blob) : await compressPastedImage(blob);
       } catch {
         return '';
       }

@@ -76,7 +76,11 @@ test('a large image inside pasted text is shrunk to 1400 px JPEG', async ({ page
     const canvas = document.createElement('canvas');
     canvas.width = 4000;
     canvas.height = 3000;
-    canvas.getContext('2d').fillRect(0, 0, 2000, 1500);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, 4000, 3000);
+    context.fillStyle = '#000';
+    context.fillRect(0, 0, 2000, 1500);
     const data = new DataTransfer();
     data.setData('text/html', `<p>Site notes</p><img src="${canvas.toDataURL('image/png')}">`);
     target.focus();
@@ -86,6 +90,27 @@ test('a large image inside pasted text is shrunk to 1400 px JPEG', async ({ page
   await expect(image).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
   await expect(page.locator(editor)).toContainText('Site notes');
   expect(await image.evaluate((img) => img.decode().then(() => [img.naturalWidth, img.naturalHeight]))).toEqual([1400, 1050]);
+});
+
+test('transparent and animated images inside pasted text are kept as they are', async ({ page }) => {
+  await openForm(page, FORM);
+  const editor = '#additional_requirements_editor';
+  const sources = await page.locator(editor).evaluate((target) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 2000;
+    canvas.height = 1000;
+    canvas.getContext('2d').fillRect(0, 0, 1000, 500); // the rest stays transparent
+    const png = canvas.toDataURL('image/png');
+    const gif = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    const data = new DataTransfer();
+    data.setData('text/html', `<p>Logos</p><img src="${png}"><img src="${gif}">`);
+    target.focus();
+    target.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    return [png, gif];
+  });
+  const images = page.locator(`${editor} img`);
+  await expect(images).toHaveCount(2);
+  expect(await images.evaluateAll((imgs) => imgs.map((img) => img.src))).toEqual(sources);
 });
 
 test('an image over 5 MB inside pasted text is left out with a note', async ({ page }) => {
