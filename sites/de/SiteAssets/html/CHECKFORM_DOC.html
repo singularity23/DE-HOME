@@ -1897,6 +1897,17 @@
         <tbody>
           <tr>
             <td>
+              <strong>Revision 1.4</strong>
+            </td>
+            <td>
+              <ul>
+                <li>The message about a Checker with the same name as the Engineer or the Direct Supervisor now shows as an
+                  error instead of a warning, and the PDF can't be created until the names differ.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
               <strong>Revision 1.3</strong>
             </td>
             <td>
@@ -1960,7 +1971,7 @@
       <p>
         <strong>Source:</strong>
         <a href="./DE_Check_Review_Form.html"><code>./DE_Check_Review_Form.html</code></a>
-        (form revision <code>1.3</code>, see <code>REVISION</code>)
+        (form revision <code>1.4</code>, see <code>REVISION</code>)
       </p>
       <p>
         <strong>CheckForm</strong> is the BC Hydro Distribution Engineering (DE) <strong>Check &amp; Review
@@ -2291,8 +2302,9 @@
         applies.
       </p>
       <p>
-        If the Checker has the same name as the Engineer or the Direct Supervisor, a warning shows in Work Info and
-        Section 3. The Check should be done by a different person, but the warning does not stop the PDF.
+        If the Checker has the same name as the Engineer or the Direct Supervisor, an error message shows in Work Info and
+        Section 3. The Check must be done by a different person, and the PDF can't be created until the
+        names differ. If two people share a name, add a middle initial.
       </p>
       <hr>
 
@@ -2525,7 +2537,7 @@
             {}, ch: {}, pr: {}, ir: {} }</span>
           <span class="hljs-title class_">CheckFormAPI</span>.<span
                 class="hljs-title function_">getReadinessState</span>(); <span class="hljs-comment">// { pct, complete,
-            fieldsValid, signaturesUnlocked, riskConsistent, canSubmit, canExportPdf, ... }</span>
+            fieldsValid, signaturesUnlocked, riskConsistent, checkerDiffers, canSubmit, canExportPdf, ... }</span>
           <span class="hljs-title class_">CheckFormAPI</span>.<span
                 class="hljs-title function_">computeVisibilityState</span>();
           <span class="hljs-keyword">await</span> <span class="hljs-title class_">CheckFormAPI</span>.<span
@@ -2931,14 +2943,15 @@
       </table>
       <p>Sync happens only on user <code>input</code> events and writes <code>.value</code> directly, so it cannot
         loop.</p>
-      <h4 id="same-person-warning">Same-person warning</h4>
+      <h4 id="same-person-error">Same-person error</h4>
       <p>
         <code>static evaluateCheckerNotice({ checker, others })</code> compares the Checker's name with each
         <code>{ role, name }</code> in <code>others</code>, ignoring capitals and extra spaces, and returns one
-        <code>warn</code> notice or none (no DOM access). <code>showCheckerNotice()</code> passes it the Engineer and
+        <code>error</code> notice or none (no DOM access). <code>showCheckerNotice()</code> passes it the Engineer and
         Direct Supervisor names, skips disabled fields, and shows the result in <code>#checker_notice_stack</code> and
         <code>#ch-name_notice_stack</code>. It runs on linked-name input and from <code>applyVisibilityState()</code>,
-        and never affects <code>canExportPdf</code>.
+        and <code>getReadinessState()</code> makes the same check, so <code>canExportPdf</code> is false until the names
+        differ.
       </p>
       <hr>
       <h3 id="checkform-role"><code>CheckForm</code> — role</h3>
@@ -3141,9 +3154,10 @@
           signaturesUnlocked, <span class="hljs-comment">// every active ch / pr / ir section has "comments addressed" =
             Yes or N/A</span>
           riskConsistent, <span class="hljs-comment">// no error notices on 1.1, 1.2 and 1.10</span>
+          checkerDiffers, <span class="hljs-comment">// Checker isn't the Engineer or the Direct Supervisor</span>
           canSubmit, <span class="hljs-comment">// complete &amp;&amp; fieldsValid</span>
           canExportPdf, <span class="hljs-comment">// complete &amp;&amp; fieldsValid &amp;&amp; signaturesUnlocked
-            &amp;&amp; riskConsistent</span>
+            &amp;&amp; riskConsistent &amp;&amp; checkerDiffers</span>
           }
         </code>
       </pre>

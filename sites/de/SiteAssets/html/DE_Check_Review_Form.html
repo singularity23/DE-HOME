@@ -2319,7 +2319,7 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
-    const REVISION = '1.3';
+    const REVISION = '1.4';
     const UPDATED = '2026-12-29';
     const PDF_FONT_SIZES = Object.freeze({
       xs: 9,
@@ -6693,33 +6693,41 @@
       }
 
       /**
-       * Works out the warning for a Checker who is also the Engineer or the Direct Supervisor. Does not change the DOM.
-       * Capitals and extra spaces are ignored. It never blocks the PDF: two people can share a name.
+       * Works out the error notice for a Checker who is also the Engineer or the Direct Supervisor. Does not change the DOM.
+       * Capitals and extra spaces are ignored. The PDF stays blocked while a notice is returned.
        * @param {{checker: string, others: Array<{role: string, name: string}>}} input Names to compare.
-       * @returns {Array<{message: string, type: 'warn'}>} One warning, or none.
+       * @returns {Array<{message: string, type: 'error'}>} One notice, or none.
        */
       static evaluateCheckerNotice ({ checker, others }) {
         const normalize = name => (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
         const roles = others.filter(({ name }) => normalize(name) && normalize(name) === normalize(checker)).map(({ role }) => `<b>${role}</b>`);
         return roles.length
-          ? [{ message: `<b>Attention:</b> The <b>Checker</b> has the same name as the ${roles.join(' and the ')}. The Check should be done by a different person.`, type: 'warn' }]
+          ? [{ message: `<b>Correction required:</b> The <b>Checker</b> has the same name as the ${roles.join(' and the ')}. The Check must be done by a different person.`, type: 'error' }]
           : [];
       }
 
       /**
-       * Shows or removes the same-person warning in Work Info and in Section 3. Disabled name fields don't apply.
-       * @returns {void}
+       * Compares the names now in the form. Disabled name fields don't apply.
+       * @returns {ReturnType<typeof CheckForm.evaluateCheckerNotice>} One notice, or none.
        */
-      showCheckerNotice () {
+      #checkerNotices () {
         const { checker, engineer, directSuper } = this.elements;
         const nameOf = input => (input && !input.disabled ? input.value : '');
-        const notices = CheckForm.evaluateCheckerNotice({
+        return CheckForm.evaluateCheckerNotice({
           checker: nameOf(checker),
           others: [
             { role: this.isEitRole() ? 'Engineer-in-Training' : 'Engineer', name: nameOf(engineer) },
             { role: 'Direct Supervisor', name: nameOf(directSuper) },
           ],
         });
+      }
+
+      /**
+       * Shows or removes the same-person error notice in Work Info and in Section 3.
+       * @returns {void}
+       */
+      showCheckerNotice () {
+        const notices = this.#checkerNotices();
         this.renderNoticeStack('checker', '', notices);
         this.renderNoticeStack('ch-name', '', notices);
       }
@@ -6919,7 +6927,7 @@
        * Calculates every readiness rule once. Does not change the DOM.
        * Submit and PDF export have different requirements on purpose.
        * @returns {{pct: number, sections: Array, complete: boolean, fieldsValid: boolean,
-       *   signaturesUnlocked: boolean, riskConsistent: boolean, canSubmit: boolean, canExportPdf: boolean}}
+       *   signaturesUnlocked: boolean, riskConsistent: boolean, checkerDiffers: boolean, canSubmit: boolean, canExportPdf: boolean}}
        */
       getReadinessState () {
         const { pct, sections } = this.#collectProgress();
@@ -6927,6 +6935,7 @@
         const fieldsValid = this.allRequiredFieldsValid();
         const signaturesUnlocked = this.#sig.allOpenEnabled();
         const riskConsistent = !this.#inconsistent;
+        const checkerDiffers = !this.#checkerNotices().length;
 
         return {
           pct,
@@ -6935,8 +6944,9 @@
           fieldsValid,
           signaturesUnlocked,
           riskConsistent,
+          checkerDiffers,
           canSubmit: complete && fieldsValid,
-          canExportPdf: complete && fieldsValid && signaturesUnlocked && riskConsistent,
+          canExportPdf: complete && fieldsValid && signaturesUnlocked && riskConsistent && checkerDiffers,
         };
       }
 
@@ -7100,6 +7110,11 @@
           const notice = query('#card-sc .row-notice-stack > .is-open');
           const row = notice?.closest('.check-row') ?? notice?.parentElement;
           items.push({ text: 'Self-Check — answers conflict with the Risk Level', focusEl: focusTarget(row) ?? this.elements.riskBtns[0] });
+        }
+        // Checker who is also the Engineer or the Direct Supervisor
+        if (this.#checkerNotices().length) {
+          const { checker } = this.elements;
+          items.push({ text: `${titleOf(checker)} — the Checker must be a different person`, focusEl: checker });
         }
         // Page order, so the list reads top to bottom like the form.
         return items.sort((a, b) =>
