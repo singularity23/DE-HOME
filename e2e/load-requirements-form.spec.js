@@ -69,6 +69,25 @@ test('a large pasted screenshot is shrunk to 1400 px JPEG', async ({ page }) => 
   expect(size).toEqual({ width: 1400, height: 1050 });
 });
 
+test('a large image inside pasted text is shrunk to 1400 px JPEG', async ({ page }) => {
+  await openForm(page, FORM);
+  const editor = '#additional_requirements_editor';
+  await page.locator(editor).evaluate((target) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 4000;
+    canvas.height = 3000;
+    canvas.getContext('2d').fillRect(0, 0, 2000, 1500);
+    const data = new DataTransfer();
+    data.setData('text/html', `<p>Site notes</p><img src="${canvas.toDataURL('image/png')}">`);
+    target.focus();
+    target.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+  });
+  const image = page.locator(`${editor} img`);
+  await expect(image).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  await expect(page.locator(editor)).toContainText('Site notes');
+  expect(await image.evaluate((img) => img.decode().then(() => [img.naturalWidth, img.naturalHeight]))).toEqual([1400, 1050]);
+});
+
 /** Types into an editor as a user would, so the browser counts it as interaction. */
 async function typeIn(page, selector, text) {
   await page.click(selector);
