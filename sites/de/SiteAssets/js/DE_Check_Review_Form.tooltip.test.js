@@ -111,8 +111,10 @@ test('snapshot state API returns current controls without downloading and matche
     assert.equal(downloads, 1);
     const saved = new JSDOM(snapshot);
     try {
-      const metadata = JSON.parse(saved.window.document.querySelector('[data-snapshot-form-state]').textContent);
-      assert.deepEqual(metadata, JSON.parse(JSON.stringify(state)));
+      const savedDocument = saved.window.document;
+      assert.equal(savedDocument.querySelector('[data-snapshot-form-state]'), null);
+      assert.equal(savedDocument.getElementById('snapshot-test-text').value, '<current>');
+      assert.equal(savedDocument.getElementById('checkerComments').value, '<p>Live comment</p>');
     } finally {
       saved.window.close();
     }

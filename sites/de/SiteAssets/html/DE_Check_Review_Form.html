@@ -2319,8 +2319,8 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
-    const REVISION = '1.2';
-    const UPDATED = '2026-12-10';
+    const REVISION = '1.3';
+    const UPDATED = '2026-12-29';
     const PDF_FONT_SIZES = Object.freeze({
       xs: 9,
       sm: 10,
@@ -2987,6 +2987,15 @@
       static collapsible (...kids) {
         const { el } = HtmlBuilder;
         return el('div', { class: 'collapsible' }, el('div', { class: 'collapsible-clip' }, ...kids));
+      }
+
+      /**
+       * Creates an empty place for notices; renderNoticeStack finds it by its id.
+       * @param {string} name Row or field the notices belong to.
+       * @returns {HTMLDivElement}
+       */
+      static noticeStack (name) {
+        return HtmlBuilder.el('div', { class: 'row-notice-stack', id: `${name}_notice_stack`, 'aria-live': 'polite' });
       }
 
       /**
@@ -3687,7 +3696,8 @@
                 autocomplete: 'name',
                 disabled: true,
               })
-            )
+            ),
+            HtmlBuilder.noticeStack('checker')
           )
         );
       }
@@ -3832,7 +3842,8 @@
                 lockTab: true,
                 lockControl: true,
               })
-            )
+            ),
+            HtmlBuilder.noticeStack('ch-name')
           )
         );
       }
@@ -5503,6 +5514,7 @@
         // Keep the hidden field in sync after changes.
         quill.on('text-change', () => {
           this.syncHidden(fieldId);
+          this.#host.markDirty(); // a pasted image or a toolbar button fires no input event
         });
         quill.root.tabIndex = 0;
       }
@@ -5630,6 +5642,7 @@
         if (!file?.type?.startsWith('image/')) return;
         const editor = this.#fallbackEditors[fieldId];
         if (!editor) return;
+        this.#host.markDirty(); // before the wait, so leaving meanwhile still warns
         try {
           this.#insertImage(editor, await compressPastedImage(file));
           this.syncHidden(fieldId);
@@ -6183,7 +6196,7 @@
               { class: `pill-group${isBinary ? ' pill-group--yes-no' : ''}`, role: 'radiogroup', 'aria-labelledby': `${name}_text` },
               HtmlBuilder.answerPills(name, { binary: isBinary })
             ),
-            el('div', { class: 'row-notice-stack', id: `${name}_notice_stack`, 'aria-live': 'polite' })
+            HtmlBuilder.noticeStack(name)
           ));
         });
         container.appendChild(fragment);
@@ -6272,7 +6285,7 @@
           e.preventDefault();
           const prefix = clearInline.dataset.prefix;
           if (prefix) this.#sig.clearInline(prefix);
-          this.#markDirty();
+          this.markDirty();
           return;
         }
 
@@ -6286,7 +6299,7 @@
         if (action === 'save-sig-modal') {
           e.preventDefault();
           this.#sig.close(true);
-          this.#markDirty();
+          this.markDirty();
           return;
         }
         if (action === 'undo-clear') {
@@ -6341,7 +6354,7 @@
        */
       #handleChange (e) {
         const target = e.target;
-        this.#markDirty(target);
+        this.markDirty(target);
         this.#onFieldMaybeValid(target);
 
         if (target.matches('input[type="radio"]')) {
@@ -6365,7 +6378,7 @@
        */
       #handleInput (e) {
         const target = e.target;
-        this.#markDirty(target);
+        this.markDirty(target);
         if (LINKED_NAME_IDS.has(target.id)) {
           const showDs = this.isSc1No() || this.isEitRole();
           if ((target.id === 'engineer' || target.id === 'sc-name') && !showDs) {
@@ -6377,6 +6390,7 @@
           if (target.id === 'checker' || target.id === 'ch-name') {
             this.syncLinkedFields(target, this.elements.chName, this.elements.checker);
           }
+          this.showCheckerNotice();
         }
         this.#onFieldMaybeValid(target);
       }
@@ -6568,7 +6582,7 @@
        * Shows the given notices under one checklist row. Notices already there stay as they are, new ones
        * slide open, and ones no longer listed slide closed and are then removed.
        * @param {string} prefix Section prefix.
-       * @param {number} n 1-based question number.
+       * @param {number|string} n 1-based question number, or '' for a stack that isn't a checklist row.
        * @param {Array<{message: string, type?: 'warn'|'error'}>} blocks Notices to show.
        * @returns {void}
        */
@@ -6669,6 +6683,39 @@
 
         this.setSectionVisibility(e.cardIr, e.s5Head, e.s5Body, state.openS5);
         this.setRequired(e.cardIr, state.openS5);
+        this.showCheckerNotice();
+      }
+
+      /**
+       * Works out the warning for a Checker who is also the Engineer or the Direct Supervisor. Does not change the DOM.
+       * Capitals and extra spaces are ignored. It never blocks the PDF: two people can share a name.
+       * @param {{checker: string, others: Array<{role: string, name: string}>}} input Names to compare.
+       * @returns {Array<{message: string, type: 'warn'}>} One warning, or none.
+       */
+      static evaluateCheckerNotice ({ checker, others }) {
+        const normalize = name => (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        const roles = others.filter(({ name }) => normalize(name) && normalize(name) === normalize(checker)).map(({ role }) => `<b>${role}</b>`);
+        return roles.length
+          ? [{ message: `<b>Attention:</b> The <b>Checker</b> has the same name as the ${roles.join(' and the ')}. The Check should be done by a different person.`, type: 'warn' }]
+          : [];
+      }
+
+      /**
+       * Shows or removes the same-person warning in Work Info and in Section 3. Disabled name fields don't apply.
+       * @returns {void}
+       */
+      showCheckerNotice () {
+        const { checker, engineer, directSuper } = this.elements;
+        const nameOf = input => (input && !input.disabled ? input.value : '');
+        const notices = CheckForm.evaluateCheckerNotice({
+          checker: nameOf(checker),
+          others: [
+            { role: this.isEitRole() ? 'Engineer-in-Training' : 'Engineer', name: nameOf(engineer) },
+            { role: 'Direct Supervisor', name: nameOf(directSuper) },
+          ],
+        });
+        this.renderNoticeStack('checker', '', notices);
+        this.renderNoticeStack('ch-name', '', notices);
       }
 
       /**
@@ -6980,7 +7027,6 @@
           label.classList.add('is-invalid');
           const control = el.previousElementSibling;
           const wrapper = control?.querySelector('select');
-          console.log(control, wrapper?.disabled);
           if (control?.matches('input, textarea')) control.setAttribute('aria-invalid', 'true');
           if (wrapper && !wrapper.disabled) wrapper.setAttribute('aria-invalid', 'true');
           this.#invalidMarks.set(el, label);
@@ -6996,7 +7042,9 @@
           if (underline.isConnected && !this.#isUnderlineHidden(underline)) continue;
           label.classList.remove('is-invalid');
           label.style.removeProperty('color');
-          underline.previousElementSibling?.removeAttribute('aria-invalid');
+          const control = underline.previousElementSibling;
+          control?.removeAttribute('aria-invalid');
+          control?.querySelector('select')?.removeAttribute('aria-invalid');
           this.#invalidMarks.delete(underline);
         }
       }
@@ -7182,7 +7230,7 @@
         if (gatedPrefix) this.#sig.setEnabled(gatedPrefix, false);
 
         this.#refreshState({ resetSc1: sec.contains(this.elements.scRoleEng) });
-        this.#markDirty();
+        this.markDirty();
         const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
         this.showToast(
           `${escapeHtml(title)} cleared. <button type="button" class="notice-link" data-action="undo-clear">Undo</button>`,
@@ -7202,7 +7250,7 @@
         const sec = undo && getById(undo.sectionId);
         if (!sec) return;
         this.#applyControls(undo.saved, sec);
-        this.#markDirty();
+        this.markDirty();
         const title = sec.closest('.card')?.querySelector('.sec-title')?.textContent.trim() || 'Section';
         this.showToast(`${escapeHtml(title)} restored`, 'success');
       }
@@ -7274,7 +7322,7 @@
        * @param {EventTarget} [target] Changed element; changes outside the form are ignored.
        * @returns {void}
        */
-      #markDirty (target) {
+      markDirty (target) {
         if (target instanceof Element && !target.closest('#check_form')) return;
         if (target instanceof Element && target.closest('#draftNotice, #globalNotice')) return;
         this.#dirty = true;
@@ -7379,7 +7427,7 @@
           // Changes made while the question was open still count as unsaved.
           const edited = this.#dirty;
           this.#clearDraft();
-          if (edited) this.#markDirty();
+          if (edited) this.markDirty();
         }
       }
 
@@ -7592,8 +7640,8 @@
 
           const finalBytes = await this.#addSignatureFields(pdfBytes);
           downloadBlob(new Blob([finalBytes], { type: 'application/pdf' }), `${title}_Check_Form_${ts}.pdf`);
-          this.#dirty = false;
-          this.showToast('PDF saved successfully', 'success');
+          // Still counts as unsaved: the PDF can't be reopened for editing, so only a draft keeps everything.
+          this.showToast('PDF saved. Choose Download draft too, to keep an editable copy of this form.', 'success', 0);
           // No work title: project names must not leave the organization.
           window.gtag?.('event', 'export_pdf');
         } catch (error) {
@@ -8489,15 +8537,9 @@
           const editor = commentSurface(fieldId, clone);
           if (editor && getById(fieldId)?.value) editor.replaceChildren();
         }
+        // Drafts from earlier versions carried a JSON copy of every value; nothing reads it, so it's dropped.
         clone.querySelectorAll('script[data-snapshot-form-state], [data-runtime-asset]').forEach(node => node.remove());
 
-        // Metadata block (checked state also lives in the cloned attributes above).
-        // "<" is escaped as \u003c so the JSON can never close its own <script> tag.
-        const metaScript = document.createElement('script');
-        metaScript.type = 'application/json';
-        metaScript.dataset.snapshotFormState = '';
-        metaScript.textContent = JSON.stringify(formState).replace(/</g, '\\u003c');
-        clone.appendChild(metaScript);
         return { clone, formState };
       }
 
@@ -8511,7 +8553,7 @@
       }
 
       /**
-       * Saves a standalone HTML snapshot with the current controls and JSON state.
+       * Saves a standalone HTML snapshot with the current values.
        * An in-progress reference-card exit is saved in its closed state.
        * @returns {void}
        */

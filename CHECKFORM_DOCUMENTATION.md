@@ -1,6 +1,6 @@
 # DE Check & Review Form — User Guide
 
-**Form:** [`DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) · **Form revision:** 1.0
+**Form:** [`DE_Check_Review_Form.html`](sites/de/SiteAssets/html/DE_Check_Review_Form.html) · **Form revision:** 1.3
 
 ---
 
@@ -82,6 +82,7 @@ To open or close a section, click its title bar. Each section also has a **Clear
 **Names fill themselves in.** Some names are copied for you, so you only type them once:
 - Your name is copied to the Section 1 signature block. When direct supervision applies, the **Direct Supervisor's** name is copied there instead, because they sign as POR.
 - The Checker's name is copied between Work Information and Section 3.
+- If the Checker has the same name as the Engineer or the Direct Supervisor, a warning shows. It does not stop the PDF.
 
 ### 4.2 Section 1 — Self-Check (always required)
 
@@ -279,6 +280,6 @@ The form is a single HTML file with no build step. Its script is split into numb
 
 **To change question wording** edit `CONFIG.SC_ITEMS`, `DS_ITEMS`, `CH_ITEMS`, `PR_ITEMS` or `IR_ITEMS`. **To change risk rules** edit `CONFIG.RISK_MAP`, `CheckForm.evaluateRiskNotices` and `CheckForm.computeVisibilityState`. Bump `REVISION` when the form changes.
 
-**Snapshots** are a copy of the page with the form state embedded as JSON in `<script type="application/json" data-snapshot-form-state>`.
+**Snapshots** are a copy of the page with the current values written into its fields. There is no separate JSON copy.
 
 **Tests:** `npm test` (unit tests with jsdom), `npm run test:e2e` (Playwright browser tests in `e2e/`) and `npm run lint`. See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions, how to add a test, and which library files must be uploaded to SharePoint.

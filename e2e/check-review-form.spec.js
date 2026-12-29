@@ -128,3 +128,63 @@ for (const [mode, libraries, editor] of [
     await expect(page.locator('#checkerComments')).toHaveValue(/data:image\/jpeg;base64,/);
   });
 }
+
+test('a pasted screenshot counts as unsaved work', async ({ page }) => {
+  await openForm(page, FORM);
+  await page.click('.risk-btn[data-risk="medium"]');
+  await page.click('#checkerComments-editor');
+  const editor = '#checkerComments-editor .ql-editor[contenteditable="true"]';
+  await expect(page.locator(editor)).toHaveCount(1);
+  const download = page.waitForEvent('download'); // a draft makes the form count as saved
+  await page.click('#saveSnapshotBtn');
+  await download;
+  await pasteLargeScreenshot(page, editor);
+  await expect(page.locator(`${editor} img`)).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage).includes('data:image/jpeg'))).toBe(true);
+});
+
+test('a Checker who is also the Engineer or Direct Supervisor gets a warning', async ({ page }) => {
+  await openForm(page, FORM);
+  const warnings = page.locator('#checker_notice_stack .is-open, #ch-name_notice_stack .is-open');
+  await page.fill('#engineer', 'Alex Smith');
+  await expect(warnings).toHaveCount(0);
+  await page.click('.risk-btn[data-risk="medium"]');
+  await page.fill('#checker', ' alex  SMITH ');
+  await expect(warnings).toHaveCount(2); // Work Info and Section 3
+  await expect(warnings.first()).toContainText('same name as the Engineer');
+  await page.fill('#ch-name', 'Sam Lee');
+  await expect(warnings).toHaveCount(0);
+  await page.click('label[for="sc_role_eit"]'); // turns on the Direct Supervisor field
+  await page.fill('#direct-supervisor', 'Sam Lee');
+  await expect(warnings.first()).toContainText('same name as the Direct Supervisor');
+  await page.click('.risk-btn[data-risk="low"]'); // no Check needed, so no warning
+  await expect(warnings).toHaveCount(0);
+});
+
+test('Deliverable loses its error mark once it is chosen', async ({ page }) => {
+  await openForm(page, FORM);
+  await page.click('#exportPdfBtn');
+  await expect(page.locator('#deliverable')).toHaveAttribute('aria-invalid', 'true');
+  await page.selectOption('#deliverable', 'Final Design');
+  await expect(page.locator('#deliverable')).not.toHaveAttribute('aria-invalid', 'true');
+});
+
+test('work still counts as unsaved after Complete (PDF)', async ({ page }) => {
+  await openForm(page, FORM);
+  await page.fill('#workTitle', 'Finished work');
+  await page.evaluate(() => {
+    window.CheckFormAPI.instance.pdfValidation = () => true; // only what happens after the export matters here
+  });
+  const download = page.waitForEvent('download');
+  await page.click('#exportPdfBtn');
+  expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+  await expect(page.locator('#globalNotice')).toContainText('Choose Download draft too');
+  let warned = false;
+  page.on('dialog', (dialog) => {
+    warned = true;
+    dialog.accept();
+  });
+  await page.reload();
+  expect(warned).toBe(true);
+  await expect(page.locator('#draftNotice')).toBeVisible();
+});
