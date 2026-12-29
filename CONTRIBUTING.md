@@ -29,7 +29,7 @@ Both forms follow the same layout. Copy it for a new form.
 - **Numbered parts** in the script, listed in the `@file` comment at the top: 1 Configuration, 2 DOM + asset helpers, 3 Sanitization, 4 `HtmlBuilder`, 5 notices, 6 the form class, 7 Boot.
 - **Configuration first.** Text, field definitions and limits go in a frozen `CONFIG` object, not in the code below it. Bump `REVISION` when the form changes.
 - **A console API** on `window` (`CheckFormAPI`, `LoadReqFormAPI`) exposes state for debugging and tests.
-- **Drafts are snapshots:** "Save" downloads a copy of the page with the form state embedded as JSON. Nothing is stored online.
+- **Drafts are snapshots:** "Save" downloads a copy of the page with the current values written into its fields. Nothing is stored online.
 
 ### Libraries
 

@@ -226,7 +226,7 @@ The page is a single, self-contained HTML file that builds its own markup, works
 - Six rich-text comment boxes (Quill, loaded lazily, with a contenteditable fallback) that accept pasted screenshots
 - Progress bar and per-section "answered / total" badges
 - PDF export with pdfmake + pdf-lib (PDF/A-3b, tagged, A4) that adds clickable signature fields for unsigned blocks
-- HTML snapshot ("Save Progress") with the form state embedded as JSON
+- HTML snapshot ("Download draft") with the current values written into its fields
 - A console API (`window.CheckFormAPI`) for inspecting state and for tests
 
 ### Boot sequence
@@ -513,7 +513,7 @@ The building blocks used by the two methods above.
 3. Syncs comment editors, loads pdfmake and its Roboto fonts (HydroShare copy first, then jsDelivr).
 4. Builds the document definition (`#buildPdfDefinition`) and renders it with `pdfMake.createPdf(...).getBuffer()`.
 5. `#addSignatureFields` loads pdf-lib and adds an empty, clickable signature widget (`FT: 'Sig'`, AcroForm `SigFlags: 1`) for every unsigned signature block.
-6. Downloads `<Work Title>_Check_Form_<YYYY-MM-DD>.pdf`, shows "PDF saved successfully", and sends a GA `export_pdf` event.
+6. Downloads `<Work Title>_Check_Form_<YYYY-MM-DD>.pdf`, shows a "PDF saved" notice that suggests downloading a draft too, and sends a GA `export_pdf` event.
 
 Errors show a toast; image and signature-field errors show their own message.
 
@@ -535,12 +535,12 @@ Returns the data object used for the PDF (`workInfo`, `selfCheck`, `directSuperv
 ### `CheckForm` — snapshots
 
 #### `saveSnapshot()`
-Clones `document.documentElement`, copies every live control's state into attributes of the clone (`value`, `checked`, `selected`, textarea text), writes the progress value, empties comment editor DOM whose HTML is in the hidden input, and appends a `<script type="application/json" data-snapshot-form-state>` block with the same state (`<` escaped as `<`). Downloads `<Work_Title>_Check_Form_<YYYY-MM-DD>.html`; when the page itself was opened from `file:`, the user is prompted for the filename first. Sends a GA `save_snapshot` event.
+Clones `document.documentElement`, copies every live control's state into attributes of the clone (`value`, `checked`, `selected`, textarea text), writes the progress value, and empties comment editor DOM whose HTML is in the hidden input. Downloads `<Work_Title>_Check_Form_<YYYY-MM-DD>.html`; when the page itself was opened from `file:`, the user is prompted for the filename first. Sends a GA `save_snapshot` event.
 
 Opening the snapshot re-runs `boot()`: the markup already exists, so `HtmlBuilder` is skipped, comment HTML is restored from the hidden inputs, and `CheckForm` treats the page as restored.
 
 #### `getSnapshotState()` → `Object`
-The JSON state a snapshot would contain, without downloading.
+The current form state as an object, without downloading.
 
 ---
 
