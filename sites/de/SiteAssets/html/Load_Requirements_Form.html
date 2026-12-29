@@ -1508,8 +1508,8 @@
     // ============================================================
     // 1. Configuration
     // ============================================================
-    const REVISION = '1.1';
-    const PUBLISHED = '2026-12-28';
+    const REVISION = '1.2';
+    const PUBLISHED = '2026-12-29';
 
     const PDF_FONT_SIZES = Object.freeze({ xs: 8, sm: 9, base: 9.5 });
     /** pdfmake margin [left, top, right, bottom] with no side margins. */
@@ -1854,13 +1854,37 @@
     }
 
     /**
-     * Downloads a web image and returns it as an embedded data URL, or '' when it can't be copied:
-     * the site doesn't allow it (CORS), it's too large, or it isn't an image. Types other than
+     * True when re-encoding as JPEG would lose animation (GIF, WebP) or transparency (PNG).
+     * @param {Blob} blob Image the browser can draw.
+     * @returns {Promise<boolean>}
+     */
+    async function losesDetailAsJpeg (blob) {
+      if (/^image\/(gif|webp)$/.test(blob.type)) return true;
+      if (blob.type !== 'image/png') return false;
+      const bitmap = await createImageBitmap(blob);
+      const scale = Math.min(1, CONFIG.PASTED_IMAGE.maxDimension / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext('2d');
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      for (let i = 3; i < data.length; i += 4) if (data[i] < 255) return true; // every 4th value is the alpha
+      return false;
+    }
+
+    /**
+     * Reads a web or data-URL image and returns it as an embedded data URL, or '' when it can't be copied:
+     * the site doesn't allow it (CORS), it's too large, or it isn't an image. It is shrunk like a pasted screenshot,
+     * unless that would lose transparency or animation. Types other than
      * PNG/JPEG/GIF/WebP (e.g. AVIF) are redrawn as PNG.
-     * @param {string} src Absolute http(s) image URL.
+     * @param {string} src Absolute http(s) or data: image URL.
      * @returns {Promise<string>}
      */
-    async function embedWebImage (src) {
+    async function embedImage (src) {
+      // Base64 is 4/3 the size of the image, so a data URL that is far too long is refused before it is decoded.
+      if (/^data:/i.test(src) && src.length > CONFIG.IMAGE_MAX_SIZE * 1.4) return '';
       try {
         const response = await fetch(src, { mode: 'cors', credentials: 'omit', signal: AbortSignal.timeout(10000) });
         if (!response.ok) return '';
@@ -1876,7 +1900,7 @@
           blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         }
         if (!blob || blob.size > CONFIG.IMAGE_MAX_SIZE) return '';
-        return await readBlobAsDataUrl(blob);
+        return await losesDetailAsJpeg(blob) ? await readBlobAsDataUrl(blob) : await compressPastedImage(blob);
       } catch {
         return '';
       }
@@ -3236,10 +3260,9 @@
           }
           return;
         }
-        // Web images become embedded copies, so they still show offline and can go into the PDF.
+        // Images become shrunk, embedded copies, so they still show offline, can go into the PDF, and keep drafts small.
         let dropped = 0;
-        const hasWebImages = [...tpl.content.querySelectorAll('img')].some(img => !SAFE_DATA_IMAGE.test(img.getAttribute('src') || ''));
-        if (hasWebImages) {
+        if (query('img', tpl.content)) {
           this.#markDirty();
           editor.setAttribute('aria-busy', 'true');
           this.#pasteNote(editor, 'Pasting images…');
@@ -3249,8 +3272,7 @@
             [...tpl.content.querySelectorAll('img')].map(async img => {
               const src = img.getAttribute('src') || '';
               if (!img.getAttribute('alt')) img.setAttribute('alt', this.#imageAlt(editor));
-              if (SAFE_DATA_IMAGE.test(src)) return;
-              const embedded = /^https?:\/\//i.test(src) ? await embedWebImage(src) : '';
+              const embedded = /^https?:\/\//i.test(src) || SAFE_DATA_IMAGE.test(src) ? await embedImage(src) : '';
               if (embedded) img.setAttribute('src', embedded);
               else {
                 img.remove();
@@ -3264,8 +3286,8 @@
         insert(tpl.innerHTML);
         this.#pasteNote(
           editor,
-          dropped === 1 ? "An image wasn't pasted: it couldn't be copied from the page. Save it or take a screenshot, then paste that."
-            : dropped ? `${dropped} images weren't pasted: they couldn't be copied from the page. Save each one or take a screenshot, then paste that.` : ''
+          dropped === 1 ? "An image wasn't pasted: it's larger than 5 MB or couldn't be copied from the page. Save it or take a screenshot, then paste that."
+            : dropped ? `${dropped} images weren't pasted: they're larger than 5 MB or couldn't be copied from the page. Save each one or take a screenshot, then paste that.` : ''
         );
       }
 
