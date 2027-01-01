@@ -48,9 +48,8 @@
 
     .page {
       background: var(--page);
-      width: 210mm;
+      width: 215.9mm;
       max-width: 100%;
-      min-height: 297mm;
       box-shadow: 0 8px 60px rgba(0, 0, 0, 0.18), 0 2px 12px rgba(0, 0, 0, 0.1);
       position: relative;
     }
@@ -90,7 +89,7 @@
     .header {
       background: var(--ink);
       color: var(--page);
-      padding: 0.8rem 1.6rem;
+      padding: 0.4em 1em;
       position: relative;
       overflow: hidden;
     }
@@ -174,7 +173,7 @@
 
     /* ── MAIN ── */
     .main {
-      padding: 0.8rem 1.1rem 0.8rem 1.6rem;
+      padding: 0.4rem 1rem 0.4rem 1rem;
       border-right: 1px solid var(--line);
     }
 
@@ -190,7 +189,7 @@
 
     /* Experience */
     .job {
-      margin-bottom: 1rem;
+      margin-bottom: 0.75em;
     }
 
     .job:last-child {
@@ -250,14 +249,11 @@
 
     .sub-roles {
       list-style: none;
-      margin: 0.3rem 0 0 0.9rem;
+      margin: 0 0 0.3em 0.9em;
       padding-left: 0.7rem;
       border-left: 1px dashed var(--rule);
     }
 
-    .sub-roles li+li {
-      margin-top: 0.3rem;
-    }
 
     ul.bullets {
       list-style: none;
@@ -269,9 +265,9 @@
       color: var(--ink-soft);
       padding-left: 1.1rem;
       position: relative;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.2em;
       font-weight: 400;
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
     ul.bullets li::before {
@@ -296,7 +292,7 @@
     /* ── SIDEBAR ── */
     .sidebar {
       background: var(--sidebar);
-      padding: 0.8rem 1.4rem;
+      padding: 0.4rem 1rem 0.4rem 1rem;
     }
 
     .side-section {
@@ -447,14 +443,20 @@
               <span class="role">Distribution Systems Specialist Engineer</span>
               <span class="role-meta">Dec 2024 – Present</span>
             </div>
-            <div class="role-line">
-              <span class="role">Senior Distribution Engineer</span>
-              <span class="role-meta">Jul 2021 – Dec 2024</span>
-            </div>
-            <div class="role-line">
-              <span class="role">Distribution Engineer</span>
-              <span class="role-meta">Jul 2017 – Jul 2021</span>
-            </div>
+            <ul class="sub-roles">
+              <li>
+                <div class="role-line">
+                  <span class="role">Senior Distribution Engineer</span>
+                  <span class="role-meta">Jul 2021 – Dec 2024</span>
+                </div>
+              </li>
+              <li>
+                <div class="role-line">
+                  <span class="role">Distribution Engineer</span>
+                  <span class="role-meta">Jul 2017 – Jul 2021</span>
+                </div>
+              </li>
+            </ul>
             <ul class="bullets">
               <li><strong>Highlights:</strong> Earned the <b>2020 BC Hydro Award, Customer Service (External)</b> as
                 PoR and an <b>"Exceptional" performance rating in 2023</b>. Long-tenured specialist with deep regional
@@ -539,6 +541,16 @@
                   <span class="role-meta">May 2010 – Nov 2010</span>
                 </div>
               </li>
+              <li>
+                <div class="dept-row">
+                  <span class="dept">Telecom Engineering, Engineering Services</span>
+                  <span class="location">Toronto, ON</span>
+                </div>
+                <div class="role-line">
+                  <span class="role">University Student Intern</span>
+                  <span class="role-meta">May 2006 – May 2007</span>
+                </div>
+              </li>
             </ul>
           </div>
 
@@ -552,19 +564,6 @@
             <div class="role-line">
               <span class="role">Electrical Engineer in Training</span>
               <span class="role-meta">May 2008 – Mar 2009</span>
-            </div>
-          </div>
-
-          <!-- Hydro One internship -->
-          <div class="job">
-            <h3 class="employer">Hydro One Networks Inc.</h3>
-            <div class="dept-row">
-              <span class="dept">Telecom Engineering, Engineering Services</span>
-              <span class="location">Toronto, ON</span>
-            </div>
-            <div class="role-line">
-              <span class="role">University Student Intern</span>
-              <span class="role-meta">May 2006 – May 2007</span>
             </div>
           </div>
 
